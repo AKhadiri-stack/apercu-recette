@@ -126,7 +126,7 @@ function emps() {
     return `<div class="emp"><b>${l.adr}</b><svg viewBox="0 0 ${4 * 30 + 12} ${3 * 24 + 12}" aria-label="Emplacement ${l.adr}">${s}</svg></div>`; }).join('');
   $('indices').innerHTML = INDICES.map(t => `<li>${t}</li>`).join('');
 }
-const inp = (k, i, v, w) => `<input class="num" style="width:${w || 64}px" data-${k}="${i}" inputmode="decimal" value="${v ?? ''}">`;
+const inp = (k, i, v, w) => `<input class="num" style="width:${w || 64}px" data-${k}="${i}" aria-label="${{ ph: 'Quantité physique', ec: 'Écart en quantité', val: 'Valeur de l’écart en euros' }[k] || 'Réponse'}, emplacement ${LINES.find(l => l.i === i)?.adr || i}" inputmode="decimal" value="${v ?? ''}">`;
 const mark = (ok, sol) => st.done ? (ok ? ' <span class="okc">✓</span>' : ` <span class="ko">✗ ${sol}</span>`) : '';
 const num = v => parseFloat(String(v ?? '').replace(',', '.').replace(/\s/g, ''));
 function t1() { $('t1').innerHTML = `<table><thead><tr><th>Emplacement</th><th>Article (WMS)</th><th>Théorique</th><th>Physique</th></tr></thead><tbody>${LINES.map(l => `<tr><td><b>${l.adr}</b></td><td>${l.th === 0 ? '<i>— emplacement vide —</i>' : l.ref + '<br><small>' + l.des + '</small>'}</td><td>${l.th}</td><td>${inp('ph', l.i, st.ph[l.i])}${mark(num(st.ph[l.i]) === l.ph, l.ph)}</td></tr>`).join('')}</tbody></table>`; bind(); }

@@ -54,7 +54,7 @@ header .right{margin-left:auto;display:flex;flex-direction:column;align-items:fl
     <div class="row"><b>Sens du carton :</b><button class="btn sec" id="rot">↻ Tourner le carton</button><span id="sens"></span></div>
     <label class="f" for="layers">Nombre de couches : <b id="vL"></b></label><input type="range" id="layers" min="1" max="12" value="3">
     <h3>Ta réponse</h3>
-    <div class="row">Cartons par couche <input class="num" id="rC" inputmode="numeric"> × couches <input class="num" id="rL" inputmode="numeric"> = total <input class="num" id="rT" inputmode="numeric"></div>
+    <div class="row">Cartons par couche <input class="num" id="rC" aria-label="Cartons par couche" inputmode="numeric"> × couches <input class="num" id="rL" aria-label="Nombre de couches" inputmode="numeric"> = total <input class="num" id="rT" aria-label="Total de cartons" inputmode="numeric"></div>
     <div class="actions"><button class="btn ok" id="check">✓ Vérifier</button></div>
     <div id="fb" role="status" aria-live="polite"></div>
   </div>
