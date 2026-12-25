@@ -1,12 +1,12 @@
 # Plan : recevoir les notes des situations et du déchargement latéral
 
-**État : proposition. Rien n'est appliqué.** À lancer sur la base de développement (`gatl-dev`) seulement après l'accord écrit d'Alix.
+**État : appliqué le 25/12/2026 sur `gatl-dev` uniquement**, avec l'accord écrit d'Alix. Migration `situations_et_quai_lateral_modules`. `gatl-pilote` n'a pas été touchée.
 
 ## 1. Analyse
 
 - Le serveur n'accepte la note d'un module que s'il figure dans la liste de la fonction `gatl__modules_entrainement()`. Elle contient 20 modules.
-- Les neuf situations professionnelles et le déchargement latéral n'y sont pas. Le serveur répond « MODULE_INCONNU ».
-- En attendant, la note reste sur l'appareil de l'élève. Elle partira seule, une seule fois, quand le serveur l'acceptera.
+- Les neuf situations professionnelles et le déchargement latéral n'y étaient pas. Le serveur répondait « MODULE_INCONNU ».
+- Une note obtenue avant la modification attend sur l'appareil de l'élève. Elle part seule, une seule fois.
 - L'ouverture par classe fonctionne déjà : la fonction existante accepte ces activités.
 
 ## 2. Choix
@@ -54,7 +54,7 @@ Compétences proposées pour le Bilan CPro, **à relire par Alix** :
 | Une note envoyée deux fois | Chaque essai porte un identifiant unique, le serveur ignore le doublon |
 | La note est calculée dans le navigateur | Limite déjà présente pour les 20 modules actuels. À garder pour l'entraînement, pas pour une évaluation certificative |
 
-## 6. Étapes, après accord
+## 6. Étapes prévues
 
 1. Relire en base la liste des modules et les droits de la fonction.
 2. Appliquer la proposition sur `gatl-dev`, jamais sur `gatl-pilote`.
@@ -72,4 +72,33 @@ Compétences proposées pour le Bilan CPro, **à relire par Alix** :
 | Retour arrière | Liste identique à celle de `gatl-dev` (empreinte comparée en lecture seule) |
 | `envoi-notes.cjs` et `quai-portail.cjs`, deux entreprises, serveur simulé | Note gardée, puis envoyée une seule fois |
 
-**Limite** : la base locale reproduit les tables utiles et une version légèrement abrégée de la fonction de réception. L'essai sur `gatl-dev` reste à faire.
+## 8. Preuves sur `gatl-dev`, le 25/12/2026
+
+État comparé avant et après, par empreinte :
+
+| Élément | Avant | Après |
+|---|---|---|
+| Modules acceptés | 20 | 30 |
+| Libellés des 20 anciens modules | `1aa58798` | `1aa58798`, identiques |
+| Anciennes notes de modules | 6, `a45fccea` | 6, `a45fccea`, identiques |
+| Anciennes correspondances de compétences | 40, `3e4dfbf6` | 40, `3e4dfbf6`, identiques |
+| Droits de la fonction modifiée | anon, authenticated, service_role | Identiques |
+| Contenu et droits des 181 autres fonctions | `2d8727e8` | `2d8727e8`, identiques |
+| Droits des tables | `f0f199ca` | `f0f199ca`, identiques |
+
+Essai de la vraie fonction de réception, avec le compte fictif `TEST-DELTA` et les droits d'un élève :
+
+| Essai | Château d'Épluches | Noroît |
+|---|---|---|
+| 10 nouveaux modules | 10 notes acceptées (20/20) | 10 notes acceptées (14/20) |
+| Libellé et compétences retrouvés | 10 sur 10 | 10 sur 10 |
+| Même envoi répété | Non essayé | Reconnu, pas de doublon |
+
+Contrôles communs : un ancien module (quiz) est toujours accepté, un module inventé et un faux jeton sont refusés, le déchargement latéral est ouvert.
+
+L'essai s'est déroulé dans une transaction annulée à la fin : aucune note ni session de test ne reste en base.
+
+**Limites**
+
+- Le navigateur n'a pas encore été relié à la vraie base : le réseau de l'environnement d'essai la bloque. Les pages ont été jouées avec un serveur simulé, et la fonction du serveur essayée à part.
+- L'écran Bilan CPro du professeur n'a pas été ouvert. La recherche des preuves a été refaite avec la même jointure, sans connexion professeur.

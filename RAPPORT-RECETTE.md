@@ -8,7 +8,7 @@ Branche `recette/lots-gatl`. **Le brief n'est pas terminé** : les parties qui r
 |---|---|---|---|---|
 | Déchargement par le côté, 11 étapes | Oui | Oui | Mission complète sur les deux sites ; prise au clavier | Fait |
 | Arrivée du camion en marche arrière | Oui | Oui | Images et contrôle des obstacles fixes | Fait |
-| Déchargement latéral ouvert depuis le portail | Oui | Oui | Mission complète avec un élève fictif, note envoyée une fois, serveur simulé | Prêt, attend l'accord sur la base |
+| Déchargement latéral ouvert depuis le portail | Oui | Oui | Mission complète avec un élève fictif, note envoyée une fois, serveur simulé | Fait, base de développement à jour ; navigateur et vraie base à relier |
 | Missions en rayonnage (ENGIN-1 à 4) | Oui | Corrigé | 48 démarrages sur 48 par site | Fait |
 | Quai arrière : charger, décharger | Oui | Oui | Prise de palette ; la suite n'a pas été rejouée | Non-régression partielle |
 | Vues 3D (5 vues) | Vue « Suivi » corrigée | Inchangé | Contrôle visuel | Fait |
@@ -35,7 +35,7 @@ Branche `recette/lots-gatl`. **Le brief n'est pas terminé** : les parties qui r
 - 18 modules de `modules-entrepot/`, `logistique/atelier.js`, `logistique/atelier.css`, `logistique/cel-log-66.html`, `integrite-reponses.js`, `integrite-reponses-direct.js`.
 - `plateforme-eleves.html`, `plateforme-professeur.html`, `logistique/catalogue.html`.
 - `modules-entrepot/epreuves*` (entraînements), `resultats-modules.js`, les 5 pages CAP-R et leur `resultats.js`.
-- `base-de-donnees/` : plan, proposition et retour arrière SQL, non appliqués.
+- `base-de-donnees/` : plan, modification (appliquée sur `gatl-dev` le 25/12/2026) et retour arrière SQL.
 - `outils-recette/`, `TRAVAIL-EN-COURS.md` et ce rapport.
 
 Aucun fichier supprimé.
@@ -69,12 +69,14 @@ Anomalies A3 et A6 à A19 du journal corrigées. La plus gênante : au Château,
 | Lots 11 à 14, toutes les pages en 1366 × 768 et 390 × 844 | 142 pages : 0 erreur, 0 fichier manquant, 0 débordement, impression comprise |
 | Obstacles et personnages 3D après les textures | 0 traversée, 0 saut, 0 erreur |
 | Modification de la base sur une base locale jetable | Acceptée, annulée, sans perte |
+| Modification appliquée sur `gatl-dev` | 30 modules. Anciennes notes, libellés, droits et correspondances identiques |
+| Vraie fonction de réception, élève fictif | 10 modules acceptés dans chaque entreprise, doublon reconnu, module inventé refusé. Essai annulé, aucune trace |
 | 221 scripts | Valides ; `integrite-reponses.js`, qui est un module, est signalé à tort |
 | Carnet, suivi, situations, 3D, PDF | Tous réussis sur les deux sites |
 
 Environnement : Chromium sans carte graphique, base coupée ou simulée, données fictives.
 
-**Non testé** : connexion réelle, enregistrement en base, vrai Chromebook, impression papier.
+**Non testé** : connexion réelle depuis le navigateur, écran du professeur avec ces nouvelles notes, vrai Chromebook, impression papier.
 
 ## 6. Formats PDF vérifiés
 
@@ -93,7 +95,7 @@ Les 5 modules CAP-R ont aussi leur carte de mission. Le plateau technique 3D gar
 - Pages CEL-LOG-03 à 48 : absentes de la table des missions en base.
 - Calculs : dans cinq dossiers (17, 18, 19, 22, 39), le relevé correctif ne change pas le résultat. À relire par le professeur.
 - Le simulateur Noroît séparé ne remonte toujours pas ses résultats au professeur.
-- Situations et déchargement latéral : les notes attendent sur l'appareil tant que la base n'est pas modifiée.
+- Situations et déchargement latéral : l'envoi depuis le navigateur vers la vraie base reste à essayer. La note est calculée dans le navigateur : entraînement seulement.
 - Au smartphone, l'entrepôt 3D reste chargé en panneaux.
 - Tableau de bord d'origine non refondu : il est stocké en base. Notes, modules, documents et statistiques restent dans leurs onglets actuels.
 - Entraînements E21, E22 et E32 : résultats gardés dans le navigateur. Les écrits sont à noter par le professeur.
@@ -102,7 +104,7 @@ Les 5 modules CAP-R ont aussi leur carte de mission. Le plateau technique 3D gar
 
 1. Intitulé « 2CAPR – CAP Relation Clientèle », **à confirmer**.
 2. Nombre de semaines de PFMP : 20 par défaut, modifiable par l'élève.
-3. **Accord attendu** : appliquer sur la base de développement la modification préparée. Voir le [plan](base-de-donnees/PLAN.md) et relire les compétences proposées.
+3. Compétences associées aux 10 nouveaux modules : appliquées comme proposé, à relire. Voir le [plan et les preuves](base-de-donnees/PLAN.md).
 4. Observations de comportement et appréciations : gardées dans le navigateur du professeur. Alix demandera l'avis du DPD avant tout usage réel ; données fictives seulement d'ici là.
 5. Ouverture automatique sans clic : demanderait une tâche côté serveur.
 6. GitHub Pages reste actif comme avant sur la version d'origine, à la demande d'Alix. Rien de nouveau n'est publié. Le dépôt est public.
@@ -114,7 +116,7 @@ Les 5 modules CAP-R ont aussi leur carte de mission. Le plateau technique 3D gar
 | Seule la branche de test a été modifiée | Oui |
 | `main` et portail principal intacts | Oui |
 | Rien n'a été publié ni fusionné | Oui |
-| Aucune migration lancée | Oui |
+| Migrations | Une seule, accordée par Alix, sur `gatl-dev` uniquement |
 | Les deux entreprises ont été testées | Oui, pour les ajouts |
 | Les PDF ont été contrôlés | Oui, à l'écran ; impression papier non testée |
 | Chaque exercice a été scénarisé | Oui ; le plateau 3D garde sa propre présentation |

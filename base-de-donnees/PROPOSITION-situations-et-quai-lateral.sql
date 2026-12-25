@@ -1,4 +1,4 @@
--- PROPOSITION, NON APPLIQUÉE. À lancer sur gatl-dev seulement après l'accord écrit d'Alix.
+-- APPLIQUÉE sur gatl-dev le 25/12/2026 avec l'accord écrit d'Alix (migration « situations_et_quai_lateral_modules »). Jamais sur gatl-pilote.
 -- But : recevoir les notes des neuf situations professionnelles et du déchargement latéral 3D.
 -- Aucune table créée ou modifiée. Aucune ligne d'élève, d'enseignant ou de note lue ou changée.
 -- Retour en arrière : ANNULATION-situations-et-quai-lateral.sql

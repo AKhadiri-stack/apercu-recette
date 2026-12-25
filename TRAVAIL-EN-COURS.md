@@ -17,7 +17,7 @@ Branche de test : `recette/lots-gatl`, créée depuis le commit `49f0685` (état
 |---|---|---|
 | Classe 2CAPR | « 2CAPR – CAP Relation Clientèle » | **À confirmer** |
 | PFMP | Module autonome, sans lien ni modification de Pronote ou CPRO | Échanges éventuels à étudier plus tard |
-| Base de développement | Modification préparée, jamais appliquée sans l'accord écrit d'Alix | Accord attendu |
+| Base de développement | Une seule modification, sur `gatl-dev` uniquement | Accord écrit d'Alix et application le 25/12/2026 |
 | Bulletin et comportement | Données fictives seulement. Alix demandera l'avis du DPD avant l'usage réel | Avis attendu |
 | GitHub Pages | Laissé tel quel sur la version d'origine. Rien de nouveau publié | Décidé le 25/12/2026 |
 | Priorités | Comparatif des plateformes validé le 25/12/2026 | Validé |
@@ -114,7 +114,7 @@ Base volontairement coupée, contrôle des horaires simulé « ouvert ».
 | 11 | Modules CAP-R scénarisés (A18) | Fait, testé avec un serveur simulé |
 | 12 | Entraînements E21, E22 et E32 | Fait, testé sur les deux sites |
 | 13 | Textures, éclairage et qualité 3D réglable (A19) | Fait, testé sur les deux sites |
-| 14 | Déchargement latéral relié au portail ; [plan de la modification de base](base-de-donnees/PLAN.md) | Fait sur la branche, **rien appliqué en base** |
+| 14 | Déchargement latéral relié au portail ; [plan de la modification de base](base-de-donnees/PLAN.md) | Fait, appliqué sur `gatl-dev` ; navigateur et vraie base à relier |
 
 Le bilan complet est dans [RAPPORT-RECETTE.md](RAPPORT-RECETTE.md).
 
@@ -146,7 +146,7 @@ Les scripts sont dans `outils-recette/`, à lancer depuis la racine. Playwright 
 
 ## 4. Prochaine action
 
-1. Alix donne ou refuse son accord pour appliquer la modification sur `gatl-dev` : [plan](base-de-donnees/PLAN.md).
-2. Après accord : appliquer, puis essayer avec un élève fictif dans les deux entreprises.
+1. Autoriser l'environnement d'essai à joindre `gatl-dev`, puis envoyer une vraie note depuis le navigateur avec un élève fictif, à Noroît et au Château.
+2. Vérifier la note dans le Bilan CPro du professeur.
 3. Alix essaie la branche sur un vrai Chromebook et imprime une feuille.
 4. Ensuite : résultats du simulateur Noroît séparé (demande un autre accord sur la base).

@@ -19,6 +19,7 @@ global.window = {}; require('../recette-rc8/modules-entrepot/situations-donnees.
     pret = true; await p.reload(); await p.waitForTimeout(500); assert.equal((await file()).length, 1, 'nouvel essai trop tôt');                       // attente d'une heure respectée, bilan relu sans second envoi
     await p.evaluate(() => { const L = JSON.parse(localStorage.getItem('gatl-modules-file-envoi')); L[0].apres = 0; localStorage.setItem('gatl-modules-file-envoi', JSON.stringify(L)); }); await p.reload(); await p.getByText('reçu par le serveur').waitFor();
     assert.equal(recus.length, 1); assert.equal(recus[0].p_module, 'situation-chaine'); assert.equal(recus[0].p_score, 20); assert.equal(recus[0].p_detail.entreprise, site === 'noroit' ? 'Noroît' : 'Château d’Épluches'); assert.ok(!JSON.stringify(recus[0]).includes('Texte fictif'), 'texte envoyé');
+    if (process.env.SORTIE) require('fs').writeFileSync(`${process.env.SORTIE}/envoi-situation-${site}.json`, JSON.stringify({ ...recus[0], p_token: undefined }));
     await p.reload(); await p.waitForTimeout(500); assert.equal(recus.length, 1); assert.equal((await file()).length, 0); assert.deepEqual(p.erreurs, []); await p.close(); console.log(`OK  ${site} : note gardée avant la modification, envoyée une seule fois après`);
   }
   await t.fin();
