@@ -7,11 +7,11 @@ const valeursSimulateur = t => String(t ?? '').replace(/\{\{\s*sim\.[A-Za-z0-9_]
   document.head.append(guard);
 }
 // Scénarisation (entreprise, rôle, critères, reprise) : facultative, l'exercice s'ouvre même si ce fichier manque.
-const scenarioReady = new Promise(fini => {
+const [scenarioReady] = ['scenario.js', 'confort.js'].map(nom => new Promise(fini => {
   const s = document.createElement('script');
-  s.src = new URL('../pedagogie/scenario.js', document.currentScript.src).href;
+  s.src = new URL('../pedagogie/' + nom, document.currentScript.src).href;
   s.onload = s.onerror = fini; document.head.append(s);
-});
+}));
 const responseGuardReady = import(new URL('../integrite-reponses.js', document.currentScript.src).href);
 let responseGuard = null, settleExerciseTab = null;
 

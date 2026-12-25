@@ -199,7 +199,7 @@ body.claude-layout{margin:0;min-height:100vh;background:linear-gradient(180deg,#
 <script src="pedagogie/corrections.js"></script>
 <script src="pedagogie/graphiques.js"></script><script src="pedagogie/impression.js"></script>
 <script src="pedagogie/portfolio.js"></script><script src="pedagogie/suivi-commun.js"></script><script src="pedagogie/progression-eleve.js"></script><script src="pedagogie/classement-live.js"></script>
-<script src="pedagogie/schemas.js"></script><script src="pedagogie/scenario.js"></script>
+<script src="pedagogie/schemas.js"></script><script src="pedagogie/scenario.js"></script><script src="pedagogie/confort.js"></script>
 <script src="pedagogie/memos-base.js"></script>
 <script src="pedagogie/memos-commun.js"></script>
 <script type="module">
@@ -747,6 +747,7 @@ function question(q, position) {
       onNotice:()=>{$('saveStatus').textContent='Le collage est bloqué dans les réponses.';}
     });
     for (const type of ['paste','drop']) control.addEventListener(type,event=>{
+      if (event.texteEleve) return;                    // l'élève déplace son propre texte
       const length=(event.clipboardData||event.dataTransfer)?.getData('text/plain')?.length||0;
       inputSignal('paste_blocked',q.id,length);
     });
@@ -1321,7 +1322,7 @@ function render(mission) {
   sheet.replaceChildren(pageTitle);
   if(window.GATLPresentation){try{window.GATLPresentation.fromMission(pageTitle,mission);}catch(err){console.warn('Présentation facultative indisponible',err);sheet.append(el('p',mission.summary||''));}}
   else sheet.append(el('p',mission.summary));
-  sheet.append(el('p','Saisis tes propres réponses. Le copier-coller est bloqué et les insertions inhabituelles peuvent être signalées au professeur.','muted screen-only'));
+  sheet.append(el('p','Saisis tes propres réponses. Tu peux déplacer ton propre texte. Un texte copié ailleurs est bloqué et les insertions inhabituelles peuvent être signalées au professeur.','muted screen-only'));
   if (mission.bank || mission.module === 'Atelier logistique V4' || mission.scenario) {
     const isWorkshop = mission.module === 'Atelier logistique V4';
     const cls = user.class?.code || user.student?.class_code || (Array.isArray(mission.levels) ? mission.levels.join(' / ') : '');
