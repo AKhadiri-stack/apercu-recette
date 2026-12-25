@@ -68,6 +68,14 @@ Branche de test : `recette/lots-gatl`, créée depuis le commit `49f0685` (état
 | A9 | PDF : un tableau de deux lignes poussait la suite à la page suivante | Moyenne |
 | A10 | PDF : un mot très long (lien) sortait de la feuille | Moyenne |
 | A11 | Catalogue logistique : tableau trop large à l'impression | Faible |
+| A12 | Dossiers à l'impression : 10 pages presque vides au lieu de 4 | Moyenne |
+| A13 | Incoterms et lettre de voiture : débordement en 390 px de large | Moyenne |
+| A14 | Noroît 3D : les rayonnages et palettes du Château restaient affichés dans ceux de Noroît (plus de 2 000 objets, traversables) | Forte |
+| A15 | Noroît 3D : haie en travers de la voie du siège, bac à arbre traversable, escalier flottant | Moyenne |
+| A16 | 3D : salariés de bureau debout dans leur chaise, conducteur dans un camion garé | Moyenne |
+| A17 | Noroît 3D : gilets marqués « Château d'Épluches Log », aucun salarié en mouvement | Moyenne |
+
+A1 est levée pour les dossiers CEL-LOG-74 à 87 : ils sont publiés en base de développement (lecture seule). Les pages CEL-LOG-03 à 48 n'y figurent pas : à vérifier avec un compte fictif.
 
 ### Tests de départ
 
@@ -95,6 +103,10 @@ Base volontairement coupée, contrôle des horaires simulé « ouvert ».
 | 6 | Neuf situations professionnelles | Fait, testé sur les deux sites |
 | 7 | Contrôle des PDF (A9 à A11) et recette | Fait sur les modèles de feuilles |
 
+| 8 | Scénarisation des exercices existants, 112 fiches professeur | Fait, testé sur les deux sites |
+| 9 | Personnages et décors 3D (A14 à A17), bilan PDF de l'exercice 3D | Fait, testé sur les deux sites |
+| 10 | Confort de lecture, déplacement de son propre texte | Fait, testé |
+
 Le bilan complet est dans [RAPPORT-RECETTE.md](RAPPORT-RECETTE.md).
 
 ## 3. Rejouer les tests
@@ -111,10 +123,15 @@ Les scripts sont dans `outils-recette/`, à lancer depuis la racine. Playwright 
 | `quai-lateral.cjs CEL conforme`, `quai-lateral-clavier.cjs NOR` | Mission latérale |
 | `non-regression-3d.cjs CEL` | Quai arrière et rangement. ENGIN-1 et 2 donnent « plan null » au Château : même résultat sur la version d'origine |
 | `pdf.cjs` | Feuilles élèves et corrigés |
+| `coherence-dossiers.py` | Recalcul des dossiers. Lit les fichiers sources : signale toujours 66 à 73, complétés à l'affichage par `scenario.js` |
+| `scenarisation.cjs` | Cartes de mission et fiches, `PARTIE=dossiers`, `modules`, `fiches` ou `portail` |
+| `confort.cjs` | Confort de lecture et blocage du collage |
+| `personnages.cjs 4` | Traversées, sauts, superpositions sur 4 minutes simulées par site |
+| `obstacles-3d.cjs` | Objets bas visibles sans obstacle. Les chariots et camions mobiles sont signalés : c'est normal |
 | `modules3d.py` | Extraire ou réinsérer un module du paquet 3D |
 
 ## 4. Prochaine action
 
-1. Alix essaie la branche avec un compte fictif.
+1. Alix essaie la branche avec un compte fictif et un vrai Chromebook.
 2. Accords à donner : voir « Points nécessitant une validation » du rapport.
-3. Ensuite : relire la scénarisation des exercices existants, puis reprendre les personnages et les décors 3D.
+3. Ensuite : entraînements E21, E22 et E32, remontée des résultats du simulateur Noroît séparé (demande un accord sur la base).

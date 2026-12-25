@@ -28,7 +28,11 @@ await p.evaluate(c=>{document.querySelector('#q-constat').value=c;document.query
 await p.evaluate(()=>__cel3d.game.debug.startAuto());await jusqu('rangement');for(let i=0;i<60&&(await p.evaluate(()=>__cel3d.game.debug.autoOp()));i++)await p.waitForTimeout(500);
 await p.evaluate(c=>{const b=__cel3d.game.banc,q=b.quaiEtat(),z=q.zones[c==='conforme'?0:1];b.placer(z.x-3.3,z.z,Math.PI/2,.15)},cas);
 await p.evaluate(()=>__cel3d.game.debug.startAuto());await jusqu('fin');
-await p.screenshot({path:sortie+`cote-${site}-5fin.png`});await clic('#g-end');await p.waitForTimeout(800);
+await p.screenshot({path:sortie+`cote-${site}-5fin.png`});await clic('#g-end');await p.waitForSelector('#g-imprimer',{state:'attached',timeout:30000});
 console.log('mesures',await p.evaluate(()=>JSON.stringify(__cel3d.game.banc.mesures())));
 console.log('bilan',await p.evaluate(()=>[...document.querySelectorAll('*')].find(e=>e.id&&/game-panel|game-shell/.test(e.id))?.innerText?.slice(0,900)));
+// Bilan imprimable : la feuille A4 produite par le bouton est rendue en PDF
+await p.evaluate(()=>{const b=document.querySelector('#g-imprimer');b.click();const f=document.getElementById('g-feuille');f.onload=null;window.__feuille=f.srcdoc});
+const feuille=await p.evaluate(()=>window.__feuille),pg=await t.ctx.newPage();await pg.setContent(feuille);await pg.pdf({path:sortie+`bilan-3d-${site}.pdf`,preferCSSPageSize:true,printBackground:true});
+if(!feuille.includes(site=='NOR'?'Noroît Distribution':'Château d’Épluches Log')||!/Résultat : \d+ \/ \d+/.test(feuille))throw Error('bilan imprimé incomplet');console.log('bilan PDF',sortie+`bilan-3d-${site}.pdf`);
 console.log('ERREURS',p.erreurs);await t.fin()})().catch(e=>{console.log('ECHEC',e.message);process.exit(1)});
