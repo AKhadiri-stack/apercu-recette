@@ -1,12 +1,12 @@
 'use strict';
-/* RC7.8 · Petits graphiques SVG (barres, courbe, seuil) pour les documents des exercices, à l'écran et en PDF.
-   Spécification : {type:'bar'|'line', titre, unite, labels:[], series:[{nom, valeurs:[], couleur?}], seuil:{valeur, libelle}} */
+/* RC7.8 � Petits graphiques SVG (barres, courbe, seuil) pour les documents des exercices, � l'�cran et en PDF.
+   Sp�cification : {type:'bar'|'line', titre, unite, labels:[], series:[{nom, valeurs:[], couleur?}], seuil:{valeur, libelle}} */
 window.GATLGraphique=(()=>{
   const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const nb=v=>Number.isFinite(Number(v))?Number(v):0;
   const fr=v=>String(Math.round(v*100)/100).replace('.',',');
   const COUL=['#1a73c4','#ff8a2b','#2e9e6b','#7d93a6'];
-  /* RC7.9 · barres horizontales : une ligne par élève ou par activité, hauteur adaptée au nombre de lignes */
+  /* RC7.9 � barres horizontales : une ligne par �l�ve ou par activit�, hauteur adapt�e au nombre de lignes */
   function hbar(g){
     const n=g.labels.length,W=nb(g.largeur)||600,ml=Math.min(Math.round(W*.42),12+7*Math.max(...g.labels.map(l=>String(l).length))),mr=46,mt=(g.titre?34:12)+(g.seuil?14:0),rh=24,H=mt+n*rh+28;
     const v=(g.series[0].valeurs||[]).map(nb),max=g.max!=null?nb(g.max):Math.max(...v,1),w=W-ml-mr,x=a=>ml+a/max*w;
@@ -35,7 +35,7 @@ window.GATLGraphique=(()=>{
     for(let v=min;v<=max+1e-9;v+=pas)s+=`<path d="M${ml} ${y(v).toFixed(1)}H${W-mr}" stroke="#e3ecf5"/><text x="${ml-6}" y="${(y(v)+4).toFixed(1)}" text-anchor="end" font-size="11" fill="#4c6479">${fr(v)}</text>`;
     if(g.unite)s+=`<text x="12" y="${mt+h/2}" font-size="11" fill="#4c6479" transform="rotate(-90 12 ${mt+h/2})" text-anchor="middle">${e(g.unite)}</text>`;
     g.labels.forEach((l,i)=>{s+=`<text x="${(ml+cw*i+cw/2).toFixed(1)}" y="${mt+h+16}" text-anchor="middle" font-size="11" fill="#16304a">${e(l)}</text>`;});
-    // Seuil d'une courbe : trait tracé avant les points, libellé du côté du trait que la courbe n'occupe pas.
+    // Seuil d'une courbe : trait trac� avant les points, libell� du c�t� du trait que la courbe n'occupe pas.
     const ligne=g.type==='line',dessous=ligne&&nb((g.series[0].valeurs||[])[0])>=nb(g.seuil?.valeur);
     const trait=g.seuil?`<path d="M${ml} ${y(g.seuil.valeur).toFixed(1)}H${W-mr}" stroke="#c0392b" stroke-width="2" stroke-dasharray="7 5"/>`:'';
     if(ligne)s+=trait;
@@ -52,3 +52,4 @@ window.GATLGraphique=(()=>{
   }
   return {svg};
 })();
+
