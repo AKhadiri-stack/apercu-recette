@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><script src="resultats-modules.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GATL · Plaque de charge du chariot élévateur</title>
+<title>GATL � Plaque de charge du chariot �l�vateur</title>
 <style>:root{--navy:#102b48;--navy2:#173b60;--orange:#f07628;--orange2:#f4ad37;--blue:#0d628d;--green:#1f8a52;--red:#c0392b;--ink:#14263c;--muted:#53677b;--line:#dbe3eb;--bg:#f3f6fa}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
 button,input,select,textarea{font:inherit}main{max-width:1320px;margin:auto;padding:14px}
@@ -39,54 +39,54 @@ header .right{margin-left:auto;display:flex;flex-direction:column;align-items:fl
 .gauge{height:16px;border-radius:9px;background:#e8edf2;overflow:hidden;margin-top:6px}.gauge i{display:block;height:100%;border-radius:9px}
 </style><script src="../pedagogie/fenetres-docs.js" defer></script></head>
 <body><main>
-<header><div><span class="badge">GATL · Cariste · CACES R489</span><h1>Plaque de charge : puis-je lever cette palette ?</h1><p>Lis la plaque de charge du chariot, place la charge et vérifie si la manœuvre est autorisée.</p></div><div class="right"><a class="back" href="index.html">← Tous les modules</a></div></header>
+<header><div><span class="badge">GATL � Cariste � CACES R489</span><h1>Plaque de charge : puis-je lever cette palette ?</h1><p>Lis la plaque de charge du chariot, place la charge et v�rifie si la manouvre est autoris�e.</p></div><div class="right"><a class="back" href="index.html"> Tous les modules</a></div></header>
 <div class="layout">
 <section class="card">
   <h2>Le chariot et sa charge</h2>
-  <svg id="scene" viewBox="0 0 640 400" role="img" aria-label="Chariot élévateur vu de profil portant une charge"></svg>
+  <svg id="scene" viewBox="0 0 640 400" role="img" aria-label="Chariot �l�vateur vu de profil portant une charge"></svg>
   <div class="kpis">
     <div class="kpi" id="kMass"><small>Masse de la charge</small><b></b></div>
-    <div class="kpi" id="kD"><small>Centre de gravité (CdG)</small><b></b></div>
-    <div class="kpi" id="kH"><small>Hauteur de levée</small><b></b></div>
-    <div class="kpi" id="kCap"><small>Capacité autorisée ici</small><b></b></div>
+    <div class="kpi" id="kD"><small>Centre de gravit� (CdG)</small><b></b></div>
+    <div class="kpi" id="kH"><small>Hauteur de lev�e</small><b></b></div>
+    <div class="kpi" id="kCap"><small>Capacit� autoris�e ici</small><b></b></div>
   </div>
   <div id="verdict" class="verdict" role="status" aria-live="polite"></div>
   <div class="gauge" aria-hidden="true"><i id="gauge"></i></div>
 </section>
 <section class="card panel">
-  <div class="tabs" role="tablist"><button class="on" data-tab="explorer">1. Explorer</button><button data-tab="cours">2. Comprendre</button><button data-tab="exo">3. S'entraîner</button></div>
+  <div class="tabs" role="tablist"><button class="on" data-tab="explorer">1. Explorer</button><button data-tab="cours">2. Comprendre</button><button data-tab="exo">3. S'entra�ner</button></div>
   <div class="pane" id="p-explorer">
     <div class="plate" aria-label="Plaque de charge du chariot">
-      <b>PLAQUE DE CHARGE · Chariot frontal électrique CEL-25</b>
-      <table><thead><tr><th>Hauteur de levée</th><th>Charge max à 500 mm</th></tr></thead>
-      <tbody><tr><td>jusqu'à 3,30 m</td><td>2 000 kg</td></tr><tr><td>de 3,30 à 4,50 m</td><td>1 600 kg</td></tr><tr><td>au-delà de 4,50 m</td><td>interdit (hors mât)</td></tr></tbody></table>
-      <small>Centre de charge de référence : 500 mm depuis le talon des fourches.</small>
+      <b>PLAQUE DE CHARGE � Chariot frontal �lectrique CEL-25</b>
+      <table><thead><tr><th>Hauteur de lev�e</th><th>Charge max � 500 mm</th></tr></thead>
+      <tbody><tr><td>jusqu'� 3,30 m</td><td>2 000 kg</td></tr><tr><td>de 3,30 � 4,50 m</td><td>1 600 kg</td></tr><tr><td>au-del� de 4,50 m</td><td>interdit (hors m�t)</td></tr></tbody></table>
+      <small>Centre de charge de r�f�rence : 500 mm depuis le talon des fourches.</small>
     </div>
     <label class="f" for="mass">Masse de la charge : <b id="vMass"></b></label><input type="range" id="mass" min="200" max="2600" step="50" value="1200">
     <label class="f" for="len">Profondeur de la charge (le long des fourches) : <b id="vLen"></b></label><input type="range" id="len" min="600" max="2000" step="50" value="1000">
-    <label class="f" for="gap">Écart entre la charge et le talon des fourches : <b id="vGap"></b></label><input type="range" id="gap" min="0" max="300" step="25" value="0">
-    <label class="f" for="h">Hauteur de levée : <b id="vH"></b></label><input type="range" id="h" min="0" max="4800" step="100" value="300">
-    <p class="info">La capacité diminue quand le <b>centre de gravité s'éloigne</b> du talon des fourches : règle des moments, <b>Capacité = Charge plaque × 500 ÷ distance du CdG</b>.</p>
+    <label class="f" for="gap">�cart entre la charge et le talon des fourches : <b id="vGap"></b></label><input type="range" id="gap" min="0" max="300" step="25" value="0">
+    <label class="f" for="h">Hauteur de lev�e : <b id="vH"></b></label><input type="range" id="h" min="0" max="4800" step="100" value="300">
+    <p class="info">La capacit� diminue quand le <b>centre de gravit� s'�loigne</b> du talon des fourches : r�gle des moments, <b>Capacit� = Charge plaque � 500 � distance du CdG</b>.</p>
   </div>
   <div class="pane" id="p-cours" hidden>
     <h3>Pourquoi le chariot peut basculer</h3>
-    <p>Le chariot est une <b>balance</b> : l'essieu avant est le point d'appui. Le contrepoids, à l'arrière, équilibre la charge à l'avant. Plus la charge est lourde <b>ou</b> loin de l'essieu, plus elle « pèse » (c'est le <b>moment</b> = masse × distance).</p>
-    <svg viewBox="0 0 420 120" aria-label="Schéma de balance : contrepoids, point d'appui, charge"><rect x="20" y="60" width="380" height="8" fill="#102b48"/><polygon points="200,68 185,100 215,100" fill="#f07628"/><rect x="30" y="20" width="70" height="40" fill="#53677b"/><text x="65" y="45" fill="#fff" font-size="12" text-anchor="middle">contrepoids</text><rect x="300" y="25" width="80" height="35" fill="#c99a5a"/><text x="340" y="47" fill="#fff" font-size="12" text-anchor="middle">charge</text><text x="200" y="115" font-size="12" text-anchor="middle">essieu avant = point d'appui</text></svg>
-    <h3>Trois réflexes de cariste</h3>
-    <ol><li>Lire la <b>plaque de charge</b> avant toute manœuvre inhabituelle.</li><li>Engager les fourches <b>à fond</b> sous la charge : CdG le plus près possible du talon.</li><li>Circuler fourches <b>basses</b> (environ 15 cm), mât incliné vers l'arrière ; ne lever qu'à l'arrêt devant l'emplacement.</li></ol>
-    <p class="note">Une charge plus profonde que prévu (ou mal engagée) éloigne le CdG : la capacité baisse même si la masse ne change pas.</p>
+    <p>Le chariot est une <b>balance</b> : l'essieu avant est le point d'appui. Le contrepoids, � l'arri�re, �quilibre la charge � l'avant. Plus la charge est lourde <b>ou</b> loin de l'essieu, plus elle � p�se � (c'est le <b>moment</b> = masse � distance).</p>
+    <svg viewBox="0 0 420 120" aria-label="Sch�ma de balance : contrepoids, point d'appui, charge"><rect x="20" y="60" width="380" height="8" fill="#102b48"/><polygon points="200,68 185,100 215,100" fill="#f07628"/><rect x="30" y="20" width="70" height="40" fill="#53677b"/><text x="65" y="45" fill="#fff" font-size="12" text-anchor="middle">contrepoids</text><rect x="300" y="25" width="80" height="35" fill="#c99a5a"/><text x="340" y="47" fill="#fff" font-size="12" text-anchor="middle">charge</text><text x="200" y="115" font-size="12" text-anchor="middle">essieu avant = point d'appui</text></svg>
+    <h3>Trois r�flexes de cariste</h3>
+    <ol><li>Lire la <b>plaque de charge</b> avant toute manouvre inhabituelle.</li><li>Engager les fourches <b>� fond</b> sous la charge : CdG le plus pr�s possible du talon.</li><li>Circuler fourches <b>basses</b> (environ 15 cm), m�t inclin� vers l'arri�re ; ne lever qu'� l'arr�t devant l'emplacement.</li></ol>
+    <p class="note">Une charge plus profonde que pr�vu (ou mal engag�e) �loigne le CdG : la capacit� baisse m�me si la masse ne change pas.</p>
   </div>
   <div class="pane" id="p-exo" hidden>
-    <p>Pour chaque situation, décide si la manœuvre est <b>autorisée</b> ou <b>interdite</b> d'après la plaque de charge.</p>
+    <p>Pour chaque situation, d�cide si la manouvre est <b>autoris�e</b> ou <b>interdite</b> d'apr�s la plaque de charge.</p>
     <div id="quiz"></div>
-    <div class="actions"><button class="btn sec" id="restart">Recommencer</button><button class="btn sec" onclick="print()">🖨 Imprimer</button></div>
+    <div class="actions"><button class="btn sec" id="restart">Recommencer</button><button class="btn sec" onclick="print()">?? Imprimer</button></div>
     <div id="result"></div>
   </div>
 </section>
 </div></main>
 <script>
-// --- Séries (variantes aléatoires reproductibles) ---
-// Chaque élève reçoit une série (numéro à 4 chiffres) ; ?serie=1234 dans l'adresse impose la même série à toute la classe.
+// --- S�ries (variantes al�atoires reproductibles) ---
+// Chaque �l�ve re�oit une s�rie (num�ro � 4 chiffres) ; ?serie=1234 dans l'adresse impose la m�me s�rie � toute la classe.
 const GATLSerie = (MOD, SALT) => {
   const url = new URLSearchParams(location.search).get('serie'), imposee = !!(url && /^\d{1,6}$/.test(url));
   let n = imposee ? +url : 0;
@@ -98,8 +98,8 @@ const GATLSerie = (MOD, SALT) => {
     shuffle: a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; },
     key: k => `gatl-modules:${MOD}:${k}:${n}`,
     badge(host) { const d = document.createElement('div'); d.className = 'serie';
-      d.innerHTML = `<span title="Numéro de ta série d'exercices">Série <b>${n}</b>${imposee ? ' (imposée)' : ''}</span>` + (imposee ? '' : ' <button type="button">🔀 Nouvelle série</button>');
-      const b = d.querySelector('button'); if (b) b.onclick = () => { if (!confirm('Changer de série ? Tes réponses de la série actuelle restent enregistrées, mais tu recommences avec de nouvelles données.')) return;
+      d.innerHTML = `<span title="Num�ro de ta s�rie d'exercices">S�rie <b>${n}</b>${imposee ? ' (impos�e)' : ''}</span>` + (imposee ? '' : ' <button type="button">?? Nouvelle s�rie</button>');
+      const b = d.querySelector('button'); if (b) b.onclick = () => { if (!confirm('Changer de s�rie ? Tes r�ponses de la s�rie actuelle restent enregistr�es, mais tu recommences avec de nouvelles donn�es.')) return;
         try { localStorage.setItem('gatl-modules:serie:' + MOD, 1000 + Math.floor(Math.random() * 9000)); } catch {} location.reload(); };
       host.append(d); } };
   return api;
@@ -113,7 +113,7 @@ const fmt = n => n.toLocaleString('fr-FR');
 const capAt = (h, d) => h > 4500 ? 0 : Math.round((h > 3300 ? 1600 : 2000) * 500 / Math.max(d, 500));
 const S = { mass: 1200, len: 1000, gap: 0, h: 300 };
 function draw() {
-  const sc = 0.11, gx = 300, gy = 340, hpx = S.h * sc * 0.5; // échelle : fourches et charge en mm
+  const sc = 0.11, gx = 300, gy = 340, hpx = S.h * sc * 0.5; // �chelle : fourches et charge en mm
   const d = S.gap + S.len / 2, cap = capAt(S.h, d), ok = S.mass <= cap && cap > 0;
   const lw = S.len * sc, lh = 70 + Math.min(60, S.mass / 30), lx = gx + 18 + S.gap * sc, ly = gy - 12 - hpx - lh;
   const cgx = lx + lw / 2, tilt = ok ? 0 : Math.min(8, (S.mass / Math.max(cap, 1) - 1) * 12 + 3);
@@ -141,18 +141,18 @@ function draw() {
   const set = (id, v, cls) => { const k = $(id); k.querySelector('b').textContent = v; k.className = 'kpi' + (cls ? ' ' + cls : ''); };
   set('kMass', fmt(S.mass) + ' kg'); set('kD', fmt(d) + ' mm'); set('kH', (S.h / 1000).toFixed(2).replace('.', ',') + ' m'); set('kCap', cap ? fmt(cap) + ' kg' : 'interdit', ok ? 'ok' : 'ko');
   const v = $('verdict'); v.className = 'verdict ' + (ok ? 'ok' : 'ko');
-  v.textContent = cap === 0 ? '⛔ Interdit : hauteur supérieure à la levée maximale du mât (4,50 m).' : ok ? `✓ Autorisé : ${fmt(S.mass)} kg ≤ ${fmt(cap)} kg (marge ${fmt(cap - S.mass)} kg).` : `⛔ Interdit : ${fmt(S.mass)} kg > ${fmt(cap)} kg. Risque de basculement vers l'avant !`;
+  v.textContent = cap === 0 ? '? Interdit : hauteur sup�rieure � la lev�e maximale du m�t (4,50 m).' : ok ? `V Autoris� : ${fmt(S.mass)} kg = ${fmt(cap)} kg (marge ${fmt(cap - S.mass)} kg).` : `? Interdit : ${fmt(S.mass)} kg > ${fmt(cap)} kg. Risque de basculement vers l'avant !`;
   const g = $('gauge'); const r = cap ? Math.min(1, S.mass / cap) : 1; g.style.width = (r * 100) + '%'; g.style.background = !ok ? '#c0392b' : r > 0.85 ? '#f4ad37' : '#1f8a52';
   $('vMass').textContent = fmt(S.mass) + ' kg'; $('vLen').textContent = fmt(S.len) + ' mm'; $('vGap').textContent = fmt(S.gap) + ' mm'; $('vH').textContent = (S.h / 1000).toFixed(2).replace('.', ',') + ' m';
 }
 for (const k of ['mass', 'len', 'gap', 'h']) $(k).addEventListener('input', e => { S[k] = +e.target.value; draw(); });
 // --- Exercice ---
-const Q = (() => { // 8 situations générées pour la série : au moins 3 autorisées et 3 interdites, dont une mal engagée et une trop haute
+const Q = (() => { // 8 situations g�n�r�es pour la s�rie : au moins 3 autoris�es et 3 interdites, dont une mal engag�e et une trop haute
   const ok = q => { const c = capAt(q.h, q.gap + q.len / 2); return q.m <= c && c > 0; };
   for (let essai = 0; essai < 500; essai++) {
     const out = [];
     for (let i = 0; i < 8; i++) { const len = SR.pick([800, 1000, 1200, 1200, 1600]), gap = i === 2 ? SR.pick([150, 200, 300]) : 0, h = i === 5 ? SR.pick([4600, 4700, 4800]) : SR.pick([150, 1000, 1500, 2500, 3000, 3200, 3600, 4000, 4200, 4500]), m = SR.int(16, 42) * 50;
-      const t = (m >= 1000 ? 'Palette' : 'Charge') + ` de ${fmt(m)} kg, profondeur ${fmt(len)} mm, ` + (gap ? `fourches engagées seulement en partie (écart ${gap} mm), ` : 'engagée à fond, ') + (h > 4500 ? `à poser sur le niveau à ${(h / 1000).toFixed(2).replace('.', ',')} m.` : h <= 150 ? `levée à ${(h / 1000).toFixed(2).replace('.', ',')} m (transport).` : `levée à ${(h / 1000).toFixed(2).replace('.', ',')} m.`);
+      const t = (m >= 1000 ? 'Palette' : 'Charge') + ` de ${fmt(m)} kg, profondeur ${fmt(len)} mm, ` + (gap ? `fourches engag�es seulement en partie (�cart ${gap} mm), ` : 'engag�e � fond, ') + (h > 4500 ? `� poser sur le niveau � ${(h / 1000).toFixed(2).replace('.', ',')} m.` : h <= 150 ? `lev�e � ${(h / 1000).toFixed(2).replace('.', ',')} m (transport).` : `lev�e � ${(h / 1000).toFixed(2).replace('.', ',')} m.`);
       out.push({ t, m, len, gap, h }); }
     const a = out.filter(ok).length; if (a >= 3 && a <= 5) return SR.shuffle(out);
   } })();
@@ -162,15 +162,15 @@ function renderQuiz() {
   const box = $('quiz'); box.replaceChildren();
   Q.forEach((q, i) => { const d = q.gap + q.len / 2, cap = capAt(q.h, d), ok = q.m <= cap && cap > 0, a = answers[i];
     const div = document.createElement('div'); div.className = 'q' + (a == null ? '' : a === ok ? ' done-ok' : ' done-ko');
-    div.innerHTML = `<b>Situation ${i + 1}.</b> ${q.t}<div class="choice"></div>${a == null ? '' : `<p class="${a === ok ? 'good' : 'bad'}" style="margin:6px 0 0">${a === ok ? '✓ Juste.' : '✗ Non.'} CdG à ${fmt(d)} mm, capacité ${cap ? fmt(cap) + ' kg' : 'nulle (hauteur hors mât)'} → <b>${ok ? 'autorisé' : 'interdit'}</b>.</p>`}`;
+    div.innerHTML = `<b>Situation ${i + 1}.</b> ${q.t}<div class="choice"></div>${a == null ? '' : `<p class="${a === ok ? 'good' : 'bad'}" style="margin:6px 0 0">${a === ok ? 'V Juste.' : '? Non.'} CdG � ${fmt(d)} mm, capacit� ${cap ? fmt(cap) + ' kg' : 'nulle (hauteur hors m�t)'}  <b>${ok ? 'autoris�' : 'interdit'}</b>.</p>`}`;
     const c = div.querySelector('.choice');
-    for (const [lab, val] of [['✓ Autorisé', true], ['⛔ Interdit', false]]) { const b = document.createElement('button'); b.className = 'btn ' + (val ? 'ok' : 'or'); b.textContent = lab; b.disabled = a != null;
+    for (const [lab, val] of [['V Autoris�', true], ['? Interdit', false]]) { const b = document.createElement('button'); b.className = 'btn ' + (val ? 'ok' : 'or'); b.textContent = lab; b.disabled = a != null;
       b.onclick = () => { answers[i] = val; save(); Object.assign(S, { mass: q.m, len: q.len, gap: q.gap, h: q.h }); for (const k of ['mass', 'len', 'gap', 'h']) $(k).value = S[k]; draw(); renderQuiz(); }; c.append(b); }
     const voir = document.createElement('button'); voir.className = 'btn sec'; voir.textContent = 'Voir sur le chariot'; voir.hidden = a == null;
     voir.onclick = () => { Object.assign(S, { mass: q.m, len: q.len, gap: q.gap, h: q.h }); for (const k of ['mass', 'len', 'gap', 'h']) $(k).value = S[k]; draw(); }; c.append(voir);
     box.append(div); });
   const n = Object.keys(answers).length, good = Q.filter((q, i) => answers[i] === (q.m <= capAt(q.h, q.gap + q.len / 2) && capAt(q.h, q.gap + q.len / 2) > 0)).length;
-  $('result').innerHTML = n === Q.length ? `<p><span class="score">${Math.round(good / Q.length * 20 * 2) / 2} / 20</span> · ${good} bonne${good > 1 ? 's' : ''} réponse${good > 1 ? 's' : ''} sur ${Q.length}</p>` : `<p class="info">${n} / ${Q.length} situations traitées.</p>`;
+  $('result').innerHTML = n === Q.length ? `<p><span class="score">${Math.round(good / Q.length * 20 * 2) / 2} / 20</span> � ${good} bonne${good > 1 ? 's' : ''} r�ponse${good > 1 ? 's' : ''} sur ${Q.length}</p>` : `<p class="info">${n} / ${Q.length} situations trait�es.</p>`;
   if (n === Q.length) try { localStorage.setItem('gatl-modules:plaque', JSON.stringify({ note: Math.round(good / Q.length * 40) / 2, serie: SR.n, date: Date.now() })); } catch {}
 }
 function save() { try { localStorage.setItem(SR.key('answers'), JSON.stringify(answers)); } catch {} }
@@ -180,3 +180,4 @@ draw(); renderQuiz();
 window.__module = { capAt, Q, get answers() { return answers; } };
 })();
 </script></body></html>
+
