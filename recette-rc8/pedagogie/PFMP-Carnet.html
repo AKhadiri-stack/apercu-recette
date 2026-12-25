@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr" data-g="fiche"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mon carnet de PFMP � GATL</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f9ff;color:#16304a;font:16px/1.48 system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:28px 20px 90px}header,.panel{background:#fff;border:1px solid #c9dada;border-radius:14px;padding:18px 22px;margin-bottom:16px}
+header{border-top:5px solid #f07628}h1{font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.13;margin:6px 0 8px}h2{font-size:1.2rem;margin:0 0 8px}p{margin:6px 0 12px}
+.note{background:#e4f2fe;padding:10px 12px;border-left:4px solid #1a73c4}.muted{color:#4c6479}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px 16px;margin-top:8px}
+label{display:block;font-weight:650}input:not([type=checkbox]),textarea,select{width:100%;margin-top:4px;border:1px solid #718b95;border-radius:6px;background:#fff;color:#142e40;padding:8px;font:inherit}
+textarea{resize:vertical;min-height:70px}.tick{font-weight:500;display:flex;gap:8px;align-items:baseline;margin:6px 0}
+button{font:inherit;font-weight:700;color:#fff;background:#145c9e;border:0;border-radius:7px;padding:9px 14px;cursor:pointer}
+.periode{max-width:280px}
+@media(max-width:560px){main{padding:14px 10px 90px}header,.panel{padding:14px}}
+</style><link rel="stylesheet" href="charte-gatl.css"><script>window.CPRO_NO_AUTO=true</script><script src="../cpro-v4.js"></script><script src="pfmp-commun.js"></script></head>
+<body><main>
+<header><h1>Mon carnet de PFMP</h1>
+<p>Remplis quelques lignes chaque jour. � la fin, tu auras la preuve de ce que tu as fait et la mati�re de ton bilan.</p>
+<p class="note"><strong>� respecter</strong> � N'�cris ni nom de client, ni prix, ni information confidentielle de l'entreprise. Demande l'accord de ton tuteur avant toute photo.</p>
+<label class="periode">P�riode<select id="periode"></select></label>
+<div class="pfmp-outils"><button id="pdf" type="button">Imprimer / Enregistrer mon carnet en PDF</button></div></header>
+<section class="panel"><h2>1. Mon entreprise d'accueil</h2><div class="fields" id="fiche"></div></section>
+<section class="panel"><h2>2. Avant le premier jour</h2><div id="avant"></div><p class="muted">La liste exacte des documents est celle de ton lyc�e. En cas de doute, demande � ton professeur.</p></section>
+<section class="panel"><h2>3. Mon journal</h2><p>Une fiche par journ�e ou par activit� importante. Commence tes phrases par un verbe : � J'ai contr�l�. �, � J'ai observ�. �.</p><div id="journal"></div></section>
+<section class="panel"><h2>4. Les comp�tences que j'ai travaill�es</h2><p>Choisis une comp�tence, dis comment tu l'as travaill�e et donne un exemple pr�cis. Ce relev� est ton avis : il ne remplace pas l'�valuation de ton tuteur ni de ton professeur.</p><div id="competences"></div></section>
+<section class="panel"><h2>5. Mes points avec le tuteur</h2><div id="points"></div></section>
+<section class="panel"><h2>6. Mon bilan</h2><div class="fields" id="bilan"></div><p class="muted" id="mots" role="status"></p></section>
+</main>
+<script>
+(() => {
+  const P = GATLPfmp, { el } = P, by = id => document.getElementById(id);
+  P.installer();
+  const FICHE = [['entreprise', 'Entreprise et commune'], ['activite', 'Activit� de l'entreprise'], ['service', 'Service o� je travaille'], ['tuteur', 'Fonction de mon tuteur'], ['debut', 'Premier jour', 'date'], ['fin', 'Dernier jour', 'date'], ['horaires', 'Mes horaires'], ['trajet', 'Mon trajet']];
+  const AVANT = [['convention', 'Ma convention est sign�e par toutes les personnes demand�es par le lyc�e.'], ['horaires', 'Je connais l'heure, le lieu et la personne � demander le premier jour.'], ['epi', 'J'ai demand� quels �quipements de protection apporter et lesquels me seront pr�t�s.'], ['absence', 'Je sais qui pr�venir en cas de retard, d'absence ou d'accident : l'entreprise et le lyc�e.'], ['conduite', 'Je sais que je ne conduis aucun chariot sans formation, autorisation et accord pr�vus par �crit.']];
+  const JOURNAL = [['date', 'Date', 'date'], ['activite', 'Ce que j'ai fait', 'texte'], ['outils', 'Documents, mat�riel et EPI utilis�s', 'texte'], ['autonomie', 'Comment', 'choix', ['J'ai observ�', 'J'ai fait avec de l'aide', 'J'ai fait seul']], ['difficulte', 'Une difficult� et ma solution', 'texte'], ['appris', 'Ce que j'ai appris', 'texte']];
+  const REF = window.CPRO?.REF || {}, codes = Object.keys(REF).filter(c => /^C\d\.\d\.\d$/.test(c));
+  const COMP = [['code', 'Comp�tence', 'choix', [['', 'Choisir une comp�tence'], ...codes.map(c => [c, c + ' � ' + REF[c]])]], ['niveau', 'Comment', 'choix', ['J'ai observ�', 'J'ai fait avec de l'aide', 'J'ai fait seul']], ['preuve', 'Un exemple pr�cis', 'texte']];
+  const POINTS = [['date', 'Date', 'date'], ['reussi', 'Ce que mon tuteur trouve r�ussi', 'texte'], ['progres', 'Ce que je dois am�liorer', 'texte'], ['objectif', 'Mon objectif pour la suite', 'texte']];
+  const BILAN = [['supplyChain', 'La place de l'entreprise dans la cha�ne logistique'], ['difficultes', 'Mes difficult�s et comment j'ai r�agi'], ['appuis', 'Mes points d'appui'], ['projet', 'Ce que ce stage change pour mon projet'], ['bilan', 'Ce que j'ai d�couvert et appris (environ 150 mots)']];
+
+  const D = P.lire('carnet-v1', {}); D.periodes ||= {}; D.courante ||= '1';
+  let C; const sauver = () => P.ecrire('carnet-v1', D);
+  for (let i = 1; i <= 6; i++) by('periode').append(new Option('PFMP n� ' + i, String(i)));
+  const champ = (obj, [k, t, type], long) => { const l = el('label', t), e = el(long ? 'textarea' : 'input'); if (type === 'date') e.type = 'date'; e.value = obj[k] || ''; e.oninput = () => { obj[k] = e.value; sauver(); mots(); }; l.append(e); return l; };
+  const mots = () => { const n = (C.bilan.bilan || '').trim().split(/\s+/).filter(Boolean).length; by('mots').textContent = n ? n + ' mot(s) dans ton bilan.' : ''; };
+  function ouvrir() {
+    C = (D.periodes[D.courante] ||= {}); C.fiche ||= {}; C.avant ||= {}; C.bilan ||= {}; for (const k of ['journal', 'competences', 'points']) if (!Array.isArray(C[k])) C[k] = [];
+    by('periode').value = D.courante;
+    by('fiche').replaceChildren(...FICHE.map(x => champ(C.fiche, x))); by('bilan').replaceChildren(...BILAN.map(x => champ(C.bilan, x, true)));
+    by('avant').replaceChildren(...AVANT.map(([k, t]) => { const l = el('label', null, 'tick'), c = el('input'); c.type = 'checkbox'; c.checked = C.avant[k] === true; c.onchange = () => { C.avant[k] = c.checked; sauver(); }; l.append(c, el('span', t)); return l; }));
+    P.fiches(by('journal'), C.journal, JOURNAL, { ajouter: 'Ajouter une journ�e', titre: x => P.jour(x.date) || 'Journ�e', neuf: { autonomie: 'J'ai observ�' }, change: sauver });
+    P.fiches(by('competences'), C.competences, COMP, { ajouter: 'Ajouter une comp�tence', titre: (x, i) => 'Comp�tence ' + (i + 1), neuf: { code: '', niveau: 'J'ai observ�' }, change: sauver });
+    P.fiches(by('points'), C.points, POINTS, { ajouter: 'Ajouter un point', titre: x => 'Point du ' + (P.jour(x.date) || '.'), change: sauver });
+    mots();
+  }
+  by('periode').onchange = () => { D.courante = by('periode').value; sauver(); ouvrir(); };
+  by('pdf').onclick = () => {
+    const T = P.tableau, b = [['h1', 'Mon carnet de PFMP n� ' + D.courante]], f = FICHE.filter(([k]) => C.fiche[k]);
+    if (f.length) b.push(['h2', 'Mon entreprise d'accueil'], T(['Rubrique', 'Information'], f.map(([k, t, type]) => [t, type === 'date' ? P.jour(C.fiche[k]) : C.fiche[k]])));
+    if (C.journal.length) b.push(['h2', 'Mon journal'], T(['Date', 'Activit�', 'Documents, mat�riel, EPI', 'Comment', 'Difficult� et solution', 'Appris'], [...C.journal].sort((x, y) => (x.date || '').localeCompare(y.date || '')).map(x => [P.jour(x.date), x.activite, x.outils, x.autonomie, x.difficulte, x.appris])));
+    const c = C.competences.filter(x => x.code); if (c.length) b.push(['h2', 'Comp�tences travaill�es � mon avis'], T(['Comp�tence', 'Comment', 'Exemple'], c.map(x => [x.code + ' � ' + (REF[x.code] || ''), x.niveau, x.preuve])));
+    if (C.points.length) b.push(['h2', 'Points avec le tuteur'], T(['Date', 'R�ussi', '� am�liorer', 'Objectif'], C.points.map(x => [P.jour(x.date), x.reussi, x.progres, x.objectif])));
+    for (const [k, t] of BILAN) if (C.bilan[k]) b.push(['h2', t.replace(/ \(.*/, '')], ['p', C.bilan[k]]);
+    if (b.length === 1) b.push(['p', 'Carnet encore vide.']);
+    P.imprimer('Carnet-PFMP-' + D.courante, b);
+  };
+  ouvrir();
+})();
+</script></body></html>
+
