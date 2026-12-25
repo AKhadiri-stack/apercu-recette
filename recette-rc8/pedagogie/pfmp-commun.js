@@ -5,8 +5,9 @@
 (() => {
   if (window.GATLPfmp) return;
   const PREFIXE = 'gatl-pfmp-';
+  const duDossier = k => k.startsWith(PREFIXE) || k === 'gatl-carnet-pfmp-v1'; // le carnet d'échéances fait partie du dossier : téléchargé, repris et effacé avec lui
   const PAGES = [['PFMP-Trouver-un-stage-2027.html', 'Ma recherche'], ['PFMP-CV-Lettre-Fiche-guidee.html', 'CV et lettre'],
-    ['PFMP-Entretien-blanc-Grille.html', 'Entretien blanc'], ['PFMP-Carnet.html', 'Mon carnet']];
+    ['PFMP-Entretien-blanc-Grille.html', 'Entretien blanc'], ['PFMP-Carnet.html', 'Mon carnet'], ['PFMP-Carnet-de-suivi.html', 'Échéances et remise']];
   const el = (t, x, c) => { const e = document.createElement(t); if (x != null) e.textContent = x; if (c) e.className = c; return e; };
   const bouton = (t, f) => { const b = el('button', t); b.type = 'button'; b.onclick = f; return b; };
   const lire = (cle, defaut = {}) => { try { const v = JSON.parse(localStorage.getItem(PREFIXE + cle)); return v && typeof v === 'object' ? v : defaut; } catch { return defaut; } };
@@ -55,12 +56,12 @@
   const tableau = (entetes, lignes) => { const t = el('table', null, 'c' + entetes.length), h = el('thead'), b = el('tbody'), tr = el('tr'); for (const x of entetes) tr.append(el('th', x)); h.append(tr);
     for (const l of lignes) { const r = el('tr'); for (const x of l) r.append(el('td', x || '')); b.append(r); } t.append(h, b); return t; };
 
-  const cles = () => Object.keys(localStorage).filter(k => k.startsWith(PREFIXE));
+  const cles = () => Object.keys(localStorage).filter(duDossier);
   function telecharger(nom, texte, type) { const u = URL.createObjectURL(new Blob([texte], { type })), a = el('a'); a.href = u; a.download = nom; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000); }
   function exporter() { telecharger('Mon-dossier-PFMP.json', JSON.stringify({ format: 'gatl-pfmp', version: 1, date: aujourdhui(), donnees: Object.fromEntries(cles().map(k => [k, localStorage.getItem(k)])) }, null, 1), 'application/json'); }
   async function importer(fichier) {
     try {
-      const x = JSON.parse(await fichier.text()), L = Object.entries(x?.donnees || {}).filter(([k, v]) => k.startsWith(PREFIXE) && typeof v === 'string');
+      const x = JSON.parse(await fichier.text()), L = Object.entries(x?.donnees || {}).filter(([k, v]) => duDossier(k) && typeof v === 'string');
       if (x?.format !== 'gatl-pfmp' || !L.length) throw 0;
       for (const [, v] of L) JSON.parse(v);
       if (cles().length && !confirm('Reprendre ce dossier ? Il remplace le dossier PFMP présent sur cet ordinateur.')) return;

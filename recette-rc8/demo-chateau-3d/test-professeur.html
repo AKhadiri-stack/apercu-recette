@@ -76,8 +76,10 @@ h2{font-size:1.05rem;margin:.2rem 0 .7rem;color:var(--nuit)}
     d.append(Object.assign(document.createElement('b'), { textContent: titre }), Object.assign(document.createElement('small'), { textContent: famille + ' · ' + pts + ' pts · ' + id }), b);
     liste.append(d); boutons.push(b);
   }
-  const QUAIS = [['UNLOAD', 'Décharger au quai', 'Semi-remorque à quai'], ['LOAD', 'Charger au quai', 'Semi-remorque à quai'], ['EXPRESS', 'Livraison express', 'Petite camionnette, une palette'],
-    ['LATERAL', 'Décharger par le côté', 'Cour, sous abri, un seul côté ouvert à la fois'], ['EMBARQUE', 'Transporteur avec son chariot', 'Chariot fixé à l’arrière du camion']];
+  const QUAIS = [['UNLOAD', 'Décharger un camion', 'Par une rampe mobile, plancher à 80 cm'], ['LOAD', 'Charger un camion', 'Par une rampe mobile, plancher à 80 cm'], ['EXPRESS', 'Livraison express', 'Petite camionnette, une palette'],
+    ['LATERAL', 'Décharger par le côté', 'Cour, sous abri, un seul côté ouvert à la fois'], ['EMBARQUE', 'Transporteur avec son chariot', 'Chariot fixé à l’arrière du camion'],
+    ['SIDE', 'Réception complète par le côté', 'Sans quai : deux palettes, un côté puis l’autre'], ['LIVRAISON', 'Réception express complète', 'Documents, inspection, WMS et départ'],
+    ['PONT', 'Pont mobile', 'Quai occupé : pont posé par deux employés'], ['TENTE', 'Tente du parking', 'Équipements, balisage et zone tampon'], ['TRANSPORTEUR', 'Réception après le transporteur', 'Le conducteur décharge, tu contrôles']];
   for (const [code, titre, lieu] of QUAIS) {
     const d = document.createElement('div'); d.className = 'act';
     const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Tester'; b.disabled = true;

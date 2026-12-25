@@ -6,6 +6,12 @@ const valeursSimulateur = t => String(t ?? '').replace(/\{\{\s*sim\.[A-Za-z0-9_]
   guard.src = new URL('../horaires-eleves.js', document.currentScript.src).href;
   document.head.append(guard);
 }
+// Scénarisation (entreprise, rôle, critères, reprise) : facultative, l'exercice s'ouvre même si ce fichier manque.
+const [scenarioReady] = ['scenario.js', 'confort.js'].map(nom => new Promise(fini => {
+  const s = document.createElement('script');
+  s.src = new URL('../pedagogie/' + nom, document.currentScript.src).href;
+  s.onload = s.onerror = fini; document.head.append(s);
+}));
 const responseGuardReady = import(new URL('../integrite-reponses.js', document.currentScript.src).href);
 let responseGuard = null, settleExerciseTab = null;
 
@@ -311,6 +317,7 @@ async function openMission(item, access, button) {
   $('catalogStatus').textContent = 'Ouverture de la mission…';
   try {
     responseGuard ||= await responseGuardReady;
+    await scenarioReady;
     settleExerciseTab ||= responseGuard.observeTab({
       active: () => current && !current.closed && !user?.demo,
       onExit: () => queueSignal('focus_lost', {}),
@@ -536,6 +543,7 @@ function briefing(mission) {
   return block;
 }
 function render(mission) {
+  mission = window.GATLScenario?.completer(mission) || mission;
   const sheet = $('sheet');
   const pageTitle = el('h1',mission.title);
   pageTitle.tabIndex=-1;
@@ -563,6 +571,12 @@ function render(mission) {
       toc.append(a);
     });
     sheet.append(missionDiagram(mission),toc,briefing(mission));
+  }
+  if (window.GATLScenario && Array.isArray(mission.steps)) {
+    // Carte « Ta mission » : entreprise, rôle, critères de réussite. Changer d'entreprise ne touche pas aux réponses.
+    const enseigne = nom => sheet.querySelectorAll('.logBrand strong').forEach(n => { n.textContent = nom; });
+    sheet.append(window.GATLScenario.carteMission(mission, () => enseigne(window.GATLScenario.nomPour(mission))));
+    enseigne(window.GATLScenario.nomPour(mission));
   }
   for (const entry of mission.intro || []) if (entry.text) sheet.append(el('p',entry.text,'notice'));
 
@@ -695,7 +709,7 @@ function render(mission) {
     mission.reflection.forEach((label,i) => reflection.append(question({id:'bilan'+(i+1),label,type:'long'},i+1)));
     const rubric = el('section',null,'paginated');
     rubric.append(el('h2','Grille d’évaluation'),table(['Objectif','N1 · Non atteint','N2 · Partiellement atteint','N3 · Atteint','N4 · Dépassé'],mission.rubric,v => document.createTextNode(v)));
-    sheet.append(consolidation,reflection,rubric,el('footer','Dossier élève','sheetFooter'));
+    sheet.append(consolidation,...(mission.reflection.length ? [reflection] : []),rubric,el('footer','Dossier élève','sheetFooter'));
   }
   $('saveStatus').textContent = user.demo ? 'Mode démo' : (current.closed ? 'Copie remise.' : (current.id ? 'Brouillon récupéré.' : 'Les réponses s’enregistrent pendant la saisie.'));
   $('submit').hidden = current.closed || user.demo;

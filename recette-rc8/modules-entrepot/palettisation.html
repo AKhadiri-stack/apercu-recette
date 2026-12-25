@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><script src="resultats-modules.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="fr"><head><meta charset="utf-8"><script src="acces-modules.js"></script><script src="../horaires-eleves.js"></script><script src="resultats-modules.js"></script><script src="../pedagogie/scenario.js"></script><script src="../pedagogie/confort.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GATL · Plan de palettisation</title>
 <style>:root{--navy:#102b48;--navy2:#173b60;--orange:#f07628;--orange2:#f4ad37;--blue:#0d628d;--green:#1f8a52;--red:#c0392b;--ink:#14263c;--muted:#53677b;--line:#dbe3eb;--bg:#f3f6fa}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
@@ -55,7 +55,7 @@ header .right{margin-left:auto;display:flex;flex-direction:column;align-items:fl
     <div class="row"><b>Sens du carton :</b><button class="btn sec" id="rot">↻ Tourner le carton</button><span id="sens"></span></div>
     <label class="f" for="layers">Nombre de couches : <b id="vL"></b></label><input type="range" id="layers" min="1" max="12" value="3">
     <h3>Ta réponse</h3>
-    <div class="row">Cartons par couche <input class="num" id="rC" inputmode="numeric"> × couches <input class="num" id="rL" inputmode="numeric"> = total <input class="num" id="rT" inputmode="numeric"></div>
+    <div class="row">Cartons par couche <input class="num" id="rC" aria-label="Cartons par couche" inputmode="numeric"> × couches <input class="num" id="rL" aria-label="Nombre de couches" inputmode="numeric"> = total <input class="num" id="rT" aria-label="Total de cartons" inputmode="numeric"></div>
     <div class="actions"><button class="btn ok" id="check">✓ Vérifier</button></div>
     <div id="fb" role="status" aria-live="polite"></div>
   </div>
@@ -106,7 +106,10 @@ let ki = 0, rot = false, layers = 3;
 const K = () => CARTONS[ki];
 function cur() { const c = K(), l = rot ? c.w : c.l, w = rot ? c.l : c.w, nx = Math.floor(PL / l), ny = Math.floor(PW / w), per = nx * ny;
   return { c, l, w, nx, ny, per, total: per * layers, H: PH + layers * c.h, M: PM + per * layers * c.m, fill: per * l * w / (PL * PW) }; }
+// Essai en cours gardé dans le navigateur (carton choisi, sens, couches, cases remplies).
+const CASES = ['rC', 'rL', 'rT'], garder = () => { try { localStorage.setItem(SR.key('encours'), JSON.stringify({ ki, rot, layers, v: CASES.map(x => $(x).value) })); } catch {} };
 function draw() {
+  garder();
   const s = cur(), sc = 280 / PL, ox = 10, oy = 10 + (200 - PW * sc) / 2;
   let t = `<rect x="${ox}" y="${oy}" width="${PL * sc}" height="${PW * sc}" fill="#c99a5a" stroke="#7a5326" stroke-width="2"/>`;
   for (let i = 0; i < s.nx; i++) for (let j = 0; j < s.ny; j++) t += `<rect x="${ox + i * s.l * sc + 1}" y="${oy + j * s.w * sc + 1}" width="${s.l * sc - 2}" height="${s.w * sc - 2}" fill="#e8c48f" stroke="#8a5a1c"/>`;
@@ -137,6 +140,8 @@ $('check').onclick = () => {
   cartons();
 };
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b)); document.querySelectorAll('.pane').forEach(p => p.hidden = p.id !== 'p-' + b.dataset.tab); });
+try { const s = JSON.parse(localStorage.getItem(SR.key('encours')) || 'null'); if (s && CARTONS[s.ki]) { ({ ki, rot, layers } = s); $('layers').value = layers; CASES.forEach((x, i) => { $(x).value = s.v[i]; }); } } catch {}
+CASES.forEach(x => $(x).addEventListener('input', garder));
 cartons(); consigne(); draw();
 window.__module = { CARTONS, optimum, cur, select(i) { $('cartons').children[i].click(); } };
 })();

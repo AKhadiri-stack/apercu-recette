@@ -72,6 +72,10 @@
       if (session?.access_token) localStorage.setItem('gatl-mode-test-prof', JSON.stringify({token:session.access_token,exp:Date.now()+2*3600e3}));
     } catch {}
   }
+  // Modules d'entrepôt : hors horaires élèves, le professeur connecté garde l'accès (session vérifiée par le serveur).
+  for (const type of ['click', 'auxclick']) document.addEventListener(type, e => { if (e.target.closest?.('a[href*="modules-entrepot/"]')) autoriserApercu(); }, true);
+  // La session du tableau de bord se renouvelle : l'autorisation déjà donnée suit, pour ne pas bloquer une page rechargée.
+  setInterval(() => { try { if (localStorage.getItem('gatl-mode-test-prof')) autoriserApercu(); } catch {} }, 60000);
   async function cartesCapr(host, cls) {
     host.dataset.caprClass = cls.id;
     host.replaceChildren(el('h3', 'Relation clientèle · CAP R'), el('p', 'Chargement des quatre exercices…'));
@@ -156,6 +160,17 @@
       detail.append(table);
       const annual = el('div'); if (window.GATLAnnual) window.GATLAnnual.render(annual, base, saisies, PARCOURS_3D);
       host.replaceChildren(annual, top, resume, el('p', 'Le planning indique ce qui était prévu ; seules vos déclarations dans « Ma semaine » attestent ce qui a été fait. Les saisies actuelles restent dans ce navigateur. Publiez leur état dans « Mémos élèves » pour que les élèves le voient.', 'subtle'), detail);
+    },
+    // Suivi de classe : page de même origine, qui lit la classe par ce pont (aucune fonction de base ajoutée).
+    autoriserApercu,
+    pontSuivi: {
+      async classes() { return (await rpc('cel_t_classes') || []).filter(c => !c.archived).map(c => ({id: c.id, nom: c.code + ' · ' + c.label})); },
+      async donnees(id) {
+        const c = (await this.classes()).find(x => x.id === id);
+        const d = await rpc('gatl_t_cpro_preuves', {p_class: id, p_depuis: '2026-09-01T00:00:00+02:00'});
+        return {id, nom: c?.nom || 'Classe', eleves: (d.eleves || []).map(e => ({id: e.id, nom: e.nom || e.identifiant})), preuves: d.preuves || []};
+      },
+      ouvrir(activite, classe, ouvert) { return rpc('gatl_t_activity_access_set', {p_activity: activite, p_class: classe, p_state: ouvert ? 'ouvert' : 'ferme', p_scope: 'class', p_target: classe}); }
     },
     inspection() {
       const host = document.getElementById('rc8Inspection');
@@ -281,7 +296,7 @@
       const url = 'modules-entrepot/plateau-technique-3d.html', zone = el('div');
       const ouvrir = el('a', 'Ouvrir le magasin dans un nouvel onglet', 'btn'); ouvrir.href = url; ouvrir.target = '_blank'; ouvrir.rel = 'noopener';
       const voir = el('button', 'Afficher le magasin ici', 'btn'); voir.type = 'button';
-      voir.onclick = () => { const f = el('iframe'); f.src = url; f.title = 'Magasin 3D, plateau technique'; f.allow = 'fullscreen; camera'; f.setAttribute('allowfullscreen', ''); f.style.cssText = 'width:100%;height:min(78vh,760px);border:0;border-radius:12px;background:#0f2238;margin-top:10px'; zone.replaceChildren(f); voir.hidden = true; };
+      voir.onclick = () => { autoriserApercu(); const f = el('iframe'); f.src = url; f.title = 'Magasin 3D, plateau technique'; f.allow = 'fullscreen; camera'; f.setAttribute('allowfullscreen', ''); f.style.cssText = 'width:100%;height:min(78vh,760px);border:0;border-radius:12px;background:#0f2238;margin-top:10px'; zone.replaceChildren(f); voir.hidden = true; };
       const barre = el('div'); barre.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin:10px 0'; barre.append(voir, ouvrir);
       const ul = el('ul'); for (const t of ['Réception, contrôle, dossier litige et retours (C1.4, C3.2.3)', 'Mise en stock, rotation FIFO / FEFO, inventaire tournant, réapprovisionnement, méthode ABC (C1.5, C1.6, C3.1, C3.3)', 'Préparation de commande, colisage, tournée, emballage, palettisation (C2.2)', 'Choix du transport et lettre de voiture (C2.6.1, C2.4.4)', 'Sécurité, manutention, déchets, indicateurs de performance (C1.2, C3.2.4, C3.2.2)']) ul.append(el('li', t));
       s.append(el('h2', 'Magasin 3D'), el('p', 'Le plateau technique en 3D : l’élève se déplace dans le magasin et réalise 20 missions notées sur 20, chacune reliée aux compétences du référentiel.', 'subtle'), barre, ul,
@@ -322,6 +337,9 @@
         const d = el('details', null, 'bloc'), z = el('div'), ul = el('ul'); d.append(el('summary', 'Supports à consulter'), z);
         for (const [t, h, note] of [['Entraînement · compétences sans activité', 'modules-entrepot/entrainement-competences.html', 'Proposition non notée, à valider avant de la donner aux élèves'], ['Dossier PFMP de l’élève', 'pedagogie/PFMP-Carnet.html', 'Recherche, CV, lettre, entretien et carnet ; reste sur l’ordinateur de l’élève']]) { const li = el('li'), a = el('a', t); a.href = h; a.target = '_blank'; a.rel = 'noopener'; li.append(a, ' · ' + note); ul.append(li); }
         z.append(ul); s.append(d);
+        // Vue détaillée : alertes, progression par élève, PFMP, planning par élève, exports (pedagogie/suivi-classe.html)
+        const v = el('details', null, 'bloc'); v.append(el('summary', 'Suivi détaillé : alertes, progression par élève, PFMP, exports')); s.append(v);
+        v.ontoggle = () => { if (!v.open || v.querySelector('iframe')) return; const f = el('iframe'); f.src = 'pedagogie/suivi-classe.html'; f.title = 'Suivi détaillé de la classe'; f.style.cssText = 'width:100%;height:min(86vh,1100px);min-height:600px;border:1px solid #cfe3f3;border-radius:14px;background:white'; v.append(f); };
       });
     },
     // RC9 · Correction assistée des copies papier (pedagogie/copies-papier.js)

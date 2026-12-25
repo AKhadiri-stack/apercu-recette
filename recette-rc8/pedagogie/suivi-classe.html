@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr" data-g="fiche"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suivi détaillé · GATL professeur</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f9ff;color:#16304a;font:16px/1.5 system-ui,sans-serif}main{max-width:1280px;margin:auto;padding:16px 14px 80px}
+h1{font-size:clamp(1.4rem,4vw,1.9rem);margin:0}h2{font-size:1.2rem;margin:0 0 8px}h3{font-size:1.02rem;margin:0 0 6px}p{margin:4px 0 10px}[hidden]{display:none!important}
+.panel,.carte{background:#fff;border:1px solid #d3e4f3;border-radius:14px;padding:14px 16px;margin:0 0 12px}.barre{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end}.doux{color:#4c6479}
+button,.bouton{font:inherit;font-weight:700;min-height:40px;padding:6px 13px;border-radius:10px;border:1px solid #145c9e!important;background:#145c9e!important;color:#fff!important;cursor:pointer}
+button.second,button[role=tab]{background:#fff!important;color:#145c9e!important}button[role=tab][aria-selected=true]{background:#145c9e!important;color:#fff!important}button.danger{background:#fff!important;color:#9a1c1c!important;border-color:#9a1c1c!important}button:disabled{opacity:.55;cursor:default}
+button.lien{border:0!important;background:none!important;color:#145c9e!important;text-decoration:underline;padding:2px 0;min-height:32px;text-align:left}
+label{font-weight:650;display:block}input,select,textarea{font:inherit;min-height:40px;padding:6px 8px;max-width:100%}label>input:not([type=checkbox]),label>select,label>textarea{display:block;width:100%;margin-top:3px}textarea{resize:vertical}input[type=checkbox]{width:20px;height:20px;min-height:0;vertical-align:middle}
+[role=tablist]{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px;margin-bottom:12px}.cartes .carte{margin:0;border-top:5px solid var(--t,#1a73c4)}.cartes b{display:block;font-size:1.7rem;line-height:1.2}
+.deux{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:12px}.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px 14px}.large{grid-column:1/-1}
+.tab{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #d3e4f3;padding:7px 8px;text-align:left;vertical-align:top}th{background:#e4f2fe}
+.pile{display:flex;height:18px;border-radius:9px;overflow:hidden;background:#dfe7ee}.pile i{display:block;height:100%}.ligne{display:grid;grid-template-columns:minmax(120px,1.4fr) 2fr 74px;gap:10px;align-items:center;padding:5px 0}
+.badge{display:inline-block;border-radius:8px;padding:1px 9px;font-weight:700;color:#fff}.n0{background:#5d6d7a}.n1{background:#b3261e}.n2{background:#a75200}.n3{background:#25753f}.n4{background:#14502a}
+.alerte{border-left:6px solid #b65200;background:#fff6e8;border-radius:8px;padding:6px 10px;margin:6px 0}.alerte.urgent{border-color:#9a1c1c;background:#fdeeee}.puce{display:inline-block;border:1px solid #9cc4e6;border-radius:99px;padding:1px 9px;margin:2px 4px 2px 0;font-size:.92rem}
+@media(max-width:600px){.ligne{grid-template-columns:1fr 60px}.ligne .pile{grid-column:1/-1;grid-row:2}}
+</style><link rel="stylesheet" href="charte-gatl.css"></head>
+<body><main>
+<section class="panel"><div class="barre" id="entete"><h1 style="flex:1 1 260px">Suivi détaillé</h1><a href="fiches-scenarisation.html" target="_blank" rel="noopener">Fiches de scénarisation</a></div><p id="etat" class="doux" role="status"></p></section>
+<div role="tablist" id="onglets" aria-label="Suivi de classe"></div>
+<section id="vue" role="tabpanel" tabindex="-1"></section>
+</main>
+<script>window.CPRO_NO_AUTO=true;</script><script src="../cpro-v4.js"></script><script src="impression.js"></script><script src="memos-base.js"></script><script src="pfmp-regles.js"></script><script src="suivi-commun.js"></script><script src="../modules-entrepot/situations-donnees.js"></script><script src="planning-auto.js"></script><script src="suivi-detaille.js"></script>
+</body></html>

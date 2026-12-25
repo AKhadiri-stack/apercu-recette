@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-g="fiche"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="fr" data-g="fiche"><head><meta charset="utf-8"><script src="acces-modules.js"></script><script src="../horaires-eleves.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GATL · Entraînement aux compétences peu travaillées</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f9ff;color:#16304a;font:16px/1.5 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:22px 16px 90px}
@@ -17,8 +17,11 @@ input,select,textarea{font:inherit;padding:8px;border:1px solid #8aa2b6;border-r
 'use strict';
 (() => {
   const el = (t, x, c) => { const e = document.createElement(t); if (x != null) e.textContent = x; if (c) e.className = c; return e; };
-  const entre = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), tirer = L => L[entre(0, L.length - 1)];
-  const melanger = L => L.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  /* Travail en cours gardé dans le navigateur : la série (graine) et les réponses reviennent à la réouverture. */
+  const CLE = 'gatl-entrainement-competences', lire = () => { try { return JSON.parse(localStorage.getItem(CLE)) || {}; } catch { return {}; } }, garder = v => { try { localStorage.setItem(CLE, JSON.stringify(v)); } catch {} };
+  let graine = 1; const alea = () => { graine = (graine + 0x6D2B79F5) | 0; let t = Math.imul(graine ^ (graine >>> 15), 1 | graine); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const entre = (a, b) => a + Math.floor(alea() * (b - a + 1)), tirer = L => L[entre(0, L.length - 1)];
+  const melanger = L => L.map(x => [alea(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
   const heure = m => String(Math.floor(m / 60)).padStart(2, '0') + ' h ' + String(m % 60).padStart(2, '0');
   /* Une situation : {code, titre, duree, situation, documents:[titre, entetes, lignes], questions:[...]}.
      question : {t, n (nombre attendu)} ou {t, choix, bon} avec aide (indice) et pourquoi (retour). libre : question ouverte à discuter avec le professeur. */
@@ -75,7 +78,8 @@ input,select,textarea{font:inherit;padding:8px;border:1px solid #8aa2b6;border-r
   };
   const nav = document.querySelector('nav'), zone = document.getElementById('zone');
   const table = (t, h, L) => { const d = el('div', null, 'defile'), T = el('table'), a = el('thead'), b = el('tbody'), r = el('tr'); h.forEach(x => r.append(el('th', x))); a.append(r); for (const l of L) { const tr = el('tr'); l.forEach(x => tr.append(el('td', x))); b.append(tr); } T.append(a, b); d.append(T); return [el('h3', t), d]; };
-  function ouvrir(id) {
+  function ouvrir(id, neuf) {
+    const E = lire(), M = !neuf && E[id]?.g ? E[id] : { g: 1 + Math.floor(Math.random() * 1e9), r: [] }; E[id] = M; E.id = id; garder(E); graine = M.g;
     nav.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
     const x = S[id](), bilan = el('p', '', 'bilan'); bilan.setAttribute('role', 'status');
     zone.replaceChildren(el('h2', x.titre), el('p', `Compétence ${x.code} · environ ${x.duree}`), el('p', x.situation, 'situation'), ...x.documents.flatMap(d => table(...d)), el('h3', 'À toi'));
@@ -85,9 +89,11 @@ input,select,textarea{font:inherit;padding:8px;border:1px solid #8aa2b6;border-r
     const v = el('button', 'Vérifier mes réponses'), n = el('button', 'Nouvelle série', 'leger'), p = el('button', 'Imprimer', 'leger'), o = el('div', null, 'outils');
     v.onclick = () => { let ok = 0, vide = 0; for (const { q, d, e, r } of Q) { const t = e.value.trim(); if (!t) { vide++; d.className = 'q'; r.textContent = ''; continue; } const juste = q.choix ? t === q.bon : Number(t.replace(',', '.')) === q.n; if (juste) ok++; d.className = 'q ' + (juste ? 'juste' : 'faux'); r.textContent = juste ? '✓ Juste. ' + q.pourquoi : 'À revoir. ' + q.aide; }
       bilan.textContent = `${ok} réponse(s) juste(s) sur ${Q.length}` + (vide ? ` · ${vide} sans réponse` : ok === Q.length ? ' · tu peux essayer une nouvelle série' : ''); };
-    n.onclick = () => ouvrir(id); p.onclick = () => print(); o.append(v, n, p); zone.append(o, bilan);
+    const champs = [...Q.map(x => x.e), ta]; champs.forEach((c, i) => { if (M.r[i]) c.value = M.r[i]; });
+    zone.oninput = () => { M.r = champs.map(c => c.value); garder(E); };
+    n.onclick = () => ouvrir(id, true); p.onclick = () => print(); o.append(v, n, p); zone.append(o, bilan);
   }
   for (const [id, t] of [['reception', 'Prévoir une réception'], ['degroupage', 'Dégrouper'], ['produits', 'Connaître les produits'], ['conduite', 'Avant de conduire']]) { const b = el('button', t); b.type = 'button'; b.dataset.id = id; b.onclick = () => ouvrir(id); nav.append(b); }
-  window.GATLEntrainement = { S }; ouvrir('reception');
+  window.GATLEntrainement = { S }; ouvrir(S[lire().id] ? lire().id : 'reception');
 })();
 </script></body></html>

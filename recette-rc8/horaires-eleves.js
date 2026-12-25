@@ -154,11 +154,14 @@
     try { const t = JSON.parse(localStorage.getItem('gatl-mode-test-prof') || 'null'); if (t?.token && t.exp > Date.now()) jeton = t.token; } catch {}
     if (!jeton) return false;
     const projet = endpoint.split('/rest/')[0];
-    try {
+    // Une coupure réseau ne doit pas bloquer le professeur : trois essais. Un refus du serveur reste un refus.
+    for (let essai = 0; essai < 3; essai++) try {
+      if (essai) await new Promise(suite => setTimeout(suite, 1500));
       const r = await fetch(projet + '/rest/v1/rpc/cel_is_teacher', { method: 'POST', cache: 'no-store',
         headers: { apikey: apiKey, Authorization: 'Bearer ' + jeton, 'Content-Type': 'application/json' }, body: '{}', signal: AbortSignal.timeout(7000) });
       return r.ok && (await r.json()) === true;
-    } catch { return false; }
+    } catch {}
+    return false;
   }
   function bandeauTest() {
     if (!document.body || document.getElementById('gatl-bandeau-test-prof')) return;

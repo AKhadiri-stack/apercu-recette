@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><script src="resultats-modules.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="fr"><head><meta charset="utf-8"><script src="acces-modules.js"></script><script src="../horaires-eleves.js"></script><script src="resultats-modules.js"></script><script src="../pedagogie/scenario.js"></script><script src="../pedagogie/confort.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GATL · Quiz de révision</title>
 <style>:root{--navy:#102b48;--navy2:#173b60;--orange:#f07628;--orange2:#f4ad37;--blue:#0d628d;--green:#1f8a52;--red:#c0392b;--ink:#14263c;--muted:#53677b;--line:#dbe3eb;--bg:#f3f6fa}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
@@ -121,18 +121,22 @@ const BANK = [
   ['Pilotage', 'Taux de remplissage d’un camion de 33 places avec 27 palettes ?', 'Environ 82 %', 'Environ 27 %', 'Environ 122 %', '27 ÷ 33 × 100 ≈ 81,8 %.']
 ];
 const Q = SR.shuffle(BANK).slice(0, 15).map(([th, q, ok, a, b, ex]) => ({ th, q, ok, ex, o: SR.shuffle([ok, a, b]) }));
-let i = 0, rep = [], t0 = Date.now(), tick;
+let i = 0, rep = [], t0 = Date.now(), tick, arret = 0;
+// Quiz en cours gardé dans le navigateur : on reprend à la question suivante, sans pouvoir refaire celles déjà corrigées.
+try { const s = JSON.parse(localStorage.getItem(SR.key('etat')) || 'null'); if (s) { i = s.i; rep = s.rep; t0 -= s.ms; } } catch {}
+const garder = () => { try { localStorage.setItem(SR.key('etat'), JSON.stringify({ i: rep.length, rep, ms: Date.now() - t0 })); } catch {} };
+addEventListener('gatl-acces', e => { if (!e.detail.ouvert) arret = Date.now(); else if (arret) { t0 += Date.now() - arret; arret = 0; } });
 function show() {
   clearInterval(tick);
   if (i >= Q.length) { const g = rep.filter(Boolean).length, note = Math.round(g / Q.length * 20 * 2) / 2, s = Math.round((Date.now() - t0) / 1000);
     const parTheme = [...new Set(Q.map(q => q.th))].map(th => { const l = Q.map((q, k) => [q, rep[k]]).filter(([q]) => q.th === th); return `<tr><td>${th}</td><td><b>${l.filter(x => x[1]).length} / ${l.length}</b></td></tr>`; }).join('');
     $('box').innerHTML = `<h2>Terminé !</h2><p><span class="score">${String(note).replace('.', ',')} / 20</span> · ${g} bonne${g > 1 ? 's' : ''} réponse${g > 1 ? 's' : ''} sur ${Q.length} · ${Math.floor(s / 60)} min ${String(s % 60).padStart(2, '0')} s</p><table>${parTheme}</table>
       <div class="actions"><button class="btn or" onclick="document.querySelector('.serie button')?.click()">🔀 Nouveau quiz (autres questions)</button><a class="btn sec" href="bilan.html" style="text-decoration:none">Voir mon bilan</a></div>`;
-    try { localStorage.setItem('gatl-modules:quiz', JSON.stringify({ note, serie: SR.n, date: Date.now() })); } catch {} return; }
+    try { localStorage.setItem('gatl-modules:quiz', JSON.stringify({ note, serie: SR.n, date: Date.now() })); localStorage.removeItem(SR.key('etat')); } catch {} return; }
   const q = Q[i];
   $('box').innerHTML = `<div class="top"><span>Question ${i + 1} / ${Q.length} · <span class="tag">${q.th}</span></span><span id="clock">⏱ 0:00</span></div><div class="prog"><i style="width:${i / Q.length * 100}%"></i></div><h2>${q.q}</h2>${q.o.map((o, k) => `<button class="ans" data-k="${k}">${o}</button>`).join('')}<div id="ex"></div>`;
   tick = setInterval(() => { const s = Math.round((Date.now() - t0) / 1000); const c = $('clock'); if (c) c.textContent = `⏱ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }, 500);
-  document.querySelectorAll('.ans').forEach(b => b.onclick = () => { const good = q.o[+b.dataset.k] === q.ok; rep[i] = good;
+  document.querySelectorAll('.ans').forEach(b => b.onclick = () => { const good = q.o[+b.dataset.k] === q.ok; rep[i] = good; garder();
     document.querySelectorAll('.ans').forEach(x => { x.disabled = true; if (q.o[+x.dataset.k] === q.ok) x.classList.add('ok'); else if (x === b) x.classList.add('ko'); });
     $('ex').innerHTML = `<p class="${good ? 'good' : 'bad'}">${good ? '✓ Exact.' : '✗ Non.'} ${q.ex}</p><div class="actions"><button class="btn" id="next">${i + 1 < Q.length ? 'Question suivante →' : 'Voir mon résultat'}</button></div>`;
     $('next').onclick = () => { i++; show(); }; $('next').focus(); });
