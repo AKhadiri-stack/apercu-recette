@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><script src="resultats-modules.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GATL · Quiz de révision</title>
+<title>GATL � Quiz de r�vision</title>
 <style>:root{--navy:#102b48;--navy2:#173b60;--orange:#f07628;--orange2:#f4ad37;--blue:#0d628d;--green:#1f8a52;--red:#c0392b;--ink:#14263c;--muted:#53677b;--line:#dbe3eb;--bg:#f3f6fa}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
 button,input,select,textarea{font:inherit}main{max-width:1320px;margin:auto;padding:14px}
@@ -42,12 +42,12 @@ main{max-width:860px}
 .tag{background:#eef5fb;color:var(--blue);border-radius:20px;padding:2px 9px;font-weight:700;font-size:12px}
 </style><script src="../pedagogie/fenetres-docs.js" defer></script></head>
 <body><main>
-<header><div><span class="badge">GATL · Révision</span><h1>Quiz de révision</h1><p>15 questions tirées au hasard sur tous les thèmes. Réponds le plus juste possible : le temps est affiché, mais il ne compte pas dans la note.</p></div><div class="right"><a class="back" href="index.html">← Tous les modules</a></div></header>
+<header><div><span class="badge">GATL � R�vision</span><h1>Quiz de r�vision</h1><p>15 questions tir�es au hasard sur tous les th�mes. R�ponds le plus juste possible : le temps est affich�, mais il ne compte pas dans la note.</p></div><div class="right"><a class="back" href="index.html"> Tous les modules</a></div></header>
 <div class="qbox" id="box"></div>
 </main>
 <script>
-// --- Séries (variantes aléatoires reproductibles) ---
-// Chaque élève reçoit une série (numéro à 4 chiffres) ; ?serie=1234 dans l'adresse impose la même série à toute la classe.
+// --- S�ries (variantes al�atoires reproductibles) ---
+// Chaque �l�ve re�oit une s�rie (num�ro � 4 chiffres) ; ?serie=1234 dans l'adresse impose la m�me s�rie � toute la classe.
 const GATLSerie = (MOD, SALT) => {
   const url = new URLSearchParams(location.search).get('serie'), imposee = !!(url && /^\d{1,6}$/.test(url));
   let n = imposee ? +url : 0;
@@ -59,8 +59,8 @@ const GATLSerie = (MOD, SALT) => {
     shuffle: a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; },
     key: k => `gatl-modules:${MOD}:${k}:${n}`,
     badge(host) { const d = document.createElement('div'); d.className = 'serie';
-      d.innerHTML = `<span title="Numéro de ta série d'exercices">Série <b>${n}</b>${imposee ? ' (imposée)' : ''}</span>` + (imposee ? '' : ' <button type="button">🔀 Nouvelle série</button>');
-      const b = d.querySelector('button'); if (b) b.onclick = () => { if (!confirm('Changer de série ? Tes réponses de la série actuelle restent enregistrées, mais tu recommences avec de nouvelles données.')) return;
+      d.innerHTML = `<span title="Num�ro de ta s�rie d'exercices">S�rie <b>${n}</b>${imposee ? ' (impos�e)' : ''}</span>` + (imposee ? '' : ' <button type="button">?? Nouvelle s�rie</button>');
+      const b = d.querySelector('button'); if (b) b.onclick = () => { if (!confirm('Changer de s�rie ? Tes r�ponses de la s�rie actuelle restent enregistr�es, mais tu recommences avec de nouvelles donn�es.')) return;
         try { localStorage.setItem('gatl-modules:serie:' + MOD, 1000 + Math.floor(Math.random() * 9000)); } catch {} location.reload(); };
       host.append(d); } };
   return api;
@@ -69,56 +69,56 @@ const GATLSerie = (MOD, SALT) => {
 (() => {
 'use strict';
 const $ = id => document.getElementById(id), SR = GATLSerie('quiz', 53); SR.badge(document.querySelector('header .right'));
-// [thème, question, bonne réponse, mauvaise 1, mauvaise 2, explication]
+// [th�me, question, bonne r�ponse, mauvaise 1, mauvaise 2, explication]
 const BANK = [
-  ['Sécurité', 'Comment circule un chariot élévateur avec une charge ?', 'Fourches basses (≈ 15 cm), mât incliné vers l’arrière', 'Fourches hautes pour mieux voir devant', 'Mât incliné vers l’avant', 'Charge basse = centre de gravité bas = stabilité.'],
-  ['Sécurité', 'Que fais-tu devant une échelle de rack tordue ?', 'Je signale, la travée est déchargée et condamnée', 'Je continue, elle tient encore', 'Je la redresse moi-même au marteau', 'Un rack endommagé peut s’effondrer.'],
-  ['Sécurité', 'Une issue de secours encombrée, c’est…', 'Interdit : elle doit rester libre en permanence', 'Toléré si c’est pour moins d’une heure', 'Autorisé si les palettes sont filmées', 'L’évacuation doit être possible à tout moment.'],
-  ['Sécurité', 'Quel équipement rend un piéton visible dans un entrepôt ?', 'Le gilet haute visibilité', 'Les gants de manutention', 'Le casque antibruit', 'Le risque n° 1 : collision piéton – engin.'],
-  ['Sécurité', 'Quelle autorisation faut-il pour conduire un chariot élévateur au travail ?', 'Une autorisation de conduite délivrée par l’employeur (après une formation, souvent le CACES)', 'Le permis B suffit', 'Aucune, si on est majeur', 'L’employeur délivre l’autorisation de conduite après avoir vérifié l’aptitude, la formation et la connaissance du site.'],
-  ['Réception', 'Une réserve « sous réserve de déballage » est…', 'Sans valeur : elle n’est pas assez précise', 'La meilleure réserve possible', 'Obligatoire sur chaque livraison', 'Une réserve doit dire quoi, combien, quel dommage.'],
-  ['Réception', 'En combien de temps confirmer les réserves au transporteur ?', '3 jours (hors jours fériés), par lettre recommandée', '1 mois', '24 heures, par téléphone', 'Délai court : il faut agir vite.'],
-  ['Réception', 'Que contrôle-t-on à la réception ?', 'La quantité et l’état de la marchandise, par rapport au bon de livraison', 'Seulement le nom du chauffeur', 'Seulement la date', 'Contrôle quantitatif et qualitatif.'],
-  ['Réception', 'Une palette arrive effondrée, colis éventrés. Que fais-tu ?', 'Je la refuse et je l’indique sur la lettre de voiture', 'Je l’accepte sans rien dire', 'Je la range au fond du stock', 'Marchandise inutilisable = refus motivé.'],
-  ['Stock', 'Dans l’adresse C-07-2, que représente le 2 ?', 'Le niveau (hauteur)', 'L’allée', 'La travée', 'Allée – travée – niveau.'],
-  ['Stock', 'Que signifie FEFO ?', 'Premier périmé, premier sorti', 'Premier entré, premier sorti', 'Dernier entré, premier sorti', 'On sort d’abord la date limite la plus proche.'],
-  ['Stock', 'Stock d’alerte = …', 'consommation par jour × délai de livraison + stock de sécurité', 'stock maximum − stock minimum', 'quantité commandée × prix', 'C’est le niveau qui déclenche la commande.'],
-  ['Stock', 'À quoi sert le stock de sécurité ?', 'À éviter la rupture en cas d’imprévu (retard, hausse des ventes)', 'À remplir les racks vides', 'À diminuer le coût du stock', 'C’est une protection.'],
-  ['Stock', 'Un écart d’inventaire de −10 sur un emplacement et +10 sur un autre, même article : la cause probable ?', 'Une erreur d’emplacement au rangement', 'Un vol', 'Une erreur de prix', 'Le stock est là, mais mal rangé.'],
-  ['Stock', 'Taux de fiabilité du stock = …', 'lignes sans écart ÷ lignes comptées × 100', 'valeur du stock ÷ nombre d’articles', 'entrées − sorties', 'Mesure la justesse du stock informatique.'],
-  ['Stock', 'Qu’est-ce qu’un inventaire tournant ?', 'Compter une partie du stock régulièrement, sans arrêter l’activité', 'Compter tout le stock une fois par an', 'Faire tourner les palettes', 'Il complète l’inventaire annuel.'],
-  ['Conditionnement', 'Dimensions d’une palette Europe (EPAL) ?', '1 200 × 800 mm', '1 200 × 1 000 mm', '1 000 × 1 000 mm', 'Hauteur de la palette : 144 mm.'],
-  ['Conditionnement', 'Que signifie le pictogramme avec deux flèches vers le haut ?', 'Haut : garder le colis dans ce sens', 'Fragile', 'Gerbage limité', 'Norme ISO 780 (manutention).'],
-  ['Conditionnement', 'Que signifie le pictogramme avec un parapluie ?', 'Protéger de l’humidité', 'Fragile', 'Produit toxique', 'Garder au sec.'],
-  ['Conditionnement', 'Le SSCC d’une étiquette palette sert à…', 'Identifier cette palette de façon unique', 'Donner le prix', 'Indiquer le poids', 'Code AI (00), 18 chiffres.'],
-  ['Conditionnement', 'Où poser les étiquettes logistiques d’une palette ?', 'Sur deux côtés adjacents, à mi-hauteur', 'Sur le dessus uniquement', 'Sous la palette', 'Lisibles quel que soit le sens.'],
-  ['Conditionnement', 'Un losange rouge avec une flamme signale…', 'Un produit inflammable', 'Un produit fragile', 'Un produit à garder au froid', 'Pictogramme de danger (CLP).'],
-  ['Préparation', 'La « méthode en S » en préparation de commandes, c’est…', 'Parcourir entièrement chaque allée qui contient un article, en zigzag', 'Préparer seulement les petits articles', 'Préparer en sens inverse du bon', 'Simple mais pas toujours optimale.'],
-  ['Préparation', 'Pourquoi rapprocher des quais les articles les plus demandés ?', 'Pour réduire les déplacements des préparateurs', 'Pour qu’ils soient plus beaux', 'Pour faciliter l’inventaire annuel', 'Gain de productivité.'],
-  ['Préparation', 'Productivité de préparation = …', 'lignes préparées ÷ heures de préparation', 'commandes ÷ camions', 'palettes ÷ jours', 'En lignes par heure.'],
-  ['Conduite', 'Que se passe-t-il si le centre de gravité de la charge s’éloigne du talon des fourches ?', 'La capacité autorisée du chariot diminue', 'La capacité augmente', 'Rien ne change', 'Règle des moments : risque de basculement.'],
-  ['Conduite', 'Où lit-on la capacité d’un chariot selon la hauteur de levée ?', 'Sur la plaque de charge (abaque)', 'Sur le bon de livraison', 'Sur l’étiquette de la palette', 'À lire avant toute manœuvre inhabituelle.'],
-  ['Transport', 'Comment charge-t-on une tournée à plusieurs clients ?', 'Le dernier client livré au fond, le premier près des portes', 'Le premier client livré au fond', 'Au hasard', 'Ordre inverse de la tournée.'],
-  ['Transport', 'Combien de palettes Europe dans une semi-remorque standard (13,60 m) ?', '33', '22', '48', '11 rangées de 3.'],
-  ['Transport', 'La lettre de voiture CMR concerne…', 'Le transport routier international de marchandises', 'Le transport aérien', 'Les colis postaux en France', 'Convention CMR de 1956.'],
-  ['Transport', 'Qui reçoit l’exemplaire bleu de la CMR ?', 'Le destinataire (il accompagne la marchandise)', 'L’expéditeur', 'La douane', 'Rouge : expéditeur ; vert : transporteur.'],
-  ['Transport', 'Qui remplit la case 18 de la CMR (réserves du transporteur) ?', 'Le transporteur, à la prise en charge', 'Le client', 'L’expéditeur, après le départ', 'Il note l’état apparent et le nombre de colis.'],
-  ['Transport', 'Le mode le plus rapide sur longue distance ?', 'L’aérien', 'Le maritime', 'Le fluvial', 'Mais le plus cher et le plus émetteur.'],
-  ['Transport', 'Le seul mode qui fait du porte-à-porte sans changer de mode ?', 'La route', 'Le ferroviaire', 'Le maritime', 'Souplesse de la route.'],
-  ['Transport', 'Transporter un conteneur par camion puis train puis camion, sans ouvrir le conteneur, c’est…', 'Du transport combiné', 'Du transport aérien', 'De la messagerie', 'Même unité de chargement tout au long du trajet.'],
-  ['Réglementation', 'Après combien de temps de conduite faut-il une pause ?', '4 h 30', '6 h', '2 h', 'Pause de 45 min (ou 15 + 30 min).'],
-  ['Réglementation', 'Le chargement du camion pendant 45 min, est-ce une pause ?', 'Non, c’est de l’autre travail', 'Oui, le camion ne roule pas', 'Oui, si c’est au dépôt', 'Une pause, c’est un temps de repos.'],
-  ['Réglementation', 'Conduite journalière maximale ?', '9 h (10 h deux fois par semaine)', '12 h', '8 h', 'Règlement (CE) 561/2006.'],
-  ['Réglementation', 'Repos journalier normal d’un conducteur ?', '11 h (réductible à 9 h trois fois)', '6 h', '8 h', 'Entre deux journées de travail.'],
-  ['International', 'Avec l’Incoterm EXW, qui supporte les risques dès la mise à disposition ?', 'L’acheteur', 'Le vendeur', 'Le transporteur', 'Le vendeur en fait le minimum.'],
-  ['International', 'Avec un Incoterm en C (CPT, CIF…), où passe le risque ?', 'Au départ, alors que le vendeur paie le transport principal', 'À l’arrivée chez l’acheteur', 'Au passage en douane', 'Piège classique des Incoterms en C.'],
-  ['International', 'Quels Incoterms obligent le vendeur à assurer la marchandise ?', 'CIP et CIF', 'EXW et FCA', 'DAP et DPU', 'Les deux Incoterms avec un « I » d’insurance.'],
-  ['International', 'Avec DDP, qui paie les droits de douane à l’import ?', 'Le vendeur', 'L’acheteur', 'Le transporteur', 'Rendu droits acquittés.'],
-  ['Gestion', 'Si le prix du gazole augmente, quel terme du coût de revient augmente ?', 'Le coût kilométrique', 'Le coût journalier', 'Le coût horaire', 'Le carburant dépend des km parcourus.'],
-  ['Gestion', 'Un camion qui revient à vide, c’est…', 'Un coût sans recette : on cherche un fret de retour', 'Une bonne nouvelle : il consomme moins', 'Sans importance', 'Optimiser les retours améliore la rentabilité.'],
-  ['Pilotage', 'Taux de service = …', 'commandes livrées complètes et à l’heure ÷ commandes × 100', 'camions ÷ palettes', 'heures ÷ lignes', 'Mesure la satisfaction du client.'],
-  ['Pilotage', 'Un taux de service de 95 % signifie que sur 100 commandes…', '5 n’ont pas été livrées complètes et à l’heure', '95 ont été livrées en retard', '5 ont été livrées', 'Lecture d’un indicateur.'],
-  ['Pilotage', 'Taux de remplissage d’un camion de 33 places avec 27 palettes ?', 'Environ 82 %', 'Environ 27 %', 'Environ 122 %', '27 ÷ 33 × 100 ≈ 81,8 %.']
+  ['S�curit�', 'Comment circule un chariot �l�vateur avec une charge ?', 'Fourches basses (~ 15 cm), m�t inclin� vers l'arri�re', 'Fourches hautes pour mieux voir devant', 'M�t inclin� vers l'avant', 'Charge basse = centre de gravit� bas = stabilit�.'],
+  ['S�curit�', 'Que fais-tu devant une �chelle de rack tordue ?', 'Je signale, la trav�e est d�charg�e et condamn�e', 'Je continue, elle tient encore', 'Je la redresse moi-m�me au marteau', 'Un rack endommag� peut s'effondrer.'],
+  ['S�curit�', 'Une issue de secours encombr�e, c'est.', 'Interdit : elle doit rester libre en permanence', 'Tol�r� si c'est pour moins d'une heure', 'Autoris� si les palettes sont film�es', 'L'�vacuation doit �tre possible � tout moment.'],
+  ['S�curit�', 'Quel �quipement rend un pi�ton visible dans un entrep�t ?', 'Le gilet haute visibilit�', 'Les gants de manutention', 'Le casque antibruit', 'Le risque n� 1 : collision pi�ton - engin.'],
+  ['S�curit�', 'Quelle autorisation faut-il pour conduire un chariot �l�vateur au travail ?', 'Une autorisation de conduite d�livr�e par l'employeur (apr�s une formation, souvent le CACES)', 'Le permis B suffit', 'Aucune, si on est majeur', 'L'employeur d�livre l'autorisation de conduite apr�s avoir v�rifi� l'aptitude, la formation et la connaissance du site.'],
+  ['R�ception', 'Une r�serve � sous r�serve de d�ballage � est.', 'Sans valeur : elle n'est pas assez pr�cise', 'La meilleure r�serve possible', 'Obligatoire sur chaque livraison', 'Une r�serve doit dire quoi, combien, quel dommage.'],
+  ['R�ception', 'En combien de temps confirmer les r�serves au transporteur ?', '3 jours (hors jours f�ri�s), par lettre recommand�e', '1 mois', '24 heures, par t�l�phone', 'D�lai court : il faut agir vite.'],
+  ['R�ception', 'Que contr�le-t-on � la r�ception ?', 'La quantit� et l'�tat de la marchandise, par rapport au bon de livraison', 'Seulement le nom du chauffeur', 'Seulement la date', 'Contr�le quantitatif et qualitatif.'],
+  ['R�ception', 'Une palette arrive effondr�e, colis �ventr�s. Que fais-tu ?', 'Je la refuse et je l'indique sur la lettre de voiture', 'Je l'accepte sans rien dire', 'Je la range au fond du stock', 'Marchandise inutilisable = refus motiv�.'],
+  ['Stock', 'Dans l'adresse C-07-2, que repr�sente le 2 ?', 'Le niveau (hauteur)', 'L'all�e', 'La trav�e', 'All�e - trav�e - niveau.'],
+  ['Stock', 'Que signifie FEFO ?', 'Premier p�rim�, premier sorti', 'Premier entr�, premier sorti', 'Dernier entr�, premier sorti', 'On sort d'abord la date limite la plus proche.'],
+  ['Stock', 'Stock d'alerte = .', 'consommation par jour � d�lai de livraison + stock de s�curit�', 'stock maximum - stock minimum', 'quantit� command�e � prix', 'C'est le niveau qui d�clenche la commande.'],
+  ['Stock', '� quoi sert le stock de s�curit� ?', '� �viter la rupture en cas d'impr�vu (retard, hausse des ventes)', '� remplir les racks vides', '� diminuer le co�t du stock', 'C'est une protection.'],
+  ['Stock', 'Un �cart d'inventaire de -10 sur un emplacement et +10 sur un autre, m�me article : la cause probable ?', 'Une erreur d'emplacement au rangement', 'Un vol', 'Une erreur de prix', 'Le stock est l�, mais mal rang�.'],
+  ['Stock', 'Taux de fiabilit� du stock = .', 'lignes sans �cart � lignes compt�es � 100', 'valeur du stock � nombre d'articles', 'entr�es - sorties', 'Mesure la justesse du stock informatique.'],
+  ['Stock', 'Qu'est-ce qu'un inventaire tournant ?', 'Compter une partie du stock r�guli�rement, sans arr�ter l'activit�', 'Compter tout le stock une fois par an', 'Faire tourner les palettes', 'Il compl�te l'inventaire annuel.'],
+  ['Conditionnement', 'Dimensions d'une palette Europe (EPAL) ?', '1 200 � 800 mm', '1 200 � 1 000 mm', '1 000 � 1 000 mm', 'Hauteur de la palette : 144 mm.'],
+  ['Conditionnement', 'Que signifie le pictogramme avec deux fl�ches vers le haut ?', 'Haut : garder le colis dans ce sens', 'Fragile', 'Gerbage limit�', 'Norme ISO 780 (manutention).'],
+  ['Conditionnement', 'Que signifie le pictogramme avec un parapluie ?', 'Prot�ger de l'humidit�', 'Fragile', 'Produit toxique', 'Garder au sec.'],
+  ['Conditionnement', 'Le SSCC d'une �tiquette palette sert �.', 'Identifier cette palette de fa�on unique', 'Donner le prix', 'Indiquer le poids', 'Code AI (00), 18 chiffres.'],
+  ['Conditionnement', 'O� poser les �tiquettes logistiques d'une palette ?', 'Sur deux c�t�s adjacents, � mi-hauteur', 'Sur le dessus uniquement', 'Sous la palette', 'Lisibles quel que soit le sens.'],
+  ['Conditionnement', 'Un losange rouge avec une flamme signale.', 'Un produit inflammable', 'Un produit fragile', 'Un produit � garder au froid', 'Pictogramme de danger (CLP).'],
+  ['Pr�paration', 'La � m�thode en S � en pr�paration de commandes, c'est.', 'Parcourir enti�rement chaque all�e qui contient un article, en zigzag', 'Pr�parer seulement les petits articles', 'Pr�parer en sens inverse du bon', 'Simple mais pas toujours optimale.'],
+  ['Pr�paration', 'Pourquoi rapprocher des quais les articles les plus demand�s ?', 'Pour r�duire les d�placements des pr�parateurs', 'Pour qu'ils soient plus beaux', 'Pour faciliter l'inventaire annuel', 'Gain de productivit�.'],
+  ['Pr�paration', 'Productivit� de pr�paration = .', 'lignes pr�par�es � heures de pr�paration', 'commandes � camions', 'palettes � jours', 'En lignes par heure.'],
+  ['Conduite', 'Que se passe-t-il si le centre de gravit� de la charge s'�loigne du talon des fourches ?', 'La capacit� autoris�e du chariot diminue', 'La capacit� augmente', 'Rien ne change', 'R�gle des moments : risque de basculement.'],
+  ['Conduite', 'O� lit-on la capacit� d'un chariot selon la hauteur de lev�e ?', 'Sur la plaque de charge (abaque)', 'Sur le bon de livraison', 'Sur l'�tiquette de la palette', '� lire avant toute manouvre inhabituelle.'],
+  ['Transport', 'Comment charge-t-on une tourn�e � plusieurs clients ?', 'Le dernier client livr� au fond, le premier pr�s des portes', 'Le premier client livr� au fond', 'Au hasard', 'Ordre inverse de la tourn�e.'],
+  ['Transport', 'Combien de palettes Europe dans une semi-remorque standard (13,60 m) ?', '33', '22', '48', '11 rang�es de 3.'],
+  ['Transport', 'La lettre de voiture CMR concerne.', 'Le transport routier international de marchandises', 'Le transport a�rien', 'Les colis postaux en France', 'Convention CMR de 1956.'],
+  ['Transport', 'Qui re�oit l'exemplaire bleu de la CMR ?', 'Le destinataire (il accompagne la marchandise)', 'L'exp�diteur', 'La douane', 'Rouge : exp�diteur ; vert : transporteur.'],
+  ['Transport', 'Qui remplit la case 18 de la CMR (r�serves du transporteur) ?', 'Le transporteur, � la prise en charge', 'Le client', 'L'exp�diteur, apr�s le d�part', 'Il note l'�tat apparent et le nombre de colis.'],
+  ['Transport', 'Le mode le plus rapide sur longue distance ?', 'L'a�rien', 'Le maritime', 'Le fluvial', 'Mais le plus cher et le plus �metteur.'],
+  ['Transport', 'Le seul mode qui fait du porte-�-porte sans changer de mode ?', 'La route', 'Le ferroviaire', 'Le maritime', 'Souplesse de la route.'],
+  ['Transport', 'Transporter un conteneur par camion puis train puis camion, sans ouvrir le conteneur, c'est.', 'Du transport combin�', 'Du transport a�rien', 'De la messagerie', 'M�me unit� de chargement tout au long du trajet.'],
+  ['R�glementation', 'Apr�s combien de temps de conduite faut-il une pause ?', '4 h 30', '6 h', '2 h', 'Pause de 45 min (ou 15 + 30 min).'],
+  ['R�glementation', 'Le chargement du camion pendant 45 min, est-ce une pause ?', 'Non, c'est de l'autre travail', 'Oui, le camion ne roule pas', 'Oui, si c'est au d�p�t', 'Une pause, c'est un temps de repos.'],
+  ['R�glementation', 'Conduite journali�re maximale ?', '9 h (10 h deux fois par semaine)', '12 h', '8 h', 'R�glement (CE) 561/2006.'],
+  ['R�glementation', 'Repos journalier normal d'un conducteur ?', '11 h (r�ductible � 9 h trois fois)', '6 h', '8 h', 'Entre deux journ�es de travail.'],
+  ['International', 'Avec l'Incoterm EXW, qui supporte les risques d�s la mise � disposition ?', 'L'acheteur', 'Le vendeur', 'Le transporteur', 'Le vendeur en fait le minimum.'],
+  ['International', 'Avec un Incoterm en C (CPT, CIF.), o� passe le risque ?', 'Au d�part, alors que le vendeur paie le transport principal', '� l'arriv�e chez l'acheteur', 'Au passage en douane', 'Pi�ge classique des Incoterms en C.'],
+  ['International', 'Quels Incoterms obligent le vendeur � assurer la marchandise ?', 'CIP et CIF', 'EXW et FCA', 'DAP et DPU', 'Les deux Incoterms avec un � I � d'insurance.'],
+  ['International', 'Avec DDP, qui paie les droits de douane � l'import ?', 'Le vendeur', 'L'acheteur', 'Le transporteur', 'Rendu droits acquitt�s.'],
+  ['Gestion', 'Si le prix du gazole augmente, quel terme du co�t de revient augmente ?', 'Le co�t kilom�trique', 'Le co�t journalier', 'Le co�t horaire', 'Le carburant d�pend des km parcourus.'],
+  ['Gestion', 'Un camion qui revient � vide, c'est.', 'Un co�t sans recette : on cherche un fret de retour', 'Une bonne nouvelle : il consomme moins', 'Sans importance', 'Optimiser les retours am�liore la rentabilit�.'],
+  ['Pilotage', 'Taux de service = .', 'commandes livr�es compl�tes et � l'heure � commandes � 100', 'camions � palettes', 'heures � lignes', 'Mesure la satisfaction du client.'],
+  ['Pilotage', 'Un taux de service de 95 % signifie que sur 100 commandes.', '5 n'ont pas �t� livr�es compl�tes et � l'heure', '95 ont �t� livr�es en retard', '5 ont �t� livr�es', 'Lecture d'un indicateur.'],
+  ['Pilotage', 'Taux de remplissage d'un camion de 33 places avec 27 palettes ?', 'Environ 82 %', 'Environ 27 %', 'Environ 122 %', '27 � 33 � 100 ~ 81,8 %.']
 ];
 const Q = SR.shuffle(BANK).slice(0, 15).map(([th, q, ok, a, b, ex]) => ({ th, q, ok, ex, o: SR.shuffle([ok, a, b]) }));
 let i = 0, rep = [], t0 = Date.now(), tick;
@@ -126,18 +126,19 @@ function show() {
   clearInterval(tick);
   if (i >= Q.length) { const g = rep.filter(Boolean).length, note = Math.round(g / Q.length * 20 * 2) / 2, s = Math.round((Date.now() - t0) / 1000);
     const parTheme = [...new Set(Q.map(q => q.th))].map(th => { const l = Q.map((q, k) => [q, rep[k]]).filter(([q]) => q.th === th); return `<tr><td>${th}</td><td><b>${l.filter(x => x[1]).length} / ${l.length}</b></td></tr>`; }).join('');
-    $('box').innerHTML = `<h2>Terminé !</h2><p><span class="score">${String(note).replace('.', ',')} / 20</span> · ${g} bonne${g > 1 ? 's' : ''} réponse${g > 1 ? 's' : ''} sur ${Q.length} · ${Math.floor(s / 60)} min ${String(s % 60).padStart(2, '0')} s</p><table>${parTheme}</table>
-      <div class="actions"><button class="btn or" onclick="document.querySelector('.serie button')?.click()">🔀 Nouveau quiz (autres questions)</button><a class="btn sec" href="bilan.html" style="text-decoration:none">Voir mon bilan</a></div>`;
+    $('box').innerHTML = `<h2>Termin� !</h2><p><span class="score">${String(note).replace('.', ',')} / 20</span> � ${g} bonne${g > 1 ? 's' : ''} r�ponse${g > 1 ? 's' : ''} sur ${Q.length} � ${Math.floor(s / 60)} min ${String(s % 60).padStart(2, '0')} s</p><table>${parTheme}</table>
+      <div class="actions"><button class="btn or" onclick="document.querySelector('.serie button')?.click()">?? Nouveau quiz (autres questions)</button><a class="btn sec" href="bilan.html" style="text-decoration:none">Voir mon bilan</a></div>`;
     try { localStorage.setItem('gatl-modules:quiz', JSON.stringify({ note, serie: SR.n, date: Date.now() })); } catch {} return; }
   const q = Q[i];
-  $('box').innerHTML = `<div class="top"><span>Question ${i + 1} / ${Q.length} · <span class="tag">${q.th}</span></span><span id="clock">⏱ 0:00</span></div><div class="prog"><i style="width:${i / Q.length * 100}%"></i></div><h2>${q.q}</h2>${q.o.map((o, k) => `<button class="ans" data-k="${k}">${o}</button>`).join('')}<div id="ex"></div>`;
-  tick = setInterval(() => { const s = Math.round((Date.now() - t0) / 1000); const c = $('clock'); if (c) c.textContent = `⏱ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }, 500);
+  $('box').innerHTML = `<div class="top"><span>Question ${i + 1} / ${Q.length} � <span class="tag">${q.th}</span></span><span id="clock">? 0:00</span></div><div class="prog"><i style="width:${i / Q.length * 100}%"></i></div><h2>${q.q}</h2>${q.o.map((o, k) => `<button class="ans" data-k="${k}">${o}</button>`).join('')}<div id="ex"></div>`;
+  tick = setInterval(() => { const s = Math.round((Date.now() - t0) / 1000); const c = $('clock'); if (c) c.textContent = `? ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }, 500);
   document.querySelectorAll('.ans').forEach(b => b.onclick = () => { const good = q.o[+b.dataset.k] === q.ok; rep[i] = good;
     document.querySelectorAll('.ans').forEach(x => { x.disabled = true; if (q.o[+x.dataset.k] === q.ok) x.classList.add('ok'); else if (x === b) x.classList.add('ko'); });
-    $('ex').innerHTML = `<p class="${good ? 'good' : 'bad'}">${good ? '✓ Exact.' : '✗ Non.'} ${q.ex}</p><div class="actions"><button class="btn" id="next">${i + 1 < Q.length ? 'Question suivante →' : 'Voir mon résultat'}</button></div>`;
+    $('ex').innerHTML = `<p class="${good ? 'good' : 'bad'}">${good ? 'V Exact.' : '? Non.'} ${q.ex}</p><div class="actions"><button class="btn" id="next">${i + 1 < Q.length ? 'Question suivante ' : 'Voir mon r�sultat'}</button></div>`;
     $('next').onclick = () => { i++; show(); }; $('next').focus(); });
 }
 show();
 window.__module = { Q, BANK_SIZE: BANK.length };
 })();
 </script></body></html>
+
