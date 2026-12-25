@@ -96,9 +96,21 @@ Essai de la vraie fonction de réception, avec le compte fictif `TEST-DELTA` et 
 
 Contrôles communs : un ancien module (quiz) est toujours accepté, un module inventé et un faux jeton sont refusés, le déchargement latéral est ouvert.
 
-L'essai s'est déroulé dans une transaction annulée à la fin : aucune note ni session de test ne reste en base.
+Cet essai s'est déroulé dans une transaction annulée à la fin.
+
+Essai complet depuis le navigateur vers `gatl-dev`, avec le même compte fictif (`envoi-reel.cjs`) :
+
+| Exercice joué en entier | Château d'Épluches | Noroît |
+|---|---|---|
+| Situation « Suivre un produit dans la chaîne logistique » | 20/20, reçue une fois | 20/20, reçue une fois |
+| Déchargement latéral 3D | 20/20, reçue une fois | 20/20, reçue une fois |
+
+Après cet essai, les 6 anciennes notes et les 40 anciennes correspondances sont toujours identiques.
+
+**Ce que l'essai laisse en base**, sur le seul compte fictif `TEST-DELTA` (classe `2GATL-DEV`) : 4 notes de modules, sa progression dans l'entrepôt 3D, et une session qui expire seule le 25/12/2026 à 11 h 47.
 
 **Limites**
 
-- Le navigateur n'a pas encore été relié à la vraie base : le réseau de l'environnement d'essai la bloque. Les pages ont été jouées avec un serveur simulé, et la fonction du serveur essayée à part.
+- Huit des neuf situations ont été essayées sur la fonction du serveur, pas depuis le navigateur vers la vraie base.
+- La session du compte fictif a été ouverte directement en base : l'écran de connexion avec un code élève n'a pas été essayé. L'horaire général était simulé « ouvert », à cause des vacances.
 - L'écran Bilan CPro du professeur n'a pas été ouvert. La recherche des preuves a été refaite avec la même jointure, sans connexion professeur.

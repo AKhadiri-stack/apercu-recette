@@ -114,7 +114,7 @@ Base volontairement coupée, contrôle des horaires simulé « ouvert ».
 | 11 | Modules CAP-R scénarisés (A18) | Fait, testé avec un serveur simulé |
 | 12 | Entraînements E21, E22 et E32 | Fait, testé sur les deux sites |
 | 13 | Textures, éclairage et qualité 3D réglable (A19) | Fait, testé sur les deux sites |
-| 14 | Déchargement latéral relié au portail ; [plan de la modification de base](base-de-donnees/PLAN.md) | Fait, appliqué sur `gatl-dev` ; navigateur et vraie base à relier |
+| 14 | Déchargement latéral relié au portail ; [plan de la modification de base](base-de-donnees/PLAN.md) | Fait, appliqué et essayé sur `gatl-dev` |
 
 Le bilan complet est dans [RAPPORT-RECETTE.md](RAPPORT-RECETTE.md).
 
@@ -139,6 +139,7 @@ Les scripts sont dans `outils-recette/`, à lancer depuis la racine. Playwright 
 | `obstacles-3d.cjs` | Objets bas visibles sans obstacle. Les chariots et camions mobiles sont signalés : c'est normal |
 | `epreuves.cjs`, `capr.cjs` | Entraînements E21, E22 et E32, modules CAP-R |
 | `quai-portail.cjs CEL`, puis `NOR` | Élève fictif : mission latérale ouverte depuis le portail, note gardée puis envoyée, exercice fermé |
+| `envoi-reel.cjs` | Envoi réel vers `gatl-dev` : écrit des notes, élève fictif seulement |
 | `envoi-notes.cjs` | Situations : note gardée puis envoyée une seule fois |
 | `demarrage-engins.cjs CEL`, puis `NOR` | 48 démarrages de missions en rayonnage |
 | `perf-3d.cjs` | Coût d'affichage par site et par qualité |
@@ -146,7 +147,7 @@ Les scripts sont dans `outils-recette/`, à lancer depuis la racine. Playwright 
 
 ## 4. Prochaine action
 
-1. Autoriser l'environnement d'essai à joindre `gatl-dev`, puis envoyer une vraie note depuis le navigateur avec un élève fictif, à Noroît et au Château.
-2. Vérifier la note dans le Bilan CPro du professeur.
+1. Alix ouvre le Bilan CPro de la classe fictive `2GATL-DEV` : l'élève Delta doit avoir 4 nouvelles notes.
+2. Alix relit les compétences associées aux 10 modules.
 3. Alix essaie la branche sur un vrai Chromebook et imprime une feuille.
 4. Ensuite : résultats du simulateur Noroît séparé (demande un autre accord sur la base).

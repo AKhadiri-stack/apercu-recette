@@ -8,7 +8,7 @@ Branche `recette/lots-gatl`. **Le brief n'est pas terminé** : les parties qui r
 |---|---|---|---|---|
 | Déchargement par le côté, 11 étapes | Oui | Oui | Mission complète sur les deux sites ; prise au clavier | Fait |
 | Arrivée du camion en marche arrière | Oui | Oui | Images et contrôle des obstacles fixes | Fait |
-| Déchargement latéral ouvert depuis le portail | Oui | Oui | Mission complète avec un élève fictif, note envoyée une fois, serveur simulé | Fait, base de développement à jour ; navigateur et vraie base à relier |
+| Déchargement latéral ouvert depuis le portail | Oui | Oui | Mission complète avec un élève fictif, note envoyée une fois, serveur simulé | Fait, note reçue par `gatl-dev` |
 | Missions en rayonnage (ENGIN-1 à 4) | Oui | Corrigé | 48 démarrages sur 48 par site | Fait |
 | Quai arrière : charger, décharger | Oui | Oui | Prise de palette ; la suite n'a pas été rejouée | Non-régression partielle |
 | Vues 3D (5 vues) | Vue « Suivi » corrigée | Inchangé | Contrôle visuel | Fait |
@@ -71,12 +71,13 @@ Anomalies A3 et A6 à A19 du journal corrigées. La plus gênante : au Château,
 | Modification de la base sur une base locale jetable | Acceptée, annulée, sans perte |
 | Modification appliquée sur `gatl-dev` | 30 modules. Anciennes notes, libellés, droits et correspondances identiques |
 | Vraie fonction de réception, élève fictif | 10 modules acceptés dans chaque entreprise, doublon reconnu, module inventé refusé. Essai annulé, aucune trace |
+| Navigateur vers `gatl-dev`, élève fictif | Une situation et la mission latérale : note reçue une seule fois, dans chaque entreprise |
 | 221 scripts | Valides ; `integrite-reponses.js`, qui est un module, est signalé à tort |
 | Carnet, suivi, situations, 3D, PDF | Tous réussis sur les deux sites |
 
 Environnement : Chromium sans carte graphique, base coupée ou simulée, données fictives.
 
-**Non testé** : connexion réelle depuis le navigateur, écran du professeur avec ces nouvelles notes, vrai Chromebook, impression papier.
+**Non testé** : connexion avec un code élève, écran du professeur avec ces nouvelles notes, vrai Chromebook, impression papier.
 
 ## 6. Formats PDF vérifiés
 
@@ -95,7 +96,7 @@ Les 5 modules CAP-R ont aussi leur carte de mission. Le plateau technique 3D gar
 - Pages CEL-LOG-03 à 48 : absentes de la table des missions en base.
 - Calculs : dans cinq dossiers (17, 18, 19, 22, 39), le relevé correctif ne change pas le résultat. À relire par le professeur.
 - Le simulateur Noroît séparé ne remonte toujours pas ses résultats au professeur.
-- Situations et déchargement latéral : l'envoi depuis le navigateur vers la vraie base reste à essayer. La note est calculée dans le navigateur : entraînement seulement.
+- Situations et déchargement latéral : 8 des 9 situations n'ont pas été envoyées depuis le navigateur vers la vraie base. La note est calculée dans le navigateur : entraînement seulement.
 - Au smartphone, l'entrepôt 3D reste chargé en panneaux.
 - Tableau de bord d'origine non refondu : il est stocké en base. Notes, modules, documents et statistiques restent dans leurs onglets actuels.
 - Entraînements E21, E22 et E32 : résultats gardés dans le navigateur. Les écrits sont à noter par le professeur.
