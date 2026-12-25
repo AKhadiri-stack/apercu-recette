@@ -9,8 +9,8 @@
     if (className) node.className = className;
     return node;
   };
-  // Les missions de scénario décrivent leurs compétences sous la forme {ref, evaluated} ;
-  // sans cette conversion, elles étaient écartées et aucune compétence n'était affichée.
+  // Les missions de sc�nario d�crivent leurs comp�tences sous la forme {ref, evaluated} ;
+  // sans cette conversion, elles �taient �cart�es et aucune comp�tence n'�tait affich�e.
   const items = (value) => Array.isArray(value)
     ? value.map(v => typeof v === 'string' ? v : String(v?.ref || v?.code || v?.label || '')).filter(v => v.trim())
     : [];
@@ -22,7 +22,7 @@
     return section;
   }
   function skillLabel(code) {
-    return window.CPRO?.estCode(code) ? code+' · '+window.CPRO.libelle(code) : code;
+    return window.CPRO?.estCode(code) ? code+' � '+window.CPRO.libelle(code) : code;
   }
   function mount(anchor, info) {
     if (!anchor || !info) return;
@@ -32,13 +32,13 @@
     const old = Array.from(surface.children).find(child => child.classList.contains('gatl-mission-guide'));
     if (old) old.remove();
     const card = element('section', '', 'gatl-mission-guide');
-    card.setAttribute('aria-label', 'Repères de la mission');
+    card.setAttribute('aria-label', 'Rep�res de la mission');
     if (info.brand) {
       const brand = element('div', '', 'gatl-guide-brand');
       const shield = element('img');
       shield.src = new URL('logo-chateau.svg', assets).href;
       shield.alt = '';
-      brand.append(shield, element('span', 'Château d’Épluches · GATL'));
+      brand.append(shield, element('span', 'Ch�teau d'�pluches � GATL'));
       card.append(brand);
     }
     const overview = element('div', '', 'gatl-guide-overview');
@@ -47,24 +47,24 @@
     if (info.summary) brief.append(element('p', info.summary));
     if (info.production) {
       const work = element('p');
-      work.append(element('strong', 'À rendre'), document.createTextNode(' · '+info.production));
+      work.append(element('strong', '� rendre'), document.createTextNode(' � '+info.production));
       brief.append(work);
     }
     if (Number(info.duration) > 0) brief.append(element('p', info.duration+' min', 'gatl-guide-timing'));
     overview.append(brief);
-    /* RC7.8 : illustration dessinée selon le thème (transport, quai, stock, sécurité…) ; photo sinon. */
+    /* RC7.8 : illustration dessin�e selon le th�me (transport, quai, stock, s�curit�.) ; photo sinon. */
     const illu = info.illustration && window.GATLIllustrations ? window.GATLIllustrations.svg(info.illustration) : '';
     if (illu) {
       const fig = element('div', '', 'gatl-guide-photo gatl-guide-illu'); fig.innerHTML = illu;
-      fig.firstElementChild?.setAttribute('aria-label', 'Illustration du thème de la mission');
+      fig.firstElementChild?.setAttribute('aria-label', 'Illustration du th�me de la mission');
       overview.append(fig);
     } else if (info.photo) {
       const photo = element('img', '', 'gatl-guide-photo');
       const packing = info.photo === 'conditionnement';
       photo.src = new URL(packing ? 'poste-conditionnement.jpg' : 'quai-logistique.jpg', assets).href;
-      photo.alt = packing ? 'Poste de conditionnement avec un colis et ses fournitures' : 'Palettes et poste de lecture des codes-barres dans un entrepôt';
+      photo.alt = packing ? 'Poste de conditionnement avec un colis et ses fournitures' : 'Palettes et poste de lecture des codes-barres dans un entrep�t';
       photo.width = 1080; photo.height = 720; photo.decoding = 'async';
-      /* RC8 : les photos RC7.8 ne sont pas dans le dépôt ; si l'image manque, on affiche l'illustration du thème. */
+      /* RC8 : les photos RC7.8 ne sont pas dans le d�p�t ; si l'image manque, on affiche l'illustration du th�me. */
       photo.onerror = () => {
         if (!window.GATLIllustrations) { photo.remove(); return; }
         const fig = element('div', '', 'gatl-guide-photo gatl-guide-illu');
@@ -76,22 +76,22 @@
     card.append(overview);
     const codes = items(info.competences);
     const objectives = items(info.objectives);
-    const domainTitle = info.domain === 'OTM' ? 'Compétence du référentiel OTM' : 'Compétences visées';
+    const domainTitle = info.domain === 'OTM' ? 'Comp�tence du r�f�rentiel OTM' : 'Comp�tences vis�es';
     const labels = codes.length ? codes.map(skillLabel) : objectives;
     if (labels.length) { const l = list(domainTitle, labels, false); if (codes.length) l.classList.add('gatl-guide-skills'); card.append(l); }
-    if (codes.length && objectives.length) card.append(list('À la fin de la mission, tu sauras', objectives, false));
+    if (codes.length && objectives.length) card.append(list('� la fin de la mission, tu sauras', objectives, false));
     const steps = items(info.steps);
-    if (steps.length) card.append(list('Déroulé', steps, true));
+    if (steps.length) card.append(list('D�roul�', steps, true));
     if (info.schemaCodes || info.schemaMission) {
       const zone = element('div', '', 'gatl-guide-section gatl-guide-schema');
       const poser = () => {
         const cle = info.schemaMission && window.GATLSchemas?.theme ? window.GATLSchemas.theme(info.schemaMission) : window.GATLSchemas?.mission(info.schemaCodes);
         if (!cle) return;
-        zone.append(element('h3', 'La méthode en un schéma')); zone.insertAdjacentHTML('beforeend', window.GATLSchemas.svg(cle)); card.append(zone);
+        zone.append(element('h3', 'La m�thode en un sch�ma')); zone.insertAdjacentHTML('beforeend', window.GATLSchemas.svg(cle)); card.append(zone);
       };
       if (window.GATLSchemas) poser(); else {
         document.addEventListener('gatl-schemas', poser, { once: true });
-        /* RC7.8 : la page d’exercice charge elle-même la bibliothèque de schémas si besoin. */
+        /* RC7.8 : la page d'exercice charge elle-m�me la biblioth�que de sch�mas si besoin. */
         if (!document.querySelector('script[src*="schemas.js"]')) { const sc = document.createElement('script'); sc.src = new URL('schemas.js', assets).href; document.head.append(sc); }
       }
     }
@@ -99,11 +99,11 @@
   }
   function fromMission(anchor, mission) {
     const steps = mission.steps || [];
-    const packing = /prépar|expédition|command|conditionn/i.test(mission.service||'');
+    const packing = /pr�par|exp�dition|command|conditionn/i.test(mission.service||'');
     mount(anchor, {
       summary:mission.summary, production:mission.production,
       objectives:mission.objectives, duration:mission.duration,
-      competences:mission.competences, steps:steps.map(s=>s.title?.replace(/^(?:AC)?\d+\s*[·–:-]\s*/i,'')),
+      competences:mission.competences, steps:steps.map(s=>s.title?.replace(/^(?:AC)?\d+\s*[�-:-]\s*/i,'')),
       domain:mission.id?.startsWith('PORT-OTM-')?'OTM':null,
       schemaCodes:/^CAP-/.test(mission.id||'')?null:mission.competences,
       schemaMission:/^CAP-/.test(mission.id||'')?null:mission,
@@ -121,3 +121,4 @@
     if (data && title) mount(bloc && main.contains(bloc) && bloc !== main ? bloc : title, JSON.parse(data.textContent));
   });
 })();
+
