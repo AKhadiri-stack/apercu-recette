@@ -21,7 +21,7 @@ textarea,input:not([type=checkbox]),select{padding:3px;border-radius:0}.matrix t
 @media screen{.print-value{display:none}}
 
 .cover{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;align-items:start}.cover img{display:block;width:100%;border-radius:8px;aspect-ratio:4/3;object-fit:cover}.targets td{min-width:115px}.targets textarea{min-height:44px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}a{color:#075e61}details{margin:.65rem 0}summary{font-weight:700;cursor:pointer}@media(max-width:680px){.cover{grid-template-columns:1fr}}@media print{.cover{display:block}.cover img{display:none}.targets td{min-width:0}.panel:has(.targets){break-inside:auto}}
-</style><link rel="stylesheet" href="charte-gatl.css"><script src="../pedagogie/fenetres-docs.js" defer></script></head>
+</style><link rel="stylesheet" href="charte-gatl.css"><script src="../pedagogie/fenetres-docs.js" defer></script><script src="pfmp-commun.js"></script></head>
 <body><main>
 <header><div class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
 <defs><linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#42a5f5"/><stop offset="1" stop-color="#0d47a1"/></linearGradient></defs>
@@ -69,7 +69,8 @@ textarea,input:not([type=checkbox]),select{padding:3px;border-radius:0}.matrix t
 <p>Apr�s quelques jours ouvr�s sans r�ponse, fais une relance courte en rappelant la date de ta d�marche. Si l'entreprise refuse, remercie-la et poursuis les autres pistes. En cas de blocage, apporte ton tableau au professeur ou au bureau des entreprises.</p>
 <div class="scroll"><table class="targets"><thead><tr><th>Entreprise et commune</th><th>Source / contact professionnel</th><th>Mission et trajet</th><th>Statut</th><th>Prochaine action et date</th></tr></thead><tbody id="pistes"></tbody></table></div>
 <div class="actions screen"><button id="ajouter" type="button">Ajouter une piste</button><button id="csv" type="button">Exporter le suivi (CSV)</button></div>
-<label>Mon message de relance<textarea id="relance"></textarea></label></section>
+<label>Mon message de relance<textarea id="relance"></textarea></label>
+<h3>Mes appels, messages et r�ponses</h3><div id="echanges"></div></section>
 
 <section class="panel"><h2>5. Faire valider la PFMP � 5 min</h2>
 <p>Si une entreprise accepte, transmets son accord et les missions pr�vues � ton professeur ou au bureau des entreprises. Confirme les dates, le lieu, les horaires, le nom du tuteur et la marche � suivre pour la convention avec le lyc�e avant de commencer.</p>
@@ -99,7 +100,8 @@ for(const id of ids){const input=by(id);if(input.type==='checkbox')input.checked
 const existing=Array.isArray(saved.rows)?saved.rows:[];
 for(const values of existing.slice(0,20))addRow(values);
 while(by('pistes').rows.length<3)addRow();
-function persist(){
+function persist(evenement){
+ if(evenement?.target?.closest?.('#echanges,.pfmp-outils'))return;
  const state=Object.fromEntries(ids.map(id=>[id,by(id).type==='checkbox'?by(id).checked:by(id).value]));
  state.rows=tableRows();
  try{localStorage.setItem(storageKey,JSON.stringify(state));}
@@ -124,6 +126,7 @@ function syncPrint(){for(const field of document.querySelectorAll('textarea,inpu
  if(!replacement?.classList.contains('print-value')){replacement=document.createElement('span');replacement.className='print-value';field.classList.add('print-control');field.after(replacement);}
  replacement.textContent=field.value;
 }}
+GATLPfmp.installer();GATLPfmp.echanges(by('echanges'));
 addEventListener('beforeprint',syncPrint);by('print').onclick=()=>{syncPrint();window.print();};
 </script></body></html>
 
