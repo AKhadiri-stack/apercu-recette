@@ -1,13 +1,13 @@
 'use strict';
 /* Signalement des alertes (collage, insertion massive, changement de page).
-   - Aucun retrait automatique : `actif` reste à false, même si un ancien réglage est gardé dans le navigateur.
-   - Côté professeur : les alertes sont à examiner ; un retrait n'existe que s'il est saisi à la main.
-   - Côté élève : chaque alerte est signalée tout de suite.
-   Le barème est gardé dans le navigateur du professeur (aucune modification de la base). */
+   - Aucun retrait automatique : `actif` reste � false, m�me si un ancien r�glage est gard� dans le navigateur.
+   - C�t� professeur : les alertes sont � examiner ; un retrait n'existe que s'il est saisi � la main.
+   - C�t� �l�ve : chaque alerte est signal�e tout de suite.
+   Le bar�me est gard� dans le navigateur du professeur (aucune modification de la base). */
 const GATLAlertes=(()=>{
   const CLE='gatl-alertes-bareme', DEFAUT={actif:false,paste:1,bulk:2,sortie:.5,fenetre:.5,tolerance:1,plafond:5};
   const SEUIL=15, GROUPE=30000;                                   // sortie de moins de 15 s : sans effet ; rafale de 30 s : une seule alerte
-  const NOMS={paste:['collage bloqué','collages bloqués'],bulk:['bloc de texte ajouté d’un coup','blocs de texte ajoutés d’un coup'],sortie:['sortie de page','sorties de page'],fenetre:['deuxième fenêtre','deuxièmes fenêtres']};
+  const NOMS={paste:['collage bloqu�','collages bloqu�s'],bulk:['bloc de texte ajout� d'un coup','blocs de texte ajout�s d'un coup'],sortie:['sortie de page','sorties de page'],fenetre:['deuxi�me fen�tre','deuxi�mes fen�tres']};
   const fr=n=>String(Math.round(n*100)/100).replace('.',','), num=s=>Number(String(s).replace(',','.'));
   const el=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;return e;};
   const bareme=()=>{try{return {...DEFAUT,...JSON.parse(localStorage.getItem(CLE)||'{}'),actif:false};}catch{return {...DEFAUT};}};
@@ -32,46 +32,46 @@ const GATLAlertes=(()=>{
     return {total,compte,retrait:b.actif?Math.min(points,b.plafond):0,plafonne:b.actif&&points>b.plafond,
       texte:Object.entries(compte).map(([t,n])=>n+' '+NOMS[t][n>1?1:0]).join(', ')};
   }
-  const MARQUE=/\n?— Alertes : ([\d,]+) point\(s\) retiré\(s\), note avant alertes ([\d,]+)\/([\d,]+)[^\n]*/;
+  const MARQUE=/\n?- Alertes : ([\d,]+) point\(s\) retir�\(s\), note avant alertes ([\d,]+)\/([\d,]+)[^\n]*/;
   /* note : champ de la note AVANT alertes ; base() : note saisie ou total des questions ; max() : note maximale */
   function panneau({events,grade,note,comment,base,max=()=>20}){
     const r=calculer(events),b=bareme(),boite=el('div');boite.className='alertes-note';
     const deja=String(grade?.comment||'').match(MARQUE),champ=el('input'),resultat=el('p');
     if(deja){comment.value=comment.value.replace(MARQUE,'').trim();if(note.value!=='')note.value=num(deja[2]);}
-    champ.type='number';champ.min='0';champ.max=String(max());champ.step='0.25';champ.setAttribute('aria-label','Points retirés pour les alertes');
+    champ.type='number';champ.min='0';champ.max=String(max());champ.step='0.25';champ.setAttribute('aria-label','Points retir�s pour les alertes');
     const propose=Math.round(r.retrait*max()/20*4)/4;
     champ.value=deja?num(deja[1]):grade?.score!=null?0:propose;
     const valeur=()=>base?base():note.value===''?null:Number(note.value);
     const finale=()=>{const v=valeur();return v==null?null:Math.max(0,Math.round((v-(Number(champ.value)||0))*100)/100);};
-    const maj=()=>{const v=valeur();resultat.textContent=v==null?'Saisis la note. Aucun point n’est retiré sans ta décision.':'Note après retrait : '+fr(v)+' − '+fr(Number(champ.value)||0)+' = '+fr(finale())+' / '+fr(max());};
-    boite.append(el('strong','Effet des alertes'),el('p',r.total?r.total+' alerte(s) retenue(s) : '+r.texte+'.'+(r.plafonne?' Plafond de '+fr(b.plafond)+' points atteint.':'')+(b.actif&&b.tolerance?' '+(b.tolerance>1?'Les '+b.tolerance+' premières valent':'La première vaut')+' avertissement.':''):'Aucune alerte retenue pour cette copie.'));
-    if(!b.actif)boite.append(el('p','Le retrait automatique est désactivé (onglet « Alertes »).'));
-    if(grade?.score!=null&&!deja&&propose)boite.append(el('p','Cette copie est déjà notée : le retrait proposé ('+fr(propose)+') n’a pas été appliqué.'));
-    const lab=el('label','Points retirés ');lab.append(champ);
+    const maj=()=>{const v=valeur();resultat.textContent=v==null?'Saisis la note. Aucun point n'est retir� sans ta d�cision.':'Note apr�s retrait : '+fr(v)+' - '+fr(Number(champ.value)||0)+' = '+fr(finale())+' / '+fr(max());};
+    boite.append(el('strong','Effet des alertes'),el('p',r.total?r.total+' alerte(s) retenue(s) : '+r.texte+'.'+(r.plafonne?' Plafond de '+fr(b.plafond)+' points atteint.':'')+(b.actif&&b.tolerance?' '+(b.tolerance>1?'Les '+b.tolerance+' premi�res valent':'La premi�re vaut')+' avertissement.':''):'Aucune alerte retenue pour cette copie.'));
+    if(!b.actif)boite.append(el('p','Le retrait automatique est d�sactiv� (onglet � Alertes �).'));
+    if(grade?.score!=null&&!deja&&propose)boite.append(el('p','Cette copie est d�j� not�e : le retrait propos� ('+fr(propose)+') n'a pas �t� appliqu�.'));
+    const lab=el('label','Points retir�s ');lab.append(champ);
     const zero=el('button','Ne rien retirer');zero.type='button';zero.className='secondary';zero.onclick=()=>{champ.value=0;maj();};
     boite.append(lab,zero,resultat);champ.oninput=maj;note.addEventListener('input',maj);maj();
     return {el:boite,maj,appliquer(){
       const v=valeur(),retrait=Math.min(Number(champ.value)||0,v??0);
       if(v==null||retrait<=0)return {score:v,comment:comment.value};
-      const marque='— Alertes : '+fr(retrait)+' point(s) retiré(s), note avant alertes '+fr(v)+'/'+fr(max())+(r.texte?' ('+r.texte+')':'')+'.';
+      const marque='- Alertes : '+fr(retrait)+' point(s) retir�(s), note avant alertes '+fr(v)+'/'+fr(max())+(r.texte?' ('+r.texte+')':'')+'.';
       return {score:finale(),comment:(comment.value.trim().slice(0,1800)+'\n'+marque).trim()};
     }};
   }
-  function points(e){const b=bareme(),t=type(e);if(!b.actif)return 'Désactivé';return t&&Number(b[t])?'− '+fr(b[t]):'Sans effet';}
+  function points(e){const b=bareme(),t=type(e);if(!b.actif)return 'D�sactiv�';return t&&Number(b[t])?'- '+fr(b[t]):'Sans effet';}
   function reglages(apres){
     const b=bareme(),boite=el('div');boite.className='alertes-note no-print';
-    boite.append(el('strong','Réglages des signalements'));
+    boite.append(el('strong','R�glages des signalements'));
     const grille=el('div');grille.className='alertes-grille';const champs={};
-    for(const [k,t] of [['paste','Collage bloqué'],['bulk','Bloc de texte ajouté d’un coup'],['sortie','Sortie de page de plus de 15 s'],['fenetre','Deuxième fenêtre ouverte'],['tolerance','Premières alertes sans retrait'],['plafond','Retrait maximal']]){
+    for(const [k,t] of [['paste','Collage bloqu�'],['bulk','Bloc de texte ajout� d'un coup'],['sortie','Sortie de page de plus de 15 s'],['fenetre','Deuxi�me fen�tre ouverte'],['tolerance','Premi�res alertes sans retrait'],['plafond','Retrait maximal']]){
       const i=el('input');i.type='number';i.min='0';i.max=k==='tolerance'?'10':'20';i.step=k==='tolerance'?'1':'0.25';i.value=b[k];champs[k]=i;const l=el('label',t+' ');l.append(i);grille.append(l);
     }
-    const a=el('input');a.type='checkbox';a.checked=false;a.disabled=true;const la=el('label');la.append(a,' Retrait automatique désactivé : les alertes sont à examiner.');
-    const ok=el('button','Enregistrer ce barème'),etat=el('span');ok.type='button';etat.setAttribute('role','status');
-    ok.onclick=()=>{const n={actif:a.checked};for(const [k,i] of Object.entries(champs))n[k]=Math.max(0,Math.min(Number(i.max),Number(i.value)||0));etat.textContent=enregistrer(n)?' Barème enregistré sur cet ordinateur.':' Enregistrement impossible dans ce navigateur.';apres?.();};
-    boite.append(la,grille,ok,etat,el('p','Plusieurs alertes du même type en moins de 30 secondes comptent pour une seule. Tu peux toujours corriger ou annuler le retrait sur chaque copie.'));
+    const a=el('input');a.type='checkbox';a.checked=false;a.disabled=true;const la=el('label');la.append(a,' Retrait automatique d�sactiv� : les alertes sont � examiner.');
+    const ok=el('button','Enregistrer ce bar�me'),etat=el('span');ok.type='button';etat.setAttribute('role','status');
+    ok.onclick=()=>{const n={actif:a.checked};for(const [k,i] of Object.entries(champs))n[k]=Math.max(0,Math.min(Number(i.max),Number(i.value)||0));etat.textContent=enregistrer(n)?' Bar�me enregistr� sur cet ordinateur.':' Enregistrement impossible dans ce navigateur.';apres?.();};
+    boite.append(la,grille,ok,etat,el('p','Plusieurs alertes du m�me type en moins de 30 secondes comptent pour une seule. Tu peux toujours corriger ou annuler le retrait sur chaque copie.'));
     return boite;
   }
-  // ---- élève
+  // ---- �l�ve
   let cle='',n=0;
   function eleve(id){
     const bouton=document.getElementById('submit');if(!bouton)return;
@@ -79,7 +79,7 @@ const GATLAlertes=(()=>{
     if(!p){p=el('p');p.id='alerteNote';p.setAttribute('role','status');bouton.before(p);}
     if(cle!==id){cle=id;n=0;}
     p.hidden=!id;p.classList.toggle('active',n>0);
-    p.textContent=n?n+(n>1?' alertes signalées':' alerte signalée')+' à ton professeur, qui les examine. Aucun point n’est retiré automatiquement.':'Les collages et les changements de page sont signalés à ton professeur, qui les examine. Aucun point n’est retiré automatiquement.';
+    p.textContent=n?n+(n>1?' alertes signal�es':' alerte signal�e')+' � ton professeur, qui les examine. Aucun point n'est retir� automatiquement.':'Les collages et les changements de page sont signal�s � ton professeur, qui les examine. Aucun point n'est retir� automatiquement.';
   }
   function signaler(id,kind,ms){
     if(!type({kind,detail:{duration_ms:ms}}))return;
@@ -90,3 +90,4 @@ const GATLAlertes=(()=>{
   return {bareme,calculer,panneau,reglages,points,eleve,signaler,type};
 })();
 window.GATLAlertes=GATLAlertes;
+
