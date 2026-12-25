@@ -1,17 +1,32 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Aperçu de recette · essai Chromebook</title>
-<style>body{font:17px/1.5 system-ui,Arial,sans-serif;margin:0;color:#16304a;background:#f4f8fc}main{max-width:1000px;margin:auto;padding:1rem}h1{font-size:1.7rem;margin:.4rem 0}h2{font-size:1.25rem;margin:1.8rem 0 .5rem}.avis{background:#fff3e0;border-left:5px solid #e8772e;padding:.7rem 1rem}a.b,button{display:inline-block;font:inherit;font-weight:700;background:#1d6fb8;color:#fff;border:0;border-radius:.5rem;padding:.6rem 1rem;margin:.2rem .4rem .2rem 0;text-decoration:none;cursor:pointer}button.s{background:#fff;color:#1d5f9b;border:1px solid #1d6fb8}table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid #c6d6e5;padding:.5rem .6rem;text-align:left;vertical-align:top}th{background:#e8f3fc}td:first-child{width:2rem}select,input{font:inherit;padding:.35rem;max-width:100%}td input{width:100%;box-sizing:border-box}textarea{width:100%;box-sizing:border-box;height:12rem;font:14px monospace}@media(max-width:700px){td,th{display:block;width:auto!important}}</style></head><body><main>
-<h1>Aperçu de recette · essai Chromebook</h1>
-<p class="avis"><b>Page de test, pas le portail habituel.</b> Base de développement, comptes fictifs seulement. N’entre aucune donnée d’élève réelle.</p>
-<h2>1. Feuilles à imprimer, sans connexion</h2><p>Chaque bouton ouvre la vraie feuille de la recette. Choisis « Enregistrer au format PDF », puis ouvre le fichier obtenu. Rien n’est enregistré dans la base.</p><table id="f"><thead><tr><th>Exercice</th><th>Feuille</th></tr></thead><tbody></tbody></table>
-<h2>2. Activité 3D, sans connexion</h2><p><a class="b" href="recette-rc8/modules-entrepot/plateau-technique-3d.html" target="_blank" rel="noopener">Plateau technique 3D</a> Ouvre ensuite « Documents » et imprime le dossier.</p>
-<h2>3. Portail élève, compte fictif</h2><p><a class="b" href="recette-rc8/plateforme-eleves.html" target="_blank" rel="noopener">Portail élève</a> Connecte-toi avec TEST-ALPHA. Son accès est ouvert jusqu’au 6 janvier 2027, 19 h.</p><p>Ouvre seulement « Traiter la réclamation de Numéria », déjà remise, et imprime-la. N’ouvre pas d’autre exercice : cela pourrait créer un brouillon.</p>
-<h2>4. Résultats</h2><p>Ils restent dans cette page, sur cet appareil.</p><table id="r"><thead><tr><th>N°</th><th>Contrôle</th><th>Résultat</th><th>Remarque</th></tr></thead><tbody></tbody></table>
-<p><button id="c">Préparer le compte rendu</button></p><textarea id="t" aria-label="Compte rendu à copier" readonly hidden></textarea>
-</main><script src="recette-rc8/pedagogie/illustrations.js"></script><script src="recette-rc8/pedagogie/graphiques.js"></script><script src="recette-rc8/pedagogie/impression.js"></script><script src="enonces-essai.js"></script><script>
-'use strict';const $=s=>document.querySelector(s),el=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;return e};
-const rep=q=>q.type==='choice'?q.options[0].v:q.type==='multi'?q.options.slice(0,2).map(o=>o.v):q.type==='order'?q.items.map(o=>o.v):q.type==='number'?'12.5':q.type==='table'?Object.fromEntries(q.rows.flat().filter(c=>c&&c.input).map(c=>[c.input,'Essai'])):'Réponse fictive pour contrôler la mise en page. '.repeat(8);
-for(const e of ENONCES){const tr=el('tr'),td=el('td');tr.append(el('td',e.n),td);for(const [n,plein] of [['Feuille vierge',false],['Avec réponses fictives',true]]){const b=el('button',n);if(plein)b.className='s';b.onclick=()=>{const reponses=plein?Object.fromEntries(e.c.steps.flatMap(s=>s.questions||[]).map(q=>[q.id,rep(q)])):null;if(!GATLFeuille.ouvrir(GATLFeuille.exercice(e.c,{reponses,eleve:'[FICTIF] Alpha Test'})))alert('Autorise l’ouverture de fenêtres pour cette page.')};td.append(b)}$('#f tbody').append(tr)}
-const C=['L’aperçu et le portail élève s’ouvrent sans erreur','La feuille « Texte » s’enregistre en PDF et le fichier s’ouvre','La feuille « Tableau » : colonnes entières, en-tête répété page 2','La feuille « Schéma » : les cinq pictogrammes sont visibles','La feuille « Graphiques » : barres, courbe et « Objectif 90 % » lisibles','La feuille liée à la 3D est complète','Numéros de page présents, aucune consigne seule en bas de page','Texte lisible à 100 %, sans défilement horizontal','Impression papier ou envoi à l’imprimante correct','Aucun corrigé dans les feuilles élèves','Plateau 3D : s’ouvre, se déplace sans saccade gênante','Plateau 3D : le dossier s’imprime','Portail : connexion TEST-ALPHA, note 13,5/17 affichée','Portail : la copie remise s’imprime, avec « / 17 »'];
-C.forEach((c,i)=>{const tr=el('tr'),s=el('select'),m=el('input'),a=el('td'),b=el('td');s.setAttribute('aria-label','Résultat '+(i+1));m.setAttribute('aria-label','Remarque '+(i+1));for(const o of ['Non testé','OK','Défaut'])s.append(el('option',o));a.append(s);b.append(m);tr.append(el('td',i+1),el('td',c),a,b);$('#r tbody').append(tr)});
-$('#c').onclick=()=>{const t=$('#t');t.hidden=false;t.value='Essai Chromebook du '+new Date().toLocaleString('fr-FR')+'\nNavigateur : '+navigator.userAgent+'\nÉcran : '+innerWidth+' × '+innerHeight+' (zoom '+devicePixelRatio+')\n\n'+[...document.querySelectorAll('#r tbody tr')].map((r,i)=>(i+1)+'. ['+r.querySelector('select').value+'] '+C[i]+(r.querySelector('input').value?' : '+r.querySelector('input').value:'')).join('\n');t.select()};
-</script></body></html>
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8"><script src="horaires-eleves.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrep�t virtuel GATL � D�monstration</title>
+<style>
+body { margin: 0; background: #eef3f6; color: #172d3b; font: 1rem/1.55 system-ui, sans-serif; }
+main { max-width: 38rem; margin: 8vh auto; padding: 2rem; background: white; border-radius: 1rem; }
+button { padding: .7rem 1rem; border: 0; border-radius: .5rem; background: #14526e; color: white; font: inherit; cursor: pointer; }
+</style>
+<main>
+<h1>Entrep�t virtuel GATL</h1>
+<p>D�mo de r�ception de marchandises sur donn�es fictives.</p>
+<button id="show" type="button" aria-expanded="false" aria-controls="delivery">Afficher la livraison</button>
+<section id="delivery" hidden>
+<h2>Livraison de d�monstration</h2>
+<p>Le bon de livraison BL-001 annonce 12 cartons. � quai, tu en comptes 11.</p>
+<label for="note">Observation � inscrire sur le bon de livraison</label><br>
+<textarea id="note" rows="3"></textarea>
+</section>
+</main>
+<script>
+const button = document.querySelector('#show');
+const delivery = document.querySelector('#delivery');
+button.addEventListener('click', () => {
+  delivery.hidden = !delivery.hidden;
+  button.setAttribute('aria-expanded', String(!delivery.hidden));
+  button.textContent = delivery.hidden ? 'Afficher la livraison' : 'Masquer la livraison';
+});
+</script>
+</html>
+
