@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><script src="resultats-modules.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GATL · Réception de marchandises</title>
+<title>GATL � R�ception de marchandises</title>
 <style>:root{--navy:#102b48;--navy2:#173b60;--orange:#f07628;--orange2:#f4ad37;--blue:#0d628d;--green:#1f8a52;--red:#c0392b;--ink:#14263c;--muted:#53677b;--line:#dbe3eb;--bg:#f3f6fa}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
 button,input,select,textarea{font:inherit}main{max-width:1320px;margin:auto;padding:14px}
@@ -44,30 +44,30 @@ select.s,input.s{padding:5px 6px;border:1px solid #aebdcb;border-radius:7px;max-
 .corr{font-size:12.5px;margin-top:4px}
 </style><script src="../pedagogie/fenetres-docs.js" defer></script></head>
 <body><main>
-<header><div><span class="badge">GATL · Réception · Contrôle et réserves</span><h1>Réception de marchandises</h1><p>Le camion est à quai. Contrôle la livraison, note les écarts et les avaries, rédige des réserves valables et décide pour chaque palette.</p></div><div class="right"><a class="back" href="index.html">← Tous les modules</a></div></header>
+<header><div><span class="badge">GATL � R�ception � Contr�le et r�serves</span><h1>R�ception de marchandises</h1><p>Le camion est � quai. Contr�le la livraison, note les �carts et les avaries, r�dige des r�serves valables et d�cide pour chaque palette.</p></div><div class="right"><a class="back" href="index.html"> Tous les modules</a></div></header>
 <div class="layout">
 <section class="card">
   <div class="doc" id="bl"></div>
-  <h3 style="margin-top:12px">Ce qui a été déchargé sur le quai <small style="font-weight:400;color:var(--muted)">(compte les colis sur chaque palette, vue de dessus)</small></h3>
+  <h3 style="margin-top:12px">Ce qui a �t� d�charg� sur le quai <small style="font-weight:400;color:var(--muted)">(compte les colis sur chaque palette, vue de dessus)</small></h3>
   <div class="pals" id="pals"></div>
 </section>
 <section class="card panel">
-  <div class="tabs"><button class="on" data-tab="s1">1. Contrôler</button><button data-tab="s2">2. Réserves</button><button data-tab="s3">3. Décider</button><button data-tab="cours">Rappel</button></div>
+  <div class="tabs"><button class="on" data-tab="s1">1. Contr�ler</button><button data-tab="s2">2. R�serves</button><button data-tab="s3">3. D�cider</button><button data-tab="cours">Rappel</button></div>
   <div class="pane" id="p-s1"><p><span class="step">1</span>Pour chaque palette : <b>compte les colis</b>, compare avec le bon de livraison et indique ton <b>constat</b>.</p><div id="t1"></div></div>
-  <div class="pane" id="p-s2" hidden><p><span class="step">2</span>Choisis la réserve <b>correctement rédigée</b> pour chaque palette qui pose problème, puis réponds aux deux questions.</p><div id="t2"></div></div>
+  <div class="pane" id="p-s2" hidden><p><span class="step">2</span>Choisis la r�serve <b>correctement r�dig�e</b> pour chaque palette qui pose probl�me, puis r�ponds aux deux questions.</p><div id="t2"></div></div>
   <div class="pane" id="p-s3" hidden><p><span class="step">3</span>Que fais-tu de chaque palette ?</p><div id="t3"></div>
-    <div class="actions"><button class="btn ok" id="check">✓ Valider la réception</button><button class="btn sec" id="reset">Recommencer</button><button class="btn sec" onclick="print()">🖨 Imprimer</button></div>
+    <div class="actions"><button class="btn ok" id="check">V Valider la r�ception</button><button class="btn sec" id="reset">Recommencer</button><button class="btn sec" onclick="print()">?? Imprimer</button></div>
     <div id="fb" role="status" aria-live="polite"></div></div>
   <div class="pane" id="p-cours" hidden>
-    <h3>Les étapes de la réception</h3><ol><li>Vérifier le camion et les documents (lettre de voiture, bon de livraison) avant de décharger.</li><li>Contrôler <b>quantitativement</b> (nombre de palettes et de colis) et <b>qualitativement</b> (état des emballages, film, humidité, étiquettes).</li><li>Noter les anomalies : <b>manquant</b>, <b>excédent</b>, <b>avarie</b>, <b>erreur de référence</b>.</li><li>Rédiger les <b>réserves</b> sur la lettre de voiture, en présence du chauffeur, puis faire signer.</li><li>Saisir la réception dans le WMS et ranger la marchandise conforme.</li></ol>
-    <h3>Une réserve valable est…</h3><ul><li><b>précise</b> : quoi, combien, quelle palette, quel dommage ;</li><li><b>écrite</b> sur la lettre de voiture, datée et signée par le chauffeur ;</li><li><b>confirmée</b> par lettre recommandée au transporteur dans les <b>3 jours</b> (hors jours fériés) qui suivent la réception.</li></ul>
-    <p class="note">« Sous réserve de déballage » ou « marchandise abîmée » n'ont <b>aucune valeur</b> : ce n'est pas assez précis pour se retourner contre le transporteur.</p>
+    <h3>Les �tapes de la r�ception</h3><ol><li>V�rifier le camion et les documents (lettre de voiture, bon de livraison) avant de d�charger.</li><li>Contr�ler <b>quantitativement</b> (nombre de palettes et de colis) et <b>qualitativement</b> (�tat des emballages, film, humidit�, �tiquettes).</li><li>Noter les anomalies : <b>manquant</b>, <b>exc�dent</b>, <b>avarie</b>, <b>erreur de r�f�rence</b>.</li><li>R�diger les <b>r�serves</b> sur la lettre de voiture, en pr�sence du chauffeur, puis faire signer.</li><li>Saisir la r�ception dans le WMS et ranger la marchandise conforme.</li></ol>
+    <h3>Une r�serve valable est.</h3><ul><li><b>pr�cise</b> : quoi, combien, quelle palette, quel dommage ;</li><li><b>�crite</b> sur la lettre de voiture, dat�e et sign�e par le chauffeur ;</li><li><b>confirm�e</b> par lettre recommand�e au transporteur dans les <b>3 jours</b> (hors jours f�ri�s) qui suivent la r�ception.</li></ul>
+    <p class="note">� Sous r�serve de d�ballage � ou � marchandise ab�m�e � n'ont <b>aucune valeur</b> : ce n'est pas assez pr�cis pour se retourner contre le transporteur.</p>
   </div>
 </section>
 </div></main>
 <script>
-// --- Séries (variantes aléatoires reproductibles) ---
-// Chaque élève reçoit une série (numéro à 4 chiffres) ; ?serie=1234 dans l'adresse impose la même série à toute la classe.
+// --- S�ries (variantes al�atoires reproductibles) ---
+// Chaque �l�ve re�oit une s�rie (num�ro � 4 chiffres) ; ?serie=1234 dans l'adresse impose la m�me s�rie � toute la classe.
 const GATLSerie = (MOD, SALT) => {
   const url = new URLSearchParams(location.search).get('serie'), imposee = !!(url && /^\d{1,6}$/.test(url));
   let n = imposee ? +url : 0;
@@ -79,8 +79,8 @@ const GATLSerie = (MOD, SALT) => {
     shuffle: a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; },
     key: k => `gatl-modules:${MOD}:${k}:${n}`,
     badge(host) { const d = document.createElement('div'); d.className = 'serie';
-      d.innerHTML = `<span title="Numéro de ta série d'exercices">Série <b>${n}</b>${imposee ? ' (imposée)' : ''}</span>` + (imposee ? '' : ' <button type="button">🔀 Nouvelle série</button>');
-      const b = d.querySelector('button'); if (b) b.onclick = () => { if (!confirm('Changer de série ? Tes réponses de la série actuelle restent enregistrées, mais tu recommences avec de nouvelles données.')) return;
+      d.innerHTML = `<span title="Num�ro de ta s�rie d'exercices">S�rie <b>${n}</b>${imposee ? ' (impos�e)' : ''}</span>` + (imposee ? '' : ' <button type="button">?? Nouvelle s�rie</button>');
+      const b = d.querySelector('button'); if (b) b.onclick = () => { if (!confirm('Changer de s�rie ? Tes r�ponses de la s�rie actuelle restent enregistr�es, mais tu recommences avec de nouvelles donn�es.')) return;
         try { localStorage.setItem('gatl-modules:serie:' + MOD, 1000 + Math.floor(Math.random() * 9000)); } catch {} location.reload(); };
       host.append(d); } };
   return api;
@@ -90,9 +90,9 @@ const GATLSerie = (MOD, SALT) => {
 'use strict';
 const $ = id => document.getElementById(id), S = GATLSerie('reception', 11);
 S.badge(document.querySelector('header .right'));
-// ---------- Génération de la livraison (dépend de la série) ----------
-const CATALOGUE = [['BRO-220', 'Brosse industrielle'], ['GAN-310', 'Gants nitrile (boîte 100)'], ['FIL-500', 'Film étirable 500 mm'], ['ETQ-A4', 'Étiquettes A4 adhésives'], ['CAS-090', 'Casque de chantier'], ['LAM-160', 'Lampe frontale LED'], ['SCO-048', 'Ruban adhésif 48 mm'], ['BAC-060', 'Bac plastique 60 L'], ['GIL-HV', 'Gilet haute visibilité'], ['CUT-018', 'Cutter de sécurité']];
-const FOURN = ['Normandie Fournitures', 'Picardie Équipement', 'Seine Pro Distribution', 'Loire Industrie'], TRANSP = ['Transports Leroy', 'Noroît Logistique', 'TLV Express', 'Fret Vexin'];
+// ---------- G�n�ration de la livraison (d�pend de la s�rie) ----------
+const CATALOGUE = [['BRO-220', 'Brosse industrielle'], ['GAN-310', 'Gants nitrile (bo�te 100)'], ['FIL-500', 'Film �tirable 500 mm'], ['ETQ-A4', '�tiquettes A4 adh�sives'], ['CAS-090', 'Casque de chantier'], ['LAM-160', 'Lampe frontale LED'], ['SCO-048', 'Ruban adh�sif 48 mm'], ['BAC-060', 'Bac plastique 60 L'], ['GIL-HV', 'Gilet haute visibilit�'], ['CUT-018', 'Cutter de s�curit�']];
+const FOURN = ['Normandie Fournitures', 'Picardie �quipement', 'Seine Pro Distribution', 'Loire Industrie'], TRANSP = ['Transports Leroy', 'Noro�t Logistique', 'TLV Express', 'Fret Vexin'];
 const refs = S.shuffle(CATALOGUE);
 const kinds = S.shuffle(['manquant', 'avarie', S.pick(['excedent', 'erreur', 'mouille']), S.pick(['conforme', 'effondree', 'conforme'])]);
 const P = kinds.map((k, i) => { const [ref, des] = refs[i], cols = S.pick([3, 4]), rows = S.pick([2, 3]), exp = cols * rows; let rec = exp, dmg = 0, ref2 = ref, des2 = des;
@@ -103,17 +103,17 @@ const P = kinds.map((k, i) => { const [ref, des] = refs[i], cols = S.pick([3, 4]
   if (k === 'erreur') { [ref2, des2] = refs[6 + i % 4]; }
   return { n: i + 1, kind: k, ref, des, exp, rec, dmg, ref2, des2, cols, rows }; });
 const BL = { num: 'BL-' + S.int(24000, 24999), cmd: 'CDE-' + S.int(5100, 5999), four: S.pick(FOURN), tr: S.pick(TRANSP) };
-const CONSTATS = [['conforme', 'Conforme'], ['manquant', 'Manquant'], ['excedent', 'Excédent'], ['avarie', 'Avarie (colis abîmés)'], ['erreur', 'Erreur de référence'], ['effondree', 'Palette effondrée / inutilisable']];
+const CONSTATS = [['conforme', 'Conforme'], ['manquant', 'Manquant'], ['excedent', 'Exc�dent'], ['avarie', 'Avarie (colis ab�m�s)'], ['erreur', 'Erreur de r�f�rence'], ['effondree', 'Palette effondr�e / inutilisable']];
 const expectedConstat = p => p.kind === 'mouille' ? 'avarie' : p.kind;
 const expectedDecision = p => p.kind === 'conforme' ? 'accepter' : (p.kind === 'erreur' || p.kind === 'effondree') ? 'refuser' : 'reserves';
-// ---------- État ----------
+// ---------- �tat ----------
 let st = { q: {}, c: {}, r: {}, qcm: {}, d: {}, done: false };
 try { const s = JSON.parse(localStorage.getItem(S.key('etat')) || 'null'); if (s) st = s; } catch {}
 const save = () => { try { localStorage.setItem(S.key('etat'), JSON.stringify(st)); } catch {} };
 // ---------- Documents et illustrations ----------
 function drawBL() {
-  $('bl').innerHTML = `<h3>BON DE LIVRAISON ${BL.num}</h3><small>Fournisseur : <b>${BL.four}</b> · Votre commande ${BL.cmd} · Transporteur : ${BL.tr}</small>
-  <table style="margin-top:6px"><thead><tr><th>Palette</th><th>Référence</th><th>Désignation</th><th>Colis</th></tr></thead><tbody>${P.map(p => `<tr><td>P${p.n}</td><td><b>${p.ref}</b></td><td>${p.des}</td><td>${p.exp}</td></tr>`).join('')}</tbody></table>`;
+  $('bl').innerHTML = `<h3>BON DE LIVRAISON ${BL.num}</h3><small>Fournisseur : <b>${BL.four}</b> � Votre commande ${BL.cmd} � Transporteur : ${BL.tr}</small>
+  <table style="margin-top:6px"><thead><tr><th>Palette</th><th>R�f�rence</th><th>D�signation</th><th>Colis</th></tr></thead><tbody>${P.map(p => `<tr><td>P${p.n}</td><td><b>${p.ref}</b></td><td>${p.des}</td><td>${p.exp}</td></tr>`).join('')}</tbody></table>`;
 }
 function drawPals() {
   $('pals').innerHTML = P.map(p => {
@@ -129,31 +129,31 @@ function drawPals() {
     const film = p.kind === 'effondree' ? '' : `<rect x="${ox - 2}" y="${oy}" width="${p.cols * cw + 4}" height="${p.rows * ch + 2}" fill="none" stroke="#9fc5e8" stroke-width="2" stroke-dasharray="${p.kind === 'avarie' ? '4 6' : '0'}"/>`;
     return `<div class="pal"><h4>Palette P${p.n}</h4><svg viewBox="0 0 ${W} ${oy + p.rows * ch + (extra > 0 ? 44 : 14)}" aria-label="Palette P${p.n} vue de dessus"><rect x="${ox - 8}" y="${oy - 8}" width="${p.cols * cw + 16}" height="${p.rows * ch + 16}" fill="#c99a5a" rx="3"/>${cells}${film}
       <rect x="${W - 96}" y="2" width="94" height="18" rx="3" fill="#fff" stroke="#102b48"/><text x="${W - 49}" y="15" font-size="11" text-anchor="middle" font-weight="700" fill="#102b48">${p.ref2}</text></svg>
-      <small>Étiquette : ${p.ref2} · ${p.des2}${p.kind === 'mouille' ? ' · cartons humides au toucher' : ''}${p.kind === 'effondree' ? ' · palette cassée, colis renversés' : ''}${extra > 0 ? ' · colis posés en plus sur le dessus' : ''}</small></div>`; }).join('');
+      <small>�tiquette : ${p.ref2} � ${p.des2}${p.kind === 'mouille' ? ' � cartons humides au toucher' : ''}${p.kind === 'effondree' ? ' � palette cass�e, colis renvers�s' : ''}${extra > 0 ? ' � colis pos�s en plus sur le dessus' : ''}</small></div>`; }).join('');
 }
-// ---------- Étape 1 ----------
+// ---------- �tape 1 ----------
 function step1() {
-  $('t1').innerHTML = `<table><thead><tr><th>Pal.</th><th>Attendu</th><th>Reçu (compté)</th><th>Constat</th></tr></thead><tbody>${P.map(p => `<tr><td>P${p.n}</td><td>${p.exp}</td><td><input class="s num" data-q="${p.n}" inputmode="numeric" value="${st.q[p.n] ?? ''}" aria-label="Colis comptés palette ${p.n}"></td><td><select class="s" data-c="${p.n}" aria-label="Constat palette ${p.n}"><option value="">— choisir —</option>${CONSTATS.map(([v, l]) => `<option value="${v}" ${st.c[p.n] === v ? 'selected' : ''}>${l}</option>`).join('')}</select>${st.done ? corr1(p) : ''}</td></tr>`).join('')}</tbody></table>`;
+  $('t1').innerHTML = `<table><thead><tr><th>Pal.</th><th>Attendu</th><th>Re�u (compt�)</th><th>Constat</th></tr></thead><tbody>${P.map(p => `<tr><td>P${p.n}</td><td>${p.exp}</td><td><input class="s num" data-q="${p.n}" inputmode="numeric" value="${st.q[p.n] ?? ''}" aria-label="Colis compt�s palette ${p.n}"></td><td><select class="s" data-c="${p.n}" aria-label="Constat palette ${p.n}"><option value="">- choisir -</option>${CONSTATS.map(([v, l]) => `<option value="${v}" ${st.c[p.n] === v ? 'selected' : ''}>${l}</option>`).join('')}</select>${st.done ? corr1(p) : ''}</td></tr>`).join('')}</tbody></table>`;
   document.querySelectorAll('[data-q]').forEach(i => i.oninput = () => { st.q[i.dataset.q] = i.value.trim() === '' ? undefined : +i.value; save(); step2(); });
   document.querySelectorAll('[data-c]').forEach(s => s.onchange = () => { st.c[s.dataset.c] = s.value; save(); step2(); });
 }
-const corr1 = p => { const ok = st.q[p.n] === p.rec && st.c[p.n] === expectedConstat(p); return `<div class="corr ${ok ? 'okc' : 'ko'}">${ok ? '✓' : `✗ ${p.rec} colis · ${CONSTATS.find(c => c[0] === expectedConstat(p))[1]}`}</div>`; };
-// ---------- Étape 2 : réserves ----------
+const corr1 = p => { const ok = st.q[p.n] === p.rec && st.c[p.n] === expectedConstat(p); return `<div class="corr ${ok ? 'okc' : 'ko'}">${ok ? 'V' : `? ${p.rec} colis � ${CONSTATS.find(c => c[0] === expectedConstat(p))[1]}`}</div>`; };
+// ---------- �tape 2 : r�serves ----------
 function reserveOptions(p) {
   const pal = `palette P${p.n} (${p.ref})`, good = {
-    manquant: `Manque ${p.exp - p.rec} colis sur la ${pal} : ${p.rec} reçus pour ${p.exp} annoncés.`,
-    excedent: `Excédent de ${p.rec - p.exp} colis sur la ${pal} : ${p.rec} reçus pour ${p.exp} annoncés, tenus à disposition.`,
-    avarie: `${p.dmg} colis écrasés sur la ${pal}, film déchiré.`,
-    mouille: `${p.dmg} colis mouillés sur la ${pal}, cartons humides.`,
-    erreur: `Palette P${p.n} : référence livrée ${p.ref2} au lieu de ${p.ref} commandée, refusée.`,
-    effondree: `Palette P${p.n} (${p.ref}) effondrée, colis renversés et inutilisables, refusée.` }[p.kind];
-  const wrongQty = { manquant: `Manque ${p.exp - p.rec + 1} colis sur la ${pal}.`, excedent: `Excédent de ${p.rec - p.exp + 1} colis sur la ${pal}.`, avarie: `${p.dmg + 2} colis écrasés sur la ${pal}.`, mouille: `${p.dmg + 1} colis mouillés sur la ${pal}.`, erreur: `Palette P${p.n} : quelques produits différents.`, effondree: `Palette P${p.n} un peu abîmée.` }[p.kind];
-  return S.shuffle([[good, true], ['Sous réserve de déballage.', false], [p.kind === 'manquant' || p.kind === 'excedent' ? 'Quantité pas conforme.' : 'Marchandise abîmée.', false], [wrongQty, false]]).map(([t, ok], i) => ({ t, ok, i }));
+    manquant: `Manque ${p.exp - p.rec} colis sur la ${pal} : ${p.rec} re�us pour ${p.exp} annonc�s.`,
+    excedent: `Exc�dent de ${p.rec - p.exp} colis sur la ${pal} : ${p.rec} re�us pour ${p.exp} annonc�s, tenus � disposition.`,
+    avarie: `${p.dmg} colis �cras�s sur la ${pal}, film d�chir�.`,
+    mouille: `${p.dmg} colis mouill�s sur la ${pal}, cartons humides.`,
+    erreur: `Palette P${p.n} : r�f�rence livr�e ${p.ref2} au lieu de ${p.ref} command�e, refus�e.`,
+    effondree: `Palette P${p.n} (${p.ref}) effondr�e, colis renvers�s et inutilisables, refus�e.` }[p.kind];
+  const wrongQty = { manquant: `Manque ${p.exp - p.rec + 1} colis sur la ${pal}.`, excedent: `Exc�dent de ${p.rec - p.exp + 1} colis sur la ${pal}.`, avarie: `${p.dmg + 2} colis �cras�s sur la ${pal}.`, mouille: `${p.dmg + 1} colis mouill�s sur la ${pal}.`, erreur: `Palette P${p.n} : quelques produits diff�rents.`, effondree: `Palette P${p.n} un peu ab�m�e.` }[p.kind];
+  return S.shuffle([[good, true], ['Sous r�serve de d�ballage.', false], [p.kind === 'manquant' || p.kind === 'excedent' ? 'Quantit� pas conforme.' : 'Marchandise ab�m�e.', false], [wrongQty, false]]).map(([t, ok], i) => ({ t, ok, i }));
 }
 const OPTS = Object.fromEntries(P.filter(p => p.kind !== 'conforme').map(p => [p.n, reserveOptions(p)]));
 const QCM = [
-  { q: 'Dans quel délai faut-il confirmer les réserves au transporteur ?', o: S.shuffle([['3 jours (hors jours fériés), par lettre recommandée', true], ['1 mois, par simple courriel', false], ['Aucun délai : la réserve écrite suffit', false]]) },
-  { q: 'Le chauffeur est pressé et refuse d’attendre le contrôle. Que fais-tu ?', o: S.shuffle([['Je contrôle quand même avant de signer ; je note ses refus sur la lettre de voiture', true], ['Je signe sans réserve pour ne pas le retarder', false], ['J’écris « sous réserve de déballage » et je signe', false]]) }
+  { q: 'Dans quel d�lai faut-il confirmer les r�serves au transporteur ?', o: S.shuffle([['3 jours (hors jours f�ri�s), par lettre recommand�e', true], ['1 mois, par simple courriel', false], ['Aucun d�lai : la r�serve �crite suffit', false]]) },
+  { q: 'Le chauffeur est press� et refuse d'attendre le contr�le. Que fais-tu ?', o: S.shuffle([['Je contr�le quand m�me avant de signer ; je note ses refus sur la lettre de voiture', true], ['Je signe sans r�serve pour ne pas le retarder', false], ['J'�cris � sous r�serve de d�ballage � et je signe', false]]) }
 ];
 function step2() {
   const pb = P.filter(p => p.kind !== 'conforme');
@@ -162,10 +162,10 @@ function step2() {
   document.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { st.r[b.dataset.r] = +b.dataset.i; save(); step2(); });
   document.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { st.qcm[b.dataset.k] = +b.dataset.i; save(); step2(); });
 }
-// ---------- Étape 3 : décision ----------
-const DEC = [['accepter', 'Accepter (sans réserve)'], ['reserves', 'Accepter avec réserves'], ['refuser', 'Refuser la palette']];
+// ---------- �tape 3 : d�cision ----------
+const DEC = [['accepter', 'Accepter (sans r�serve)'], ['reserves', 'Accepter avec r�serves'], ['refuser', 'Refuser la palette']];
 function step3() {
-  $('t3').innerHTML = P.map(p => `<div class="q"><b>Palette P${p.n}</b> <small style="color:var(--muted)">${p.ref2} · ${p.rec} colis</small><div class="choice">${DEC.map(([v, l]) => { const sel = st.d[p.n] === v, exp = expectedDecision(p) === v; const cls = st.done ? (exp ? ' ok' : sel ? ' or' : ' sec') : sel ? ' or' : ' sec'; return `<button class="btn${cls}" data-d="${p.n}" data-v="${v}" ${st.done ? 'disabled' : ''}>${l}</button>`; }).join('')}</div></div>`).join('');
+  $('t3').innerHTML = P.map(p => `<div class="q"><b>Palette P${p.n}</b> <small style="color:var(--muted)">${p.ref2} � ${p.rec} colis</small><div class="choice">${DEC.map(([v, l]) => { const sel = st.d[p.n] === v, exp = expectedDecision(p) === v; const cls = st.done ? (exp ? ' ok' : sel ? ' or' : ' sec') : sel ? ' or' : ' sec'; return `<button class="btn${cls}" data-d="${p.n}" data-v="${v}" ${st.done ? 'disabled' : ''}>${l}</button>`; }).join('')}</div></div>`).join('');
   document.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { st.d[b.dataset.d] = b.dataset.v; save(); step3(); });
 }
 // ---------- Correction ----------
@@ -178,10 +178,10 @@ function grade() {
 }
 $('check').onclick = () => {
   const miss = P.filter(p => st.q[p.n] == null || !st.c[p.n] || !st.d[p.n]).map(p => 'P' + p.n), pb = P.filter(p => p.kind !== 'conforme' && st.r[p.n] == null).map(p => 'P' + p.n);
-  if (miss.length || pb.length || Object.keys(st.qcm).length < 2) { $('fb').innerHTML = `<p class="note">Il manque des réponses : ${[...new Set([...miss, ...pb])].join(', ') || ''}${Object.keys(st.qcm).length < 2 ? ' · questions de l’étape 2' : ''}.</p>`; return; }
+  if (miss.length || pb.length || Object.keys(st.qcm).length < 2) { $('fb').innerHTML = `<p class="note">Il manque des r�ponses : ${[...new Set([...miss, ...pb])].join(', ') || ''}${Object.keys(st.qcm).length < 2 ? ' � questions de l'�tape 2' : ''}.</p>`; return; }
   st.done = true; save(); const g = grade();
-  $('fb').innerHTML = `<p><span class="score">${String(g.total).replace('.', ',')} / 20</span></p><table><tr><td>1. Contrôle (quantités et constats)</td><td><b>${g.s1} / 8</b></td></tr><tr><td>2. Réserves rédigées</td><td><b>${String(g.s2).replace('.', ',')} / 6</b></td></tr><tr><td>2. Questions de cours</td><td><b>${g.s2b} / 2</b></td></tr><tr><td>3. Décisions</td><td><b>${g.s3} / 4</b></td></tr></table>
-  <p class="info">Les corrections sont affichées dans chaque étape (en vert : la bonne réponse). Une palette avec une erreur de référence ou effondrée est refusée ; les autres anomalies sont acceptées <b>avec réserves</b>.</p>`;
+  $('fb').innerHTML = `<p><span class="score">${String(g.total).replace('.', ',')} / 20</span></p><table><tr><td>1. Contr�le (quantit�s et constats)</td><td><b>${g.s1} / 8</b></td></tr><tr><td>2. R�serves r�dig�es</td><td><b>${String(g.s2).replace('.', ',')} / 6</b></td></tr><tr><td>2. Questions de cours</td><td><b>${g.s2b} / 2</b></td></tr><tr><td>3. D�cisions</td><td><b>${g.s3} / 4</b></td></tr></table>
+  <p class="info">Les corrections sont affich�es dans chaque �tape (en vert : la bonne r�ponse). Une palette avec une erreur de r�f�rence ou effondr�e est refus�e ; les autres anomalies sont accept�es <b>avec r�serves</b>.</p>`;
   try { localStorage.setItem('gatl-modules:reception', JSON.stringify({ note: g.total, serie: S.n, date: Date.now() })); } catch {}
   step1(); step2(); step3();
 };
@@ -191,3 +191,4 @@ drawBL(); drawPals(); step1(); step2(); step3();
 window.__module = { P, OPTS, QCM, expectedConstat, expectedDecision, grade, serie: S.n, get st() { return st; } };
 })();
 </script></body></html>
+
