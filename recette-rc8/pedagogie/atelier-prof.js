@@ -330,7 +330,7 @@
       .map(code => window.GATLCompetences?.refObjet(contenu.competences, code) ?? code);
       c.documents = contenu.documents.filter(d => (d.title || '').trim()).map(d => ({ ...d, title: (d.title || '').trim() }));
       c.steps = contenu.steps;
-      if (c.showAutoScore === undefined) c.showAutoScore = true;
+      if (!m && c.showAutoScore === undefined) c.showAutoScore = true;   // r�glage pos� � la cr�ation seulement : une mission existante n'est pas modifi�e en silence
       return c;
     };
     const verifier = c => {
