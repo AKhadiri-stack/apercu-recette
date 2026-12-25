@@ -18,7 +18,7 @@
     const d = new DOMParser().parseFromString(await lire('../demo-chateau-3d/entrepot-v34-portail.html'), 'text/html'), P = JSON.parse(d.getElementById('cel-package').textContent);
     for (const [k, m] of Object.entries(P.data)) if (/^data\/missions\//.test(k)) L.push(deFiche('Missions Château d’Épluches', S.fiche(m)));
   } catch { manques.push('missions 3D'); }
-  for (const [id, m] of Object.entries(S.MODULES)) L.push(deFiche('Modules d’entraînement', { ...m, id, titre: S.titreModule(id),
+  for (const [id, m] of Object.entries(S.MODULES)) L.push(deFiche(m.entreprise ? 'CAP R · relation client' : 'Modules d’entraînement', { ...m, id, titre: S.titreModule(id),
     contexte: m.contexte.replace('@', DEUX), consignes: 1, documents: ['Données affichées à l’écran, renouvelées à chaque série'], etapes: ['Lire la situation', 'Répondre', 'Vérifier et corriger'], bareme: 'Note sur 20 calculée par le module', corrige: 'Affiché après vérification',
     niveau: ['', 'Découverte', 'Application', 'Approfondissement'][m.niveau], reprise: S.lien(m.reprise) }));
   for (const s of window.GATL_SITUATIONS(S.site())) L.push(deFiche('Situations professionnelles', { id: s.id, titre: s.titre, contexte: s.contexte, role: s.role, objectif: s.objectif, consignes: s.q.length, documents: s.docs.map(x => x[0]), etapes: s.q.map(q => q.l), codes: s.codes,

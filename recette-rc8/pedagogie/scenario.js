@@ -23,9 +23,10 @@ window.GATLScenario = (() => {
     remorque: ['chargement-remorque', 'Chargement de la semi-remorque'], risques: ['chasse-aux-risques', 'Chasse aux risques'], plaque: ['plaque-de-charge', 'Plaque de charge'],
     emballage: ['emballage-etiquetage', 'Emballage et étiquetage'], tournees: ['plan-tournees', 'Construire une tournée'], conduite: ['temps-de-conduite', 'Temps de conduite et de repos'],
     cout: ['cout-de-revient', 'Coût de revient d’un transport'], mode: ['mode-de-transport', 'Choisir le mode de transport'], cmr: ['lettre-de-voiture', 'Lettre de voiture CMR'],
-    indicateurs: ['indicateurs', 'Indicateurs logistiques'], quiz: ['quiz-revision', 'Quiz de révision'], incoterms: ['incoterms', 'Incoterms 2020'], situations: ['situations', 'Situations professionnelles']
+    indicateurs: ['indicateurs', 'Indicateurs logistiques'], quiz: ['quiz-revision', 'Quiz de révision'], incoterms: ['incoterms', 'Incoterms 2020'], situations: ['situations', 'Situations professionnelles'], epreuves: ['epreuves', 'Entraînement aux épreuves'],
+    ligne95: ['ligne-95', 'Une journée sur la ligne 95', 'capr'], mots: ['bons-mots', 'Les bons mots', 'capr'], info: ['info-voyageurs', 'Info voyageurs', 'capr'], reclam: ['client-mecontent', 'Client mécontent', 'capr'], roles: ['jeux-de-role', 'Jeux de rôle au volant', 'capr']
   };
-  const lien = k => M[k] && { titre: M[k][1], url: RACINE + 'modules-entrepot/' + M[k][0] + '.html' };
+  const lien = k => M[k] && { titre: M[k][1], url: RACINE + `modules-${M[k][2] || 'entrepot'}/` + M[k][0] + '.html' };
 
   /* Dossiers 02 à 48 : les pièges viennent de la règle de calcul du document DR3 */
   const REGLES = {
@@ -125,6 +126,7 @@ window.GATLScenario = (() => {
 
   /* Modules d'entraînement. contexte : @ = nom de l'entreprise */
   const F = (role, contexte, objectif, codes, duree, niveau, preuve, criteres, pieges, reprise) => ({ role, contexte, objectif, codes, duree, niveau, preuve, criteres, pieges, reprise });
+  const C = (role, contexte, objectif, competence, niveau, preuve, criteres, pieges, reprise) => ({ ...F(role, contexte, objectif, [competence], 60, niveau, preuve, criteres, pieges, reprise), entreprise: 'Réseau de bus (fictif)' });
   const MODULES = {
     'reception': F('agent de réception', 'Un camion vient d’arriver chez @. Le conducteur attend ta signature.', 'Contrôler la livraison et écrire des réserves utiles.', ['C1.4.1', 'C1.4.2'], 25, 2, 'Contrôle des palettes et réserves', ['Chaque palette est comparée au bon de livraison', 'Les réserves décrivent le manque ou le dommage'], ['Signer avant d’avoir compté.', 'Écrire « sous réserve de déballage ».'], 'situations'),
     'adressage': F('agent de stock', 'Chez @, un nouveau cariste cherche ses palettes. Il a besoin d’adresses justes.', 'Lire et trouver une adresse de stockage.', ['C1.5.1'], 15, 1, 'Adresses trouvées', ['L’allée, la travée et le niveau sont dans le bon ordre'], ['Inverser travée et niveau.', 'Compter le sol comme niveau 1.'], 'inventaire'),
@@ -143,7 +145,14 @@ window.GATLScenario = (() => {
     'lettre-de-voiture': F('assistant ou assistante transport', '@ expédie un lot à l’étranger. Le conducteur attend son document.', 'Remplir une lettre de voiture internationale.', ['C2.4.4', 'C2.6.2'], 25, 2, 'Lettre de voiture CMR complétée', ['Chaque information est dans la bonne case', 'Les quantités sont celles de l’ordre de transport'], ['Confondre expéditeur et transporteur.', 'Confondre adresse du client et lieu de livraison.'], 'incoterms'),
     'incoterms': F('assistant ou assistante import-export', '@ prépare une vente à l’étranger. Il faut savoir qui paie quoi.', 'Dire qui paie, qui assure et où passe le risque.', ['C2.6.2'], 25, 3, 'Tableau des Incoterms', ['Le transport, l’assurance, le risque et la douane sont attribués'], ['Croire que celui qui paie porte toujours le risque.', 'Confondre CIF et FOB.'], 'cmr'),
     'indicateurs': F('assistant ou assistante logistique', 'Le responsable de @ veut comprendre la semaine en quelques chiffres.', 'Calculer des indicateurs et proposer une action.', ['C3.3.1', 'C3.3.2'], 25, 3, 'Tableau d’indicateurs et action', ['Les taux sont justes', 'Chaque résultat est comparé à l’objectif', 'L’action répond au problème'], ['Diviser dans le mauvais sens.', 'Proposer une action sans lien avec le chiffre.'], 'stocks'),
-    'quiz-revision': F('nouvel équipier ou nouvelle équipière', 'Avant de prendre ton poste chez @, tu vérifies ce que tu sais.', 'Réviser tous les thèmes.', ['Toutes les compétences'], 10, 1, 'Score du quiz', ['Les erreurs sont relues et comprises'], ['Répondre trop vite : le temps ne compte pas dans la note.'], 'situations')
+    'quiz-revision': F('nouvel équipier ou nouvelle équipière', 'Avant de prendre ton poste chez @, tu vérifies ce que tu sais.', 'Réviser tous les thèmes.', ['Toutes les compétences'], 10, 1, 'Score du quiz', ['Les erreurs sont relues et comprises'], ['Répondre trop vite : le temps ne compte pas dans la note.'], 'situations'),
+    'epreuves': F('candidat ou candidate au bac pro Métiers de la logistique', 'Tu t’entraînes sur des dossiers fictifs de @, avec le temps de l’épreuve.', 'Se préparer aux épreuves E21, E22 et E32.', ['Bloc 2', 'Bloc 3', 'Conduite en sécurité'], 100, 3, 'Compte rendu, copie ou QCM', ['Le temps est respecté', 'Les calculs sont justes', 'Chaque décision est expliquée'], ['Commencer sans lire tous les documents.', 'Oublier de garder du temps pour relire.'], 'situations'),
+    /* CAP R : réseau de bus fictif, ces modules ne se jouent ni à Noroît ni au Château d'Épluches */
+    'ligne-95': C('conducteur ou conductrice de bus', 'Tu prends ton service sur la ligne 95. Douze arrêts, douze voyageurs.', 'Accueillir chaque voyageur, en sécurité et à l’heure.', 'Prendre en charge le client', 2, 'Fiche réflexe et note', ['Les voyageurs sont accueillis avec respect', 'La sécurité passe avant l’heure', 'Le bus reste à l’heure quand c’est possible'], ['Rattraper le retard en prenant un risque.', 'Répondre sans avoir écouté.'], 'mots'),
+    'bons-mots': C('conducteur ou conductrice de bus', 'Des voyageurs te parlent toute la journée. Certains ne parlent pas français.', 'Choisir des mots polis et clairs.', 'Communiquer', 1, 'Trois phrases à réutiliser', ['Les phrases sont polies', 'La reformulation propose une aide', 'Le regard et la posture montrent que tu écoutes'], ['Dire « calmez-vous ».', 'Dire « je ne sais pas » sans chercher de réponse.'], 'roles'),
+    'info-voyageurs': C('conducteur ou conductrice de bus', 'Des voyageurs demandent un horaire ou une correspondance. Une perturbation arrive.', 'Lire une fiche horaire et annoncer une perturbation.', 'Traiter l’information liée au service', 2, 'Réponses et annonces', ['L’horaire lu est le bon', 'L’annonce dit quoi, où et combien de temps', 'L’annonce propose une solution'], ['Lire la mauvaise colonne de la fiche horaire.', 'Oublier la solution dans l’annonce.'], 'ligne95'),
+    'client-mecontent': C('conducteur ou conductrice de bus', 'Un voyageur est en colère. Une réclamation écrite attend aussi une réponse.', 'Calmer un voyageur et répondre à une réclamation.', 'Suivre et fidéliser le client', 3, 'Échange réussi et réponse écrite', ['Tu écoutes avant de répondre', 'Tu reformules le problème', 'Tu promets seulement ce qui est possible'], ['Se justifier tout de suite.', 'Promettre un remboursement.'], 'mots'),
+    'jeux-de-role': C('conducteur, voyageur ou observateur, chacun son tour', 'Par trois, vous rejouez des situations vécues dans un bus.', 'Réagir à l’oral devant un voyageur.', 'Accueillir et gérer une situation', 2, 'Grille remplie par l’observateur', ['La règle est rappelée avec calme', 'Une solution est proposée', 'L’observateur donne un conseil utile'], ['Jouer sans lire la situation.', 'Juger la personne au lieu du geste.'], 'reclam')
   };
 
   const JUSTE = 'Le travail demandé est juste';
@@ -224,7 +233,7 @@ window.GATLScenario = (() => {
 
   /* Module d'entraînement : la carte se place sous l'en-tête. */
   const cle = location.pathname.split('/').pop().replace(/\.html$/, ''), module = MODULES[cle], NOMMENT = ['reception', 'lettre-de-voiture', 'plan-tournees'];
-  if (module && /\/modules-entrepot\//.test(location.pathname)) {
+  if (module && /\/modules-(entrepot|capr)\//.test(location.pathname)) {
     const poser = () => { const h = document.querySelector('main > header, header'); if (!h || document.querySelector('.scn')) return;
       let touche = false; document.addEventListener('input', e => { if (!e.target.closest('.scn')) touche = true; }, true);
       const suite = el('p', null, 'scnEcran'); suite.setAttribute('role', 'status');
@@ -233,7 +242,7 @@ window.GATLScenario = (() => {
         if (!touche) { const u = new URL(location.href); u.searchParams.delete('site'); history.replaceState(null, '', u); location.reload(); return; }
         suite.textContent = 'Tes réponses sont gardées. Les documents prendront le nouveau nom à la prochaine ouverture.';
       };
-      h.after(carte({ ...module, entreprise: null, contexte: s => module.contexte.replace('@', s), niveau: NIVEAUX[module.niveau], reprise: lien(module.reprise), auChangement: changer }), suite); };
+      h.after(carte({ ...module, entreprise: module.entreprise || null, contexte: s => module.contexte.replace('@', s), niveau: NIVEAUX[module.niveau], reprise: lien(module.reprise), auChangement: changer }), suite); };
     document.readyState === 'loading' ? addEventListener('DOMContentLoaded', poser) : poser();
   }
   return { SITES, MODULES, lien, titreModule: id => Object.values(M).find(x => x[0] === id)?.[1] || id, site, nom: () => SITES[site()], nomPour, completer, fiche, carteMission };

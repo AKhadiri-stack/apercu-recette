@@ -63,6 +63,7 @@
     } catch {} }, 3000);
   }
   const serie = () => { const v = brut.get(prefixe('gatl-modules:serie:' + (MODULE || '').replace(/^capr-/, ''))) || brut.get(prefixe('gatl-modules:serie:' + MODULE)); return v ? Number(v) : null; };
+  const sansPrenom = v => { try { const o = JSON.parse(v); for (const s of Object.values(o)) if (s) delete s.observateur; return JSON.stringify(o); } catch { return v; } };
   // toutes les clés locales du module : brouillon de manche, série, note
   function ramasserEtat() {
     const court = (MODULE || '').replace(/^capr-/, ''), out = {};
@@ -72,6 +73,7 @@
       if (!nu.startsWith('gatl-modules:')) continue;
       const reste = nu.slice(13);
       if (reste.startsWith(court + ':') || reste.startsWith(MODULE + ':') || reste === 'serie:' + court || reste === 'serie:' + MODULE) out[reste] = brut.get(k);
+      else if (reste === MODULE + '-brouillon') out[reste] = sansPrenom(brut.get(k));   // jeux de rôle : le prénom de l'observateur reste sur le poste
     }
     return out;
   }
