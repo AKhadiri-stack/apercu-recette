@@ -1,14 +1,14 @@
 'use strict';
-/* RC8 · Gestionnaire commun des fenêtres flottantes (portail élèves, portail professeur, exercices).
-   Toute fenêtre flottante (bulle de repères, bandeau CPRO, visionneuse, panneau d'aide…) devient :
-   - déplaçable par sa barre de titre (souris, doigt, et clavier : Alt + flèches),
-   - redimensionnable (poignée en bas à droite),
-   - réductible dans la barre « Fenêtres » en bas de l'écran, puis restaurable,
+/* RC8 � Gestionnaire commun des fen�tres flottantes (portail �l�ves, portail professeur, exercices).
+   Toute fen�tre flottante (bulle de rep�res, bandeau CPRO, visionneuse, panneau d'aide.) devient :
+   - d�pla�able par sa barre de titre (souris, doigt, et clavier : Alt + fl�ches),
+   - redimensionnable (poign�e en bas � droite),
+   - r�ductible dans la barre � Fen�tres � en bas de l'�cran, puis restaurable,
    - fermable lorsqu'elle n'est qu'informative,
-   - toujours maintenue dans l'écran (redimensionnement de la fenêtre, Chromebook, zoom),
-   - placée pour ne pas masquer les boutons d'action principaux (Rendre, Enregistrer, Ouvrir…).
-   Les positions sont mémorisées par page dans ce navigateur (sans effet si le stockage est bloqué).
-   Exclure un élément : attribut data-gf-ignore. Déclarer explicitement : attribut data-fenetre="Titre". */
+   - toujours maintenue dans l'�cran (redimensionnement de la fen�tre, Chromebook, zoom),
+   - plac�e pour ne pas masquer les boutons d'action principaux (Rendre, Enregistrer, Ouvrir.).
+   Les positions sont m�moris�es par page dans ce navigateur (sans effet si le stockage est bloqu�).
+   Exclure un �l�ment : attribut data-gf-ignore. D�clarer explicitement : attribut data-fenetre="Titre". */
 (() => {
   if (window.GATLFenetres) return;
   const SELECTEURS = ['[data-fenetre]', '.rep-bulle', '.cpro-flottant', '.gatl-viewer', '.doc-viewer', '.visionneuse', '.gatl-aide-flottante'];
@@ -31,10 +31,10 @@
   @media print{.gf-barre,.gf-dock{display:none!important}}
   @media (prefers-reduced-motion:no-preference){.gf-fenetre{transition:box-shadow .15s}}`;
   document.head.append(css);
-  const dock = document.createElement('div'); dock.className = 'gf-dock'; dock.setAttribute('aria-label', 'Fenêtres réduites'); dock.dataset.gfIgnore = '';
+  const dock = document.createElement('div'); dock.className = 'gf-dock'; dock.setAttribute('aria-label', 'Fen�tres r�duites'); dock.dataset.gfIgnore = '';
   const prete = () => document.body && !dock.isConnected && document.body.append(dock);
   const ident = (el, i) => el.id || el.dataset.fenetre || (el.className && String(el.className).split(' ')[0]) || 'fenetre' + i;
-  const titre = el => el.dataset.fenetre || el.getAttribute('aria-label') || el.querySelector('h1,h2,h3,h4,strong')?.textContent?.trim().slice(0, 60) || 'Fenêtre';
+  const titre = el => el.dataset.fenetre || el.getAttribute('aria-label') || el.querySelector('h1,h2,h3,h4,strong')?.textContent?.trim().slice(0, 60) || 'Fen�tre';
 
   function borner(el) {
     const r = el.getBoundingClientRect(), vw = innerWidth, vh = innerHeight;
@@ -56,12 +56,12 @@
       const t = { left: x, top: y, right: x + r.width, bottom: y + r.height };
       if (!actions.some(a => recouvre(t, a))) { placer(el, x, y); return; }
     }
-    reduire(el); // aucun emplacement libre : on réduit plutôt que de masquer une action
+    reduire(el); // aucun emplacement libre : on r�duit plut�t que de masquer une action
   }
   function reduire(el) {
     prete(); el.classList.add('gf-reduite');
-    const b = document.createElement('button'); b.type = 'button'; b.textContent = '▢ ' + titre(el);
-    b.title = 'Rouvrir la fenêtre « ' + titre(el) + ' »';
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = '? ' + titre(el);
+    b.title = 'Rouvrir la fen�tre � ' + titre(el) + ' �';
     b.onclick = () => { el.classList.remove('gf-reduite'); b.remove(); borner(el); el.querySelector('.gf-barre button')?.focus(); memo[el.dataset.gfId] = { ...memo[el.dataset.gfId], reduite: false }; sauver(); };
     dock.append(b); el._gfChip = b; memo[el.dataset.gfId] = { ...memo[el.dataset.gfId], reduite: true }; sauver();
   }
@@ -75,16 +75,16 @@
     const bouton = (t, l, f) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.title = l; b.setAttribute('aria-label', l); b.onclick = e => { e.stopPropagation(); f(); }; return b; };
     let grand = null;
     barre.append(nom,
-      bouton('–', 'Réduire la fenêtre', () => reduire(el)),
-      bouton('⤢', 'Agrandir ou restaurer', () => {
+      bouton('-', 'R�duire la fen�tre', () => reduire(el)),
+      bouton('?', 'Agrandir ou restaurer', () => {
         if (grand) { Object.assign(el.style, grand); grand = null; borner(el); return; }
         grand = { left: el.style.left, top: el.style.top, width: el.style.width, height: el.style.height };
         Object.assign(el.style, { left: '8px', top: '8px', width: 'calc(100vw - 16px)', height: 'calc(100vh - 16px)' });
       }));
     if (FERMABLES.some(s => el.matches(s)) || el.dataset.fenetreFermable !== undefined)
-      barre.append(bouton('×', 'Fermer la fenêtre', () => { el.hidden = true; el.style.display = 'none'; el.dispatchEvent(new Event('gf-fermee')); }));
+      barre.append(bouton('�', 'Fermer la fen�tre', () => { el.hidden = true; el.style.display = 'none'; el.dispatchEvent(new Event('gf-fermee')); }));
     el.prepend(barre);
-    // déplacement (souris, doigt, stylet)
+    // d�placement (souris, doigt, stylet)
     barre.addEventListener('pointerdown', e => {
       if (e.target.closest('button')) return;
       const r = el.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
@@ -93,7 +93,7 @@
       const fin = () => { barre.removeEventListener('pointermove', bouger); barre.removeEventListener('pointerup', fin); borner(el); memo[id] = { ...memo[id], x: el.style.left, y: el.style.top }; sauver(); };
       barre.addEventListener('pointermove', bouger); barre.addEventListener('pointerup', fin);
     });
-    // clavier : Alt + flèches déplace, Échap réduit
+    // clavier : Alt + fl�ches d�place, �chap r�duit
     el.addEventListener('keydown', e => {
       if (e.key === 'Escape' && !e.target.matches('input,textarea,select')) { reduire(el); return; }
       if (!e.altKey) return;
@@ -116,3 +116,4 @@
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', demarrer) : demarrer();
   window.GATLFenetres = { gerer, reduire, balayer };
 })();
+
