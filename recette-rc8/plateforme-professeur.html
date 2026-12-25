@@ -205,7 +205,17 @@ table.cg-grid td.cg-nm{font-weight:700;white-space:nowrap;cursor:pointer}
       // le tableau de bord parle au même projet Supabase que cette page (gatl-dev en recette, gatl-pilote en production)
       [projet, api], [cles, apikey],
       // compléments RC8 chargés avant le tableau de bord
-      ['<head>', '<head><script src="pedagogie/bilan-annuel.js"><\/script><script src="pedagogie/prof-rc8.js"><\/script><script src="pedagogie/competences-format.js"><\/script><script src="pedagogie/atelier-prof.js"><\/script><script>window.CPRO_NO_AUTO=true<\/script><script src="cpro-v4.js"><\/script><script src="pedagogie/cpro-bilan.js"><\/script><script src="pedagogie/suivi-classe.js"><\/script><script src="pedagogie/copies-papier.js"><\/script><script src="pedagogie/corrections.js"><\/script><script src="pedagogie/fenetres.js" defer><\/script>'],
+      ['<head>', '<head><script src="pedagogie/bilan-annuel.js"><\/script><script src="pedagogie/prof-rc8.js"><\/script><script src="pedagogie/barre-prof.js"><\/script><script src="pedagogie/competences-tableau.js"><\/script><script src="pedagogie/competences-format.js"><\/script><script src="pedagogie/atelier-prof.js"><\/script><script>window.CPRO_NO_AUTO=true<\/script><script src="cpro-v4.js"><\/script><script src="pedagogie/cpro-bilan.js"><\/script><script src="pedagogie/suivi-classe.js"><\/script><script src="pedagogie/copies-papier.js"><\/script><script src="pedagogie/corrections.js"><\/script><script src="pedagogie/fenetres.js" defer><\/script>'],
+      // compétences de la classe : meilleurs niveaux à gauche, « Non évalué » à droite (barres, bulle et légende)
+      ["const descriptions=counts.map((n,i)=>n?CPRO.niv(i).label+' '+n:'').filter(Boolean);", "const descriptions=counts.map((n,i)=>n?CPRO.niv(i).label+' '+n:'').reverse().filter(Boolean);"],
+      ["counts.forEach((n,i)=>{if(!n)return;const part=node('span');", "[4,3,2,1,0].forEach(i=>{const n=counts[i];if(!n)return;const part=node('span');"],
+      ["  panel.append(key);", "  key.append(...[...key.children].reverse());panel.append(key);"],
+      // tableau de bord : l'évaluation des compétences passe avant les notes, toutes les compétences sont listées
+      ["function spSkills(rows,scope){", "function spSkills(rows,scope){\n  window.GATLTableauCompetences?.afficher?.(rows,scope);"],
+      ["for(const code of codes.slice(0,6)){", "for(const code of codes){"],
+      // notes converties en compétences : copies hors catalogue reliées à leur activité, dans la synthèse et dans la grille
+      ["module_titre:'Copies',cpro:[]}", "module_titre:'Copies',cpro:window.GATLTableauCompetences?.codes?.(id)||[]}"], ["module_titre:'Simulation 3D',cpro:[]}", "module_titre:'Simulation 3D',cpro:window.GATLTableauCompetences?.codes?.(id)||[]}"],
+      ["(view?.items||[...(ccData?.activites||[]),...dstGridItems])", "(view?.items||[...(ccData?.activites||[]),...dstGridItems,...(window.GATLTableauCompetences?.orphelines?.([...ccGrades,...attempts].map(x=>x.activity_id||x.mission_id),[...(ccData?.activites||[]),...dstGridItems])||[])])"],
       // étiquettes d'état exactes
       ['ccData.tests[item.test]', 'rc8TestLabel(item)'], ['ccData.tests[i.test]', 'rc8TestLabel(i)'],
       ['"categories":{"disponible":"Disponible",', '"categories":{"en-base":"Enregistré en base","disponible":"Disponible",'],
