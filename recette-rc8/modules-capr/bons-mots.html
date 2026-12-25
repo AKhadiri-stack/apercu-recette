@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="acces.js"></script>
-<title>CAP Conducteur · Les bons mots</title>
+<title>CAP Conducteur � Les bons mots</title>
 <style>:root{--navy:#102b48;--navy2:#173b60;--orange:#f07628;--orange2:#f4ad37;--blue:#0d628d;--green:#1f8a52;--red:#c0392b;--ink:#14263c;--muted:#53677b;--line:#dbe3eb;--bg:#f3f6fa}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
 button,input,select,textarea{font:inherit}main{max-width:1320px;margin:auto;padding:14px}
@@ -46,7 +46,7 @@ main{max-width:1100px}
 .mime{font-size:46px;text-align:center}
 </style><script src="../pedagogie/fenetres-docs.js" defer></script><script src="resultats.js"></script></head>
 <body><main>
-<header><div><span class="badge">CAP Conducteur · Relation client · Communiquer</span><h1>Les bons mots 🗣️</h1><p>Ce qu'on dit (et ce qu'on ne dit pas) à un voyageur, le non-verbal, les publics particuliers, et quelques mots d'anglais pour le bus.</p></div><div class="right"><a class="back" href="index.html">← Modules CAP</a></div></header>
+<header><div><span class="badge">CAP Conducteur � Relation client � Communiquer</span><h1>Les bons mots ???</h1><p>Ce qu'on dit (et ce qu'on ne dit pas) � un voyageur, le non-verbal, les publics particuliers, et quelques mots d'anglais pour le bus.</p></div><div class="right"><a class="back" href="index.html"> Modules CAP</a></div></header>
 <section class="card" style="margin-top:12px">
   <div class="tabs"><button class="on" data-tab="m1">1. Je dis / je ne dis pas</button><button data-tab="m2">2. Reformule !</button><button data-tab="m3">3. Sans un mot</button><button data-tab="m4">4. English on board</button><button data-tab="bilan">Bilan</button></div>
   <div class="pane" id="p-m1"><div id="m1"></div></div>
@@ -55,16 +55,16 @@ main{max-width:1100px}
   <div class="pane" id="p-m4" hidden><div id="m4"></div></div>
   <div class="pane" id="p-bilan" hidden><div id="bil"></div></div>
 </section>
-<details class="card" style="margin-top:12px"><summary><b>👩‍🏫 Pour le professeur : déroulé conseillé (1 h)</b></summary><ol style="font-size:14px">
-<li><b>15 min</b> · Manche 1 « Je dis / je ne dis pas » : 20 phrases en 8 secondes chacune. On peut la projeter et faire voter la classe (main levée verte ou rouge) avant de cliquer.</li>
-<li><b>15 min</b> · Manche 2 « Reformule ! » : transformer 8 phrases maladroites. Faire lire à voix haute la bonne version, avec le ton.</li>
-<li><b>10 min</b> · Manche 3 « Sans un mot » : le non-verbal (regard, posture, gestes). Jeu de mime : un élève mime l'attitude, les autres devinent.</li>
-<li><b>15 min</b> · Manche 4 « English on board » : 10 phrases utiles. Jeu de rôle en binôme, touriste et conducteur (bouton 🔊 pour la prononciation).</li>
-<li><b>5 min</b> · Bilan : chaque élève recopie 3 phrases qu'il réutilisera.</li></ol></details>
+<details class="card" style="margin-top:12px"><summary><b>????? Pour le professeur : d�roul� conseill� (1 h)</b></summary><ol style="font-size:14px">
+<li><b>15 min</b> � Manche 1 � Je dis / je ne dis pas � : 20 phrases en 8 secondes chacune. On peut la projeter et faire voter la classe (main lev�e verte ou rouge) avant de cliquer.</li>
+<li><b>15 min</b> � Manche 2 � Reformule ! � : transformer 8 phrases maladroites. Faire lire � voix haute la bonne version, avec le ton.</li>
+<li><b>10 min</b> � Manche 3 � Sans un mot � : le non-verbal (regard, posture, gestes). Jeu de mime : un �l�ve mime l'attitude, les autres devinent.</li>
+<li><b>15 min</b> � Manche 4 � English on board � : 10 phrases utiles. Jeu de r�le en bin�me, touriste et conducteur (bouton ?? pour la prononciation).</li>
+<li><b>5 min</b> � Bilan : chaque �l�ve recopie 3 phrases qu'il r�utilisera.</li></ol></details>
 </main>
 <script>
-// --- Séries (variantes aléatoires reproductibles) ---
-// Chaque élève reçoit une série (numéro à 4 chiffres) ; ?serie=1234 dans l'adresse impose la même série à toute la classe.
+// --- S�ries (variantes al�atoires reproductibles) ---
+// Chaque �l�ve re�oit une s�rie (num�ro � 4 chiffres) ; ?serie=1234 dans l'adresse impose la m�me s�rie � toute la classe.
 const GATLSerie = (MOD, SALT) => {
   const url = new URLSearchParams(location.search).get('serie'), imposee = !!(url && /^\d{1,6}$/.test(url));
   let n = imposee ? +url : 0;
@@ -76,8 +76,8 @@ const GATLSerie = (MOD, SALT) => {
     shuffle: a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; },
     key: k => `gatl-modules:${MOD}:${k}:${n}`,
     badge(host) { const d = document.createElement('div'); d.className = 'serie';
-      d.innerHTML = `<span title="Numéro de ta série d'exercices">Série <b>${n}</b>${imposee ? ' (imposée)' : ''}</span>` + (imposee ? '' : ' <button type="button">🔀 Nouvelle série</button>');
-      const b = d.querySelector('button'); if (b) b.onclick = () => { if (!confirm('Changer de série ? Tes réponses de la série actuelle restent enregistrées, mais tu recommences avec de nouvelles données.')) return;
+      d.innerHTML = `<span title="Num�ro de ta s�rie d'exercices">S�rie <b>${n}</b>${imposee ? ' (impos�e)' : ''}</span>` + (imposee ? '' : ' <button type="button">?? Nouvelle s�rie</button>');
+      const b = d.querySelector('button'); if (b) b.onclick = () => { if (!confirm('Changer de s�rie ? Tes r�ponses de la s�rie actuelle restent enregistr�es, mais tu recommences avec de nouvelles donn�es.')) return;
         try { localStorage.setItem('gatl-modules:serie:' + MOD, 1000 + Math.floor(Math.random() * 9000)); } catch {} location.reload(); };
       host.append(d); } };
   return api;
@@ -89,79 +89,80 @@ await (window.GATLCapR?.pret || 0);   // 16/12 : brouillon et notes repris depui
 const $ = id => document.getElementById(id), SR = GATLSerie('capr-mots', 71); SR.badge(document.querySelector('header .right')); const f = x => String(x).replace('.', ',');
 const speak = (t, l) => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = l; u.rate = 0.9; speechSynthesis.speak(u); } catch {} };
 // ---------- Manche 1 ----------
-const OUI = ['Bonjour madame, bonjour monsieur !', 'Je vous en prie.', 'Je comprends votre inquiétude.', 'Je vais vous indiquer l’arrêt.', 'Merci de vous tenir aux barres, s’il vous plaît.', 'Excusez-moi pour l’attente.', 'Je me renseigne et je vous réponds.', 'Prenez votre temps pour vous installer.', 'Bonne journée, au revoir !', 'Puis-je vous aider ?', 'Votre arrêt est le prochain.', 'Merci de votre patience.', 'Je ne peux pas, mais voici ce que je peux faire pour vous…', 'Pour votre sécurité, merci de vous asseoir.'];
-const NON = ['Quoi ?', 'C’est pas mon problème.', 'J’sais pas.', 'Vous êtes sourd ou quoi ?', 'Dépêchez-vous un peu !', 'Faut lire les panneaux.', 'C’est toujours pareil avec vous.', 'Ouais ouais.', 'Allez voir ailleurs.', 'Calmez-vous !', 'C’est la faute à la direction.', 'Vous n’aviez qu’à partir plus tôt.', 'Pas le temps.', 'Bougez de là.'];
+const OUI = ['Bonjour madame, bonjour monsieur !', 'Je vous en prie.', 'Je comprends votre inqui�tude.', 'Je vais vous indiquer l'arr�t.', 'Merci de vous tenir aux barres, s'il vous pla�t.', 'Excusez-moi pour l'attente.', 'Je me renseigne et je vous r�ponds.', 'Prenez votre temps pour vous installer.', 'Bonne journ�e, au revoir !', 'Puis-je vous aider ?', 'Votre arr�t est le prochain.', 'Merci de votre patience.', 'Je ne peux pas, mais voici ce que je peux faire pour vous.', 'Pour votre s�curit�, merci de vous asseoir.'];
+const NON = ['Quoi ?', 'C'est pas mon probl�me.', 'J'sais pas.', 'Vous �tes sourd ou quoi ?', 'D�p�chez-vous un peu !', 'Faut lire les panneaux.', 'C'est toujours pareil avec vous.', 'Ouais ouais.', 'Allez voir ailleurs.', 'Calmez-vous !', 'C'est la faute � la direction.', 'Vous n'aviez qu'� partir plus t�t.', 'Pas le temps.', 'Bougez de l�.'];
 const M1 = SR.shuffle([...SR.shuffle(OUI).slice(0, 10).map(t => [t, 1]), ...SR.shuffle(NON).slice(0, 10).map(t => [t, 0])]);
 const DUREE = 8000;
 // ---------- Manche 2 ----------
 const M2B = [
-  { bad: '« C’est pas mon problème. »', ok: '« Je comprends. Je ne peux pas régler ça moi-même, mais l’agence peut vous aider : voici comment la contacter. »', o: ['« Voyez avec quelqu’un d’autre. »', '« Désolé, je ne fais que conduire. »'] },
-  { bad: '« Calmez-vous ! »', ok: '« Je vois que vous êtes contrarié. Expliquez-moi ce qui se passe, je vous écoute. »', o: ['« Arrêtez de crier, sinon vous descendez. »', '« Respirez un bon coup, ça va passer. »'] },
-  { bad: '« Vous n’avez pas de ticket ? Descendez. »', ok: '« Il vous faut un titre valable. Vous pouvez l’acheter ici, ou avec l’application. »', o: ['« Bon, montez, je vous ai pas vu. »', '« Sans ticket, c’est l’amende. »'] },
-  { bad: '« J’sais pas. »', ok: '« Je ne sais pas exactement, je me renseigne auprès de la régulation et je vous dis. »', o: ['« Aucune idée, demandez à un autre. »', '« Sûrement dans 5 minutes. » (sans vérifier)'] },
-  { bad: '« Dépêchez-vous, j’ai pas que ça à faire ! »', ok: '« Prenez votre temps, je vous attends avant de démarrer. »', o: ['« Allez, allez, on avance ! »', '« Le prochain bus est dans 10 minutes si vous êtes trop lent. »'] },
-  { bad: '« C’est écrit sur le panneau ! »', ok: '« Votre arrêt, c’est Les Arcades, dans 3 arrêts. Je vous préviendrai. »', o: ['« Vous savez pas lire ? »', '« Regardez l’écran au-dessus. » (sans plus d’aide)'] },
-  { bad: '« Le retard ? C’est la faute de la direction. »', ok: '« Nous avons du retard à cause de la circulation. Je suis désolé pour la gêne. »', o: ['« Plaignez-vous au patron. »', '« Moi je fais ce qu’on me dit. »'] },
-  { bad: '« Pas de poussette dépliée dans mon bus ! »', ok: '« L’espace poussette est au milieu, je vous laisse vous installer. »', o: ['« Pliez ça ou descendez. »', '« Vous gênez tout le monde avec ça. »'] },
-  { bad: '« Vous êtes encore là, vous ? »', ok: '« Bonjour ! Content de vous revoir, vous allez bien ? »', o: ['« Ah, c’est encore vous. »', '« Allez, montez. »'] },
-  { bad: '« Ouais. » (au voyageur qui dit merci)', ok: '« Je vous en prie, bonne journée ! »', o: ['« Mmh. »', '« C’est mon boulot. »'] }
+  { bad: '� C'est pas mon probl�me. �', ok: '� Je comprends. Je ne peux pas r�gler �a moi-m�me, mais l'agence peut vous aider : voici comment la contacter. �', o: ['� Voyez avec quelqu'un d'autre. �', '� D�sol�, je ne fais que conduire. �'] },
+  { bad: '� Calmez-vous ! �', ok: '� Je vois que vous �tes contrari�. Expliquez-moi ce qui se passe, je vous �coute. �', o: ['� Arr�tez de crier, sinon vous descendez. �', '� Respirez un bon coup, �a va passer. �'] },
+  { bad: '� Vous n'avez pas de ticket ? Descendez. �', ok: '� Il vous faut un titre valable. Vous pouvez l'acheter ici, ou avec l'application. �', o: ['� Bon, montez, je vous ai pas vu. �', '� Sans ticket, c'est l'amende. �'] },
+  { bad: '� J'sais pas. �', ok: '� Je ne sais pas exactement, je me renseigne aupr�s de la r�gulation et je vous dis. �', o: ['� Aucune id�e, demandez � un autre. �', '� S�rement dans 5 minutes. � (sans v�rifier)'] },
+  { bad: '� D�p�chez-vous, j'ai pas que �a � faire ! �', ok: '� Prenez votre temps, je vous attends avant de d�marrer. �', o: ['� Allez, allez, on avance ! �', '� Le prochain bus est dans 10 minutes si vous �tes trop lent. �'] },
+  { bad: '� C'est �crit sur le panneau ! �', ok: '� Votre arr�t, c'est Les Arcades, dans 3 arr�ts. Je vous pr�viendrai. �', o: ['� Vous savez pas lire ? �', '� Regardez l'�cran au-dessus. � (sans plus d'aide)'] },
+  { bad: '� Le retard ? C'est la faute de la direction. �', ok: '� Nous avons du retard � cause de la circulation. Je suis d�sol� pour la g�ne. �', o: ['� Plaignez-vous au patron. �', '� Moi je fais ce qu'on me dit. �'] },
+  { bad: '� Pas de poussette d�pli�e dans mon bus ! �', ok: '� L'espace poussette est au milieu, je vous laisse vous installer. �', o: ['� Pliez �a ou descendez. �', '� Vous g�nez tout le monde avec �a. �'] },
+  { bad: '� Vous �tes encore l�, vous ? �', ok: '� Bonjour ! Content de vous revoir, vous allez bien ? �', o: ['� Ah, c'est encore vous. �', '� Allez, montez. �'] },
+  { bad: '� Ouais. � (au voyageur qui dit merci)', ok: '� Je vous en prie, bonne journ�e ! �', o: ['� Mmh. �', '� C'est mon boulot. �'] }
 ];
 const M2 = SR.shuffle(M2B).slice(0, 8).map(q => ({ ...q, opts: SR.shuffle([q.ok, ...q.o]) }));
 // ---------- Manche 3 ----------
 const M3B = [
-  ['😊👀', 'Un voyageur monte : je le regarde et je souris.', 'Attitude accueillante', ['Attitude accueillante', 'Attitude fermée', 'Attitude agressive']],
-  ['🙄📱', 'Je réponds sans lever les yeux de mon téléphone.', 'Attitude fermée', ['Attitude fermée', 'Attitude accueillante', 'Attitude professionnelle']],
-  ['☝️😠', 'Je pointe le voyageur du doigt en haussant le ton.', 'Attitude agressive', ['Attitude agressive', 'Attitude rassurante', 'Attitude accueillante']],
-  ['🤚🙂', 'Paume ouverte, voix posée, face au voyageur énervé.', 'Attitude apaisante', ['Attitude apaisante', 'Attitude fermée', 'Attitude agressive']],
-  ['🙅‍♂️💺', 'Bras croisés, dos tourné, je soupire.', 'Attitude fermée', ['Attitude fermée', 'Attitude apaisante', 'Attitude professionnelle']],
-  ['🧍‍♂️👔', 'Tenue propre, poste de conduite rangé, je salue.', 'Attitude professionnelle', ['Attitude professionnelle', 'Attitude agressive', 'Attitude fermée']],
-  ['👍3️⃣', 'Pour un touriste : je montre 3 doigts pour « 3 arrêts ».', 'Geste qui aide à comprendre', ['Geste qui aide à comprendre', 'Geste impoli', 'Attitude fermée']],
-  ['🤫🎧', 'J’écoute de la musique avec une oreillette pendant le service.', 'Comportement interdit / non professionnel', ['Comportement interdit / non professionnel', 'Attitude accueillante', 'Geste qui aide à comprendre']],
-  ['🗣️🐢', 'Je parle lentement et distinctement à une personne âgée.', 'Attitude adaptée', ['Attitude adaptée', 'Attitude fermée', 'Comportement interdit / non professionnel']],
-  ['😒⌚', 'Je regarde ostensiblement ma montre pendant qu’une dame cherche sa carte.', 'Attitude d’impatience', ['Attitude d’impatience', 'Attitude adaptée', 'Attitude apaisante']]
+  ['????', 'Un voyageur monte : je le regarde et je souris.', 'Attitude accueillante', ['Attitude accueillante', 'Attitude ferm�e', 'Attitude agressive']],
+  ['????', 'Je r�ponds sans lever les yeux de mon t�l�phone.', 'Attitude ferm�e', ['Attitude ferm�e', 'Attitude accueillante', 'Attitude professionnelle']],
+  ['????', 'Je pointe le voyageur du doigt en haussant le ton.', 'Attitude agressive', ['Attitude agressive', 'Attitude rassurante', 'Attitude accueillante']],
+  ['????', 'Paume ouverte, voix pos�e, face au voyageur �nerv�.', 'Attitude apaisante', ['Attitude apaisante', 'Attitude ferm�e', 'Attitude agressive']],
+  ['??????', 'Bras crois�s, dos tourn�, je soupire.', 'Attitude ferm�e', ['Attitude ferm�e', 'Attitude apaisante', 'Attitude professionnelle']],
+  ['??????', 'Tenue propre, poste de conduite rang�, je salue.', 'Attitude professionnelle', ['Attitude professionnelle', 'Attitude agressive', 'Attitude ferm�e']],
+  ['??3??', 'Pour un touriste : je montre 3 doigts pour � 3 arr�ts �.', 'Geste qui aide � comprendre', ['Geste qui aide � comprendre', 'Geste impoli', 'Attitude ferm�e']],
+  ['????', 'J'�coute de la musique avec une oreillette pendant le service.', 'Comportement interdit / non professionnel', ['Comportement interdit / non professionnel', 'Attitude accueillante', 'Geste qui aide � comprendre']],
+  ['?????', 'Je parle lentement et distinctement � une personne �g�e.', 'Attitude adapt�e', ['Attitude adapt�e', 'Attitude ferm�e', 'Comportement interdit / non professionnel']],
+  ['???', 'Je regarde ostensiblement ma montre pendant qu'une dame cherche sa carte.', 'Attitude d'impatience', ['Attitude d'impatience', 'Attitude adapt�e', 'Attitude apaisante']]
 ];
 const M3 = SR.shuffle(M3B).slice(0, 8).map(q => ({ e: q[0], t: q[1], ok: q[2], opts: SR.shuffle(q[3]) }));
 // ---------- Manche 4 ----------
-const M4B = [['Hello, good morning!', 'Bonjour !'], ['Where are you going?', 'Où allez-vous ?'], ['This bus goes to the train station.', 'Ce bus va à la gare.'], ['It’s the next stop.', 'C’est le prochain arrêt.'], ['Three stops.', 'Dans trois arrêts.'], ['You need a ticket.', 'Il vous faut un ticket.'], ['A ticket costs two euros.', 'Un ticket coûte deux euros.'], ['Please hold on.', 'Tenez-vous, s’il vous plaît.'], ['Take bus number 12.', 'Prenez le bus numéro 12.'], ['I will tell you when.', 'Je vous préviendrai.'], ['Sorry for the delay.', 'Désolé pour le retard.'], ['Have a nice day!', 'Bonne journée !'], ['Please move to the back.', 'Avancez au fond, s’il vous plaît.'], ['Do you need help?', 'Avez-vous besoin d’aide ?']];
+const M4B = [['Hello, good morning!', 'Bonjour !'], ['Where are you going?', 'O� allez-vous ?'], ['This bus goes to the train station.', 'Ce bus va � la gare.'], ['It's the next stop.', 'C'est le prochain arr�t.'], ['Three stops.', 'Dans trois arr�ts.'], ['You need a ticket.', 'Il vous faut un ticket.'], ['A ticket costs two euros.', 'Un ticket co�te deux euros.'], ['Please hold on.', 'Tenez-vous, s'il vous pla�t.'], ['Take bus number 12.', 'Prenez le bus num�ro 12.'], ['I will tell you when.', 'Je vous pr�viendrai.'], ['Sorry for the delay.', 'D�sol� pour le retard.'], ['Have a nice day!', 'Bonne journ�e !'], ['Please move to the back.', 'Avancez au fond, s'il vous pla�t.'], ['Do you need help?', 'Avez-vous besoin d'aide ?']];
 const M4 = SR.shuffle(M4B).slice(0, 10), FRS = SR.shuffle(M4.map(x => x[1]));
-// ---------- état ----------
+// ---------- �tat ----------
 let st = { m1: [], m2: [], m3: [], m4: {}, m4v: false, best: 0 };
 try { const s = JSON.parse(localStorage.getItem(SR.key('etat')) || 'null'); if (s) st = s; } catch {}
 const save = () => { try { localStorage.setItem(SR.key('etat'), JSON.stringify(st)); } catch {} };
 let timer;
 function m1() { clearInterval(timer); const i = st.m1.length;
-  if (i >= M1.length) { const g = st.m1.filter(Boolean).length; $('m1').innerHTML = `<p class="good">Manche 1 terminée : <b>${g} / ${M1.length}</b> · meilleure série : <b>${st.best}</b> d'affilée.</p><button class="btn or" onclick="document.querySelector('[data-tab=m2]').click()">Manche 2 : Reformule ! →</button>`; return; }
+  if (i >= M1.length) { const g = st.m1.filter(Boolean).length; $('m1').innerHTML = `<p class="good">Manche 1 termin�e : <b>${g} / ${M1.length}</b> � meilleure s�rie : <b>${st.best}</b> d'affil�e.</p><button class="btn or" onclick="document.querySelector('[data-tab=m2]').click()">Manche 2 : Reformule ! </button>`; return; }
   let combo = 0; for (let k = st.m1.length - 1; k >= 0 && st.m1[k]; k--) combo++;
-  $('m1').innerHTML = `<p style="margin:0">Phrase ${i + 1} / ${M1.length} · <span class="combo">${combo >= 2 ? `🔥 ${combo} d’affilée · ` : ``}</span>8 secondes pour décider !</p><div class="timer"><i id="tm" style="width:100%"></i></div><div class="big">« ${M1[i][0]} »</div><div class="two"><button class="say" data-v="1">✅ Je le dis</button><button class="nosay" data-v="0">⛔ Je ne le dis pas</button></div><div id="fb1"></div>`;
+  $('m1').innerHTML = `<p style="margin:0">Phrase ${i + 1} / ${M1.length} � <span class="combo">${combo >= 2 ? `?? ${combo} d'affil�e � ` : ``}</span>8 secondes pour d�cider !</p><div class="timer"><i id="tm" style="width:100%"></i></div><div class="big">� ${M1[i][0]} �</div><div class="two"><button class="say" data-v="1">? Je le dis</button><button class="nosay" data-v="0">? Je ne le dis pas</button></div><div id="fb1"></div>`;
   const t0 = Date.now(); let done = false;
   const answer = v => { if (done) return; done = true; clearInterval(timer); const ok = v === M1[i][1]; st.m1.push(ok); let c = 0; for (let k = st.m1.length - 1; k >= 0 && st.m1[k]; k--) c++; st.best = Math.max(st.best, c); save();
     document.querySelectorAll('#m1 .two button').forEach(b => b.disabled = true);
-    $('fb1').innerHTML = `<p class="${ok ? 'good' : 'bad'}">${v == null ? '⏰ Trop tard ! ' : ok ? '✓ Bien vu ! ' : '✗ Raté. '}${M1[i][1] ? 'Cette phrase est polie et utile : on peut la dire.' : 'Cette phrase est impolie, familière ou agressive : on ne la dit pas à un voyageur.'}</p><button class="btn" id="n1">Suivante →</button>`; $('n1').onclick = m1; $('n1').focus(); };
+    $('fb1').innerHTML = `<p class="${ok ? 'good' : 'bad'}">${v == null ? '? Trop tard ! ' : ok ? 'V Bien vu ! ' : '? Rat�. '}${M1[i][1] ? 'Cette phrase est polie et utile : on peut la dire.' : 'Cette phrase est impolie, famili�re ou agressive : on ne la dit pas � un voyageur.'}</p><button class="btn" id="n1">Suivante </button>`; $('n1').onclick = m1; $('n1').focus(); };
   document.querySelectorAll('#m1 .two button').forEach(b => b.onclick = () => answer(+b.dataset.v));
   timer = setInterval(() => { const r = 1 - (Date.now() - t0) / DUREE; const e = $('tm'); if (e) e.style.width = Math.max(0, r * 100) + '%'; if (r <= 0) answer(null); }, 100); }
 function qcm(box, list, key, okKey, next, label, render) { const i = st[key].length;
-  if (i >= list.length) { $(box).innerHTML = `<p class="good">Manche terminée : <b>${st[key].filter(Boolean).length} / ${list.length}</b>.</p><button class="btn or" id="nx-${box}">${label} →</button>`; $('nx-' + box).onclick = () => document.querySelector(`[data-tab=${next}]`).click(); return; }
+  if (i >= list.length) { $(box).innerHTML = `<p class="good">Manche termin�e : <b>${st[key].filter(Boolean).length} / ${list.length}</b>.</p><button class="btn or" id="nx-${box}">${label} </button>`; $('nx-' + box).onclick = () => document.querySelector(`[data-tab=${next}]`).click(); return; }
   const q = list[i]; $(box).innerHTML = `<small>${i + 1} / ${list.length}</small>${render(q)}${q.opts.map((o, k) => `<button class="opt" data-k="${k}">${o}</button>`).join('')}<div id="fb-${box}"></div>`;
   document.querySelectorAll(`#${box} .opt`).forEach(b => b.onclick = () => { const ok = q.opts[+b.dataset.k] === q[okKey]; st[key].push(ok); save();
     document.querySelectorAll(`#${box} .opt`).forEach(x => { x.disabled = true; if (q.opts[+x.dataset.k] === q[okKey]) x.classList.add('ok'); else if (x === b) x.classList.add('ko'); });
-    $('fb-' + box).innerHTML = `<p class="${ok ? 'good' : 'bad'}">${ok ? '✓ Exactement.' : '✗ La bonne réponse est en vert.'}</p><button class="btn" id="n-${box}">Suivant →</button>`; $('n-' + box).onclick = () => qcm(box, list, key, okKey, next, label, render); }); }
+    $('fb-' + box).innerHTML = `<p class="${ok ? 'good' : 'bad'}">${ok ? 'V Exactement.' : '? La bonne r�ponse est en vert.'}</p><button class="btn" id="n-${box}">Suivant </button>`; $('n-' + box).onclick = () => qcm(box, list, key, okKey, next, label, render); }); }
 const m2 = () => qcm('m2', M2, 'm2', 'ok', 'm3', 'Manche 3 : Sans un mot', q => `<p style="margin:6px 0">Un conducteur a dit : <b style="color:#c0392b">${q.bad}</b><br>Quelle est la <b>meilleure reformulation</b> ?</p>`);
 const m3 = () => qcm('m3', M3, 'm3', 'ok', 'm4', 'Manche 4 : English on board', q => `<div class="mime">${q.e}</div><p style="text-align:center;font-weight:700;margin:4px 0 8px">${q.t}</p><p style="margin:0 0 4px">Quelle attitude cela montre-t-il au voyageur ?</p>`);
 function m4() { const done = st.m4v;
-  $('m4').innerHTML = `<p style="margin:4px 0 8px">Associe chaque phrase anglaise à sa traduction. Clique 🔊 pour l'entendre, puis répète-la à voix haute !</p>` + M4.map(([en, fr], i) => { const a = st.m4[i], cl = done ? (a === fr ? 'mok' : 'mko') : ''; return `<div class="match ${cl}"><span><button class="btn sec" data-sp="${i}" title="Écouter">🔊</button> <b>${en}</b></span><select data-i="${i}" ${done ? 'disabled' : ''}><option value="">— choisir —</option>${FRS.map(t => `<option ${a === t ? 'selected' : ''}>${t}</option>`).join('')}</select></div>`; }).join('') +
-    (done ? `<p class="good">Manche 4 : <b>${M4.filter(([, fr], i) => st.m4[i] === fr).length} / ${M4.length}</b>. ${M4.filter(([, fr], i) => st.m4[i] !== fr).map(([en, fr]) => `<br>• ${en} = <b>${fr}</b>`).join('')}</p><button class="btn or" onclick="document.querySelector('[data-tab=bilan]').click()">Voir mon bilan →</button>` : `<div class="actions"><button class="btn ok" id="v4">✓ Valider</button></div>`);
+  $('m4').innerHTML = `<p style="margin:4px 0 8px">Associe chaque phrase anglaise � sa traduction. Clique ?? pour l'entendre, puis r�p�te-la � voix haute !</p>` + M4.map(([en, fr], i) => { const a = st.m4[i], cl = done ? (a === fr ? 'mok' : 'mko') : ''; return `<div class="match ${cl}"><span><button class="btn sec" data-sp="${i}" title="�couter">??</button> <b>${en}</b></span><select data-i="${i}" ${done ? 'disabled' : ''}><option value="">- choisir -</option>${FRS.map(t => `<option ${a === t ? 'selected' : ''}>${t}</option>`).join('')}</select></div>`; }).join('') +
+    (done ? `<p class="good">Manche 4 : <b>${M4.filter(([, fr], i) => st.m4[i] === fr).length} / ${M4.length}</b>. ${M4.filter(([, fr], i) => st.m4[i] !== fr).map(([en, fr]) => `<br> ${en} = <b>${fr}</b>`).join('')}</p><button class="btn or" onclick="document.querySelector('[data-tab=bilan]').click()">Voir mon bilan </button>` : `<div class="actions"><button class="btn ok" id="v4">V Valider</button></div>`);
   document.querySelectorAll('#m4 [data-sp]').forEach(b => b.onclick = () => speak(M4[+b.dataset.sp][0], 'en-GB'));
   document.querySelectorAll('#m4 select').forEach(s => s.onchange = () => { st.m4[s.dataset.i] = s.value; save(); });
-  const v = $('v4'); if (v) v.onclick = () => { if (Object.values(st.m4).filter(Boolean).length < M4.length && !confirm('Toutes les phrases ne sont pas associées. Valider quand même ?')) return; st.m4v = true; save(); m4(); }; }
+  const v = $('v4'); if (v) v.onclick = () => { if (Object.values(st.m4).filter(Boolean).length < M4.length && !confirm('Toutes les phrases ne sont pas associ�es. Valider quand m�me ?')) return; st.m4v = true; save(); m4(); }; }
 function bilan() { const a = st.m1.filter(Boolean).length, b = st.m2.filter(Boolean).length, c = st.m3.filter(Boolean).length, d = M4.filter(([, fr], i) => st.m4[i] === fr).length;
   const fini = st.m1.length >= M1.length && st.m2.length >= M2.length && st.m3.length >= M3.length && st.m4v;
   const s1 = Math.round(a / M1.length * 6 * 2) / 2, s2 = Math.round(b / M2.length * 6 * 2) / 2, s3 = Math.round(c / M3.length * 4 * 2) / 2, s4 = Math.round(d / M4.length * 4 * 2) / 2, tot = s1 + s2 + s3 + s4;
   $('bil').innerHTML = `<p><span class="score">${f(tot)} / 20</span>${fini ? '' : ' <small>(provisoire : toutes les manches ne sont pas finies)</small>'}</p><table><tr><td>1. Je dis / je ne dis pas (${a}/${M1.length})</td><td><b>${f(s1)} / 6</b></td></tr><tr><td>2. Reformule ! (${b}/${M2.length})</td><td><b>${f(s2)} / 6</b></td></tr><tr><td>3. Sans un mot (${c}/${M3.length})</td><td><b>${f(s3)} / 4</b></td></tr><tr><td>4. English on board (${d}/${M4.length})</td><td><b>${f(s4)} / 4</b></td></tr></table>
-  <p class="info">Les 3 règles d'or : <b>formule de politesse</b> (bonjour, merci, au revoir), <b>phrase positive</b> (dire ce qu'on peut faire), <b>attitude ouverte</b> (regard, sourire, voix calme).</p><div class="actions"><button class="btn sec" onclick="print()">🖨 Imprimer</button>${SR.imposee ? '' : `<button class="btn or" onclick="document.querySelector('.serie button')?.click()">🔀 Nouvelle série</button>`}</div>`;
+  <p class="info">Les 3 r�gles d'or : <b>formule de politesse</b> (bonjour, merci, au revoir), <b>phrase positive</b> (dire ce qu'on peut faire), <b>attitude ouverte</b> (regard, sourire, voix calme).</p><div class="actions"><button class="btn sec" onclick="print()">?? Imprimer</button>${SR.imposee ? '' : `<button class="btn or" onclick="document.querySelector('.serie button')?.click()">?? Nouvelle s�rie</button>`}</div>`;
   if (fini) try { localStorage.setItem('gatl-modules:capr-mots', JSON.stringify({ note: tot, serie: SR.n, date: Date.now() })); } catch {} }
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { clearInterval(timer); document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b)); document.querySelectorAll('.pane').forEach(p => p.hidden = p.id !== 'p-' + b.dataset.tab); ({ m1, m2, m3, m4, bilan })[b.dataset.tab](); });
 m1();
 window.__module = { M1, M2, M3, M4, get st() { return st; } };
 })();
 </script></body></html>
+
 
