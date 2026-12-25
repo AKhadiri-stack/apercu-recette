@@ -2,7 +2,7 @@
 <html lang="fr" data-g="portail-prof">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portail professeur · Château d’Épluches Log</title>
+<title>Portail professeur � Ch�teau d'�pluches Log</title>
 <style>
 :root{color-scheme:light;--ink:#132a3c;--navy:#112841;--paper:#edf3f7;--line:#cbd9e4;--orange:#f1a648}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
@@ -101,9 +101,9 @@ body.claude-layout{margin:0;min-height:100vh;background:linear-gradient(180deg,#
 .dashboard-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0}
 .chart-card{background:#fff;border:1px solid #cfe2f5;border-radius:14px;padding:14px;min-width:0;box-shadow:0 4px 12px #0d47a110}
 .chart-card h2{margin:0 0 3px;font-size:1.04rem}.chart-card p{margin:0 0 10px}
-.chart-bars{list-style:none;padding:0;margin:0;display:grid;gap:8px}.chart-bars li{display:grid;grid-template-columns:minmax(0,11rem) 1fr 3.1rem;align-items:center;gap:7px;font-size:.81rem;min-width:0}
+.chart-bars{direction:ltr;list-style:none;padding:0;margin:0;display:grid;gap:8px}.chart-bars li{direction:ltr;display:grid;grid-template-columns:minmax(0,11rem) 1fr 3.1rem;align-items:center;gap:7px;font-size:.81rem;min-width:0}
 .chart-bars li span:first-child{overflow-wrap:anywhere}.chart-bars strong,.chart-week strong{font-variant-numeric:tabular-nums;color:#0a2f6b;text-align:right}
-.chart-track{height:9px;background:#e8f2fd;border-radius:999px;overflow:hidden}.chart-track i{display:block;height:100%;background:#1e78cc;border-radius:inherit}
+.chart-track{direction:ltr;height:9px;background:#e8f2fd;border-radius:999px;overflow:hidden}.chart-track i{display:block;height:100%;background:#1e78cc;border-radius:inherit}
 .chart-week{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
 .chart-week li{min-width:0;display:grid;text-align:center;justify-items:center;grid-template-rows:1.15rem 57px 1.15rem;gap:3px;font-size:.75rem}
 .chart-week .chart-track{height:57px;width:min(22px,73%);display:flex;align-items:end;border-radius:6px}.chart-week .chart-track i{width:100%;background:#128178;border-radius:5px}.chart-week strong{text-align:center}
@@ -122,7 +122,7 @@ body.claude-layout{margin:0;min-height:100vh;background:linear-gradient(180deg,#
 .preview-dialog{width:min(1200px,96vw);height:92vh;padding:1rem;border:1px solid #c9d6e2;border-radius:.6rem}.preview-dialog iframe{width:100%;height:calc(100% - 5rem);border:1px solid #d6e0e9;border-radius:.4rem;background:#fff}.preview-dialog::backdrop{background:rgba(15,42,68,.55)}
 @media print{#ranking .no-print{display:none}}
 </style>
-<style>/* V42-rc2 · grille CPRO (système V4) */
+<style>/* V42-rc2 � grille CPRO (syst�me V4) */
 .cg-legend{display:flex;flex-wrap:wrap;gap:.35rem .9rem;margin:.4rem 0;font-size:.88rem}.cg-legend i{display:inline-block;width:.85rem;height:.85rem;border-radius:.2rem;margin-right:.3rem;vertical-align:-1px}
 table.cg-grid{width:auto}table.cg-grid th.cg-code{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-size:.8rem;padding:.35rem .15rem;min-width:2.4rem}
 table.cg-grid td.cg-lv{text-align:center;font-weight:900;cursor:pointer;min-width:2.6rem;padding:.25rem}table.cg-grid td.cg-lv small{display:block;font-size:.68rem;font-weight:600;opacity:.85}
@@ -134,7 +134,7 @@ table.cg-grid td.cg-nm{font-weight:700;white-space:nowrap;cursor:pointer}
 .cg-bloc{margin:.8rem 0}.cg-bloc h4{margin:.3rem 0;color:#0f2a44}.cg-row{display:grid;grid-template-columns:5.2rem 1fr 4rem 15rem;gap:.5rem;align-items:center;padding:.25rem 0;border-bottom:1px solid #e3eaf1}.cg-row select{width:100%}
 @media (max-width:760px){.cg-row{grid-template-columns:4.6rem 1fr}.cg-row .cg-pct{display:none}}
 @media print{.cg-pick,.cg-dialog{display:none}}</style>
-<!-- V42-rc2 : système CPRO V4 commun -->
+<!-- V42-rc2 : syst�me CPRO V4 commun -->
 <style>
 .pupil-review-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.75rem;margin:1rem 0}
 .pupil-review-metrics div{padding:.8rem;border:1px solid var(--line);border-radius:.7rem;background:#fff}
@@ -156,7 +156,7 @@ table.cg-grid td.cg-nm{font-weight:700;white-space:nowrap;cursor:pointer}
 <script src="pedagogie/competences-format.js"></script>
 <script src="pedagogie/fenetres-docs.js" defer></script></head>
 <body class="claude-layout">
-<header><div class="claude-top"><a class="claude-brand" href="plateforme-professeur.html"><svg viewBox="0 0 120 120" class="logo" aria-label="Logo Château d'Épluches Logistique">
+<header><div class="claude-top"><a class="claude-brand" href="plateforme-professeur.html"><svg viewBox="0 0 120 120" class="logo" aria-label="Logo Ch�teau d'�pluches Logistique">
 <defs><linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#42a5f5"/><stop offset="1" stop-color="#0d47a1"/></linearGradient></defs>
 <path d="M60 4 L108 20 V58 C108 88 86 106 60 116 C34 106 12 88 12 58 V20 Z" fill="url(#lg1)" stroke="#fff" stroke-width="3"/>
 <g fill="#fff"><rect x="34" y="40" width="10" height="10"/><rect x="55" y="34" width="10" height="16"/><rect x="76" y="40" width="10" height="10"/>
@@ -164,21 +164,21 @@ table.cg-grid td.cg-nm{font-weight:700;white-space:nowrap;cursor:pointer}
 <path d="M55 76 v-12 a5 5 0 0 1 10 0 v12z" fill="#0d47a1"/>
 <g fill="#ffca28"><rect x="30" y="80" width="60" height="4"/><rect x="32" y="86" width="8" height="5"/><rect x="56" y="86" width="8" height="5"/><rect x="80" y="86" width="8" height="5"/></g>
 <rect x="44" y="58" width="9" height="9" fill="#ffca28"/><rect x="67" y="58" width="9" height="9" fill="#ffca28"/>
-</svg><span><strong>Espace professeur</strong><small>Château d’Épluches Log · Lycée Château d’Épluches</small></span></a><time class="claude-clock" id="clock"></time><a class="claude-switch" href="plateforme-eleves.html">Portail élèves</a></div></header>
+</svg><span><strong>Espace professeur</strong><small>Ch�teau d'�pluches Log � Lyc�e Ch�teau d'�pluches</small></span></a><time class="claude-clock" id="clock"></time><a class="claude-switch" href="plateforme-eleves.html">Portail �l�ves</a></div></header>
 <main>
 <p id="status" role="status" class="notice" hidden></p>
 <div id="teacher-entry" class="claude-hero">
-<section class="claude-intro"><h1>Ton espace <em>professeur</em></h1><p>Ouvre tes exercices, retrouve les copies et suis les compétences CPro.</p><figure class="claude-scene" aria-label="Illustration de la chaîne logistique, du fournisseur au client"><svg viewBox="0 0 600 220" class="scene">
+<section class="claude-intro"><h1>Ton espace <em>professeur</em></h1><p>Ouvre tes exercices, retrouve les copies et suis les comp�tences CPro.</p><figure class="claude-scene" aria-label="Illustration de la cha�ne logistique, du fournisseur au client"><svg viewBox="0 0 600 220" class="scene">
   <rect width="600" height="220" fill="#e3f2fd"/><rect y="170" width="600" height="50" fill="#90a4ae"/>
   <path d="M0 192 H600" stroke="#fff" stroke-width="4" stroke-dasharray="20 16" class="road"/>
   <g transform="translate(20 92)"><rect width="90" height="78" fill="#64b5f6"/><path d="M0 0 L45 -26 L90 0Z" fill="#1565c0"/><rect x="30" y="40" width="30" height="38" fill="#0d47a1"/><text x="45" y="-34" class="lbl">Fournisseur</text></g>
-  <g transform="translate(250 78)"><rect width="120" height="92" fill="#bbdefb" stroke="#0d47a1" stroke-width="3"/><path d="M-6 0 L60 -30 L126 0Z" fill="#0d47a1"/><rect x="20" y="44" width="80" height="48" fill="#fff" stroke="#0d47a1" stroke-width="2"/><text x="60" y="-38" class="lbl">Entrepôt</text></g>
+  <g transform="translate(250 78)"><rect width="120" height="92" fill="#bbdefb" stroke="#0d47a1" stroke-width="3"/><path d="M-6 0 L60 -30 L126 0Z" fill="#0d47a1"/><rect x="20" y="44" width="80" height="48" fill="#fff" stroke="#0d47a1" stroke-width="2"/><text x="60" y="-38" class="lbl">Entrep�t</text></g>
   <g transform="translate(500 104)"><rect width="76" height="66" fill="#ffe082"/><path d="M-4 0 L38 -24 L80 0Z" fill="#f57f17"/><rect x="26" y="30" width="24" height="36" fill="#6d4c41"/><text x="38" y="-32" class="lbl">Client</text></g>
   <g class="truck-move"><rect x="0" y="134" width="58" height="34" rx="3" fill="#1e88e5"/><path d="M58 144 h16 l10 12 v12 H58z" fill="#0d47a1"/><rect x="62" y="147" width="10" height="9" fill="#bbdefb"/><circle cx="16" cy="170" r="8" fill="#263238"/><circle cx="68" cy="170" r="8" fill="#263238"/><rect x="8" y="140" width="18" height="14" fill="#ffca28"/></g>
   <g class="pulse"><path d="M120 60 H240" stroke="#ff6f00" stroke-width="4" marker-end="url(#ar)"/><path d="M380 60 H490" stroke="#ff6f00" stroke-width="4" marker-end="url(#ar)"/></g>
   <defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#ff6f00"/></marker></defs>
  </svg></figure></section>
-<form method="post" id="login" class="login claude-panel"><h2>Connexion professeur</h2><p>Accès aux classes du lycée · Tableau de bord et Ma semaine</p>
+<form method="post" id="login" class="login claude-panel"><h2>Connexion professeur</h2><p>Acc�s aux classes du lyc�e � Tableau de bord et Ma semaine</p>
 <label>Adresse e-mail <input name="email" type="email" autocomplete="username" required></label>
 <label>Mot de passe <input name="password" type="password" autocomplete="current-password" required></label>
 <button disabled>Se connecter</button></form>
@@ -196,74 +196,76 @@ table.cg-grid td.cg-nm{font-weight:700;white-space:nowrap;cursor:pointer}
     message.hidden = false;
     message.textContent = text;
   }
-  /* RC8 · Correctifs appliqués au tableau de bord RC7.9 APRÈS vérification de son empreinte.
-     Chaque correctif cherche un texte exact ; s'il ne le trouve pas, il est ignoré (le tableau de bord
-     s'ouvre quand même) et l'anomalie est signalée dans la console. Aucun correctif ne touche aux données. */
+  /* RC8 � Correctifs appliqu�s au tableau de bord RC7.9 APR�S v�rification de son empreinte.
+     Chaque correctif cherche un texte exact ; s'il ne le trouve pas, il est ignor� (le tableau de bord
+     s'ouvre quand m�me) et l'anomalie est signal�e dans la console. Aucun correctif ne touche aux donn�es. */
   function rc8Correctifs(html) {
     const projet = /https:\/\/[a-z0-9]{20}\.supabase\.co/g, cles = /sb_publishable_[A-Za-z0-9_]{20,}/g;
     const patchs = [
-      // le tableau de bord parle au même projet Supabase que cette page (gatl-dev en recette, gatl-pilote en production)
+      // le tableau de bord parle au m�me projet Supabase que cette page (gatl-dev en recette, gatl-pilote en production)
       [projet, api], [cles, apikey],
-      // compléments RC8 chargés avant le tableau de bord
+      // compl�ments RC8 charg�s avant le tableau de bord
       ['<head>', '<head><script src="pedagogie/bilan-annuel.js"><\/script><script src="pedagogie/prof-rc8.js"><\/script><script src="pedagogie/competences-format.js"><\/script><script src="pedagogie/atelier-prof.js"><\/script><script>window.CPRO_NO_AUTO=true<\/script><script src="cpro-v4.js"><\/script><script src="pedagogie/cpro-bilan.js"><\/script><script src="pedagogie/copies-papier.js"><\/script><script src="pedagogie/corrections.js"><\/script><script src="pedagogie/fenetres.js" defer><\/script>'],
-      // étiquettes d'état exactes
+      // �tiquettes d'�tat exactes
       ['ccData.tests[item.test]', 'rc8TestLabel(item)'], ['ccData.tests[i.test]', 'rc8TestLabel(i)'],
-      ['"categories":{"disponible":"Disponible",', '"categories":{"en-base":"Enregistré en base","disponible":"Disponible",'],
-      // nouveaux onglets dans la barre latérale
-      ["['bilanNotes','Bilan des notes']];", "['bilanNotes','Bilan des notes'],['rc8Inspection','📋 Conduite de séance'],['rc8Cpro','🎯 Bilan CPro'],['rc9Papier','📝 Copies papier'],['rc9Corrections','✅ Corrections'],['rc8Classement','🏆 Classement live'],['rc8CaprNotes','📊 Résultats CAP R'],['rc8Atelier','🧰 Atelier du professeur'],['rc8Capr','Exercices CAP R'],['rc8Entrepot','Entrepôt 3D'],['rc8Magasin','Magasin 3D'],['rc8Bareme','Barèmes et CPRO automatiques']];"],
+      ['"categories":{"disponible":"Disponible",', '"categories":{"en-base":"Enregistr� en base","disponible":"Disponible",'],
+      // nouveaux onglets dans la barre lat�rale
+      ["['bilanNotes','Bilan des notes']];", "['bilanNotes','Bilan des notes'],['rc8Inspection','?? Conduite de s�ance'],['rc8Cpro','?? Bilan CPro'],['rc9Papier','?? Copies papier'],['rc9Corrections','? Corrections'],['rc8Classement','?? Classement live'],['rc8CaprNotes','?? R�sultats CAP R'],['rc8Atelier','?? Atelier du professeur'],['rc8Capr','Exercices CAP R'],['rc8Entrepot','Entrep�t 3D'],['rc8Magasin','Magasin 3D'],['rc8Bareme','Bar�mes et CPRO automatiques']];"],
       ["if(id==='catalog')catalog();", "if(id==='catalog')catalog();if(id==='progression')window.RC8Prof?.progression();if(id==='rc8Inspection')window.RC8Prof?.inspection();if(id==='rc8Cpro')window.RC8Prof?.cpro();if(id==='rc9Papier')window.RC8Prof?.papier();if(id==='rc9Corrections')window.RC8Prof?.corrections();if(id==='rc8Classement')window.RC8Prof?.classement();if(id==='rc8CaprNotes')window.RC8Prof?.caprNotes();if(id==='rc8Atelier')window.RC8Prof?.atelier();if(id==='rc8Capr')window.RC8Prof?.capr();if(id==='rc8Entrepot')window.RC8Prof?.entrepot();if(id==='rc8Magasin')window.RC8Prof?.magasin();if(id==='rc8Bareme')window.RC8Prof?.bareme().catch?.(reportError);"],
       ["if(!keepData)await ccLoadClassData(cls);", "if(window.RC8Prof?.caprCatalog(cls)){if(!keepData)await ccLoadClassData(cls);return;}\n  window.RC8Prof?.restoreCatalog();\n  if(!keepData)await ccLoadClassData(cls);"],
       ["return ccData.activites.filter(item=>(all||item.statut==='distinct')", "return ccData.activites.filter(item=>window.RC8Prof?.catalogueVisible(item,selectedClass())!==false&&(all||item.statut==='distinct')"],
       ["async function renderExerciseInventory(){\n  const target=$('items'),request=++inventoryRequest;", "async function renderExerciseInventory(){\n  const target=$('items'),request=++inventoryRequest;\n  if(window.RC8Prof?.caprInventory(selectedClass()))return;"],
       ["function catalog(){\n  const cls=selectedClass();if(!cls)return;", "function catalog(){\n  const cls=selectedClass();if(!cls)return;\n  if(window.RC8Prof?.caprAssignments(cls))return;\n  window.RC8Prof?.restoreAssignments();"],
+      // copie ouverte : ordre des �tapes et textes des choix (l'ancien affichage sert de repli)
+      ["const answerRows=Object.entries(copy.attempt.answers||{}).map(", "let lignesOrdonnees=null;try{lignesOrdonnees=window.RC8Prof?.lignesCopie?.(copy,correctAnswer);}catch(erreur){console.warn('Affichage ordonn� indisponible',erreur);}\n  const answerRows=lignesOrdonnees||Object.entries(copy.attempt.answers||{}).map("],
       ['<section id="bilanNotes" class="card" hidden>', '<section id="rc8Inspection" class="card" hidden></section><section id="rc8Cpro" class="card" hidden></section><section id="rc9Corrections" class="card" hidden></section><section id="rc9Papier" class="card" hidden></section><section id="rc8Classement" class="card" hidden></section><section id="rc8CaprNotes" class="card" hidden></section><section id="rc8Atelier" class="card" hidden></section><section id="rc8Capr" class="card" hidden></section><section id="rc8Entrepot" class="card" hidden></section><section id="rc8Magasin" class="card" hidden></section><section id="rc8Bareme" class="card" hidden></section><section id="bilanNotes" class="card" hidden>']
     ];
     const partout = new Set(['ccData.tests[item.test]', '"categories":{"disponible":"Disponible",']);
     const obligatoires = new Set(['if(!keepData)await ccLoadClassData(cls);', 'return ccData.activites.filter(item=>(all||item.statut===\'distinct\')', 'async function renderExerciseInventory(){\n  const target=$(\'items\'),request=++inventoryRequest;', 'function catalog(){\n  const cls=selectedClass();if(!cls)return;']);
     for (const [cherche, remplace] of patchs) {
       const trouve = typeof cherche === 'string' ? html.includes(cherche) : cherche.test(html);
-      if (!trouve) { if (obligatoires.has(cherche)) throw Error('Filtre des classes indisponible : version du tableau de bord inattendue.'); console.warn('RC8 : correctif non appliqué', String(cherche)); continue; }
+      if (!trouve) { if (obligatoires.has(cherche)) throw Error('Filtre des classes indisponible : version du tableau de bord inattendue.'); console.warn('RC8 : correctif non appliqu�', String(cherche)); continue; }
       html = typeof cherche === 'string' && partout.has(cherche) ? html.split(cherche).join(remplace) : html.replace(cherche, remplace);
     }
-    // Vérification stricte : ne pas ouvrir un formulaire de note partiellement corrigé.
+    // V�rification stricte : ne pas ouvrir un formulaire de note partiellement corrig�.
     const securiteNotes = [
       ["seuil CPRO min: 40","min: 40","min: 35"],
       ["seuil CPRO min: 70","min: 70","min: 60"],
       ["seuil CPRO min: 90","min: 90","min: 85"],
-      ["texte des seuils CPRO","la compétence, seuils 40 / 70 / 90 %)","la compétence, seuils 35 / 60 / 85 %)"],
+      ["texte des seuils CPRO","la comp�tence, seuils 40 / 70 / 90 %)","la comp�tence, seuils 35 / 60 / 85 %)"],
       ["plafond sans retrait automatique","plafonne:points>b.plafond,","plafonne:b.actif&&points>b.plafond,"],
-      ["consigne sans retrait automatique","'Saisis la note avant alertes : le retrait sera appliqué.'","'Saisis la note. Aucun point n’est retiré sans ta décision.'"],
-      ["portfolio : note et niveaux","'<\/h3>'+((m.codes||[]).length?'<p class=\"note\">Compétences : '","'<\/h3>'+(m.resultat?'<p class=\"note\"><b>'+h(m.resultat.nature)+'<\/b>'+(m.resultat.detail?' · '+h(m.resultat.detail):'')+(m.resultat.competences?'<br>Compétences validées par le professeur : '+h(m.resultat.competences):'')+(m.resultat.propositions?'<br>Niveaux proposés, à confirmer par le professeur : '+h(m.resultat.propositions):'')+'<br><i>Relevé gardé dans le portfolio lors du dernier enregistrement. La référence reste « Copies et corrections ».<\/i><\/p>':'')+((m.codes||[]).length?'<p class=\"note\">Compétences : '"],
-      ["portfolio : bilan E31","MISSION.map(([k,t])=>bloc(t,m[k])).join('')+'<\/section>'","MISSION.map(([k,t])=>bloc(t,m[k])).join('')+(m.supplyChain||m.difficultes||m.appuis||m.bilan150?'<h4>Bilan professionnel · E31<\/h4>'+bloc('Ma place dans la supply chain',m.supplyChain)+bloc('Difficultés rencontrées',m.difficultes)+bloc('Mes points d’appui',m.appuis)+bloc('Découvertes et apprentissages',m.bilan150):'')+'<\/section>'"],
+      ["consigne sans retrait automatique","'Saisis la note avant alertes : le retrait sera appliqu�.'","'Saisis la note. Aucun point n'est retir� sans ta d�cision.'"],
+      ["portfolio : note et niveaux","'<\/h3>'+((m.codes||[]).length?'<p class=\"note\">Comp�tences : '","'<\/h3>'+(m.resultat?'<p class=\"note\"><b>'+h(m.resultat.nature)+'<\/b>'+(m.resultat.detail?' � '+h(m.resultat.detail):'')+(m.resultat.competences?'<br>Comp�tences valid�es par le professeur : '+h(m.resultat.competences):'')+(m.resultat.propositions?'<br>Niveaux propos�s, � confirmer par le professeur : '+h(m.resultat.propositions):'')+'<br><i>Relev� gard� dans le portfolio lors du dernier enregistrement. La r�f�rence reste � Copies et corrections �.<\/i><\/p>':'')+((m.codes||[]).length?'<p class=\"note\">Comp�tences : '"],
+      ["portfolio : bilan E31","MISSION.map(([k,t])=>bloc(t,m[k])).join('')+'<\/section>'","MISSION.map(([k,t])=>bloc(t,m[k])).join('')+(m.supplyChain||m.difficultes||m.appuis||m.bilan150?'<h4>Bilan professionnel � E31<\/h4>'+bloc('Ma place dans la supply chain',m.supplyChain)+bloc('Difficult�s rencontr�es',m.difficultes)+bloc('Mes points d'appui',m.appuis)+bloc('D�couvertes et apprentissages',m.bilan150):'')+'<\/section>'"],
       ["notes avec une virgule","row.score+' / '+(row.max??20)+(row.released","Number(row.score).toLocaleString('fr-FR')+' / '+Number(row.max??20).toLocaleString('fr-FR')+(row.released"],
-      ["barème de la copie","  grade.type='number';grade.min='0';grade.max='20';grade.step='0.1';","  const brutBareme=copy.grade?.max??copy.attempt?.auto_max;\n  const baremeCopie=(brutBareme===null||brutBareme===undefined||brutBareme==='')?null:Number(brutBareme);\n  const baremeConnu=Number.isFinite(baremeCopie)&&baremeCopie>0;\n  grade.type='number';grade.min='0';grade.max=baremeConnu?String(baremeCopie):'';grade.step='0.1';grade.disabled=!baremeConnu;"],
-      ["libellé du barème","  form.querySelector('label').firstChild.textContent='Note sur 20, avant alertes ';","  form.querySelector('label').firstChild.textContent=baremeConnu?'Note sur '+baremeCopie.toLocaleString('fr-FR')+', avant alertes ':'Barème à vérifier : saisie de note désactivée ';"],
-      ["panneau au bon barème","  const effet=GATLAlertes.panneau({events:copy.events,grade:copy.grade,note:grade,comment});","  const effet=baremeConnu?GATLAlertes.panneau({events:copy.events,grade:copy.grade,note:grade,comment,max:()=>baremeCopie}):{el:node('p','Barème introuvable : aucune note ne sera enregistrée.'),appliquer:()=>({score:null,comment:comment.value})};"],
-      ["codes de compétences","  for(const code of copy.mission.content.competences||[]){","  for(const entree of copy.mission.content.competences||[]){\n    const code=typeof entree==='string'?entree:entree&&typeof entree==='object'?(entree.ref||entree.code||''):'';\n    if(!code)continue;"],
-      ["blocage du formulaire sans barème","  const save=node('button','Enregistrer la correction');form.append(save);article.append(form);","  const save=node('button','Enregistrer la correction');save.disabled=!baremeConnu;form.append(save);article.append(form);"],
-      ["maintien du blocage après tentative","    }catch(error){reportError(error);}finally{save.disabled=false;}\n  };\n  article.scrollIntoView({block:'start'});","    }catch(error){reportError(error);}finally{save.disabled=!baremeConnu;}\n  };\n  article.scrollIntoView({block:'start'});"],
-      ["contrôle du barème avant toute écriture","      const {score,comment:texte}=effet.appliquer();","      if(!baremeConnu)throw Error('BAREME_VERIFICATION_REQUISE');\n      const {score,comment:texte}=effet.appliquer();"],
-      ["contrôle avant enregistrement","      if(portalId(summary.mission_id)){\n        await rpc('gatl_platform_teacher_review'","      if(score!==null&&score!==undefined&&(!baremeConnu||!Number.isFinite(score)||score<0||score>baremeCopie))throw Error('BAREME_VERIFICATION_REQUISE');\n      // Ce parcours serveur impose /20 : ne jamais modifier silencieusement un autre barème.\n      if(portalId(summary.mission_id)&&score!==null&&score!==undefined&&baremeCopie!==20)throw Error('BAREME_PORTAIL_INCOMPATIBLE');\n      if(portalId(summary.mission_id)){\n        await rpc('gatl_platform_teacher_review'"],
-      ["barème transmis","p_attempt:summary.id,p_score:score,p_max:20,p_comment:texte","p_attempt:summary.id,p_score:score,p_max:baremeCopie,p_comment:texte"],
-      ["désactiver retrait automatique","  const bareme=()=>{try{return {...DEFAUT,...JSON.parse(localStorage.getItem(CLE)||'{}')};}catch{return {...DEFAUT};}};","  const bareme=()=>{try{return {...DEFAUT,...JSON.parse(localStorage.getItem(CLE)||'{}'),actif:false};}catch{return {...DEFAUT,actif:false};}};"],
+      ["bar�me de la copie","  grade.type='number';grade.min='0';grade.max='20';grade.step='0.1';","  const brutBareme=copy.grade?.max??copy.attempt?.auto_max;\n  const baremeCopie=(brutBareme===null||brutBareme===undefined||brutBareme==='')?null:Number(brutBareme);\n  const baremeConnu=Number.isFinite(baremeCopie)&&baremeCopie>0;\n  grade.type='number';grade.min='0';grade.max=baremeConnu?String(baremeCopie):'';grade.step='0.1';grade.disabled=!baremeConnu;"],
+      ["libell� du bar�me","  form.querySelector('label').firstChild.textContent='Note sur 20, avant alertes ';","  form.querySelector('label').firstChild.textContent=baremeConnu?'Note sur '+baremeCopie.toLocaleString('fr-FR')+', avant alertes ':'Bar�me � v�rifier : saisie de note d�sactiv�e ';"],
+      ["panneau au bon bar�me","  const effet=GATLAlertes.panneau({events:copy.events,grade:copy.grade,note:grade,comment});","  const effet=baremeConnu?GATLAlertes.panneau({events:copy.events,grade:copy.grade,note:grade,comment,max:()=>baremeCopie}):{el:node('p','Bar�me introuvable : aucune note ne sera enregistr�e.'),appliquer:()=>({score:null,comment:comment.value})};"],
+      ["codes de comp�tences","  for(const code of copy.mission.content.competences||[]){","  for(const entree of copy.mission.content.competences||[]){\n    const code=typeof entree==='string'?entree:entree&&typeof entree==='object'?(entree.ref||entree.code||''):'';\n    if(!code)continue;"],
+      ["blocage du formulaire sans bar�me","  const save=node('button','Enregistrer la correction');form.append(save);article.append(form);","  const save=node('button','Enregistrer la correction');save.disabled=!baremeConnu;form.append(save);article.append(form);"],
+      ["maintien du blocage apr�s tentative","    }catch(error){reportError(error);}finally{save.disabled=false;}\n  };\n  article.scrollIntoView({block:'start'});","    }catch(error){reportError(error);}finally{save.disabled=!baremeConnu;}\n  };\n  article.scrollIntoView({block:'start'});"],
+      ["contr�le du bar�me avant toute �criture","      const {score,comment:texte}=effet.appliquer();","      if(!baremeConnu)throw Error('BAREME_VERIFICATION_REQUISE');\n      const {score,comment:texte}=effet.appliquer();"],
+      ["contr�le avant enregistrement","      if(portalId(summary.mission_id)){\n        await rpc('gatl_platform_teacher_review'","      if(score!==null&&score!==undefined&&(!baremeConnu||!Number.isFinite(score)||score<0||score>baremeCopie))throw Error('BAREME_VERIFICATION_REQUISE');\n      // Ce parcours serveur impose /20 : ne jamais modifier silencieusement un autre bar�me.\n      if(portalId(summary.mission_id)&&score!==null&&score!==undefined&&baremeCopie!==20)throw Error('BAREME_PORTAIL_INCOMPATIBLE');\n      if(portalId(summary.mission_id)){\n        await rpc('gatl_platform_teacher_review'"],
+      ["bar�me transmis","p_attempt:summary.id,p_score:score,p_max:20,p_comment:texte","p_attempt:summary.id,p_score:score,p_max:baremeCopie,p_comment:texte"],
+      ["d�sactiver retrait automatique","  const bareme=()=>{try{return {...DEFAUT,...JSON.parse(localStorage.getItem(CLE)||'{}')};}catch{return {...DEFAUT};}};","  const bareme=()=>{try{return {...DEFAUT,...JSON.parse(localStorage.getItem(CLE)||'{}'),actif:false};}catch{return {...DEFAUT,actif:false};}};"],
       ["retrait initial nul","    champ.value=deja?num(deja[1]):grade?.score!=null?0:propose;","    champ.value=deja?num(deja[1]):0;"],
-      ["réglage non réactivable","const a=el('input');a.type='checkbox';a.checked=b.actif;const la=el('label');la.append(a,' Retirer les points automatiquement lors de la correction');","const a=el('input');a.type='checkbox';a.checked=false;a.disabled=true;const la=el('label');la.append(a,' Retrait automatique désactivé : les alertes sont à examiner.');"],
-      ["calcul affiché avant envoi","'Note enregistrée : '+fr(v)","'Note après retrait : '+fr(v)"],
-      ["libellé réglage","boite.append(el('strong','Points retirés sur 20'));","boite.append(el('strong','Réglages des signalements'));"],
-      ["message élève","' à ton professeur. Les alertes peuvent retirer des points.':'Coller un texte ou quitter la page peut te retirer des points.'","' à ton professeur, qui les examine.':'Les événements de saisie et de visibilité sont signalés au professeur pour examen.'"],
-      ["barème du carnet","mx.value=x.grade?.max||20;","const copieRemise=x.auto?.kind==='copie'&&x.auto.row?.status==='submitted'?x.auto.row:null,baremeCopie=Number(copieRemise?.max||copieRemise?.auto_max)||null;mx.value=baremeCopie||x.grade?.max||20;"],
-      ["proposition au barème de la copie","p.onclick=()=>{sc.value=x.auto.on20;mx.value=20;based='proposition-validee';};","p.onclick=()=>{sc.value=baremeCopie?Math.round(x.auto.on20*baremeCopie/20*4)/4:x.auto.on20;mx.value=baremeCopie||20;based='proposition-validee';};"],
-      ["effacer l’ancien refus","    save.disabled=true;await attente;","    f.querySelector('[role=alert]')?.remove();save.disabled=true;await attente;"],
-      ["refus visible dans le carnet","notice(/404|PGRST202|Could not find/.test(String(error.message))?'Carnet de notes disponible après installation de la migration 20261208180000.':/NOTE_INVALIDE/.test(error.message)?'Note invalide.':String(error.message));return;}","const sur=String(error.message).match(/barème automatique de ([\\d.]+)|notée sur ([\\d.]+)/),refus=/404|PGRST202|Could not find/.test(String(error.message))?'Carnet de notes disponible après installation de la migration 20261208180000.':/NOTE_INVALIDE/.test(error.message)?'Note invalide : elle doit être comprise entre 0 et le barème.':(messages[explain(error)]||'Note non enregistrée. Vérifie la connexion puis réessaie.')+(sur?' Cette copie est notée sur '+String(sur[1]||sur[2]).replace('.',',')+' : corrige le champ « Sur ».':'');notice(refus);const alerte=node('p',refus);alerte.setAttribute('role','alert');alerte.className='notice';alerte.style.gridColumn='1/-1';acts.before(alerte);alerte.scrollIntoView({block:'nearest'});return;}"],
-      ["message barème absent","const messages={","const messages={COPIE_NON_REMISE:'Note non enregistrée : l’élève n’a pas encore remis cette copie. Il doit la remettre avant que tu puisses la noter.',BAREME_PREMIERE_NOTE:'Note non enregistrée : le barème saisi n’est pas celui de la copie.',BAREME_DIFFERENT:'Note non enregistrée : le barème saisi n’est pas celui de la note existante.',BAREME_NON_VERIFIABLE:'Note non enregistrée : le barème de cette copie est introuvable. Vérifie le corrigé de l’exercice.',BAREME_VERIFICATION_REQUISE:'Barème à vérifier : la note n’a pas été enregistrée.',BAREME_PORTAIL_INCOMPATIBLE:'Ce parcours impose actuellement une note sur 20 : enregistrement bloqué pour préserver le barème de la copie.',"]
+      ["r�glage non r�activable","const a=el('input');a.type='checkbox';a.checked=b.actif;const la=el('label');la.append(a,' Retirer les points automatiquement lors de la correction');","const a=el('input');a.type='checkbox';a.checked=false;a.disabled=true;const la=el('label');la.append(a,' Retrait automatique d�sactiv� : les alertes sont � examiner.');"],
+      ["calcul affich� avant envoi","'Note enregistr�e : '+fr(v)","'Note apr�s retrait : '+fr(v)"],
+      ["libell� r�glage","boite.append(el('strong','Points retir�s sur 20'));","boite.append(el('strong','R�glages des signalements'));"],
+      ["message �l�ve","' � ton professeur. Les alertes peuvent retirer des points.':'Coller un texte ou quitter la page peut te retirer des points.'","' � ton professeur, qui les examine.':'Les �v�nements de saisie et de visibilit� sont signal�s au professeur pour examen.'"],
+      ["bar�me du carnet","mx.value=x.grade?.max||20;","const copieRemise=x.auto?.kind==='copie'&&x.auto.row?.status==='submitted'?x.auto.row:null,baremeCopie=Number(copieRemise?.max||copieRemise?.auto_max)||null;mx.value=baremeCopie||x.grade?.max||20;"],
+      ["proposition au bar�me de la copie","p.onclick=()=>{sc.value=x.auto.on20;mx.value=20;based='proposition-validee';};","p.onclick=()=>{sc.value=baremeCopie?Math.round(x.auto.on20*baremeCopie/20*4)/4:x.auto.on20;mx.value=baremeCopie||20;based='proposition-validee';};"],
+      ["effacer l'ancien refus","    save.disabled=true;await attente;","    f.querySelector('[role=alert]')?.remove();save.disabled=true;await attente;"],
+      ["refus visible dans le carnet","notice(/404|PGRST202|Could not find/.test(String(error.message))?'Carnet de notes disponible apr�s installation de la migration 20261208180000.':/NOTE_INVALIDE/.test(error.message)?'Note invalide.':String(error.message));return;}","const sur=String(error.message).match(/bar�me automatique de ([\\d.]+)|not�e sur ([\\d.]+)/),refus=/404|PGRST202|Could not find/.test(String(error.message))?'Carnet de notes disponible apr�s installation de la migration 20261208180000.':/NOTE_INVALIDE/.test(error.message)?'Note invalide : elle doit �tre comprise entre 0 et le bar�me.':(messages[explain(error)]||'Note non enregistr�e. V�rifie la connexion puis r�essaie.')+(sur?' Cette copie est not�e sur '+String(sur[1]||sur[2]).replace('.',',')+' : corrige le champ � Sur �.':'');notice(refus);const alerte=node('p',refus);alerte.setAttribute('role','alert');alerte.className='notice';alerte.style.gridColumn='1/-1';acts.before(alerte);alerte.scrollIntoView({block:'nearest'});return;}"],
+      ["message bar�me absent","const messages={","const messages={COPIE_NON_REMISE:'Note non enregistr�e : l'�l�ve n'a pas encore remis cette copie. Il doit la remettre avant que tu puisses la noter.',BAREME_PREMIERE_NOTE:'Note non enregistr�e : le bar�me saisi n'est pas celui de la copie.',BAREME_DIFFERENT:'Note non enregistr�e : le bar�me saisi n'est pas celui de la note existante.',BAREME_NON_VERIFIABLE:'Note non enregistr�e : le bar�me de cette copie est introuvable. V�rifie le corrig� de l'exercice.',BAREME_VERIFICATION_REQUISE:'Bar�me � v�rifier : la note n'a pas �t� enregistr�e.',BAREME_PORTAIL_INCOMPATIBLE:'Ce parcours impose actuellement une note sur 20 : enregistrement bloqu� pour pr�server le bar�me de la copie.',"]
     ];
-    // Impression : une seule version pour l'élève et le professeur (les copies embarquées dataient de RC7.8).
+    // Impression : une seule version pour l'�l�ve et le professeur (les copies embarqu�es dataient de RC7.8).
     for (const [nom,debut,fin] of [
       ['graphiques','window.GATLGraphique=(()=>{',"<\/script>"],
       ['impression','const GATLFeuille=(()=>{','window.GATLFeuille=GATLFeuille;']]) {
-      if (html.split(debut).length !== 2) throw Error('Module d’impression inattendu : '+nom+'.');
+      if (html.split(debut).length !== 2) throw Error('Module d'impression inattendu : '+nom+'.');
       const i=html.indexOf(debut), j=html.indexOf(fin,i);
-      if (j < 0) throw Error('Module d’impression inattendu : '+nom+'.');
+      if (j < 0) throw Error('Module d'impression inattendu : '+nom+'.');
       html=html.slice(0,i)+html.slice(j+(fin[0]==='<'?0:fin.length));
     }
     html=html.replace('<head>','<head><script src="pedagogie/illustrations.js"><\/script><script src="pedagogie/graphiques.js"><\/script><script src="pedagogie/impression.js"><\/script>');
@@ -279,7 +281,7 @@ table.cg-grid td.cg-nm{font-weight:700;white-space:nowrap;cursor:pointer}
     });
     if (!response.ok) throw Error('Chargement du portail impossible. Reconnecte-toi.');
     const [item] = await response.json();
-    if (!item?.bundle) throw Error('Ce compte ne possède pas les droits professeur.');
+    if (!item?.bundle) throw Error('Ce compte ne poss�de pas les droits professeur.');
     const bytes = Uint8Array.from(atob(item.bundle), c => c.charCodeAt(0));
     const hash = new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
     const digest = Array.from(hash, n => n.toString(16).padStart(2,'0')).join('');
@@ -295,14 +297,14 @@ table.cg-grid td.cg-nm{font-weight:700;white-space:nowrap;cursor:pointer}
   form.addEventListener('submit',async event => {
     event.preventDefault();
     button.disabled = true;
-    notice('Connexion au portail professeur…');
+    notice('Connexion au portail professeur.');
     try {
       const fields = new FormData(form);
       const response = await fetch(api + '/auth/v1/token?grant_type=password', {
         method:'POST', headers:{apikey,'Content-Type':'application/json'},
         body: JSON.stringify({email:fields.get('email').trim(),password:fields.get('password')})
       });
-      if (!response.ok) throw Error(response.status === 429 ? 'Trop de tentatives. Réessaie dans quelques minutes.' : 'Connexion refusée. Vérifie ton adresse et ton mot de passe GATL.');
+      if (!response.ok) throw Error(response.status === 429 ? 'Trop de tentatives. R�essaie dans quelques minutes.' : 'Connexion refus�e. V�rifie ton adresse et ton mot de passe GATL.');
       const session = await response.json();
       session.expires = Date.now() + session.expires_in * 1000;
       await enter(session);
@@ -312,7 +314,7 @@ table.cg-grid td.cg-nm{font-weight:700;white-space:nowrap;cursor:pointer}
     try {
       const saved = JSON.parse(sessionStorage.getItem(sessionKey) || 'null');
       if (saved?.access_token && saved.expires > Date.now()+30000) {
-        notice('Ouverture du tableau de bord…');
+        notice('Ouverture du tableau de bord.');
         await enter(saved);
       }
     } catch { notice('Reconnecte-toi pour ouvrir ton tableau de bord.'); }
@@ -320,5 +322,6 @@ table.cg-grid td.cg-nm{font-weight:700;white-space:nowrap;cursor:pointer}
   })();
 })();
 </script></body></html>
+
 
 
