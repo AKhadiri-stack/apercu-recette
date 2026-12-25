@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><script src="resultats-modules.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GATL · Chasse aux risques dans l'entrepôt</title>
+<title>GATL � Chasse aux risques dans l'entrep�t</title>
 <style>:root{--navy:#102b48;--navy2:#173b60;--orange:#f07628;--orange2:#f4ad37;--blue:#0d628d;--green:#1f8a52;--red:#c0392b;--ink:#14263c;--muted:#53677b;--line:#dbe3eb;--bg:#f3f6fa}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
 button,input,select,textarea{font:inherit}main{max-width:1320px;margin:auto;padding:14px}
@@ -42,18 +42,18 @@ header .right{margin-left:auto;display:flex;flex-direction:column;align-items:fl
 .prog{height:12px;background:#e8edf2;border-radius:7px;overflow:hidden}.prog i{display:block;height:100%;background:var(--green)}
 </style><script src="../pedagogie/fenetres-docs.js" defer></script></head>
 <body><main>
-<header><div><span class="badge">GATL · Santé et sécurité au travail</span><h1>Chasse aux risques dans l'entrepôt</h1><p>Repère les <b>8 situations dangereuses</b> dans la scène. Pour chacune : le risque et la mesure de prévention.</p></div><div class="right"><a class="back" href="index.html">← Tous les modules</a></div></header>
+<header><div><span class="badge">GATL � Sant� et s�curit� au travail</span><h1>Chasse aux risques dans l'entrep�t</h1><p>Rep�re les <b>8 situations dangereuses</b> dans la sc�ne. Pour chacune : le risque et la mesure de pr�vention.</p></div><div class="right"><a class="back" href="index.html"> Tous les modules</a></div></header>
 <div class="layout">
 <section class="card">
-  <svg id="scene" viewBox="0 0 900 540" role="group" aria-label="Scène d'entrepôt : clique sur les situations dangereuses"></svg>
-  <p class="info" style="font-size:13px">Clique (ou touche) les endroits dangereux. Au clavier : Tab pour passer d'une zone à l'autre, Entrée pour signaler. Chaque clic à côté compte comme une erreur.</p>
+  <svg id="scene" viewBox="0 0 900 540" role="group" aria-label="Sc�ne d'entrep�t : clique sur les situations dangereuses"></svg>
+  <p class="info" style="font-size:13px">Clique (ou touche) les endroits dangereux. Au clavier : Tab pour passer d'une zone � l'autre, Entr�e pour signaler. Chaque clic � c�t� compte comme une erreur.</p>
 </section>
 <section class="card panel">
-  <h2>Risques repérés : <span id="count">0</span> / 8</h2>
+  <h2>Risques rep�r�s : <span id="count">0</span> / 8</h2>
   <div class="prog"><i id="prog" style="width:0"></i></div>
   <p style="font-size:13px;color:var(--muted)">Erreurs : <span id="errs">0</span></p>
   <div id="list"></div>
-  <div class="actions"><button class="btn sec" id="hint">💡 Indice</button><button class="btn sec" id="reset">Recommencer</button><button class="btn sec" onclick="print()">🖨 Imprimer</button></div>
+  <div class="actions"><button class="btn sec" id="hint">?? Indice</button><button class="btn sec" id="reset">Recommencer</button><button class="btn sec" onclick="print()">?? Imprimer</button></div>
   <div id="result" role="status" aria-live="polite"></div>
 </section>
 </div></main>
@@ -62,14 +62,14 @@ header .right{margin-left:auto;display:flex;flex-direction:column;align-items:fl
 'use strict';
 const $ = id => document.getElementById(id);
 const HZ = [
-  { id: 'rack', x: 55, y: 170, w: 70, h: 250, t: 'Échelle de rack endommagée', r: "Effondrement du rack et chute des palettes stockées.", p: "Signaler immédiatement, décharger et condamner la travée, faire réparer ; protège-pieds d'échelle, inspection périodique des racks." },
-  { id: 'surplomb', x: 160, y: 70, w: 150, h: 70, t: 'Palette mal posée qui dépasse en hauteur', r: "Chute de la palette sur une personne ou un engin.", p: "Ranger la palette bien à plat, en appui sur les deux lisses ; respecter la charge et les dimensions de l'alvéole." },
-  { id: 'fourches', x: 420, y: 140, w: 200, h: 260, t: 'Chariot qui circule charge haute', r: "Basculement du chariot, chute de la charge, visibilité réduite.", p: "Circuler fourches basses (≈ 15 cm), mât incliné vers l'arrière ; ne lever qu'à l'arrêt devant l'emplacement." },
-  { id: 'pieton', x: 645, y: 250, w: 75, h: 170, t: 'Piéton sans gilet, téléphone en main, dans l’allée des engins', r: "Collision piéton – engin (accident grave le plus fréquent en entrepôt).", p: "Circuler sur les passages piétons balisés, porter le gilet haute visibilité, ne pas téléphoner en marchant, contact visuel avec le cariste." },
-  { id: 'issue', x: 770, y: 120, w: 120, h: 270, t: 'Issue de secours encombrée', r: "Évacuation impossible ou retardée en cas d'incendie.", p: "Laisser libres les issues et leurs abords en permanence ; contrôle quotidien par le chef d'équipe." },
-  { id: 'flaque', x: 300, y: 450, w: 150, h: 55, t: 'Flaque d’huile au sol', r: "Glissade et chute de plain-pied, dérapage d'un engin.", p: "Baliser, absorber avec un produit absorbant, nettoyer, chercher l'origine de la fuite et la signaler." },
-  { id: 'extincteur', x: 528, y: 34, w: 66, h: 72, t: 'Extincteur masqué par des cartons', r: "Intervention impossible rapidement en cas de début d'incendie.", p: "Dégager l'accès et la signalisation des extincteurs ; ne jamais stocker devant." },
-  { id: 'pile', x: 155, y: 300, w: 130, h: 130, t: 'Charge instable : cartons empilés de travers, non filmés', r: "Effondrement de la charge pendant la manutention, chute d'objets.", p: "Palettiser correctement (couches croisées, cartons lourds en bas), filmer la palette, la refaire si elle penche." }
+  { id: 'rack', x: 55, y: 170, w: 70, h: 250, t: '�chelle de rack endommag�e', r: "Effondrement du rack et chute des palettes stock�es.", p: "Signaler imm�diatement, d�charger et condamner la trav�e, faire r�parer ; prot�ge-pieds d'�chelle, inspection p�riodique des racks." },
+  { id: 'surplomb', x: 160, y: 70, w: 150, h: 70, t: 'Palette mal pos�e qui d�passe en hauteur', r: "Chute de la palette sur une personne ou un engin.", p: "Ranger la palette bien � plat, en appui sur les deux lisses ; respecter la charge et les dimensions de l'alv�ole." },
+  { id: 'fourches', x: 420, y: 140, w: 200, h: 260, t: 'Chariot qui circule charge haute', r: "Basculement du chariot, chute de la charge, visibilit� r�duite.", p: "Circuler fourches basses (~ 15 cm), m�t inclin� vers l'arri�re ; ne lever qu'� l'arr�t devant l'emplacement." },
+  { id: 'pieton', x: 645, y: 250, w: 75, h: 170, t: 'Pi�ton sans gilet, t�l�phone en main, dans l'all�e des engins', r: "Collision pi�ton - engin (accident grave le plus fr�quent en entrep�t).", p: "Circuler sur les passages pi�tons balis�s, porter le gilet haute visibilit�, ne pas t�l�phoner en marchant, contact visuel avec le cariste." },
+  { id: 'issue', x: 770, y: 120, w: 120, h: 270, t: 'Issue de secours encombr�e', r: "�vacuation impossible ou retard�e en cas d'incendie.", p: "Laisser libres les issues et leurs abords en permanence ; contr�le quotidien par le chef d'�quipe." },
+  { id: 'flaque', x: 300, y: 450, w: 150, h: 55, t: 'Flaque d'huile au sol', r: "Glissade et chute de plain-pied, d�rapage d'un engin.", p: "Baliser, absorber avec un produit absorbant, nettoyer, chercher l'origine de la fuite et la signaler." },
+  { id: 'extincteur', x: 528, y: 34, w: 66, h: 72, t: 'Extincteur masqu� par des cartons', r: "Intervention impossible rapidement en cas de d�but d'incendie.", p: "D�gager l'acc�s et la signalisation des extincteurs ; ne jamais stocker devant." },
+  { id: 'pile', x: 155, y: 300, w: 130, h: 130, t: 'Charge instable : cartons empil�s de travers, non film�s', r: "Effondrement de la charge pendant la manutention, chute d'objets.", p: "Palettiser correctement (couches crois�es, cartons lourds en bas), filmer la palette, la refaire si elle penche." }
 ];
 let found = [], errs = 0, hints = 0;
 try { const s = JSON.parse(localStorage.getItem('gatl-modules:risques:etat') || 'null'); if (s) ({ found, errs, hints } = s); } catch {}
@@ -80,8 +80,8 @@ function scene() {
   <pattern id="bois" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#d9b27a"/><path d="M0 5h10" stroke="#c69a5f"/></pattern></defs>
   <rect width="900" height="540" fill="#e9eef2"/><rect y="0" width="900" height="420" fill="#eef2f5"/>
   <rect y="400" width="900" height="140" fill="url(#sol)"/>
-  <path d="M0 470 L900 470" stroke="#f4d03f" stroke-width="5" stroke-dasharray="26 14"/><text x="840" y="462" font-size="13" fill="#6b5b1e" font-weight="700">ALLÉE ENGINS</text>
-  <rect x="640" y="500" width="250" height="34" fill="#2e86c1" opacity=".25"/><text x="765" y="522" font-size="12" text-anchor="middle" fill="#1b4f72" font-weight="700">PASSAGE PIÉTONS →</text>
+  <path d="M0 470 L900 470" stroke="#f4d03f" stroke-width="5" stroke-dasharray="26 14"/><text x="840" y="462" font-size="13" fill="#6b5b1e" font-weight="700">ALL�E ENGINS</text>
+  <rect x="640" y="500" width="250" height="34" fill="#2e86c1" opacity=".25"/><text x="765" y="522" font-size="12" text-anchor="middle" fill="#1b4f72" font-weight="700">PASSAGE PI�TONS </text>
   <!-- rack -->
   <g><rect x="70" y="60" width="10" height="355" fill="#1f5fa0"/><rect x="300" y="60" width="10" height="355" fill="#1f5fa0"/>
   ${[140, 260, 380].map(y => `<rect x="70" y="${y}" width="240" height="10" fill="#f07628"/>`).join('')}
@@ -100,19 +100,19 @@ function scene() {
   <circle cx="490" cy="402" r="22" fill="#1b2633"/><circle cx="580" cy="404" r="18" fill="#1b2633"/>
   <rect x="452" y="150" width="12" height="250" fill="#2c3e50"/><rect x="420" y="232" width="40" height="6" fill="#7f8c8d"/>
   <rect x="408" y="236" width="60" height="10" fill="#a0703b"/><rect x="410" y="190" width="56" height="46" fill="#e8c48f" stroke="#8a5a1c"/></g>
-  <!-- piéton -->
+  <!-- pi�ton -->
   <g><circle cx="682" cy="282" r="15" fill="#c68642"/><path d="M668 276 q14 -18 30 0" fill="#2c2c2c"/><rect x="666" y="298" width="32" height="62" rx="9" fill="#5d6d7e"/>
   <rect x="670" y="360" width="11" height="52" fill="#34495e"/><rect x="684" y="360" width="11" height="52" fill="#34495e"/><rect x="694" y="304" width="10" height="34" rx="4" fill="#5d6d7e" transform="rotate(-30 699 321)"/><rect x="702" y="290" width="10" height="16" rx="2" fill="#111"/></g>
   <!-- issue de secours -->
-  <g><rect x="790" y="150" width="88" height="250" fill="#d5dbe0" stroke="#7f93a6" stroke-width="3"/><rect x="796" y="118" width="76" height="26" rx="4" fill="#1e8449"/><text x="834" y="136" font-size="12" fill="#fff" text-anchor="middle" font-weight="800">SORTIE ⇒</text>
+  <g><rect x="790" y="150" width="88" height="250" fill="#d5dbe0" stroke="#7f93a6" stroke-width="3"/><rect x="796" y="118" width="76" height="26" rx="4" fill="#1e8449"/><text x="834" y="136" font-size="12" fill="#fff" text-anchor="middle" font-weight="800">SORTIE ?</text>
   <rect x="780" y="330" width="64" height="70" fill="#e8c48f" stroke="#8a5a1c"/><rect x="830" y="300" width="56" height="100" fill="#d9b27a" stroke="#8a5a1c"/><rect x="776" y="398" width="116" height="12" fill="#a0703b"/></g>
   <!-- extincteur -->
   <g><rect x="548" y="48" width="26" height="12" rx="3" fill="#c0392b"/><rect x="545" y="58" width="32" height="40" rx="8" fill="#e74c3c"/><rect x="536" y="74" width="40" height="30" fill="#e8c48f" stroke="#8a5a1c"/><rect x="560" y="66" width="34" height="38" fill="#d9b27a" stroke="#8a5a1c"/></g>
-  <!-- éléments corrects (pour les erreurs) -->
-  <g opacity=".95"><rect x="330" y="372" width="60" height="40" fill="#e8c48f" stroke="#8a5a1c"/><rect x="326" y="412" width="70" height="10" fill="#a0703b"/><path d="M326 372 l70 40 M396 372 l-70 40" stroke="#fff" stroke-width="2" opacity=".6"/><text x="361" y="366" font-size="10" text-anchor="middle" fill="#53677b">palette filmée</text></g>
+  <!-- �l�ments corrects (pour les erreurs) -->
+  <g opacity=".95"><rect x="330" y="372" width="60" height="40" fill="#e8c48f" stroke="#8a5a1c"/><rect x="326" y="412" width="70" height="10" fill="#a0703b"/><path d="M326 372 l70 40 M396 372 l-70 40" stroke="#fff" stroke-width="2" opacity=".6"/><text x="361" y="366" font-size="10" text-anchor="middle" fill="#53677b">palette film�e</text></g>
   <g id="layerHz"></g><g id="layerMarks"></g>`;
   S.onclick = e => { if (e.target.closest('.hz')) return; errs++; persist(); const p = S.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const q = p.matrixTransform(S.getScreenCTM().inverse());
-    const m = document.createElementNS('http://www.w3.org/2000/svg', 'text'); m.setAttribute('x', q.x); m.setAttribute('y', q.y); m.setAttribute('class', 'miss'); m.setAttribute('font-size', 22); m.setAttribute('text-anchor', 'middle'); m.textContent = '✗'; $('layerMarks').append(m); setTimeout(() => m.remove(), 900); panel(); };
+    const m = document.createElementNS('http://www.w3.org/2000/svg', 'text'); m.setAttribute('x', q.x); m.setAttribute('y', q.y); m.setAttribute('class', 'miss'); m.setAttribute('font-size', 22); m.setAttribute('text-anchor', 'middle'); m.textContent = '?'; $('layerMarks').append(m); setTimeout(() => m.remove(), 900); panel(); };
   HZ.forEach((h, i) => { const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', 'hz'); g.setAttribute('tabindex', 0); g.setAttribute('role', 'button'); g.setAttribute('aria-label', 'Zone ' + (i + 1));
     g.innerHTML = `<rect class="hit" x="${h.x}" y="${h.y}" width="${h.w}" height="${h.h}" rx="10"/>`;
     const f = () => { if (!found.includes(h.id)) { found.push(h.id); persist(); panel(); marks(); } };
@@ -123,9 +123,9 @@ function marks() { $('layerMarks').innerHTML = found.map(id => { const h = HZ.fi
   return `<ellipse class="mark" cx="${cx}" cy="${cy}" rx="${h.w / 2 + 4}" ry="${h.h / 2 + 4}"/><circle cx="${h.x + h.w - 4}" cy="${h.y + 6}" r="14" fill="#c0392b"/><text class="markt" x="${h.x + h.w - 4}" y="${h.y + 11}">${n}</text>`; }).join(''); }
 function panel() {
   $('count').textContent = found.length; $('errs').textContent = errs; $('prog').style.width = found.length / HZ.length * 100 + '%';
-  $('list').innerHTML = found.map((id, i) => { const h = HZ.find(x => x.id === id); return `<div class="found"><b>${i + 1}. ${h.t}</b><br>⚠ ${h.r}<div class="prev">✔ Prévention : ${h.p}</div></div>`; }).join('');
+  $('list').innerHTML = found.map((id, i) => { const h = HZ.find(x => x.id === id); return `<div class="found"><b>${i + 1}. ${h.t}</b><br>? ${h.r}<div class="prev">? Pr�vention : ${h.p}</div></div>`; }).join('');
   if (found.length === HZ.length) { const note = Math.max(0, 20 - Math.max(0, errs - 2) * 1 - hints * 1);
-    $('result').innerHTML = `<p><span class="score">${note} / 20</span> · 8 risques trouvés, ${errs} erreur${errs > 1 ? 's' : ''} (2 tolérées), ${hints} indice${hints > 1 ? 's' : ''}.</p><p class="info">Pour aller plus loin : classe ces 8 risques du plus grave au moins grave et justifie ton classement.</p>`;
+    $('result').innerHTML = `<p><span class="score">${note} / 20</span> � 8 risques trouv�s, ${errs} erreur${errs > 1 ? 's' : ''} (2 tol�r�es), ${hints} indice${hints > 1 ? 's' : ''}.</p><p class="info">Pour aller plus loin : classe ces 8 risques du plus grave au moins grave et justifie ton classement.</p>`;
     try { localStorage.setItem('gatl-modules:risques', JSON.stringify({ note, date: Date.now() })); } catch {} }
   else $('result').replaceChildren();
 }
@@ -137,3 +137,4 @@ scene(); panel();
 window.__module = { HZ, get found() { return found; }, get errs() { return errs; } };
 })();
 </script></body></html>
+
