@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><script src="resultats-modules.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GATL · Incoterms 2020</title>
+<title>GATL � Incoterms 2020</title>
 <style>:root{--navy:#102b48;--navy2:#173b60;--orange:#f07628;--orange2:#f4ad37;--blue:#0d628d;--green:#1f8a52;--red:#c0392b;--ink:#14263c;--muted:#53677b;--line:#dbe3eb;--bg:#f3f6fa}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
 button,input,select,textarea{font:inherit}main{max-width:1320px;margin:auto;padding:14px}
@@ -40,29 +40,29 @@ table.inc td.ok{background:#eaf7ef}table.inc td.ko{background:#fdecea}
 .sol{font-size:11.5px;color:#8d2219}
 </style><script src="../pedagogie/fenetres-docs.js" defer></script></head>
 <body><main>
-<header><div><span class="badge">GATL · Transport international</span><h1>Incoterms 2020</h1><p>Pour chaque Incoterm : qui paie le transport principal, qui assure, où le risque passe à l'acheteur et qui dédouane à l'import.</p></div><div class="right"><a class="back" href="index.html">← Tous les modules</a></div></header>
+<header><div><span class="badge">GATL � Transport international</span><h1>Incoterms 2020</h1><p>Pour chaque Incoterm : qui paie le transport principal, qui assure, o� le risque passe � l'acheteur et qui d�douane � l'import.</p></div><div class="right"><a class="back" href="index.html"> Tous les modules</a></div></header>
 <div class="layout">
 <section class="card">
-  <h2>Tableau à compléter</h2>
+  <h2>Tableau � compl�ter</h2>
   <div id="tab"></div>
-  <h3>La chaîne de transport</h3>
-  <svg id="chain" viewBox="0 0 700 150" aria-label="Chaîne de transport du vendeur à l'acheteur"></svg>
+  <h3>La cha�ne de transport</h3>
+  <svg id="chain" viewBox="0 0 700 150" aria-label="Cha�ne de transport du vendeur � l'acheteur"></svg>
   <div class="chartsel" id="sel" style="display:flex;gap:6px;flex-wrap:wrap"></div>
 </section>
 <section class="card panel">
   <h3>Cas pratiques</h3><div id="cas"></div>
-  <div class="actions"><button class="btn ok" id="check">✓ Vérifier</button><button class="btn sec" id="reset">Recommencer</button><button class="btn sec" onclick="print()">🖨 Imprimer</button></div>
+  <div class="actions"><button class="btn ok" id="check">V V�rifier</button><button class="btn sec" id="reset">Recommencer</button><button class="btn sec" onclick="print()">?? Imprimer</button></div>
   <div id="fb" role="status" aria-live="polite"></div>
   <details style="margin-top:10px"><summary><b>Rappel</b></summary><ul style="font-size:13.5px">
-    <li>Les <b>Incoterms</b> (Chambre de commerce internationale, version 2020) répartissent entre vendeur et acheteur les <b>frais</b>, les <b>risques</b> et les <b>formalités</b> d'une vente internationale. Ils ne disent pas qui est propriétaire de la marchandise.</li>
-    <li><b>E</b> : départ (EXW) · <b>F</b> : transport principal non payé par le vendeur (FCA, FAS, FOB) · <b>C</b> : transport principal payé par le vendeur, mais risque transféré au départ (CPT, CIP, CFR, CIF) · <b>D</b> : arrivée, risque jusqu'à destination (DAP, DPU, DDP).</li>
-    <li>FAS, FOB, CFR et CIF sont réservés au transport <b>maritime</b> ou fluvial.</li>
-    <li>Seuls <b>CIP</b> et <b>CIF</b> obligent le vendeur à assurer la marchandise.</li></ul></details>
+    <li>Les <b>Incoterms</b> (Chambre de commerce internationale, version 2020) r�partissent entre vendeur et acheteur les <b>frais</b>, les <b>risques</b> et les <b>formalit�s</b> d'une vente internationale. Ils ne disent pas qui est propri�taire de la marchandise.</li>
+    <li><b>E</b> : d�part (EXW) � <b>F</b> : transport principal non pay� par le vendeur (FCA, FAS, FOB) � <b>C</b> : transport principal pay� par le vendeur, mais risque transf�r� au d�part (CPT, CIP, CFR, CIF) � <b>D</b> : arriv�e, risque jusqu'� destination (DAP, DPU, DDP).</li>
+    <li>FAS, FOB, CFR et CIF sont r�serv�s au transport <b>maritime</b> ou fluvial.</li>
+    <li>Seuls <b>CIP</b> et <b>CIF</b> obligent le vendeur � assurer la marchandise.</li></ul></details>
 </section>
 </div></main>
 <script>
-// --- Séries (variantes aléatoires reproductibles) ---
-// Chaque élève reçoit une série (numéro à 4 chiffres) ; ?serie=1234 dans l'adresse impose la même série à toute la classe.
+// --- S�ries (variantes al�atoires reproductibles) ---
+// Chaque �l�ve re�oit une s�rie (num�ro � 4 chiffres) ; ?serie=1234 dans l'adresse impose la m�me s�rie � toute la classe.
 const GATLSerie = (MOD, SALT) => {
   const url = new URLSearchParams(location.search).get('serie'), imposee = !!(url && /^\d{1,6}$/.test(url));
   let n = imposee ? +url : 0;
@@ -74,8 +74,8 @@ const GATLSerie = (MOD, SALT) => {
     shuffle: a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; },
     key: k => `gatl-modules:${MOD}:${k}:${n}`,
     badge(host) { const d = document.createElement('div'); d.className = 'serie';
-      d.innerHTML = `<span title="Numéro de ta série d'exercices">Série <b>${n}</b>${imposee ? ' (imposée)' : ''}</span>` + (imposee ? '' : ' <button type="button">🔀 Nouvelle série</button>');
-      const b = d.querySelector('button'); if (b) b.onclick = () => { if (!confirm('Changer de série ? Tes réponses de la série actuelle restent enregistrées, mais tu recommences avec de nouvelles données.')) return;
+      d.innerHTML = `<span title="Num�ro de ta s�rie d'exercices">S�rie <b>${n}</b>${imposee ? ' (impos�e)' : ''}</span>` + (imposee ? '' : ' <button type="button">?? Nouvelle s�rie</button>');
+      const b = d.querySelector('button'); if (b) b.onclick = () => { if (!confirm('Changer de s�rie ? Tes r�ponses de la s�rie actuelle restent enregistr�es, mais tu recommences avec de nouvelles donn�es.')) return;
         try { localStorage.setItem('gatl-modules:serie:' + MOD, 1000 + Math.floor(Math.random() * 9000)); } catch {} location.reload(); };
       host.append(d); } };
   return api;
@@ -84,35 +84,35 @@ const GATLSerie = (MOD, SALT) => {
 (() => {
 'use strict';
 const $ = id => document.getElementById(id), SR = GATLSerie('incoterms', 43); SR.badge(document.querySelector('header .right'));
-// risque : 0 chez le vendeur, 1 remise au transporteur au départ, 2 le long du navire, 3 à bord du navire, 4 à destination
+// risque : 0 chez le vendeur, 1 remise au transporteur au d�part, 2 le long du navire, 3 � bord du navire, 4 � destination
 const ALL = {
-  EXW: { n: 'À l’usine (Ex Works)', tr: 'A', as: 'non', ri: 0, im: 'A', mer: false }, FCA: { n: 'Franco transporteur', tr: 'A', as: 'non', ri: 1, im: 'A', mer: false },
-  CPT: { n: 'Port payé jusqu’à', tr: 'V', as: 'non', ri: 1, im: 'A', mer: false }, CIP: { n: 'Port payé, assurance comprise, jusqu’à', tr: 'V', as: 'oui', ri: 1, im: 'A', mer: false },
-  DAP: { n: 'Rendu au lieu de destination', tr: 'V', as: 'non', ri: 4, im: 'A', mer: false }, DPU: { n: 'Rendu au lieu de destination déchargé', tr: 'V', as: 'non', ri: 4, im: 'A', mer: false },
-  DDP: { n: 'Rendu droits acquittés', tr: 'V', as: 'non', ri: 4, im: 'V', mer: false }, FAS: { n: 'Franco le long du navire', tr: 'A', as: 'non', ri: 2, im: 'A', mer: true },
-  FOB: { n: 'Franco à bord', tr: 'A', as: 'non', ri: 3, im: 'A', mer: true }, CFR: { n: 'Coût et fret', tr: 'V', as: 'non', ri: 3, im: 'A', mer: true }, CIF: { n: 'Coût, assurance et fret', tr: 'V', as: 'oui', ri: 3, im: 'A', mer: true } };
-const RISK = ['Chez le vendeur (mise à disposition)', 'À la remise au transporteur, au départ', 'Le long du navire, au port de départ', 'À bord du navire, au port de départ', 'À destination'];
+  EXW: { n: '� l'usine (Ex Works)', tr: 'A', as: 'non', ri: 0, im: 'A', mer: false }, FCA: { n: 'Franco transporteur', tr: 'A', as: 'non', ri: 1, im: 'A', mer: false },
+  CPT: { n: 'Port pay� jusqu'�', tr: 'V', as: 'non', ri: 1, im: 'A', mer: false }, CIP: { n: 'Port pay�, assurance comprise, jusqu'�', tr: 'V', as: 'oui', ri: 1, im: 'A', mer: false },
+  DAP: { n: 'Rendu au lieu de destination', tr: 'V', as: 'non', ri: 4, im: 'A', mer: false }, DPU: { n: 'Rendu au lieu de destination d�charg�', tr: 'V', as: 'non', ri: 4, im: 'A', mer: false },
+  DDP: { n: 'Rendu droits acquitt�s', tr: 'V', as: 'non', ri: 4, im: 'V', mer: false }, FAS: { n: 'Franco le long du navire', tr: 'A', as: 'non', ri: 2, im: 'A', mer: true },
+  FOB: { n: 'Franco � bord', tr: 'A', as: 'non', ri: 3, im: 'A', mer: true }, CFR: { n: 'Co�t et fret', tr: 'V', as: 'non', ri: 3, im: 'A', mer: true }, CIF: { n: 'Co�t, assurance et fret', tr: 'V', as: 'oui', ri: 3, im: 'A', mer: true } };
+const RISK = ['Chez le vendeur (mise � disposition)', '� la remise au transporteur, au d�part', 'Le long du navire, au port de d�part', '� bord du navire, au port de d�part', '� destination'];
 const CODES = (() => { for (;;) { const c = SR.shuffle(Object.keys(ALL)).slice(0, 6); if (c.some(x => ALL[x].mer) && c.some(x => ALL[x].ri === 4) && c.some(x => ALL[x].as === 'oui') && c.some(x => x === 'EXW' || x === 'FCA' || x === 'FOB')) return c.sort((a, b) => Object.keys(ALL).indexOf(a) - Object.keys(ALL).indexOf(b)); } })();
-const COLS = [['tr', 'Transport principal payé par', [['V', 'Vendeur'], ['A', 'Acheteur']]], ['as', 'Assurance obligatoire pour le vendeur', [['oui', 'Oui'], ['non', 'Non']]], ['ri', 'Le risque passe à l’acheteur…', RISK.map((t, i) => [String(i), t])], ['im', 'Dédouanement import par', [['V', 'Vendeur'], ['A', 'Acheteur']]]];
-const VILLE = SR.pick(['Barcelone', 'Milan', 'Montréal', 'Casablanca', 'Dakar']);
+const COLS = [['tr', 'Transport principal pay� par', [['V', 'Vendeur'], ['A', 'Acheteur']]], ['as', 'Assurance obligatoire pour le vendeur', [['oui', 'Oui'], ['non', 'Non']]], ['ri', 'Le risque passe � l'acheteur.', RISK.map((t, i) => [String(i), t])], ['im', 'D�douanement import par', [['V', 'Vendeur'], ['A', 'Acheteur']]]];
+const VILLE = SR.pick(['Barcelone', 'Milan', 'Montr�al', 'Casablanca', 'Dakar']);
 const CAS = SR.shuffle([
   { q: `Ton client de ${VILLE} veut recevoir la marchandise chez lui <b>sans s'occuper de rien</b>, droits de douane compris. Quel Incoterm ?`, ok: 'DDP', o: ['DDP', 'EXW', 'FOB'] },
-  { q: 'Le client veut organiser et payer <b>lui-même</b> le transport ; ton entreprise remet la marchandise, dédouanée à l’export, à son transporteur à Saint-Ouen-l’Aumône. Quel Incoterm ?', ok: 'FCA', o: ['FCA', 'CPT', 'DAP'] },
-  { q: 'Vente par conteneur maritime depuis Le Havre : tu paies le fret et une assurance jusqu’au port d’arrivée, mais le risque passe à bord au Havre. Quel Incoterm ?', ok: 'CIF', o: ['CIF', 'CFR', 'DAP'] }
+  { q: 'Le client veut organiser et payer <b>lui-m�me</b> le transport ; ton entreprise remet la marchandise, d�douan�e � l'export, � son transporteur � Saint-Ouen-l'Aum�ne. Quel Incoterm ?', ok: 'FCA', o: ['FCA', 'CPT', 'DAP'] },
+  { q: 'Vente par conteneur maritime depuis Le Havre : tu paies le fret et une assurance jusqu'au port d'arriv�e, mais le risque passe � bord au Havre. Quel Incoterm ?', ok: 'CIF', o: ['CIF', 'CFR', 'DAP'] }
 ]).slice(0, 2).map(c => ({ ...c, o: SR.shuffle(c.o) }));
 let st = { v: {}, c: {}, done: false }, focus = CODES[0];
 try { const s = JSON.parse(localStorage.getItem(SR.key('etat')) || 'null'); if (s) st = s; } catch {}
 const save = () => { try { localStorage.setItem(SR.key('etat'), JSON.stringify(st)); } catch {} };
 const exp = (c, k) => String(ALL[c][k]);
 function tab() {
-  $('tab').innerHTML = `<table class="inc"><thead><tr><th>Incoterm</th>${COLS.map(c => `<th>${c[1]}</th>`).join('')}</tr></thead><tbody>${CODES.map(c => `<tr><td><span class="code">${c}</span><br><small>${ALL[c].n}${ALL[c].mer ? ' · maritime' : ''}</small></td>${COLS.map(([k, , opts]) => { const v = st.v[c + k], ok = v === exp(c, k), cls = st.done ? (ok ? 'ok' : 'ko') : '';
-    return `<td class="${cls}"><select data-v="${c + k}" aria-label="${c} : ${k}" ${st.done ? 'disabled' : ''}><option value="">—</option>${opts.map(([val, t]) => `<option value="${val}" ${v === val ? 'selected' : ''}>${t}</option>`).join('')}</select>${st.done && !ok ? `<div class="sol">${opts.find(o => o[0] === exp(c, k))[1]}</div>` : ''}</td>`; }).join('')}</tr>`).join('')}</tbody></table>`;
+  $('tab').innerHTML = `<table class="inc"><thead><tr><th>Incoterm</th>${COLS.map(c => `<th>${c[1]}</th>`).join('')}</tr></thead><tbody>${CODES.map(c => `<tr><td><span class="code">${c}</span><br><small>${ALL[c].n}${ALL[c].mer ? ' � maritime' : ''}</small></td>${COLS.map(([k, , opts]) => { const v = st.v[c + k], ok = v === exp(c, k), cls = st.done ? (ok ? 'ok' : 'ko') : '';
+    return `<td class="${cls}"><select data-v="${c + k}" aria-label="${c} : ${k}" ${st.done ? 'disabled' : ''}><option value="">-</option>${opts.map(([val, t]) => `<option value="${val}" ${v === val ? 'selected' : ''}>${t}</option>`).join('')}</select>${st.done && !ok ? `<div class="sol">${opts.find(o => o[0] === exp(c, k))[1]}</div>` : ''}</td>`; }).join('')}</tr>`).join('')}</tbody></table>`;
   document.querySelectorAll('[data-v]').forEach(e => e.onchange = () => { st.v[e.dataset.v] = e.value; save(); });
 }
-function chain() { const steps = ['Entrepôt du vendeur', 'Transporteur (départ)', 'Quai du port de départ', 'À bord du navire', 'Destination (acheteur)'], X = i => 70 + i * 140;
+function chain() { const steps = ['Entrep�t du vendeur', 'Transporteur (d�part)', 'Quai du port de d�part', '� bord du navire', 'Destination (acheteur)'], X = i => 70 + i * 140;
   let s = steps.map((t, i) => `<circle cx="${X(i)}" cy="60" r="16" fill="#fff" stroke="#102b48" stroke-width="3"/><text x="${X(i)}" y="100" font-size="11.5" text-anchor="middle">${t}</text>`).join('') + steps.slice(1).map((t, i) => `<line x1="${X(i) + 18}" y1="60" x2="${X(i + 1) - 18}" y2="60" stroke="#102b48" stroke-width="2"/>`).join('');
   if (st.done && focus) { const r = ALL[focus].ri; s += `<rect x="${X(r) - 3}" y="28" width="6" height="56" fill="#c0392b"/><text x="${r === 0 ? X(r) - 18 : r === 4 ? X(r) + 18 : X(r)}" y="22" font-size="12" font-weight="800" text-anchor="${r === 0 ? 'start' : r === 4 ? 'end' : 'middle'}" fill="#c0392b">${focus} : transfert du risque</text><rect x="${X(0) - 18}" y="122" width="${X(r) - X(0) + 18}" height="10" rx="5" fill="#f07628"/><text x="${X(0) - 18}" y="146" font-size="11" fill="#b35400">risque vendeur</text><rect x="${X(r)}" y="122" width="${X(4) - X(r) + 18}" height="10" rx="5" fill="#0d628d"/><text x="${X(4) + 18}" y="146" font-size="11" text-anchor="end" fill="#0d628d">risque acheteur</text>`; }
-  else s += `<text x="350" y="140" font-size="12" text-anchor="middle" fill="#53677b">Après vérification, choisis un Incoterm pour voir où le risque change de camp.</text>`;
+  else s += `<text x="350" y="140" font-size="12" text-anchor="middle" fill="#53677b">Apr�s v�rification, choisis un Incoterm pour voir o� le risque change de camp.</text>`;
   $('chain').innerHTML = s;
   $('sel').innerHTML = st.done ? CODES.map(c => `<button class="btn ${c === focus ? 'or' : 'sec'}" data-f="${c}">${c}</button>`).join('') : '';
   document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { focus = b.dataset.f; chain(); }); }
@@ -121,7 +121,7 @@ function cas() { $('cas').innerHTML = CAS.map((c, k) => `<div class="q">${c.q}<d
 $('check').onclick = () => {
   st.done = true; save(); tab(); chain(); cas();
   const cells = CODES.flatMap(c => COLS.map(([k]) => st.v[c + k] === exp(c, k))), n = cells.filter(Boolean).length, s1 = Math.round(n / cells.length * 16 * 2) / 2, s2 = CAS.filter((c, k) => st.c[k] === c.ok).length * 2, tot = s1 + s2;
-  $('fb').innerHTML = `<p><span class="score">${String(tot).replace('.', ',')} / 20</span></p><table><tr><td>Tableau (${n} / ${cells.length} cases)</td><td><b>${String(s1).replace('.', ',')} / 16</b></td></tr><tr><td>Cas pratiques</td><td><b>${s2} / 4</b></td></tr></table><p class="info">Piège classique : avec les Incoterms en <b>C</b>, le vendeur <b>paie</b> le transport principal, mais le <b>risque</b> passe à l'acheteur <b>au départ</b>.</p>`;
+  $('fb').innerHTML = `<p><span class="score">${String(tot).replace('.', ',')} / 20</span></p><table><tr><td>Tableau (${n} / ${cells.length} cases)</td><td><b>${String(s1).replace('.', ',')} / 16</b></td></tr><tr><td>Cas pratiques</td><td><b>${s2} / 4</b></td></tr></table><p class="info">Pi�ge classique : avec les Incoterms en <b>C</b>, le vendeur <b>paie</b> le transport principal, mais le <b>risque</b> passe � l'acheteur <b>au d�part</b>.</p>`;
   try { localStorage.setItem('gatl-modules:incoterms', JSON.stringify({ note: tot, serie: SR.n, date: Date.now() })); } catch {}
 };
 $('reset').onclick = () => { st = { v: {}, c: {}, done: false }; save(); tab(); chain(); cas(); $('fb').replaceChildren(); };
@@ -129,3 +129,4 @@ tab(); chain(); cas();
 window.__module = { CODES, ALL, COLS: COLS.map(c => c[0]), CAS };
 })();
 </script></body></html>
+
