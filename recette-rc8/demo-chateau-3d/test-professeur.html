@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tester l’entrepôt 3D · Espace professeur · Château d’Épluches Log</title>
+<title>Tester l'entrep�t 3D � Espace professeur � Ch�teau d'�pluches Log</title>
 <meta name="robots" content="noindex">
 <style>
 :root{--nuit:#0f2a44;--orange:#ee7d1f;--ligne:#d6dee6;--fond:#eef4f8;font-family:system-ui,"Segoe UI",Roboto,sans-serif;color:#14263a}
@@ -29,36 +29,36 @@ h2{font-size:1.05rem;margin:.2rem 0 .7rem;color:var(--nuit)}
 </style>
 </head>
 <body>
-<header><div><strong>Château d’Épluches Log · Tester l’entrepôt 3D</strong><a href="../plateforme-professeur.html">← Revenir au tableau de bord</a></div></header>
+<header><div><strong>Ch�teau d'�pluches Log � Tester l'entrep�t 3D</strong><a href="../plateforme-professeur.html"> Revenir au tableau de bord</a></div></header>
 <main>
-<h1>Entrepôt 3D · mode test professeur</h1>
-<p>Testez librement toutes les missions, à toute heure, sans compte élève et sans attribution à une classe. En mode test, <b>rien n’est enregistré</b> dans les notes ni dans la base.</p>
-<section class="carte etat" id="etat" role="status">Vérification de votre session professeur…</section>
+<h1>Entrep�t 3D � mode test professeur</h1>
+<p>Testez librement toutes les missions, � toute heure, sans compte �l�ve et sans attribution � une classe. En mode test, <b>rien n'est enregistr�</b> dans les notes ni dans la base.</p>
+<section class="carte etat" id="etat" role="status">V�rification de votre session professeur.</section>
 <section class="carte">
-  <div class="ligne"><a class="gros" id="entrer" aria-disabled="true" href="#">▶ Entrer dans l’entrepôt</a>
-  <span>Monde libre, tous les niveaux débloqués. Le menu ☰ du simulateur contient la section « Professeur ».</span></div>
+  <div class="ligne"><a class="gros" id="entrer" aria-disabled="true" href="#">? Entrer dans l'entrep�t</a>
+  <span>Monde libre, tous les niveaux d�bloqu�s. Le menu ? du simulateur contient la section � Professeur �.</span></div>
 </section>
 <section class="carte"><h2>Ou lancer directement une mission</h2><div class="grille" id="missions"></div></section>
 <section class="carte"><h2>Outils</h2><div class="ligne">
-  <button class="secondaire" id="reinit" type="button">⟲ Réinitialiser la simulation de test</button>
-  <a class="secondaire" href="../modules-entrepot/index.html" target="_blank" rel="noopener">📚 Modules GATL 2de / 1re (19 modules dont le plateau technique 3D, quiz, bilan, illustrations)</a>
-  <a class="secondaire" href="../modules-capr/index.html?prof=1" target="_blank" rel="noopener">🚌 Modules CAP R · Relation clientèle (4 modules d’1 h)</a>
-  <a class="secondaire" href="../plateforme-professeur.html">← Tableau de bord</a></div>
-  <p style="font-size:.85rem;color:#5b6b7a">La réinitialisation efface uniquement la progression de démonstration stockée dans ce navigateur (essais, tutoriel, journée de stage).</p>
+  <button class="secondaire" id="reinit" type="button">? R�initialiser la simulation de test</button>
+  <a class="secondaire" href="../modules-entrepot/index.html" target="_blank" rel="noopener">?? Modules GATL 2de / 1re (19 modules dont le plateau technique 3D, quiz, bilan, illustrations)</a>
+  <a class="secondaire" href="../modules-capr/index.html?prof=1" target="_blank" rel="noopener">?? Modules CAP R � Relation client�le (4 modules d'1 h)</a>
+  <a class="secondaire" href="../plateforme-professeur.html"> Tableau de bord</a></div>
+  <p style="font-size:.85rem;color:#5b6b7a">La r�initialisation efface uniquement la progression de d�monstration stock�e dans ce navigateur (essais, tutoriel, journ�e de stage).</p>
 </section>
 </main>
 <script>
 (() => {
   'use strict';
-  // Même projet Supabase que les autres pages (basculé par scripts/bascule-supabase.py).
+  // M�me projet Supabase que les autres pages (bascul� par scripts/bascule-supabase.py).
   const projet = 'https://bknuhbaitmtmtvkfeyxf.supabase.co';
   const cle = 'sb_publishable_vu4hGF4zOuoVznb37djYMQ_IVRzmro0';
   const MISSIONS = [
-    ['CONDUITE-1', 'Conduite à vide', 'Conduite', 20], ['CONDUITE-2', 'Conduite en charge', 'Conduite', 20],
-    ['ENGIN-1', 'Dépose au sol au chariot frontal', 'Rangement avec engin', 20], ['ENGIN-2', 'Rangement en rack au chariot frontal', 'Rangement avec engin', 25],
-    ['ENGIN-3', 'Rangement en hauteur au chariot rétractable', 'Rangement avec engin', 25], ['PIED-1', 'Rangement à pied d’un carton', 'Rangement à pied', 30],
-    ['DEFI-RISQUES', 'Chasse aux risques', 'Défi', 20], ['DEFI-INVENTAIRE', 'Inventaire surprise', 'Défi', 20], ['DEFI-COMMANDE', 'Commande à sauver', 'Défi', 20],
-    ['BONUS-RECEPTION', 'Réception express', 'Bonus (hors note)', 10], ['BONUS-CHARGEMENT', 'Chargement de tournée', 'Bonus (hors note)', 10], ['BONUS-OEIL', 'L’œil du cariste', 'Bonus (hors note)', 10]];
+    ['CONDUITE-1', 'Conduite � vide', 'Conduite', 20], ['CONDUITE-2', 'Conduite en charge', 'Conduite', 20],
+    ['ENGIN-1', 'D�pose au sol au chariot frontal', 'Rangement avec engin', 20], ['ENGIN-2', 'Rangement en rack au chariot frontal', 'Rangement avec engin', 25],
+    ['ENGIN-3', 'Rangement en hauteur au chariot r�tractable', 'Rangement avec engin', 25], ['PIED-1', 'Rangement � pied d'un carton', 'Rangement � pied', 30],
+    ['DEFI-RISQUES', 'Chasse aux risques', 'D�fi', 20], ['DEFI-INVENTAIRE', 'Inventaire surprise', 'D�fi', 20], ['DEFI-COMMANDE', 'Commande � sauver', 'D�fi', 20],
+    ['BONUS-RECEPTION', 'R�ception express', 'Bonus (hors note)', 10], ['BONUS-CHARGEMENT', 'Chargement de tourn�e', 'Bonus (hors note)', 10], ['BONUS-OEIL', 'L'oil du cariste', 'Bonus (hors note)', 10]];
   const monde = jeu => 'entrepot-v34-portail.html?demo=1&prof=1#!monde3d.html?demo=1&prof=1' + (jeu ? '&jeu=' + encodeURIComponent(jeu) : '');
   const etat = document.getElementById('etat'), entrer = document.getElementById('entrer'), liste = document.getElementById('missions');
   const boutons = [];
@@ -66,7 +66,7 @@ h2{font-size:1.05rem;margin:.2rem 0 .7rem;color:var(--nuit)}
     const d = document.createElement('div'); d.className = 'act';
     const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Tester'; b.disabled = true;
     b.onclick = () => { location.href = monde(id); };
-    d.append(Object.assign(document.createElement('b'), { textContent: titre }), Object.assign(document.createElement('small'), { textContent: famille + ' · ' + pts + ' pts · ' + id }), b);
+    d.append(Object.assign(document.createElement('b'), { textContent: titre }), Object.assign(document.createElement('small'), { textContent: famille + ' � ' + pts + ' pts � ' + id }), b);
     liste.append(d); boutons.push(b);
   }
   function jeton() {
@@ -77,14 +77,14 @@ h2{font-size:1.05rem;margin:.2rem 0 .7rem;color:var(--nuit)}
   }
   async function verifier() {
     const t = jeton();
-    if (!t) return refuser('Aucune session professeur trouvée. Ouvrez cette page avec le bouton « Tester l’entrepôt 3D » de votre tableau de bord.');
+    if (!t) return refuser('Aucune session professeur trouv�e. Ouvrez cette page avec le bouton � Tester l'entrep�t 3D � de votre tableau de bord.');
     try {
       const r = await fetch(projet + '/rest/v1/rpc/cel_is_teacher', { method: 'POST', cache: 'no-store', headers: { apikey: cle, Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body: '{}' });
-      if (!r.ok || (await r.json()) !== true) return refuser('Session professeur expirée ou non reconnue. Reconnectez-vous au tableau de bord, puis cliquez de nouveau sur « Tester l’entrepôt 3D ».');
-    } catch { return refuser('Vérification impossible (connexion). Réessayez dans un instant.'); }
-    // Mode professeur de démonstration du simulateur (aucune écriture serveur), valable pour cet onglet.
+      if (!r.ok || (await r.json()) !== true) return refuser('Session professeur expir�e ou non reconnue. Reconnectez-vous au tableau de bord, puis cliquez de nouveau sur � Tester l'entrep�t 3D �.');
+    } catch { return refuser('V�rification impossible (connexion). R�essayez dans un instant.'); }
+    // Mode professeur de d�monstration du simulateur (aucune �criture serveur), valable pour cet onglet.
     sessionStorage.setItem('cel:demo:teacher', '1');
-    etat.className = 'carte etat ok'; etat.textContent = '✔ Session professeur vérifiée. Mode test activé pour cet onglet.';
+    etat.className = 'carte etat ok'; etat.textContent = '? Session professeur v�rifi�e. Mode test activ� pour cet onglet.';
     entrer.href = monde(''); entrer.setAttribute('aria-disabled', 'false'); boutons.forEach(b => { b.disabled = false; });
     entrer.focus();
   }
@@ -93,12 +93,13 @@ h2{font-size:1.05rem;margin:.2rem 0 .7rem;color:var(--nuit)}
     etat.className = 'carte etat'; etat.textContent = texte;
   }
   document.getElementById('reinit').onclick = () => {
-    if (!confirm('Effacer la progression de démonstration de ce navigateur ?')) return;
+    if (!confirm('Effacer la progression de d�monstration de ce navigateur ?')) return;
     try { for (const k of Object.keys(localStorage)) if (/^cel:(demo|3d|stage|df|avatar|mp|game|logi|cost|sim)/.test(k)) localStorage.removeItem(k); } catch {}
-    etat.textContent = 'Simulation de test réinitialisée.';
+    etat.textContent = 'Simulation de test r�initialis�e.';
   };
   verifier();
 })();
 </script>
 </body>
 </html>
+
