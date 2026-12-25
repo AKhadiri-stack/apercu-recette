@@ -18,7 +18,7 @@ header,.panel{padding:8px 11px;margin-bottom:8px;break-inside:avoid}h1{font-size
 textarea,input:not([type=checkbox]),select{padding:3px;border-radius:0}.matrix textarea{min-height:27px}.matrix select{min-width:0}
 .print-value{display:block;min-height:2em;white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid #718b95}.print-control{display:none!important}}
 @media screen{.print-value{display:none}}
-</style><link rel="stylesheet" href="charte-gatl.css"><script src="../pedagogie/fenetres-docs.js" defer></script></head>
+</style><link rel="stylesheet" href="charte-gatl.css"><script src="../pedagogie/fenetres-docs.js" defer></script><script src="pfmp-commun.js"></script></head>
 <body><main>
 <header><div class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
 <defs><linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#42a5f5"/><stop offset="1" stop-color="#0d47a1"/></linearGradient></defs>
@@ -32,7 +32,7 @@ textarea,input:not([type=checkbox]),select{padding:3px;border-radius:0}.matrix t
 <h1>Grille d'observation de l'entretien blanc</h1><p>Aide le candidat � rep�rer ce qu'il r�ussit et ce qu'il peut am�liorer.</p>
 <p class="note"><strong>Comp�tence vis�e</strong> � Domaine D1 - G�rer les relations interpersonnelles.</p>
 <ol class="steps" aria-label="D�roul�"><li>Interroger</li><li>Observer</li><li>Faire un retour</li><li>Rejouer</li></ol><button id="print" class="screen" type="button">Imprimer / Enregistrer en PDF</button>
-<p class="muted screen">Les saisies sont temporaires. Enregistre le PDF avant de fermer la page.</p></header>
+</header>
 
 <section class="panel"><h2>Organiser l'entretien</h2><p>En trin�me, r�partissez les r�les de candidat, recruteur et observateur. Comptez <strong>5 min d'entretien</strong> et <strong>3 min de retour</strong>, puis inversez les r�les.</p>
 <div class="fields"><label>Candidat<input></label><label>Observateur<input></label><label>Entreprise ou m�tier vis�<input></label><label>Date<input></label></div>
@@ -57,5 +57,6 @@ const syncPrint = () => {
 };
 addEventListener('beforeprint', syncPrint);
 document.getElementById('print').onclick = () => {syncPrint(); window.print();};
+GATLPfmp.installer(); GATLPfmp.sauverPage('entretien-v1');
 </script>
 </body></html>
