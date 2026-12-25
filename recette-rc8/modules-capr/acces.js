@@ -16,12 +16,12 @@
     const main = document.createElement('main');
     main.style.cssText = 'max-width:640px;margin:12vh auto;padding:24px;font:16px/1.5 system-ui;color:#14263c';
     const title = document.createElement('h1');
-    title.textContent = 'Accès aux exercices CAP R';
+    title.textContent = 'Acc�s aux exercices CAP R';
     const note = document.createElement('p');
     note.textContent = message;
     const link = document.createElement('a');
     link.href = '../plateforme-eleves.html';
-    link.textContent = 'Retour au portail élèves';
+    link.textContent = 'Retour au portail �l�ves';
     main.append(title, note, link);
     document.body.append(main);
   };
@@ -41,8 +41,8 @@
       return response.ok;
     } catch { return false; }
   }
-  // Correctif 16/12 : en aperçu professeur, les liens internes (← Modules CAP, cartes) gardent ?prof=1 ;
-  // sinon le retour à l'accueil redemandait un code élève.
+  // Correctif 16/12 : en aper�u professeur, les liens internes ( Modules CAP, cartes) gardent ?prof=1 ;
+  // sinon le retour � l'accueil redemandait un code �l�ve.
   function keepQuery() {
     const q = new URLSearchParams(location.search), keep = new URLSearchParams();
     for (const k of ['prof', 'serie']) if (q.get(k)) keep.set(k, q.get(k));
@@ -53,11 +53,11 @@
       a.setAttribute('href', u.pathname.split('/').pop() + u.search + u.hash);
     });
   }
-  // Correctif 16/12 : un élève CAP R est renvoyé automatiquement du portail vers ces modules ;
-  // il lui faut donc un bouton « Se déconnecter » ici (poste partagé), sinon il ne pouvait plus quitter sa session.
+  // Correctif 16/12 : un �l�ve CAP R est renvoy� automatiquement du portail vers ces modules ;
+  // il lui faut donc un bouton � Se d�connecter � ici (poste partag�), sinon il ne pouvait plus quitter sa session.
   function logoutButton(token) {
     const back = document.querySelector('header a.back[href*="plateforme-eleves"]');
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'back'; b.textContent = '⏻ Se déconnecter';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'back'; b.textContent = '? Se d�connecter';
     b.style.cssText = 'background:none;border:0;color:inherit;cursor:pointer;font:inherit;text-decoration:underline';
     b.onclick = async () => {
       b.disabled = true;
@@ -67,21 +67,21 @@
     };
     if (back) back.replaceWith(b); else document.querySelector('header .right, header')?.append(b);
   }
-  // 16/12 (P1) : les brouillons et les notes vivent maintenant côté serveur (resultats.js : capr_open,
-  // capr_save, capr_submit). Le stockage local sert de copie de secours, rangée par élève.
-  // On n'efface donc plus rien au changement d'élève : les copies du précédent sont conservées.
+  // 16/12 (P1) : les brouillons et les notes vivent maintenant c�t� serveur (resultats.js : capr_open,
+  // capr_save, capr_submit). Le stockage local sert de copie de secours, rang�e par �l�ve.
+  // On n'efface donc plus rien au changement d'�l�ve : les copies du pr�c�dent sont conserv�es.
   async function check() {
     keepQuery();
     if (await teacherPreview()) return;
     const token = sessionStorage.getItem('gatl-plateforme-eleve');
-    if (!token) { fail('Connecte-toi avec ton code élève pour voir les exercices ouverts à ta classe.'); return; }
+    if (!token) { fail('Connecte-toi avec ton code �l�ve pour voir les exercices ouverts � ta classe.'); return; }
     if (page === 'index.html' || page === '') logoutButton(token);
     try {
       const response = await fetch(base + '/rest/v1/rpc/gatl_student_open_activities', {
         method:'POST', headers:{apikey:key,'Content-Type':'application/json'},
         body:JSON.stringify({p_token:token}), cache:'no-store'
       });
-      if (!response.ok) throw new Error('Vérification indisponible');
+      if (!response.ok) throw new Error('V�rification indisponible');
       const opened = new Set((await response.json()).map(item => item.activity_id));
       if (page === 'index.html') {
         document.querySelectorAll('a.mod').forEach(card => {
@@ -90,17 +90,18 @@
         });
         if (!document.querySelector('a.mod')) {
           const p = document.createElement('p');
-          p.textContent = 'Aucun exercice de relation clientèle ouvert pour ta classe actuellement.';
+          p.textContent = 'Aucun exercice de relation client�le ouvert pour ta classe actuellement.';
           document.getElementById('grid')?.append(p);
         }
       } else if (!opened.has(ids[page])) {
-        fail('Cet exercice est fermé pour ta classe. Demande à ton professeur de l’ouvrir.');
+        fail('Cet exercice est ferm� pour ta classe. Demande � ton professeur de l'ouvrir.');
       }
     } catch {
-      fail('Impossible de vérifier l’ouverture des exercices. Réessaie depuis le portail élèves.');
+      fail('Impossible de v�rifier l'ouverture des exercices. R�essaie depuis le portail �l�ves.');
     }
   }
   addEventListener('DOMContentLoaded', () => {
     check().finally(() => { document.documentElement.style.visibility = 'visible'; });
   }, {once:true});
 })();
+
