@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><script src="resultats-modules.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GATL · Adressage des emplacements</title>
+<title>GATL � Adressage des emplacements</title>
 <style>:root{--navy:#102b48;--navy2:#173b60;--orange:#f07628;--orange2:#f4ad37;--blue:#0d628d;--green:#1f8a52;--red:#c0392b;--ink:#14263c;--muted:#53677b;--line:#dbe3eb;--bg:#f3f6fa}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
 button,input,select,textarea{font:inherit}main{max-width:1320px;margin:auto;padding:14px}
@@ -39,27 +39,27 @@ header .right{margin-left:auto;display:flex;flex-direction:column;align-items:fl
 .decomp{display:flex;gap:8px;margin:8px 0}.decomp div{flex:1;text-align:center;border-radius:10px;padding:8px;color:#fff}.decomp b{display:block;font-size:22px}
 </style><script src="../pedagogie/fenetres-docs.js" defer></script></head>
 <body><main>
-<header><div><span class="badge">GATL · Stock · Emplacements</span><h1>Adressage des emplacements</h1><p>Une adresse = <b>Allée – Travée – Niveau</b>. Sache retrouver une palette et lire une adresse sans hésiter.</p></div><div class="right"><a class="back" href="index.html">← Tous les modules</a></div></header>
+<header><div><span class="badge">GATL � Stock � Emplacements</span><h1>Adressage des emplacements</h1><p>Une adresse = <b>All�e - Trav�e - Niveau</b>. Sache retrouver une palette et lire une adresse sans h�siter.</p></div><div class="right"><a class="back" href="index.html"> Tous les modules</a></div></header>
 <div class="layout">
 <section class="card">
-  <h2>Plan de l'entrepôt (vue de dessus)</h2>
-  <svg id="plan" viewBox="0 0 640 380" role="group" aria-label="Plan de l'entrepôt : 6 allées de racks, 12 travées chacune"></svg>
-  <h3>Vue de face de la travée choisie</h3>
+  <h2>Plan de l'entrep�t (vue de dessus)</h2>
+  <svg id="plan" viewBox="0 0 640 380" role="group" aria-label="Plan de l'entrep�t : 6 all�es de racks, 12 trav�es chacune"></svg>
+  <h3>Vue de face de la trav�e choisie</h3>
   <div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap">
-    <svg id="elev" viewBox="0 0 200 250" style="width:190px" role="group" aria-label="Niveaux de la travée"></svg>
-    <div style="flex:1;min-width:200px"><p>Emplacement sélectionné :</p><div class="addr" id="cur">—</div>
-    <div class="decomp"><div style="background:#0d628d"><small>Allée</small><b id="dA">?</b></div><div style="background:#f07628"><small>Travée</small><b id="dT">?</b></div><div style="background:#1f8a52"><small>Niveau</small><b id="dN">?</b></div></div>
-    <p class="info" style="font-size:13px">Niveau <b>0 = au sol</b>. Les travées sont numérotées depuis l'<b>allée principale</b> (côté quai, à gauche).</p></div>
+    <svg id="elev" viewBox="0 0 200 250" style="width:190px" role="group" aria-label="Niveaux de la trav�e"></svg>
+    <div style="flex:1;min-width:200px"><p>Emplacement s�lectionn� :</p><div class="addr" id="cur">-</div>
+    <div class="decomp"><div style="background:#0d628d"><small>All�e</small><b id="dA">?</b></div><div style="background:#f07628"><small>Trav�e</small><b id="dT">?</b></div><div style="background:#1f8a52"><small>Niveau</small><b id="dN">?</b></div></div>
+    <p class="info" style="font-size:13px">Niveau <b>0 = au sol</b>. Les trav�es sont num�rot�es depuis l'<b>all�e principale</b> (c�t� quai, � gauche).</p></div>
   </div>
 </section>
 <section class="card panel">
-  <div class="tabs"><button class="on" data-tab="cours">1. Comprendre</button><button data-tab="exo">2. S'entraîner</button></div>
+  <div class="tabs"><button class="on" data-tab="cours">1. Comprendre</button><button data-tab="exo">2. S'entra�ner</button></div>
   <div class="pane" id="p-cours">
-    <p>Dans un entrepôt, chaque emplacement a une <b>adresse unique</b>, comme une adresse postale. Le WMS indique au préparateur ou au cariste <b>où</b> prendre ou poser une palette.</p>
+    <p>Dans un entrep�t, chaque emplacement a une <b>adresse unique</b>, comme une adresse postale. Le WMS indique au pr�parateur ou au cariste <b>o�</b> prendre ou poser une palette.</p>
     <div class="addr">C-07-2</div>
-    <ul><li><b>C</b> : l'allée (la rangée de racks) ;</li><li><b>07</b> : la travée (la colonne, entre deux échelles du rack), sur 2 chiffres ;</li><li><b>2</b> : le niveau (0 = sol, 1 = première lisse…).</li></ul>
-    <p class="note">Une palette mal rangée est une palette <b>perdue</b> : le stock informatique ne correspond plus au stock physique (écart d'inventaire).</p>
-    <p>Essaie : clique une travée sur le plan, puis un niveau sur la vue de face.</p>
+    <ul><li><b>C</b> : l'all�e (la rang�e de racks) ;</li><li><b>07</b> : la trav�e (la colonne, entre deux �chelles du rack), sur 2 chiffres ;</li><li><b>2</b> : le niveau (0 = sol, 1 = premi�re lisse.).</li></ul>
+    <p class="note">Une palette mal rang�e est une palette <b>perdue</b> : le stock informatique ne correspond plus au stock physique (�cart d'inventaire).</p>
+    <p>Essaie : clique une trav�e sur le plan, puis un niveau sur la vue de face.</p>
   </div>
   <div class="pane" id="p-exo" hidden>
     <div id="question" class="q"></div>
@@ -70,8 +70,8 @@ header .right{margin-left:auto;display:flex;flex-direction:column;align-items:fl
 </section>
 </div></main>
 <script>
-// --- Séries (variantes aléatoires reproductibles) ---
-// Chaque élève reçoit une série (numéro à 4 chiffres) ; ?serie=1234 dans l'adresse impose la même série à toute la classe.
+// --- S�ries (variantes al�atoires reproductibles) ---
+// Chaque �l�ve re�oit une s�rie (num�ro � 4 chiffres) ; ?serie=1234 dans l'adresse impose la m�me s�rie � toute la classe.
 const GATLSerie = (MOD, SALT) => {
   const url = new URLSearchParams(location.search).get('serie'), imposee = !!(url && /^\d{1,6}$/.test(url));
   let n = imposee ? +url : 0;
@@ -83,8 +83,8 @@ const GATLSerie = (MOD, SALT) => {
     shuffle: a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; },
     key: k => `gatl-modules:${MOD}:${k}:${n}`,
     badge(host) { const d = document.createElement('div'); d.className = 'serie';
-      d.innerHTML = `<span title="Numéro de ta série d'exercices">Série <b>${n}</b>${imposee ? ' (imposée)' : ''}</span>` + (imposee ? '' : ' <button type="button">🔀 Nouvelle série</button>');
-      const b = d.querySelector('button'); if (b) b.onclick = () => { if (!confirm('Changer de série ? Tes réponses de la série actuelle restent enregistrées, mais tu recommences avec de nouvelles données.')) return;
+      d.innerHTML = `<span title="Num�ro de ta s�rie d'exercices">S�rie <b>${n}</b>${imposee ? ' (impos�e)' : ''}</span>` + (imposee ? '' : ' <button type="button">?? Nouvelle s�rie</button>');
+      const b = d.querySelector('button'); if (b) b.onclick = () => { if (!confirm('Changer de s�rie ? Tes r�ponses de la s�rie actuelle restent enregistr�es, mais tu recommences avec de nouvelles donn�es.')) return;
         try { localStorage.setItem('gatl-modules:serie:' + MOD, 1000 + Math.floor(Math.random() * 9000)); } catch {} location.reload(); };
       host.append(d); } };
   return api;
@@ -99,7 +99,7 @@ const ALL = ['A', 'B', 'C', 'D', 'E', 'F'], NT = 12, NL = 5;
 S.badge(document.querySelector('header .right'));
 const addr = (a, t, n) => `${a}-${String(t).padStart(2, '0')}-${n}`;
 let sel = { a: null, t: null, n: null }, target = null;
-// questions déterministes : 6 « trouve », 4 « lis »
+// questions d�terministes : 6 � trouve �, 4 � lis �
 const Q = (() => { const modes = S.shuffle(['find', 'find', 'find', 'find', 'find', 'find', 'read', 'read', 'read', 'read']), seen = new Set(), out = [];
   for (const m of modes) { let a, t, n, k; do { a = S.pick(ALL); t = S.int(1, NT); n = S.int(0, NL - 1); k = a + t + n; } while (seen.has(k)); seen.add(k); out.push([m, a, t, n]); } return out; })();
 let qi = 0, results = [];
@@ -107,10 +107,10 @@ try { const s = JSON.parse(localStorage.getItem(S.key('etat')) || 'null'); if (s
 function drawPlan() {
   const g = $('plan'); g.replaceChildren();
   g.append(el('rect', { x: 0, y: 0, width: 640, height: 380, fill: '#f6f9fc' }), el('rect', { x: 0, y: 0, width: 58, height: 380, fill: '#e3ecf3' }),
-    el('text', { x: 29, y: 190, 'font-size': 12, fill: '#53677b', 'text-anchor': 'middle', transform: 'rotate(-90 29 190)' }, 'Allée principale · quais →'));
+    el('text', { x: 29, y: 190, 'font-size': 12, fill: '#53677b', 'text-anchor': 'middle', transform: 'rotate(-90 29 190)' }, 'All�e principale � quais '));
   ALL.forEach((a, i) => { const y = 22 + i * 58;
     g.append(el('text', { x: 72, y: y + 22, 'font-size': 18, 'font-weight': 800, fill: '#0d628d' }, a));
-    for (let t = 1; t <= NT; t++) { const x = 92 + (t - 1) * 44, b = el('g', { class: 'bay' + (sel.a === a && sel.t === t ? ' sel' : '') + (target && target.mode === 'read' && target.a === a && target.t === t ? ' target' : ''), tabindex: 0, role: 'button', 'aria-label': `Allée ${a}, travée ${t}` });
+    for (let t = 1; t <= NT; t++) { const x = 92 + (t - 1) * 44, b = el('g', { class: 'bay' + (sel.a === a && sel.t === t ? ' sel' : '') + (target && target.mode === 'read' && target.a === a && target.t === t ? ' target' : ''), tabindex: 0, role: 'button', 'aria-label': `All�e ${a}, trav�e ${t}` });
       b.append(el('rect', { x, y, width: 40, height: 34, rx: 3 }), el('text', { x: x + 20, y: y + 22, 'font-size': 11, 'text-anchor': 'middle', fill: '#33495e' }, String(t).padStart(2, '0')));
       const pick = () => { if (target?.mode === 'read') return; sel = { a, t, n: null }; drawPlan(); drawElev(); show(); };
       b.addEventListener('click', pick); b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
@@ -121,16 +121,16 @@ function drawPlan() {
 function drawElev() {
   const g = $('elev'); g.replaceChildren(); const a = target?.mode === 'read' ? target.a : sel.a, t = target?.mode === 'read' ? target.t : sel.t;
   g.append(el('rect', { x: 20, y: 10, width: 8, height: 225, fill: '#0d628d' }), el('rect', { x: 172, y: 10, width: 8, height: 225, fill: '#0d628d' }), el('rect', { x: 0, y: 235, width: 200, height: 15, fill: '#c9d3dc' }));
-  if (!a) { g.append(el('text', { x: 100, y: 125, 'text-anchor': 'middle', 'font-size': 12, fill: '#53677b' }, 'Choisis une travée')); return; }
+  if (!a) { g.append(el('text', { x: 100, y: 125, 'text-anchor': 'middle', 'font-size': 12, fill: '#53677b' }, 'Choisis une trav�e')); return; }
   for (let n = 0; n < NL; n++) { const y = 235 - (n + 1) * 45, l = el('g', { class: 'lvl' + (sel.n === n && target?.mode !== 'read' ? ' sel' : '') + (target?.mode === 'read' && target.n === n ? ' target' : ''), tabindex: 0, role: 'button', 'aria-label': 'Niveau ' + n });
     l.append(el('rect', { x: 30, y: y + 6, width: 140, height: 36, rx: 3 }), el('text', { x: 100, y: y + 30, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700 }, `Niveau ${n}${n === 0 ? ' (sol)' : ''}`));
     if (n > 0) g.append(el('rect', { x: 28, y: y + 42, width: 144, height: 5, fill: '#f07628' }));
     const pick = () => { if (target?.mode === 'read') return; sel.n = n; drawElev(); show(); };
     l.addEventListener('click', pick); l.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } }); g.append(l); }
-  g.append(el('text', { x: 100, y: 8, 'text-anchor': 'middle', 'font-size': 11, fill: '#33495e' }, `Allée ${a} · travée ${String(t).padStart(2, '0')}`));
+  g.append(el('text', { x: 100, y: 8, 'text-anchor': 'middle', 'font-size': 11, fill: '#33495e' }, `All�e ${a} � trav�e ${String(t).padStart(2, '0')}`));
 }
 function show() { const s = target?.mode === 'read' ? target : sel;
-  $('cur').textContent = s.a && s.t != null && s.n != null ? addr(s.a, s.t, s.n) : s.a ? `${s.a}-${String(s.t).padStart(2, '0')}-?` : '—';
+  $('cur').textContent = s.a && s.t != null && s.n != null ? addr(s.a, s.t, s.n) : s.a ? `${s.a}-${String(s.t).padStart(2, '0')}-?` : '-';
   $('dA').textContent = s.a || '?'; $('dT').textContent = s.t ? String(s.t).padStart(2, '0') : '?'; $('dN').textContent = s.n ?? '?';
   if (target?.mode === 'read') { $('cur').textContent = '?-??-?'; $('dA').textContent = $('dT').textContent = $('dN').textContent = '?'; } }
 function options(q) { const [_, a, t, n] = q, ok = addr(a, t, n);
@@ -138,23 +138,23 @@ function options(q) { const [_, a, t, n] = q, ok = addr(a, t, n);
 function ask() {
   $('fb').replaceChildren();
   if (qi >= Q.length) { target = null; const good = results.filter(Boolean).length, note = good * 2;
-    $('question').innerHTML = '<b>Terminé !</b>'; $('valider').hidden = true;
-    $('result').innerHTML = `<p><span class="score">${note} / 20</span> · ${good} bonne${good > 1 ? 's' : ''} réponse${good > 1 ? 's' : ''} sur ${Q.length}</p>`;
+    $('question').innerHTML = '<b>Termin� !</b>'; $('valider').hidden = true;
+    $('result').innerHTML = `<p><span class="score">${note} / 20</span> � ${good} bonne${good > 1 ? 's' : ''} r�ponse${good > 1 ? 's' : ''} sur ${Q.length}</p>`;
     try { localStorage.setItem('gatl-modules:adressage', JSON.stringify({ note, serie: S.n, date: Date.now() })); } catch {}
     drawPlan(); drawElev(); show(); return; }
-  $('valider').hidden = false; $('result').innerHTML = `<p class="info">Question ${qi + 1} / ${Q.length} · ${results.filter(Boolean).length} juste${results.filter(Boolean).length > 1 ? 's' : ''}</p>`;
+  $('valider').hidden = false; $('result').innerHTML = `<p class="info">Question ${qi + 1} / ${Q.length} � ${results.filter(Boolean).length} juste${results.filter(Boolean).length > 1 ? 's' : ''}</p>`;
   const [mode, a, t, n] = Q[qi]; target = { mode, a, t, n }; sel = { a: null, t: null, n: null };
-  if (mode === 'find') $('question').innerHTML = `<b>Question ${qi + 1}.</b> Le WMS t'envoie chercher une palette en <span class="addr" style="font-size:20px">${addr(a, t, n)}</span><br>Clique la bonne <b>travée</b> sur le plan, puis le bon <b>niveau</b>.`;
+  if (mode === 'find') $('question').innerHTML = `<b>Question ${qi + 1}.</b> Le WMS t'envoie chercher une palette en <span class="addr" style="font-size:20px">${addr(a, t, n)}</span><br>Clique la bonne <b>trav�e</b> sur le plan, puis le bon <b>niveau</b>.`;
   else { $('question').innerHTML = `<b>Question ${qi + 1}.</b> Quelle est l'adresse de l'emplacement en <b style="color:#f07628">orange</b> (plan + vue de face) ?<div class="choice" id="opts"></div>`;
     options(Q[qi]).forEach(o => { const b = document.createElement('button'); b.className = 'btn sec'; b.textContent = o; b.style.fontFamily = 'ui-monospace,monospace'; b.onclick = () => { document.querySelectorAll('#opts button').forEach(x => x.classList.remove('or')); b.classList.add('or'); target.choice = o; }; $('opts').append(b); }); }
   drawPlan(); drawElev(); show(); }
 function check() {
   const [mode, a, t, n] = Q[qi], ok = addr(a, t, n); let good, given;
-  if (mode === 'find') { if (sel.n == null) { $('fb').innerHTML = '<p class="note">Choisis une travée puis un niveau.</p>'; return; } given = addr(sel.a, sel.t, sel.n); good = given === ok; }
-  else { if (!target.choice) { $('fb').innerHTML = '<p class="note">Choisis une réponse.</p>'; return; } given = target.choice; good = given === ok; }
+  if (mode === 'find') { if (sel.n == null) { $('fb').innerHTML = '<p class="note">Choisis une trav�e puis un niveau.</p>'; return; } given = addr(sel.a, sel.t, sel.n); good = given === ok; }
+  else { if (!target.choice) { $('fb').innerHTML = '<p class="note">Choisis une r�ponse.</p>'; return; } given = target.choice; good = given === ok; }
   results.push(good); qi++; persist();
-  const why = good ? '' : ` Tu as indiqué ${given}. Rappel : <b>${a}</b> = allée, <b>${String(t).padStart(2, '0')}</b> = travée, <b>${n}</b> = niveau${n === 0 ? ' (au sol)' : ''}.`;
-  ask(); $('fb').innerHTML = `<p class="${good ? 'good' : 'bad'}">${good ? '✓ Exact' : '✗ Non'} : la bonne adresse était <b>${ok}</b>.${why}</p>`; }
+  const why = good ? '' : ` Tu as indiqu� ${given}. Rappel : <b>${a}</b> = all�e, <b>${String(t).padStart(2, '0')}</b> = trav�e, <b>${n}</b> = niveau${n === 0 ? ' (au sol)' : ''}.`;
+  ask(); $('fb').innerHTML = `<p class="${good ? 'good' : 'bad'}">${good ? 'V Exact' : '? Non'} : la bonne adresse �tait <b>${ok}</b>.${why}</p>`; }
 function persist() { try { localStorage.setItem(S.key('etat'), JSON.stringify({ qi, results })); } catch {} }
 $('valider').onclick = check; $('restart').onclick = () => { qi = 0; results = []; persist(); ask(); };
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b)); document.querySelectorAll('.pane').forEach(p => p.hidden = p.id !== 'p-' + b.dataset.tab);
@@ -163,3 +163,4 @@ drawPlan(); drawElev(); show();
 window.__module = { Q, get sel() { return sel; }, get target() { return target; }, get results() { return results; }, addr };
 })();
 </script></body></html>
+
