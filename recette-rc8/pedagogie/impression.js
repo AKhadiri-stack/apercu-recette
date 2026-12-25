@@ -1,15 +1,15 @@
 'use strict';
-/* RC7.4 · Feuilles A4 à imprimer ou à enregistrer en PDF : exercice, copie remplie, devoir sur table, corrigé.
-   Le corrigé n'est imprimé que depuis le portail professeur, avec les clés déjà chargées dans sa session. */
+/* RC7.4 � Feuilles A4 � imprimer ou � enregistrer en PDF : exercice, copie remplie, devoir sur table, corrig�.
+   Le corrig� n'est imprim� que depuis le portail professeur, avec les cl�s d�j� charg�es dans sa session. */
 const GATLFeuille=(()=>{
   const h=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fr=n=>String(Math.round(n*100)/100).replace('.',',');
   const para=t=>String(t??'').split(/\n+/).filter(Boolean).map(x=>'<p>'+h(x)+'</p>').join('');
-  // Les services du scénario sont stockés sans accent : même écriture qu'à l'écran.
-  const SERVICES={clientele:'Clientèle',comptabilite:'Comptabilité',rh:'Ressources humaines'};
+  // Les services du sc�nario sont stock�s sans accent : m�me �criture qu'� l'�cran.
+  const SERVICES={clientele:'Client�le',comptabilite:'Comptabilit�',rh:'Ressources humaines'};
   const service=s=>{const v=String(s??'').trim();return SERVICES[v.toLowerCase()]||(v?v[0].toUpperCase()+v.slice(1):'');};
-  // Valeur venant de l'entrepôt 3D : une feuille imprimée garde la valeur prévue par l'énoncé, comme l'écran.
-  const valeurs3D=t=>t.replace(/\{\{\s*sim\.[A-Za-z0-9_]+\s*(?:\|\s*([^}]*?))?\s*\}\}/g,(_,v)=>(v??'').trim()||'—');
+  // Valeur venant de l'entrep�t 3D : une feuille imprim�e garde la valeur pr�vue par l'�nonc�, comme l'�cran.
+  const valeurs3D=t=>t.replace(/\{\{\s*sim\.[A-Za-z0-9_]+\s*(?:\|\s*([^}]*?))?\s*\}\}/g,(_,v)=>(v??'').trim()||'-');
   function propre(html){                                          // contenu riche : balises de texte seulement
     const ok=new Set('P DIV SPAN BR B STRONG EM I U UL OL LI TABLE THEAD TBODY TR TH TD H3 H4 BLOCKQUOTE DL DT DD SUP SUB'.split(' ')),non=new Set('SCRIPT STYLE IFRAME OBJECT SVG MATH'.split(' '));
     const lire=p=>[...p.childNodes].map(n=>n.nodeType===3?h(n.textContent):n.nodeType!==1||non.has(n.tagName.toUpperCase())?'':ok.has(n.tagName)?n.tagName==='BR'?'<br>':'<'+n.tagName.toLowerCase()+'>'+lire(n)+'</'+n.tagName.toLowerCase()+'>':lire(n)).join('');
@@ -18,8 +18,8 @@ const GATLFeuille=(()=>{
   const grille=(cols,rows,cell)=>'<table><thead><tr>'+(cols||[]).map(c=>'<th>'+h(c)+'</th>').join('')+'</tr></thead><tbody>'+(rows||[]).map(r=>'<tr>'+r.map(cell).join('')+'</tr>').join('')+'</tbody></table>';
   function documentHtml(d){
     let x='<section class="doc'+((d.rows||[]).length<=12?' entier':'')+'"><h3>'+h(d.title)+'</h3>';
-    if(d.from||d.subject)x+='<p>'+[['De',d.from],['À',d.to],['Date',d.date],['Objet',d.subject]].filter(a=>a[1]).map(a=>'<b>'+a[0]+' :</b> '+h(a[1])).join('<br>')+'</p>';
-    if(Array.isArray(d.map))x+=grille(['Repère','Ouest','Centre','Est'],d.map,c=>'<td>'+h(c)+'</td>')+'<p class="note">Plan du secteur, nord en haut, sans échelle.</p>';
+    if(d.from||d.subject)x+='<p>'+[['De',d.from],['�',d.to],['Date',d.date],['Objet',d.subject]].filter(a=>a[1]).map(a=>'<b>'+a[0]+' :</b> '+h(a[1])).join('<br>')+'</p>';
+    if(Array.isArray(d.map))x+=grille(['Rep�re','Ouest','Centre','Est'],d.map,c=>'<td>'+h(c)+'</td>')+'<p class="note">Plan du secteur, nord en haut, sans �chelle.</p>';
     if(d.illustration&&window.GATLIllustrations?.documents?.includes(d.illustration))x+='<figure class="schema">'+window.GATLIllustrations.doc(d.illustration)+'</figure>';
     if(d.columns||d.rows)x+=grille(d.columns,d.rows,c=>'<td>'+h(c&&typeof c==='object'?c.text??'':c)+'</td>');
     if(d.text)x+=para(d.text);if(d.body)x+=para(d.body);if(d.html)x+=propre(d.html);
@@ -28,31 +28,33 @@ const GATLFeuille=(()=>{
     return x+'</section>';
   }
   const lignes=n=>'<div class="lignes">'+'<i></i>'.repeat(n)+'</div>';
-  /* reponse : réponse de l'élève ; cle : corrigé du professeur */
+  /* reponse : r�ponse de l'�l�ve ; cle : corrig� du professeur */
   function champ(q,reponse,cle){
     const libelle=v=>(q.options||q.items||[]).find(o=>o.v===v)?.label??v;
     const cells=cle?.cells||cle?.variants?.[0];
     if(q.type==='table'){
-      const autres=cle?.variants?.length>1?'<p class="cle">Autres réponses admises pour : '+h([...new Set(cle.variants.slice(1).flatMap(v=>Object.entries(v).filter(([k,x])=>String(x.value)!==String(cells[k]?.value)).map(([,x])=>x.value)))].join(', '))+'</p>':'';
+      const autres=cle?.variants?.length>1?'<p class="cle">Autres r�ponses admises pour : '+h([...new Set(cle.variants.slice(1).flatMap(v=>Object.entries(v).filter(([k,x])=>String(x.value)!==String(cells[k]?.value)).map(([,x])=>x.value)))].join(', '))+'</p>':'';
       return grille(q.columns,q.rows,c=>c&&typeof c==='object'&&c.input?'<td class="vide">'+(cells?'<b class="cle">'+h(nombre(cells[c.input]?.value))+'</b>':h(reponse?.[c.input]??''))+'</td>':'<td>'+h(c)+'</td>')+autres+(cells?'':criteres(cle));
     }
     if(q.type==='choice'||q.type==='multi'){
       const bons=cle?[].concat(cle.values??cle.value??[]):[].concat(reponse??[]);
-      return '<ul class="cases">'+(q.options||[]).map(o=>'<li class="'+(cle&&bons.includes(o.v)?'cle':'')+'"><span class="case">'+(bons.includes(o.v)?'✕':'')+'</span>'+h(o.label)+'</li>').join('')+'</ul>'+criteres(cle);
+      return '<ul class="cases">'+(q.options||[]).map(o=>'<li class="'+(cle&&bons.includes(o.v)?'cle':'')+'"><span class="case">'+(bons.includes(o.v)?'?':'')+'</span>'+h(o.label)+'</li>').join('')+'</ul>'+criteres(cle);
     }
     if(q.type==='order'){
       const suite=cle?.values||reponse||[],tri=[...(q.items||[])].sort((a,b)=>a.label.localeCompare(b.label,'fr'));
-      return '<p class="note">Numérote dans l’ordre.</p><ul class="cases">'+tri.map(o=>'<li><span class="case'+(cle?' cle':'')+'">'+(suite.includes(o.v)?suite.indexOf(o.v)+1:'')+'</span>'+h(o.label)+'</li>').join('')+'</ul>';
+      return '<p class="note">Num�rote dans l'ordre.</p><ul class="cases">'+tri.map(o=>'<li><span class="case'+(cle?' cle':'')+'">'+(suite.includes(o.v)?suite.indexOf(o.v)+1:'')+'</span>'+h(o.label)+'</li>').join('')+'</ul>';
     }
     if(cle){
       const v=cle.value!=null?nombre(libelle(cle.value))+(q.unit?' '+q.unit:''):'';
-      return (v?'<p class="cle"><b>'+h(v)+'</b></p>':'')+(criteres(cle)||(cle.keywords?'<p class="cle">Attendu : '+h(cle.keywords.map(g=>g.join(' ou ')).join(' ; '))+'</p>':v?'':'<p class="cle">Réponse à apprécier.</p>'));
+      return (v?'<p class="cle"><b>'+h(v)+'</b></p>':'')+(criteres(cle)||(cle.keywords?'<p class="cle">Attendu : '+h(cle.keywords.map(g=>g.join(' ou ')).join(' ; '))+'</p>':v?'':'<p class="cle">R�ponse � appr�cier.</p>'));
     }
     if(q.type==='number'&&reponse!=null&&String(reponse).trim())return '<div class="rep"><p>'+h(String(reponse).trim().replace(/^(-?\d+)\.(\d+)$/,'$1,$2'))+(q.unit?' '+h(q.unit):'')+'</p></div>';
     if(reponse!=null&&String(reponse).trim())return '<div class="rep">'+para(reponse)+'</div>';
-    if(q.type==='number')return '<p class="court">Réponse : <span></span> '+h(q.unit||'')+'</p>';
+    if(q.type==='number')return '<p class="court">R�ponse : <span></span> '+h(q.unit||'')+'</p>';
     return lignes(q.lignes||(q.type==='long'?6:2));
   }
+  // L'unit� n'est ajout�e au titre que si l'intitul� ne la donne pas d�j� : � (?) � ou � (? HT) �.
+  const uniteTitre=q=>q.unit&&!['('+q.unit+')','('+q.unit+' '].some(u=>String(q.label).includes(u))?' ('+q.unit+')':'';
   const nombre=v=>typeof v==='number'?fr(v):v;
   const criteres=c=>c?.criteria?.length?'<p class="cle">'+c.criteria.map(h).join('<br>')+'</p>':'';
   const CSS=`@page{size:A4;margin:16mm 15mm 18mm;@bottom-right{content:"Page " counter(page) " / " counter(pages);font:9pt Arial,Helvetica,sans-serif;color:#444}}*{box-sizing:border-box}body{font:11.5pt/1.45 Arial,Helvetica,sans-serif;color:#111;margin:0 auto;max-width:180mm;padding:8mm 0}
@@ -66,10 +68,10 @@ table{width:100%;border-collapse:collapse;margin:2mm 0}th,td{border:1px solid #7
 @media print{.outils{display:none}body{padding:0;max-width:none}}`;
   /* parties : [{titre,intro,documents,questions:[{q,points,reponse,cle,etape,consigne}]}] */
   function page({titre,sousTitre='',consignes=[],parties,corrige=false,entete=true,eleve='',classe='',date='',note='',bareme=20}){
-    let n=0,x='<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>'+h((corrige?'Corrigé - ':'')+titre).replace(/[\\/:*?<>|]/g,' ')+'</title><style>'+CSS+'</style></head><body>';
-    x+='<div class="outils"><button type="button" id="imp">Imprimer / Enregistrer en PDF</button><span>Dans « Destination », choisis « Enregistrer au format PDF ».</span></div>';
-    if(corrige)x+='<p class="etiquette">CORRIGÉ · DOCUMENT PROFESSEUR</p>';
-    else if(entete)x+='<table class="entete"><tbody><tr><td>Nom et prénom : '+h(eleve)+'</td><td>Classe : '+h(classe)+'</td></tr><tr><td>Date : '+h(date)+'</td><td class="note">Note : '+h(note)+' / '+fr(bareme)+'</td></tr></tbody></table>';
+    let n=0,x='<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>'+h((corrige?'Corrig� - ':'')+titre).replace(/[\\/:*?<>|]/g,' ')+'</title><style>'+CSS+'</style></head><body>';
+    x+='<div class="outils"><button type="button" id="imp">Imprimer / Enregistrer en PDF</button><span>Dans � Destination �, choisis � Enregistrer au format PDF �.</span></div>';
+    if(corrige)x+='<p class="etiquette">CORRIG� � DOCUMENT PROFESSEUR</p>';
+    else if(entete)x+='<table class="entete"><tbody><tr><td>Nom et pr�nom : '+h(eleve)+'</td><td>Classe : '+h(classe)+'</td></tr><tr><td>Date : '+h(date)+'</td><td class="note">Note : '+h(note)+' / '+fr(bareme)+'</td></tr></tbody></table>';
     x+='<h1>'+h(titre)+'</h1>'+(sousTitre?'<p>'+h(sousTitre)+'</p>':'')+(consignes.length?'<div class="consignes">'+consignes.map(c=>'<p>'+h(c)+'</p>').join('')+'</div>':'');
     parties.forEach((p,i)=>{
       x+='<div class="exo'+(i&&(p.documents?.length||p.intro?.length)?'':' premier')+'">'+(p.titre?'<h2>'+h(p.titre)+'</h2>':'');
@@ -77,7 +79,7 @@ table{width:100%;border-collapse:collapse;margin:2mm 0}th,td{border:1px solid #7
       let etape=null;
       for(const it of p.questions){
         if(it.etape&&it.etape!==etape){etape=it.etape;x+='<h3>'+h(etape)+'</h3>'+(corrige||!it.consigne?'':'<p class="consigne">'+h(it.consigne)+'</p>');}
-        n++;x+='<div class="question'+((it.q.rows||[]).length>9?' longue':'')+'">'+(it.points?'<span class="pts">'+(corrige?fr(it.points)+' pt':'… / '+fr(it.points))+'</span>':'')+'<h4>'+n+'. '+h(it.q.label)+(it.q.unit?' ('+h(it.q.unit)+')':'')+'</h4>'+(it.q.help&&!corrige?'<p class="note">'+h(it.q.help)+'</p>':'')+champ(it.q,it.reponse,corrige?it.cle||{}:null)+'</div>';
+        n++;x+='<div class="question'+((it.q.rows||[]).length>9?' longue':'')+'">'+(it.points?'<span class="pts">'+(corrige?fr(it.points)+' pt':'. / '+fr(it.points))+'</span>':'')+'<h4>'+n+'. '+h(it.q.label)+h(uniteTitre(it.q))+'</h4>'+(it.q.help&&!corrige?'<p class="note">'+h(it.q.help)+'</p>':'')+champ(it.q,it.reponse,corrige?it.cle||{}:null)+'</div>';
       }
       if(!corrige&&p.bilan?.length)x+='<h3>Bilan</h3>'+p.bilan.map((t,j)=>'<div class="question"><h4>'+h(t)+'</h4>'+(p.reponsesBilan?.[j]?'<div class="rep">'+para(p.reponsesBilan[j])+'</div>':lignes(3))+'</div>').join('');
       x+='</div>';
@@ -91,12 +93,13 @@ table{width:100%;border-collapse:collapse;margin:2mm 0}th,td{border:1px solid #7
   }
   const etapes=c=>(c.steps||[]).flatMap(s=>(s.questions||[]).map(q=>({q,etape:s.title,consigne:s.brief})));
   function exercice(c,{reponses=null,cles=null,...o}={}){
-    // Barème de l'en-tête : somme des points affichés ; 20 quand l'énoncé n'en affiche aucun.
+    // Bar�me de l'en-t�te : somme des points affich�s ; 20 quand l'�nonc� n'en affiche aucun.
     const bareme=etapes(c).reduce((t,e)=>t+(Number(e.q.points)||0),0)||20;
-    return page({bareme,titre:c.title,sousTitre:[service(c.service),c.duration?c.duration+' min':''].filter(Boolean).join(' · '),corrige:Boolean(cles),...o,
+    return page({bareme,titre:c.title,sousTitre:[service(c.service),c.duration?c.duration+' min':''].filter(Boolean).join(' � '),corrige:Boolean(cles),...o,
       parties:[{intro:[].concat(c.intro||(c.summary?[{text:c.summary}]:[])),documents:c.documents||[],questions:etapes(c).map(e=>({...e,points:cles?.[e.q.id]?.points??e.q.points,reponse:reponses?.[e.q.id],cle:cles?.[e.q.id]})),
         bilan:c.reflection||[],reponsesBilan:(c.reflection||[]).map((_,i)=>reponses?.['bilan'+(i+1)])}]});
   }
   return {exercice,page,ouvrir,etapes,fr,h,para,CSS};
 })();
 window.GATLFeuille=GATLFeuille;
+
