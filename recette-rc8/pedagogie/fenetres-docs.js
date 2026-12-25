@@ -1,11 +1,11 @@
 'use strict';
-/* Correctif 16/12 · Documents en fenêtres flottantes + plein écran (élève et professeur).
-   - Chaque document d'un exercice (#sheet .docs > details, details.workDoc) reçoit un bouton « Ouvrir à côté » :
-     le document s'ouvre dans une fenêtre flottante, déplaçable et redimensionnable, au-dessus des questions.
-     L'élève lit le document ET répond sans remonter la page.
-   - Un bouton « Documents » en bas à droite liste tous les documents de la page.
-   - Chaque fenêtre a un bouton plein écran ; un bouton « Plein écran » vaut pour toute la page.
-   Aucun envoi réseau, aucune donnée enregistrée en base : uniquement l'affichage. */
+/* Correctif 16/12 � Documents en fen�tres flottantes + plein �cran (�l�ve et professeur).
+   - Chaque document d'un exercice (#sheet .docs > details, details.workDoc) re�oit un bouton � Ouvrir � c�t� � :
+     le document s'ouvre dans une fen�tre flottante, d�pla�able et redimensionnable, au-dessus des questions.
+     L'�l�ve lit le document ET r�pond sans remonter la page.
+   - Un bouton � Documents � en bas � droite liste tous les documents de la page.
+   - Chaque fen�tre a un bouton plein �cran ; un bouton � Plein �cran � vaut pour toute la page.
+   Aucun envoi r�seau, aucune donn�e enregistr�e en base : uniquement l'affichage. */
 (() => {
   if (window.__gatlDocsFlottants) return; window.__gatlDocsFlottants = true;
   const css = `
@@ -35,13 +35,13 @@
   const style = document.createElement('style'); style.textContent = css; document.head.append(style);
 
   const DOCS = '#sheet .docs > details, details.workDoc, details.gdf-doc';
-  // 16/12 (suite) : documents des autres modules et exercices, repérés par leur classe ou par leur titre.
+  // 16/12 (suite) : documents des autres modules et exercices, rep�r�s par leur classe ou par leur titre.
   const DOC_CLASSES = '.doc, .document, .documents > *, .source-card, .sheet.docs, [data-document], .gdf-bloc, .trade-doc'; // RC9 : documents commerciaux des TP (bon de commande, BL, facture)
-  const DOC_TITRE = /^\s*(?:📄|📋|🗂|🧾|🗺)?\s*(document|doc\.|annexe|dr\s?\d|ressource|source|fiche|plan\b|bon de|bon d’|bon d'|extrait|relevé|tableau|facture|lettre de voiture|cmr|étiquette|catalogue|grille tarifaire|tarif|horaires?|fiche horaire|planning|carte|consigne|procédure|mail|message de|courriel|note de service|dossier|ligne\s*\d|bordereau|liste de|commande|bl[\s-]|packing|picking|devis|contrat|schéma|graphique)/i;
+  const DOC_TITRE = /^\s*(?:??|??|??|??|??)?\s*(document|doc\.|annexe|dr\s?\d|ressource|source|fiche|plan\b|bon de|bon d'|bon d'|extrait|relev�|tableau|facture|lettre de voiture|cmr|�tiquette|catalogue|grille tarifaire|tarif|horaires?|fiche horaire|planning|carte|consigne|proc�dure|mail|message de|courriel|note de service|dossier|ligne\s*\d|bordereau|liste de|commande|bl[\s-]|packing|picking|devis|contrat|sch�ma|graphique)/i;
   const HEAD = 'h2,h3,h4,legend,figcaption,caption,summary';
   const wins = new Map(); let zTop = 2147482000, cascade = 0;
   const headOf = d => d.matches('details') ? d.querySelector(':scope > summary') : (d.querySelector(':scope > .gdf-barre-doc') || d.querySelector(HEAD));
-  const titleOf = d => ((headOf(d)?.innerText) || d.getAttribute('aria-label') || 'Document').replace(/\s*🪟.*$/, '').replace(/\s+/g, ' ').trim().slice(0, 90);
+  const titleOf = d => ((headOf(d)?.innerText) || d.getAttribute('aria-label') || 'Document').replace(/\s*??.*$/, '').replace(/\s+/g, ' ').trim().slice(0, 90);
   const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
   const fsToggle = el => { try { if (fsEl()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else (el.requestFullscreen || el.webkitRequestFullscreen).call(el); } catch {} };
 
@@ -51,20 +51,20 @@
     const W = Math.min(560, innerWidth * 0.46), H = Math.min(innerHeight * 0.72, 640), off = (cascade++ % 5) * 28;
     Object.assign(win.style, { width: W + 'px', height: H + 'px', left: Math.max(8, innerWidth - W - 24 - off) + 'px', top: (70 + off) + 'px', zIndex: ++zTop });
     const head = document.createElement('div'); head.className = 'gdf-head';
-    head.innerHTML = `<span></span><button type="button" data-a="fs" title="Plein écran">⛶</button><button type="button" data-a="min" title="Réduire">–</button><button type="button" data-a="x" title="Fermer et remettre le document dans la page">✕</button>`;
-    head.querySelector('span').textContent = '📄 ' + titleOf(d);
-    // Les champs déplacés gardent leurs écouteurs (collage bloqué) et leurs réponses restent
-    // enregistrées : atelier.js conserve les réponses en mémoire, pas en relisant la page.
+    head.innerHTML = `<span></span><button type="button" data-a="fs" title="Plein �cran">?</button><button type="button" data-a="min" title="R�duire">-</button><button type="button" data-a="x" title="Fermer et remettre le document dans la page">?</button>`;
+    head.querySelector('span').textContent = '?? ' + titleOf(d);
+    // Les champs d�plac�s gardent leurs �couteurs (collage bloqu�) et leurs r�ponses restent
+    // enregistr�es : atelier.js conserve les r�ponses en m�moire, pas en relisant la page.
     const champs = d.querySelectorAll('input:not([type=hidden]),textarea,select');
     const body = document.createElement('div'); body.className = 'gdf-body';
-    // on déplace (sans copier) le contenu : les champs, cases et plans restent les mêmes
+    // on d�place (sans copier) le contenu : les champs, cases et plans restent les m�mes
     const isDetails = d.matches('details');
     const moved = isDetails ? [...d.childNodes].filter(n => !(n.nodeType === 1 && n.matches('summary'))) : [d];
     const place = document.createElement('div'); place.className = 'gdf-place';
-    place.innerHTML = 'Ce document est ouvert dans une fenêtre à côté. <button type="button">Le remettre ici</button>';
+    place.innerHTML = 'Ce document est ouvert dans une fen�tre � c�t�. <button type="button">Le remettre ici</button>';
     if (isDetails) { for (const n of moved) body.append(n); d.append(place); d.open = true; }
     else { d.replaceWith(place); body.append(d); }
-    if (champs.length) { const n = document.createElement('p'); n.className = 'gdf-note-champs'; n.textContent = '✍️ Tu peux répondre ici : tes réponses sont enregistrées comme dans la page, et le collage y reste bloqué.'; body.prepend(n); }
+    if (champs.length) { const n = document.createElement('p'); n.className = 'gdf-note-champs'; n.textContent = '?? Tu peux r�pondre ici : tes r�ponses sont enregistr�es comme dans la page, et le collage y reste bloqu�.'; body.prepend(n); }
     win.append(head, body); document.body.append(win);
     const w = { el: win, d, moved, place };
     const close = () => { if (fsEl() === win) fsToggle(win); if (isDetails) { for (const n of moved) d.insertBefore(n, place); place.remove(); } else place.replaceWith(d); win.remove(); wins.delete(d); };
@@ -72,7 +72,7 @@
     place.querySelector('button').onclick = close;
     head.onclick = e => { const a = e.target.closest('button')?.dataset.a; if (a === 'x') close(); else if (a === 'min') win.classList.toggle('gdf-min'); else if (a === 'fs') fsToggle(win); };
     win.addEventListener('pointerdown', () => { win.style.zIndex = ++zTop; });
-    // déplacement par la barre de titre
+    // d�placement par la barre de titre
     head.addEventListener('pointerdown', e => {
       if (e.target.closest('button') || fsEl() === win) return;
       const r = win.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top; head.setPointerCapture(e.pointerId);
@@ -83,19 +83,19 @@
     return w;
   }
 
-  // bouton « Ouvrir à côté » dans chaque document, et liste des documents
+  // bouton � Ouvrir � c�t� � dans chaque document, et liste des documents
   const dock = document.createElement('div'); dock.className = 'gdf-dock'; dock.dataset.gfIgnore = '';
   const list = document.createElement('div'); list.className = 'gdf-list'; list.hidden = true;
   const docsBtn = document.createElement('button'); docsBtn.type = 'button'; docsBtn.className = 'gdf-btn'; docsBtn.hidden = true;
-  const fsBtn = document.createElement('button'); fsBtn.type = 'button'; fsBtn.className = 'gdf-btn'; fsBtn.title = 'Afficher la page en plein écran (Échap pour sortir)';
-  const fsLabel = () => { const t = fsEl() === document.documentElement ? '🗗 Quitter le plein écran' : '⛶ Plein écran'; if (fsBtn.textContent !== t) fsBtn.textContent = t; };
+  const fsBtn = document.createElement('button'); fsBtn.type = 'button'; fsBtn.className = 'gdf-btn'; fsBtn.title = 'Afficher la page en plein �cran (�chap pour sortir)';
+  const fsLabel = () => { const t = fsEl() === document.documentElement ? '?? Quitter le plein �cran' : '? Plein �cran'; if (fsBtn.textContent !== t) fsBtn.textContent = t; };
   fsBtn.onclick = () => fsToggle(document.documentElement); document.addEventListener('fullscreenchange', fsLabel); fsLabel();
   docsBtn.onclick = () => { list.hidden = !list.hidden; if (!list.hidden) renderList(); };
-  const pinBtn = document.createElement('button'); pinBtn.type = 'button'; pinBtn.className = 'gdf-btn'; pinBtn.textContent = '📌 Détacher une zone'; pinBtn.title = 'Clique ensuite sur n’importe quel cadre de la page (plan, tableau, consigne…) pour l’ouvrir dans une fenêtre flottante';
+  const pinBtn = document.createElement('button'); pinBtn.type = 'button'; pinBtn.className = 'gdf-btn'; pinBtn.textContent = '?? D�tacher une zone'; pinBtn.title = 'Clique ensuite sur n'importe quel cadre de la page (plan, tableau, consigne.) pour l'ouvrir dans une fen�tre flottante';
   let pinMode = false, hov = null;
-  const pinOff = () => { pinMode = false; hov?.classList.remove('gdf-hover'); hov = null; document.documentElement.classList.remove('gdf-pin'); pinBtn.textContent = '📌 Détacher une zone'; };
+  const pinOff = () => { pinMode = false; hov?.classList.remove('gdf-hover'); hov = null; document.documentElement.classList.remove('gdf-pin'); pinBtn.textContent = '?? D�tacher une zone'; };
   const pickable = t => { const b = t?.closest?.(ZONE); if (!b || b.closest('.gdf-win, .gdf-dock, header, nav, #catalog') || b.matches('main, body, html, #sheet')) return null; return b; };
-  pinBtn.onclick = e => { e.stopPropagation(); if (pinMode) return pinOff(); pinMode = true; document.documentElement.classList.add('gdf-pin'); pinBtn.textContent = '✕ Annuler (clique un cadre)'; };
+  pinBtn.onclick = e => { e.stopPropagation(); if (pinMode) return pinOff(); pinMode = true; document.documentElement.classList.add('gdf-pin'); pinBtn.textContent = '? Annuler (clique un cadre)'; };
   document.addEventListener('mouseover', e => { if (!pinMode) return; const b = pickable(e.target); if (b === hov) return; hov?.classList.remove('gdf-hover'); hov = b; b?.classList.add('gdf-hover'); }, true);
   document.addEventListener('click', e => { if (!pinMode || e.target.closest('.gdf-dock')) return; e.preventDefault(); e.stopPropagation(); const b = pickable(e.target); pinOff(); if (b) openWin(b); }, true);
   document.addEventListener('keydown', e => { if (pinMode && e.key === 'Escape') pinOff(); });
@@ -115,36 +115,36 @@
     const set = new Set([...document.querySelectorAll(DOCS)].filter(d => d.querySelector(':scope > summary')));
     for (const d of document.querySelectorAll(DOC_CLASSES)) if (d.getBoundingClientRect().height > 30 && !d.matches('main, body')) set.add(d);
     for (const h of document.querySelectorAll(HEAD)) { if (!DOC_TITRE.test(h.textContent || '')) continue; const b = blocFromHead(h); if (b) set.add(b); }
-    // ni doublon imbriqué, ni élément déjà flottant, ni bloc invisible
+    // ni doublon imbriqu�, ni �l�ment d�j� flottant, ni bloc invisible
     const list = [...set].filter(d => !d.closest('.gdf-win, .gdf-dock') && d.isConnected && (d.offsetParent !== null || d.matches('details')));
     return list.filter(d => !list.some(o => o !== d && o.contains(d)));
   }
   function renderList() {
     list.replaceChildren(); const all = docs();
-    const h = document.createElement('div'); h.style.cssText = 'padding:6px 10px;font:700 12.5px system-ui;color:#53677b'; h.textContent = 'Ouvrir un document à côté des questions'; list.append(h);
-    for (const d of all) { const b = document.createElement('button'); b.type = 'button'; b.textContent = '📄 ' + titleOf(d); b.onclick = () => { list.hidden = true; openWin(d); }; list.append(b); }
+    const h = document.createElement('div'); h.style.cssText = 'padding:6px 10px;font:700 12.5px system-ui;color:#53677b'; h.textContent = 'Ouvrir un document � c�t� des questions'; list.append(h);
+    for (const d of all) { const b = document.createElement('button'); b.type = 'button'; b.textContent = '?? ' + titleOf(d); b.onclick = () => { list.hidden = true; openWin(d); }; list.append(b); }
   }
   function scan() {
     attach();
-    for (const [d, w] of wins) if (!d.isConnected) { w.el.remove(); wins.delete(d); } // la page a été reconstruite
+    for (const [d, w] of wins) if (!d.isConnected) { w.el.remove(); wins.delete(d); } // la page a �t� reconstruite
     const all = docs();
     for (const d of all) {
       const s = headOf(d) || (() => { const x = document.createElement('div'); x.className = 'gdf-barre-doc'; d.prepend(x); return x; })();
       if (s && !s.querySelector('.gdf-open')) {
-        const b = document.createElement('button'); b.type = 'button'; b.className = 'gdf-open'; b.textContent = '🪟 Ouvrir à côté'; b.title = 'Lire ce document dans une fenêtre flottante, à côté des questions';
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'gdf-open'; b.textContent = '?? Ouvrir � c�t�'; b.title = 'Lire ce document dans une fen�tre flottante, � c�t� des questions';
         b.onclick = e => { e.preventDefault(); e.stopPropagation(); openWin(d); };
         s.append(b);
       }
     }
-    docsBtn.hidden = !all.length; const lab = `📄 Documents (${all.length})`; if (docsBtn.textContent !== lab) docsBtn.textContent = lab;
+    docsBtn.hidden = !all.length; const lab = `?? Documents (${all.length})`; if (docsBtn.textContent !== lab) docsBtn.textContent = lab;
     if (!all.length) list.hidden = true;
   }
   let timer = 0; const later = () => { clearTimeout(timer); timer = setTimeout(scan, 150); };
-  const start = () => { scan(); new MutationObserver(later).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'open'] }); }; // RC9 : rescan aussi quand une section cachée devient visible (après connexion)
+  const start = () => { scan(); new MutationObserver(later).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'open'] }); }; // RC9 : rescan aussi quand une section cach�e devient visible (apr�s connexion)
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true }); else start();
-  // P2 · 16/12 : un document détaché doit rester dans le PDF imprimé. Avant l'impression on le remet
-  // à sa place dans la page (les champs de réponse gardent leur valeur : le nœud est déplacé, pas recréé),
-  // et on rouvre les mêmes fenêtres juste après.
+  // P2 � 16/12 : un document d�tach� doit rester dans le PDF imprim�. Avant l'impression on le remet
+  // � sa place dans la page (les champs de r�ponse gardent leur valeur : le noud est d�plac�, pas recr��),
+  // et on rouvre les m�mes fen�tres juste apr�s.
   let aRouvrir = [];
   const redocker = () => { if (!wins.size) return; if (!aRouvrir.length) aRouvrir = [...wins.keys()]; for (const w of [...wins.values()]) w.close(); };
   const rouvrir = () => { const l = aRouvrir; aRouvrir = []; for (const d of l) if (d.isConnected) openWin(d); scan(); };
@@ -157,5 +157,6 @@
     get ouvertes() { return wins.size; } };
 })();
 
-// 18/12 · couche smartphone (mobile.js, même dossier) : uniquement sous 760 px de large.
+// 18/12 � couche smartphone (mobile.js, m�me dossier) : uniquement sous 760 px de large.
 (() => { try { const src = document.currentScript && document.currentScript.src; if (!src || window.__gatlMobile || document.getElementById('gatl-mobile-js')) return; const s = document.createElement('script'); s.id = 'gatl-mobile-js'; s.src = new URL('mobile.js', src).href; document.head.append(s); } catch {} })();
+
