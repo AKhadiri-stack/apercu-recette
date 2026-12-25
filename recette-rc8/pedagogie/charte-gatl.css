@@ -1,6 +1,6 @@
-/* Charte commune GATL · bleu ciel et orange · décembre 2026
-   Une seule feuille pour tous les écrans. Elle est chargée en dernier et ne change que l'apparence.
-   Pour revenir à l'ancien aspect d'une page : retirer la ligne <link ... charte-gatl.css> de cette page.
+/* Charte commune GATL � bleu ciel et orange � d�cembre 2026
+   Une seule feuille pour tous les �crans. Elle est charg�e en dernier et ne change que l'apparence.
+   Pour revenir � l'ancien aspect d'une page : retirer la ligne <link ... charte-gatl.css> de cette page.
    Les impressions gardent leurs styles d'origine (tout est dans @media screen). */
 @media screen{
 html[data-g]{
@@ -8,7 +8,7 @@ html[data-g]{
   --g-bleu:#1a73c4; --g-bleu2:#145c9e; --g-encre:#16304a; --g-gris:#4c6479;
   --g-ligne:#d3e4f3; --g-orange:#ff8a2b; --g-orange2:#b65200; --g-jaune:#ffc928;
   --g-ok:#1f8a5b; --g-r:14px; --g-ombre:0 1px 0 rgba(22,48,74,.05),0 6px 18px -8px rgba(22,90,150,.28);
-  /* anciens noms de couleurs des pages, ramenés à la charte */
+  /* anciens noms de couleurs des pages, ramen�s � la charte */
   --navy:#16304a; --navy2:#1a73c4; --b900:#16304a; --b800:#145c9e; --b700:#1a73c4; --b600:#2f8fe0; --b400:#5fb0f0; --b100:#cfe3f5; --b50:#e4f2fe;
   --y:#ffc928; --ink:#16304a; --muted:#4c6479; --paper:#f3f9ff; --bg:#f3f9ff; --surface:#f3f9ff; --line:#d3e4f3; --orange:#ff8a2b; --text:#16304a; --txt:#16304a; --mut:#4c6479;
   --indigo:#1a73c4; --gold:#ff8a2b; --teal:#145c9e; --sky:#f3f9ff; --brand:#1a73c4; --accent:#ff8a2b; --tint:#e4f2fe;
@@ -19,11 +19,11 @@ html[data-g] body{background:var(--g-ciel3)!important;color:var(--g-encre);font-
 html[data-g] :is(h1,h2,h3,h4){font-family:inherit!important;letter-spacing:-.01em}
 html[data-g] :focus-visible{outline:3px solid var(--g-orange)!important;outline-offset:2px}
 
-/* ---- Bandeau « environnement de test » : même information, aspect commun ---- */
+/* ---- Bandeau � environnement de test � : m�me information, aspect commun ---- */
 html[data-g] body>div[style*="b00020"]{background:repeating-linear-gradient(135deg,var(--g-jaune) 0 14px,#16304a 14px 28px) top/100% 4px no-repeat,#fff6dc!important;color:#5c3d00!important;padding:7px 8px 3px!important;font-size:12px!important}
 html[data-g] body{padding-bottom:32px}
 
-/* ---- En-tête commun ---- */
+/* ---- En-t�te commun ---- */
 html[data-g] body>header:not(.hero){background:linear-gradient(90deg,var(--g-ciel),var(--g-ciel2))!important;color:var(--g-encre)!important;border:0!important;border-bottom:3px solid var(--g-orange)!important;box-shadow:0 2px 10px rgba(22,90,150,.12)}
 html[data-g] body>header:not(.hero) :is(strong,small,span,p,h1,b,time,.meta){color:inherit!important}
 html[data-g] body>header:not(.hero) :is(small,time,p,.meta){color:var(--g-gris)!important}
@@ -43,7 +43,7 @@ html[data-g] td{border-color:var(--g-ligne)!important}
 html[data-g] .notice{background:#fff6e5!important;color:#5c3d00!important;border-left:4px solid var(--g-orange)!important}
 html[data-g] progress{accent-color:var(--g-orange)}
 
-/* ---- Compétences CPRO et repères de mission : même bloc partout ---- */
+/* ---- Comp�tences CPRO et rep�res de mission : m�me bloc partout ---- */
 html[data-g] .cpro-bandeau{background:#fff;border:1px solid var(--g-ligne);border-left:5px solid var(--g-orange);border-radius:var(--g-r);color:var(--g-encre);box-shadow:var(--g-ombre)}
 html[data-g] .cpro-bandeau summary{color:var(--g-encre)}
 html[data-g] .cpro-tag{background:var(--g-ciel);color:#0f4a80}
@@ -55,7 +55,7 @@ html[data-g] .gatl-mission-guide p{max-width:72ch}
 html[data-g] .gatl-guide-objectives>li{border-inline-start-color:var(--g-orange)}
 html[data-g] .top>.gatl-mission-guide{flex:1 1 100%;order:9}
 
-/* ================= PORTAILS (professeur et élèves) ================= */
+/* ================= PORTAILS (professeur et �l�ves) ================= */
 html[data-g^=portail] .claude-layout{background:var(--g-ciel3)!important}
 html[data-g^=portail] header>.claude-top{max-width:none!important}
 html[data-g^=portail] .claude-brand strong{font-size:1.08rem!important}
@@ -72,7 +72,7 @@ html[data-g^=portail] .claude-layout table{font-size:.9rem}
 html[data-g^=portail] .claude-layout th{background:#fff!important;color:var(--g-gris)!important;text-transform:uppercase;letter-spacing:.04em;font-size:.74rem;border-bottom:2px solid var(--g-ligne)!important}
 html[data-g^=portail] .claude-layout td{border-color:#e6f0f9!important}
 
-/* ---- Portail élèves ---- */
+/* ---- Portail �l�ves ---- */
 html[data-g=portail-eleve] .claude-layout main{max-width:1240px}
 html[data-g=portail-eleve] .claude-layout .catalogTitle{background:linear-gradient(100deg,var(--g-ciel),#fff 130%)!important;color:var(--g-encre)!important;box-shadow:var(--g-ombre);border-left:6px solid var(--g-orange)}
 html[data-g=portail-eleve] .claude-layout .catalogTitle :is(h1,p){color:inherit!important}
@@ -93,7 +93,7 @@ html[data-g=portail-eleve] .claude-layout #cards .card h3{font-size:1.06rem;line
 html[data-g=portail-eleve] .claude-layout #cards .card p{color:var(--g-gris);font-size:.9rem}
 html[data-g=portail-eleve] .card a.open-activity{background:var(--g-bleu);width:100%}
 
-/* ---- Portail professeur : barre latérale permanente ---- */
+/* ---- Portail professeur : barre lat�rale permanente ---- */
 html[data-g=portail-prof] .claude-layout main{max-width:none;padding:0}
 html[data-g=portail-prof] #teacher-entry{max-width:1120px;margin:0 auto;padding:34px 22px}
 html[data-g=portail-prof] #status{margin:12px 22px!important}
@@ -184,7 +184,7 @@ html[data-g=portail-prof] #progressionFrame{border:0!important;background:none!i
 }
 html[data-g=portail-prof] #dash[hidden]{display:none!important}
 
-/* ================= DOSSIERS DE L'ATELIER (CEL-LOG…) et pages de l'Atelier ================= */
+/* ================= DOSSIERS DE L'ATELIER (CEL-LOG.) et pages de l'Atelier ================= */
 html[data-g=atelier] main{max-width:1120px}
 html[data-g=atelier] .work{padding:clamp(1rem,3vw,2rem)}
 html[data-g=atelier] button:not(.secondary):not(.ghost){background:var(--g-bleu);color:#fff}
@@ -217,7 +217,7 @@ html[data-g=atelier] :is(.accessIntro,.hero) :is(p,h1,h2){color:inherit}
 html[data-g=atelier] :is(.accessIntro,.hero) .overline{color:var(--g-orange2)}
 html[data-g=atelier] .hero button{background:var(--g-orange);color:#3a1a00}
 
-/* ================= TP AVEC COLONNE LATÉRALE (stock, économie-droit, achat-vente) ================= */
+/* ================= TP AVEC COLONNE LAT�RALE (stock, �conomie-droit, achat-vente) ================= */
 html[data-g=tp-cote] :is(aside,.side){background:var(--g-ciel2)!important;color:var(--g-encre)!important;border-right:1px solid var(--g-ligne)}
 html[data-g=tp-cote] :is(aside,.side) :is(small,p,.side-title,.nav-label){color:var(--g-gris)!important}
 html[data-g=tp-cote] :is(.side-title,.nav-label,.side-info){border-color:var(--g-ligne)!important}
@@ -242,7 +242,7 @@ html[data-g=tp-cote] .flow li{background:var(--g-ciel2)}
 html[data-g=tp-cote] form button:not(.secondary),html[data-g=tp-cote] .panel button:not(.secondary):not(.side button){background:var(--g-bleu);color:#fff;border-color:var(--g-bleu)}
 html[data-g=tp-cote] button.secondary{background:#fff;color:var(--g-bleu2);box-shadow:inset 0 0 0 1px var(--g-ligne)}
 
-/* ================= TP SIMPLES (quai 2, préparation avant départ, révisions) ================= */
+/* ================= TP SIMPLES (quai 2, pr�paration avant d�part, r�visions) ================= */
 html[data-g=tp] header :is(h1){color:var(--g-encre)!important}
 html[data-g=tp] :is(button.primary,button[aria-pressed=true],.bar button,.bar .button){background:var(--g-bleu);border-color:var(--g-bleu);color:#fff}
 html[data-g=tp] .stage,html[data-g=tp] .caption{background:#24547f}
@@ -258,7 +258,7 @@ html[data-g=tp] :is(.mark,.logo:not(.case)){background:var(--g-orange);color:#ff
 html[data-g=tp] .quiz{background:var(--g-ciel);color:var(--g-encre)}
 html[data-g=tp] .quiz code{color:var(--g-orange2)}
 
-/* ================= COURS ET SÉANCES (GATL-eleves) ================= */
+/* ================= COURS ET S�ANCES (GATL-eleves) ================= */
 html[data-g=cours] .login{background:linear-gradient(160deg,var(--g-ciel),var(--g-ciel3) 70%)}
 html[data-g=cours] .welcome{box-shadow:0 26px 60px -30px rgba(22,90,150,.5);color:var(--g-encre)}
 html[data-g=cours] .welcome-visual{background:linear-gradient(160deg,var(--g-ciel),var(--g-ciel2));color:var(--g-encre)}
@@ -313,7 +313,7 @@ html[data-g=ressources] article>a{margin-top:auto;padding-top:8px}
 }
 @media(prefers-reduced-motion:reduce){html[data-g] *{transition:none!important}}
 @media screen{
-/* Bouton « Mon travail » des TP : mêmes couleurs, au-dessus du bandeau de test */
+/* Bouton � Mon travail � des TP : m�mes couleurs, au-dessus du bandeau de test */
 html[data-g] #pont-tp{margin-bottom:30px}
 html[data-g] #pont-tp>button{background:#1a73c4;box-shadow:0 4px 14px rgba(22,90,150,.35)}
 html[data-g] #pont-tp .row button{border-color:#d3e4f3;color:#145c9e;border-radius:10px}
@@ -322,12 +322,12 @@ html[data-g] #pont-tp .row button.main{background:#1a73c4;border-color:#1a73c4;c
 html[data-g=accueil] body{padding-bottom:0}
 }
 @media screen{
-/* La barre « Rendre mon travail » reste visible au-dessus du bandeau de test */
+/* La barre � Rendre mon travail � reste visible au-dessus du bandeau de test */
 html[data-g] :is(.saveStrip,body[data-exercise] .bar){bottom:30px!important}
 }
 @media screen{html[data-g=portail-prof] #dash>.dashboard-charts{order:2;margin-bottom:24px!important}}
 @media screen{
-/* Téléphone et petite fenêtre : les tableaux défilent dans leur cadre, la page ne déborde plus */
+/* T�l�phone et petite fen�tre : les tableaux d�filent dans leur cadre, la page ne d�borde plus */
 html[data-g] fieldset{min-width:0}
 html[data-g] legend{max-width:100%;overflow-wrap:anywhere}
 html[data-g] :is(select,input){max-width:100%}
@@ -371,14 +371,14 @@ html[data-g=portail-prof] #dash>.sp-original-controls{position:relative;z-index:
 .rep-inerte{cursor:inherit;border:0}@media screen{#eleveOnglets{flex-wrap:wrap}.rep-sequence{background:#fff;border:1px solid #cfe3f3;border-radius:12px;padding:10px 14px;margin-top:12px}.rep-sequence h3{margin:0}.module-card .rep-desc{font-size:.86rem;color:#46607a}.doc-etapes{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.doc-etapes span{padding:4px 12px;border-radius:999px;background:#e8eff5;color:#46607a;font-weight:600;font-size:.88rem}.doc-etapes .fait{background:#dff3ea;color:#1b7f5c}.doc-codes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:4px 12px;max-height:260px;overflow:auto;border:1px solid #dbe9f5;border-radius:10px;padding:8px 12px;background:#fff}.gd-bloc .doc-codes label{display:block;margin:3px 0;font-weight:400}.doc-vue{display:block;width:100%;height:420px;border:1px solid #cfe3f3;border-radius:10px;background:#fff;object-fit:contain}}
 
 #catalog #items details>ul{display:grid;gap:.45rem;margin:.5rem 0;padding-left:1rem}#catalog #items li small{display:block;margin-left:.4rem}#dstQuickImport{font-weight:750}
-/* RC7.8 · devoirs prêts dans le créateur de devoir */
+/* RC7.8 � devoirs pr�ts dans le cr�ateur de devoir */
 .gd-prets{background:#f3f9ff;border:1px solid #d3e4f3;border-radius:12px;padding:10px 14px;margin:8px 0 14px}
 .gd-prets h4{margin:0 0 8px;color:#16304a}
 .gd-prets-liste{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
 .gd-prets-liste button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border-radius:10px;border:1px solid #d3e4f3;background:#fff;padding:10px 12px;border-left:4px solid #ff8a2b;cursor:pointer}
 .gd-prets-liste button:hover{border-color:#4aa8ff}
 .gd-prets-liste small{color:#4c6479;font-weight:500}
-/* RC7.9 · graphiques du suivi professeur */
+/* RC7.9 � graphiques du suivi professeur */
 .gs-zone{margin:16px 0}
 .gs-titre{margin:0 0 10px;font-size:1.05rem;color:#16304a}
 .gs-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:14px}
@@ -387,6 +387,7 @@ html[data-g=portail-prof] #dash>.sp-original-controls{position:relative;z-index:
 .gs-aide{margin:6px 0 0;font-size:.82rem;color:#4c6479}
 @media print{.gs-carte{break-inside:avoid;box-shadow:none}}
 
-/* RC8 · portfolio : preuves et avertissement référentiel */
+/* RC8 � portfolio : preuves et avertissement r�f�rentiel */
 .pf-preuve{margin:.5rem 0;padding:.5rem .75rem;border-left:4px solid #1e88e5;background:#eef5fb;border-radius:.4rem}.pf-preuve p{margin:.2rem 0 0}
 .pf-avertissement{margin:.4rem 0;padding:.45rem .7rem;border-left:4px solid #f1a648;background:#fff2df;border-radius:.4rem;font-size:.92rem}
+
