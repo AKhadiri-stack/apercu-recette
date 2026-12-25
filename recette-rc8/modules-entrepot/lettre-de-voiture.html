@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><script src="resultats-modules.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GATL · Lettre de voiture CMR</title>
+<title>GATL � Lettre de voiture CMR</title>
 <style>:root{--navy:#102b48;--navy2:#173b60;--orange:#f07628;--orange2:#f4ad37;--blue:#0d628d;--green:#1f8a52;--red:#c0392b;--ink:#14263c;--muted:#53677b;--line:#dbe3eb;--bg:#f3f6fa}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
 button,input,select,textarea{font:inherit}main{max-width:1320px;margin:auto;padding:14px}
@@ -45,23 +45,23 @@ header .right{margin-left:auto;display:flex;flex-direction:column;align-items:fl
 .fixed{font-size:12.5px;color:#53677b;padding-left:30px}
 </style><script src="../pedagogie/fenetres-docs.js" defer></script></head>
 <body><main>
-<header><div><span class="badge">GATL · Transport · Documents</span><h1>Remplir une lettre de voiture CMR</h1><p>À partir de l'ordre de transport, complète les cases de la lettre de voiture internationale, puis réponds aux questions.</p></div><div class="right"><a class="back" href="index.html">← Tous les modules</a></div></header>
+<header><div><span class="badge">GATL � Transport � Documents</span><h1>Remplir une lettre de voiture CMR</h1><p>� partir de l'ordre de transport, compl�te les cases de la lettre de voiture internationale, puis r�ponds aux questions.</p></div><div class="right"><a class="back" href="index.html"> Tous les modules</a></div></header>
 <div class="layout">
 <section class="card panel">
   <div class="ordre" id="ordre"></div>
   <h3>Questions</h3><div id="qcm"></div>
-  <div class="actions"><button class="btn ok" id="check">✓ Vérifier la CMR</button><button class="btn sec" id="reset">Recommencer</button><button class="btn sec" onclick="print()">🖨 Imprimer</button></div>
+  <div class="actions"><button class="btn ok" id="check">V V�rifier la CMR</button><button class="btn sec" id="reset">Recommencer</button><button class="btn sec" onclick="print()">?? Imprimer</button></div>
   <div id="fb" role="status" aria-live="polite"></div>
   <details style="margin-top:10px"><summary><b>Rappel</b></summary>
-    <p style="font-size:13.5px">La <b>lettre de voiture CMR</b> est le document du transport routier <b>international</b> de marchandises (convention CMR de 1956). Elle prouve le contrat de transport. Elle est établie en <b>3 exemplaires originaux</b> au moins : le 1<sup>er</sup> (rouge) pour l'expéditeur, le 2<sup>e</sup> (bleu) accompagne la marchandise et est remis au destinataire, le 3<sup>e</sup> (vert) est conservé par le transporteur. Le modèle ci-contre est <b>simplifié</b>.</p></details>
+    <p style="font-size:13.5px">La <b>lettre de voiture CMR</b> est le document du transport routier <b>international</b> de marchandises (convention CMR de 1956). Elle prouve le contrat de transport. Elle est �tablie en <b>3 exemplaires originaux</b> au moins : le 1<sup>er</sup> (rouge) pour l'exp�diteur, le 2<sup>e</sup> (bleu) accompagne la marchandise et est remis au destinataire, le 3<sup>e</sup> (vert) est conserv� par le transporteur. Le mod�le ci-contre est <b>simplifi�</b>.</p></details>
 </section>
 <section class="card">
   <div class="cmr" id="cmr"></div>
 </section>
 </div></main>
 <script>
-// --- Séries (variantes aléatoires reproductibles) ---
-// Chaque élève reçoit une série (numéro à 4 chiffres) ; ?serie=1234 dans l'adresse impose la même série à toute la classe.
+// --- S�ries (variantes al�atoires reproductibles) ---
+// Chaque �l�ve re�oit une s�rie (num�ro � 4 chiffres) ; ?serie=1234 dans l'adresse impose la m�me s�rie � toute la classe.
 const GATLSerie = (MOD, SALT) => {
   const url = new URLSearchParams(location.search).get('serie'), imposee = !!(url && /^\d{1,6}$/.test(url));
   let n = imposee ? +url : 0;
@@ -73,8 +73,8 @@ const GATLSerie = (MOD, SALT) => {
     shuffle: a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; },
     key: k => `gatl-modules:${MOD}:${k}:${n}`,
     badge(host) { const d = document.createElement('div'); d.className = 'serie';
-      d.innerHTML = `<span title="Numéro de ta série d'exercices">Série <b>${n}</b>${imposee ? ' (imposée)' : ''}</span>` + (imposee ? '' : ' <button type="button">🔀 Nouvelle série</button>');
-      const b = d.querySelector('button'); if (b) b.onclick = () => { if (!confirm('Changer de série ? Tes réponses de la série actuelle restent enregistrées, mais tu recommences avec de nouvelles données.')) return;
+      d.innerHTML = `<span title="Num�ro de ta s�rie d'exercices">S�rie <b>${n}</b>${imposee ? ' (impos�e)' : ''}</span>` + (imposee ? '' : ' <button type="button">?? Nouvelle s�rie</button>');
+      const b = d.querySelector('button'); if (b) b.onclick = () => { if (!confirm('Changer de s�rie ? Tes r�ponses de la s�rie actuelle restent enregistr�es, mais tu recommences avec de nouvelles donn�es.')) return;
         try { localStorage.setItem('gatl-modules:serie:' + MOD, 1000 + Math.floor(Math.random() * 9000)); } catch {} location.reload(); };
       host.append(d); } };
   return api;
@@ -83,50 +83,50 @@ const GATLSerie = (MOD, SALT) => {
 (() => {
 'use strict';
 const $ = id => document.getElementById(id), SR = GATLSerie('cmr', 23); SR.badge(document.querySelector('header .right'));
-const EXP = "Château d'Épluches Log · 4 rue du Port · 95310 Saint-Ouen-l'Aumône · France";
+const EXP = "Ch�teau d'�pluches Log � 4 rue du Port � 95310 Saint-Ouen-l'Aum�ne � France";
 const DEST = SR.pick([
-  { nom: 'Belgo Distribution SA · Avenue Louise 120 · 1050 Bruxelles · Belgique', liv: 'Entrepôt Belgo · Zoning Nord, Quai 4 · 1800 Vilvoorde · Belgique', pays: 'Belgique' },
-  { nom: 'Iberlog SL · Carrer de Balmes 88 · 08008 Barcelona · Espagne', liv: 'Plataforma Iberlog · Polígono Zona Franca, Nave 12 · 08040 Barcelona · Espagne', pays: 'Espagne' },
-  { nom: 'Rheinwaren GmbH · Domstraße 15 · 50668 Köln · Allemagne', liv: 'Lager Rheinwaren · Industriestraße 40, Tor 3 · 50354 Hürth · Allemagne', pays: 'Allemagne' },
-  { nom: 'Lombarda Forniture SpA · Via Torino 21 · 20123 Milano · Italie', liv: 'Magazzino Lombarda · Via dell’Industria 7, Baia 2 · 20090 Segrate · Italie', pays: 'Italie' } ]);
-const TR = SR.pick(['Transports Leroy · Zone des Bellevues · 95610 Éragny · France', 'Noroît Logistique · 12 av. de l’Europe · 95100 Argenteuil · France', 'Fret Vexin · ZI du Vert Galant · 95310 Saint-Ouen-l’Aumône · France']);
-const NAT = SR.pick([['Équipements de protection individuelle', 'EPI-'], ['Fournitures d’emballage', 'EMB-'], ['Petit outillage', 'OUT-'], ['Articles de papeterie', 'PAP-']]);
+  { nom: 'Belgo Distribution SA � Avenue Louise 120 � 1050 Bruxelles � Belgique', liv: 'Entrep�t Belgo � Zoning Nord, Quai 4 � 1800 Vilvoorde � Belgique', pays: 'Belgique' },
+  { nom: 'Iberlog SL � Carrer de Balmes 88 � 08008 Barcelona � Espagne', liv: 'Plataforma Iberlog � Pol�gono Zona Franca, Nave 12 � 08040 Barcelona � Espagne', pays: 'Espagne' },
+  { nom: 'Rheinwaren GmbH � Domstra�e 15 � 50668 K�ln � Allemagne', liv: 'Lager Rheinwaren � Industriestra�e 40, Tor 3 � 50354 H�rth � Allemagne', pays: 'Allemagne' },
+  { nom: 'Lombarda Forniture SpA � Via Torino 21 � 20123 Milano � Italie', liv: 'Magazzino Lombarda � Via dell'Industria 7, Baia 2 � 20090 Segrate � Italie', pays: 'Italie' } ]);
+const TR = SR.pick(['Transports Leroy � Zone des Bellevues � 95610 �ragny � France', 'Noro�t Logistique � 12 av. de l'Europe � 95100 Argenteuil � France', 'Fret Vexin � ZI du Vert Galant � 95310 Saint-Ouen-l'Aum�ne � France']);
+const NAT = SR.pick([['�quipements de protection individuelle', 'EPI-'], ['Fournitures d'emballage', 'EMB-'], ['Petit outillage', 'OUT-'], ['Articles de papeterie', 'PAP-']]);
 const NPAL = SR.int(4, 12), CART = SR.int(16, 40), KGC = SR.int(8, 22) / 2, H = SR.pick([1.2, 1.4, 1.5, 1.6, 1.8]);
 const DAY = SR.int(14, 19), DATE = `${DAY}/12/2026`, CMD = NAT[1] + SR.int(2400, 2999), FACT = 'F-' + SR.int(10500, 10999);
 const POIDS = Math.round(NPAL * CART * KGC + NPAL * 25), VOL = Math.round(NPAL * 1.2 * 0.8 * H * 100) / 100;
 const FRANCO = SR.r() < 0.5;
 // ---------- cases (valeur attendue + options) ----------
-const ADDR = SR.shuffle([EXP, DEST.nom, DEST.liv, TR, "Château d'Épluches Log · Entrepôt B · 95000 Cergy · France"]);
+const ADDR = SR.shuffle([EXP, DEST.nom, DEST.liv, TR, "Ch�teau d'�pluches Log � Entrep�t B � 95000 Cergy � France"]);
 const CASES = [
-  { n: 1, t: 'Expéditeur', ok: EXP, o: ADDR }, { n: 2, t: 'Destinataire', ok: DEST.nom, o: ADDR },
-  { n: 3, t: 'Lieu prévu pour la livraison', ok: DEST.liv, o: ADDR },
-  { n: 4, t: 'Lieu et date de prise en charge', ok: `Saint-Ouen-l'Aumône, le ${DATE}`, o: SR.shuffle([`Saint-Ouen-l'Aumône, le ${DATE}`, `Saint-Ouen-l'Aumône, le ${DAY + 2}/12/2026`, `${DEST.liv.split('·').at(-2).trim()}, le ${DATE}`]) },
-  { n: 5, t: 'Documents annexés', ok: `Facture ${FACT} + liste de colisage`, o: SR.shuffle([`Facture ${FACT} + liste de colisage`, 'Aucun', `Bon de commande ${CMD}`]) },
-  { n: 6, t: 'Marques et numéros', ok: `${CMD} / palettes 1 à ${NPAL}`, o: SR.shuffle([`${CMD} / palettes 1 à ${NPAL}`, `${CMD} / cartons 1 à ${NPAL * CART}`, `${FACT}`]) },
+  { n: 1, t: 'Exp�diteur', ok: EXP, o: ADDR }, { n: 2, t: 'Destinataire', ok: DEST.nom, o: ADDR },
+  { n: 3, t: 'Lieu pr�vu pour la livraison', ok: DEST.liv, o: ADDR },
+  { n: 4, t: 'Lieu et date de prise en charge', ok: `Saint-Ouen-l'Aum�ne, le ${DATE}`, o: SR.shuffle([`Saint-Ouen-l'Aum�ne, le ${DATE}`, `Saint-Ouen-l'Aum�ne, le ${DAY + 2}/12/2026`, `${DEST.liv.split('�').at(-2).trim()}, le ${DATE}`]) },
+  { n: 5, t: 'Documents annex�s', ok: `Facture ${FACT} + liste de colisage`, o: SR.shuffle([`Facture ${FACT} + liste de colisage`, 'Aucun', `Bon de commande ${CMD}`]) },
+  { n: 6, t: 'Marques et num�ros', ok: `${CMD} / palettes 1 � ${NPAL}`, o: SR.shuffle([`${CMD} / palettes 1 � ${NPAL}`, `${CMD} / cartons 1 � ${NPAL * CART}`, `${FACT}`]) },
   { n: 7, t: 'Nombre de colis', num: NPAL, unit: '' },
-  { n: 8, t: 'Mode d’emballage', ok: 'Palettes Europe filmées', o: SR.shuffle(['Palettes Europe filmées', 'Vrac', 'Conteneur 20 pieds', 'Fûts']) },
-  { n: 9, t: 'Nature de la marchandise', ok: NAT[0], o: SR.shuffle([NAT[0], 'Matières dangereuses ADR', 'Denrées périssables']) },
+  { n: 8, t: 'Mode d'emballage', ok: 'Palettes Europe film�es', o: SR.shuffle(['Palettes Europe film�es', 'Vrac', 'Conteneur 20 pieds', 'F�ts']) },
+  { n: 9, t: 'Nature de la marchandise', ok: NAT[0], o: SR.shuffle([NAT[0], 'Mati�res dangereuses ADR', 'Denr�es p�rissables']) },
   { n: 11, t: 'Poids brut (kg)', num: POIDS, unit: 'kg', tol: 1 },
-  { n: 12, t: 'Cubage (m³)', num: VOL, unit: 'm³', tol: 0.011 },
-  { n: 14, t: 'Prescriptions d’affranchissement', ok: FRANCO ? 'Franco (port payé par l’expéditeur)' : 'Non franco (port dû par le destinataire)', o: ['Franco (port payé par l’expéditeur)', 'Non franco (port dû par le destinataire)'] },
+  { n: 12, t: 'Cubage (m�)', num: VOL, unit: 'm�', tol: 0.011 },
+  { n: 14, t: 'Prescriptions d'affranchissement', ok: FRANCO ? 'Franco (port pay� par l'exp�diteur)' : 'Non franco (port d� par le destinataire)', o: ['Franco (port pay� par l'exp�diteur)', 'Non franco (port d� par le destinataire)'] },
   { n: 16, t: 'Transporteur', ok: TR, o: ADDR },
-  { n: 21, t: 'Établi à … le …', ok: `Saint-Ouen-l'Aumône, le ${DATE}`, o: SR.shuffle([`Saint-Ouen-l'Aumône, le ${DATE}`, `${DEST.liv.split('·').at(-2).trim()}, le ${DATE}`, `Saint-Ouen-l'Aumône, le ${DAY - 3}/12/2026`]) }
+  { n: 21, t: '�tabli � . le .', ok: `Saint-Ouen-l'Aum�ne, le ${DATE}`, o: SR.shuffle([`Saint-Ouen-l'Aum�ne, le ${DATE}`, `${DEST.liv.split('�').at(-2).trim()}, le ${DATE}`, `Saint-Ouen-l'Aum�ne, le ${DAY - 3}/12/2026`]) }
 ];
 const QCM = [
-  { q: 'Combien d’exemplaires originaux de la CMR au minimum, et à qui va l’exemplaire bleu ?', o: SR.shuffle([['3 ; l’exemplaire bleu accompagne la marchandise et va au destinataire', true], ['2 ; l’exemplaire bleu reste chez l’expéditeur', false], ['1 seul, scanné pour tout le monde', false]]) },
-  { q: 'Qui remplit la case 18 « Réserves et observations du transporteur », et quand ?', o: SR.shuffle([['Le transporteur, à la prise en charge, s’il constate un problème (emballage abîmé, nombre de colis…)', true], ['L’expéditeur, avant le départ, pour décrire la marchandise', false], ['Le destinataire, à la livraison', false]]) },
-  { q: 'À la livraison, qui signe la case 24 « Marchandises reçues » ?', o: SR.shuffle([['Le destinataire, en notant ses éventuelles réserves', true], ['Le chauffeur seul', false], ['Personne : la case 23 suffit', false]]) }
+  { q: 'Combien d'exemplaires originaux de la CMR au minimum, et � qui va l'exemplaire bleu ?', o: SR.shuffle([['3 ; l'exemplaire bleu accompagne la marchandise et va au destinataire', true], ['2 ; l'exemplaire bleu reste chez l'exp�diteur', false], ['1 seul, scann� pour tout le monde', false]]) },
+  { q: 'Qui remplit la case 18 � R�serves et observations du transporteur �, et quand ?', o: SR.shuffle([['Le transporteur, � la prise en charge, s'il constate un probl�me (emballage ab�m�, nombre de colis.)', true], ['L'exp�diteur, avant le d�part, pour d�crire la marchandise', false], ['Le destinataire, � la livraison', false]]) },
+  { q: '� la livraison, qui signe la case 24 � Marchandises re�ues � ?', o: SR.shuffle([['Le destinataire, en notant ses �ventuelles r�serves', true], ['Le chauffeur seul', false], ['Personne : la case 23 suffit', false]]) }
 ];
 // ---------- ordre de transport ----------
-$('ordre').innerHTML = `<h3>ORDRE DE TRANSPORT n° OT-${SR.int(7000, 7999)}</h3><dl>
+$('ordre').innerHTML = `<h3>ORDRE DE TRANSPORT n� OT-${SR.int(7000, 7999)}</h3><dl>
   <dt>Donneur d'ordre</dt><dd>${EXP}</dd><dt>Client (destinataire)</dt><dd>${DEST.nom}</dd>
   <dt>Adresse de livraison</dt><dd><b>${DEST.liv}</b></dd><dt>Transporteur retenu</dt><dd>${TR}</dd>
-  <dt>Enlèvement</dt><dd>à notre entrepôt, le <b>${DATE}</b> à 8 h 00</dd><dt>Commande client</dt><dd>${CMD}</dd>
-  <dt>Marchandise</dt><dd>${NAT[0]} · <b>${NPAL} palettes Europe filmées</b>, numérotées de 1 à ${NPAL}</dd>
-  <dt>Colisage</dt><dd>${CART} cartons par palette · ${String(KGC).replace('.', ',')} kg par carton · palette vide 25 kg</dd>
-  <dt>Dimensions</dt><dd>1,20 × 0,80 m · hauteur ${String(H).replace('.', ',')} m (palette comprise)</dd>
-  <dt>Documents à joindre</dt><dd>facture ${FACT} et liste de colisage</dd><dt>Frais de transport</dt><dd>payés par ${FRANCO ? '<b>nous (expéditeur)</b>' : 'le <b>destinataire</b>'}</dd></dl>`;
-// ---------- état ----------
+  <dt>Enl�vement</dt><dd>� notre entrep�t, le <b>${DATE}</b> � 8 h 00</dd><dt>Commande client</dt><dd>${CMD}</dd>
+  <dt>Marchandise</dt><dd>${NAT[0]} � <b>${NPAL} palettes Europe film�es</b>, num�rot�es de 1 � ${NPAL}</dd>
+  <dt>Colisage</dt><dd>${CART} cartons par palette � ${String(KGC).replace('.', ',')} kg par carton � palette vide 25 kg</dd>
+  <dt>Dimensions</dt><dd>1,20 � 0,80 m � hauteur ${String(H).replace('.', ',')} m (palette comprise)</dd>
+  <dt>Documents � joindre</dt><dd>facture ${FACT} et liste de colisage</dd><dt>Frais de transport</dt><dd>pay�s par ${FRANCO ? '<b>nous (exp�diteur)</b>' : 'le <b>destinataire</b>'}</dd></dl>`;
+// ---------- �tat ----------
 let st = { v: {}, q: {}, done: false };
 try { const s = JSON.parse(localStorage.getItem(SR.key('etat')) || 'null'); if (s) st = s; } catch {}
 const save = () => { try { localStorage.setItem(SR.key('etat'), JSON.stringify(st)); } catch {} };
@@ -135,25 +135,25 @@ const good = c => c.num != null ? Math.abs(num(st.v[c.n]) - c.num) <= (c.tol ?? 
 function cmr() {
   const cell = c => { const cls = st.done ? (good(c) ? ' ok' : ' ko') : '', w = [1, 2, 3, 16].includes(c.n) ? '' : '';
     const ctl = c.num != null ? `<input data-c="${c.n}" inputmode="decimal" value="${st.v[c.n] ?? ''}" placeholder="${c.unit || 'nombre'}" aria-label="Case ${c.n} ${c.t}">`
-      : `<select data-c="${c.n}" aria-label="Case ${c.n} ${c.t}"><option value="">— choisir —</option>${c.o.map(o => `<option ${st.v[c.n] === o ? 'selected' : ''}>${o}</option>`).join('')}</select>`;
+      : `<select data-c="${c.n}" aria-label="Case ${c.n} ${c.t}"><option value="">- choisir -</option>${c.o.map(o => `<option ${st.v[c.n] === o ? 'selected' : ''}>${o}</option>`).join('')}</select>`;
     return `<div class="case${cls}${w}"><span class="no">${c.n}</span><label>${c.t}</label>${ctl}${st.done && !good(c) ? `<div class="sol">Attendu : ${c.num != null ? String(c.num).replace('.', ',') + ' ' + c.unit : c.ok}</div>` : ''}</div>`; };
   const C = n => cell(CASES.find(c => c.n === n));
   const fixe = (n, t, txt) => `<div class="case"><span class="no">${n}</span><label>${t}</label><div class="fixed">${txt}</div></div>`;
-  $('cmr').innerHTML = `<div class="cmrhead">LETTRE DE VOITURE INTERNATIONALE · CMR · exemplaire n° 1 (expéditeur)</div>
-   ${C(1)}${C(16)}${C(2)}${fixe(17, 'Transporteurs successifs', '—')}${C(3)}${fixe(18, 'Réserves et observations du transporteur', '<i>à remplir par le transporteur</i>')}${C(4)}${C(5)}
-   ${C(6)}${C(7)}${C(8)}${C(9)}${fixe(10, 'N° statistique', '—')}${C(11)}${C(12)}${C(14)}${C(21)}
-   ${fixe(22, 'Signature de l’expéditeur', 'cachet + signature')}${fixe(23, 'Signature du transporteur', '')}${fixe(24, 'Marchandises reçues', 'à la livraison')}`;
+  $('cmr').innerHTML = `<div class="cmrhead">LETTRE DE VOITURE INTERNATIONALE � CMR � exemplaire n� 1 (exp�diteur)</div>
+   ${C(1)}${C(16)}${C(2)}${fixe(17, 'Transporteurs successifs', '-')}${C(3)}${fixe(18, 'R�serves et observations du transporteur', '<i>� remplir par le transporteur</i>')}${C(4)}${C(5)}
+   ${C(6)}${C(7)}${C(8)}${C(9)}${fixe(10, 'N� statistique', '-')}${C(11)}${C(12)}${C(14)}${C(21)}
+   ${fixe(22, 'Signature de l'exp�diteur', 'cachet + signature')}${fixe(23, 'Signature du transporteur', '')}${fixe(24, 'Marchandises re�ues', '� la livraison')}`;
   document.querySelectorAll('[data-c]').forEach(e => { const f = () => { st.v[e.dataset.c] = e.value; save(); }; e.oninput = f; e.onchange = f; });
 }
 function qcm() { $('qcm').innerHTML = QCM.map((q, k) => `<div class="q"><b>${q.q}</b>${q.o.map(([t, ok], i) => { const sel = st.q[k] === i, cls = st.done ? (ok ? 'ok' : sel ? 'or' : 'sec') : sel ? 'or' : 'sec'; return `<button class="btn ${cls}" style="display:block;width:100%;text-align:left;margin:4px 0" data-k="${k}" data-i="${i}" ${st.done ? 'disabled' : ''}>${t}</button>`; }).join('')}</div>`).join('');
   document.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { st.q[b.dataset.k] = +b.dataset.i; save(); qcm(); }); }
 $('check').onclick = () => {
   const miss = CASES.filter(c => !st.v[c.n]).length + (3 - Object.keys(st.q).length);
-  if (miss > 0 && !confirm(`Il reste ${miss} réponse(s) vide(s). Vérifier quand même ?`)) return;
+  if (miss > 0 && !confirm(`Il reste ${miss} r�ponse(s) vide(s). V�rifier quand m�me ?`)) return;
   st.done = true; save(); cmr(); qcm();
   const nc = CASES.filter(good).length, nq = QCM.filter((q, k) => q.o[st.q[k]]?.[1]).length, s1 = nc, s2 = nq * 2, tot = s1 + s2;
   $('fb').innerHTML = `<p><span class="score">${tot} / 20</span></p><table><tr><td>Cases de la CMR</td><td><b>${nc} / ${CASES.length}</b></td></tr><tr><td>Questions</td><td><b>${s2} / 6</b></td></tr></table>
-    <p class="info">Calculs : poids brut = ${NPAL} × ${CART} × ${String(KGC).replace('.', ',')} + ${NPAL} × 25 = <b>${POIDS} kg</b> ; cubage = ${NPAL} × 1,20 × 0,80 × ${String(H).replace('.', ',')} = <b>${String(VOL).replace('.', ',')} m³</b>. Le <b>lieu de livraison</b> (case 3) n'est pas toujours l'adresse du destinataire (case 2).</p>`;
+    <p class="info">Calculs : poids brut = ${NPAL} � ${CART} � ${String(KGC).replace('.', ',')} + ${NPAL} � 25 = <b>${POIDS} kg</b> ; cubage = ${NPAL} � 1,20 � 0,80 � ${String(H).replace('.', ',')} = <b>${String(VOL).replace('.', ',')} m�</b>. Le <b>lieu de livraison</b> (case 3) n'est pas toujours l'adresse du destinataire (case 2).</p>`;
   try { localStorage.setItem('gatl-modules:cmr', JSON.stringify({ note: tot, serie: SR.n, date: Date.now() })); } catch {}
 };
 $('reset').onclick = () => { st = { v: {}, q: {}, done: false }; save(); cmr(); qcm(); $('fb').replaceChildren(); };
@@ -161,3 +161,4 @@ cmr(); qcm();
 window.__module = { CASES, QCM, POIDS, VOL };
 })();
 </script></body></html>
+
