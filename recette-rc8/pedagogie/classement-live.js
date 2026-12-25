@@ -1,8 +1,8 @@
 'use strict';
-/* Recette RC8 · 16/12 · Onglet « 🏆 Classement live » du portail élèves.
-   Données : fonction gatl_student_leaderboard (gatl-dev) → les 5 premiers de la classe + la place de l'élève connecté.
-   Jetons (calculés par le serveur, à partir des notes rendues) : 1er d'un exercice 3 jetons, 2e 2, 3e 1, et +1 pour une note ≥ 14/20.
-   Lecture seule : rien n'est enregistré par cette page. */
+/* Recette RC8 � 16/12 � Onglet � ?? Classement live � du portail �l�ves.
+   Donn�es : fonction gatl_student_leaderboard (gatl-dev)  les 5 premiers de la classe + la place de l'�l�ve connect�.
+   Jetons (calcul�s par le serveur, � partir des notes rendues) : 1er d'un exercice 3 jetons, 2e 2, 3e 1, et +1 pour une note = 14/20.
+   Lecture seule : rien n'est enregistr� par cette page. */
 (() => {
   if (window.GATLClassement) return;
   const API = 'https://bknuhbaitmtmtvkfeyxf.supabase.co', KEY = 'sb_publishable_vu4hGF4zOuoVznb37djYMQ_IVRzmro0';
@@ -18,7 +18,7 @@
   .cl-regle{font-size:13px;color:#53677b;margin:10px 0 0}.cl-pop{animation:clPop .6s ease}@keyframes clPop{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:scale(1)}}`;
   const st = document.createElement('style'); st.textContent = css; document.head.append(st);
   const el = (t, x, c) => { const e = document.createElement(t); if (x != null) e.textContent = x; if (c) e.className = c; return e; };
-  const fr = n => n == null ? '—' : String(Math.round(n * 10) / 10).replace('.', ',');
+  const fr = n => n == null ? '-' : String(Math.round(n * 10) / 10).replace('.', ',');
   let periode = 'semaine', timer = 0, dernierTotal = null;
   const token = () => { try { return sessionStorage.getItem('gatl-plateforme-eleve'); } catch { return null; } };
   async function charger() {
@@ -32,24 +32,24 @@
     return h;
   }
   async function dessiner() {
-    const h = hote(); if (!h.firstChild) h.append(el('p', 'Chargement du classement…'));
-    let d; try { d = await charger(); } catch (e) { h.replaceChildren(el('p', e.message === 'SESSION' ? 'Connecte-toi pour voir le classement de ta classe.' : 'Le classement n’est pas disponible pour le moment. Nouvel essai dans quelques secondes.')); return; }
+    const h = hote(); if (!h.firstChild) h.append(el('p', 'Chargement du classement.'));
+    let d; try { d = await charger(); } catch (e) { h.replaceChildren(el('p', e.message === 'SESSION' ? 'Connecte-toi pour voir le classement de ta classe.' : 'Le classement n'est pas disponible pour le moment. Nouvel essai dans quelques secondes.')); return; }
     const wrap = el('div', null, 'cl-wrap'), head = el('div', null, 'cl-head'), per = el('div', null, 'cl-per');
-    head.append(el('h2', '🏆 Classement live de ta classe'), per);
-    for (const [v, t] of [['jour', 'Aujourd’hui'], ['semaine', 'Cette semaine'], ['tout', 'Depuis le début']]) { const b = el('button', t); b.type = 'button'; b.setAttribute('aria-pressed', String(v === periode)); b.onclick = () => { periode = v; dessiner(); }; per.append(b); }
+    head.append(el('h2', '?? Classement live de ta classe'), per);
+    for (const [v, t] of [['jour', 'Aujourd'hui'], ['semaine', 'Cette semaine'], ['tout', 'Depuis le d�but']]) { const b = el('button', t); b.type = 'button'; b.setAttribute('aria-pressed', String(v === periode)); b.onclick = () => { periode = v; dessiner(); }; per.append(b); }
     const list = el('ol', null, 'cl-list');
-    if (!d.top?.length) list.append(el('li', 'Personne n’a encore rendu d’exercice sur cette période. Lance-toi : la première place est libre !'));
+    if (!d.top?.length) list.append(el('li', 'Personne n'a encore rendu d'exercice sur cette p�riode. Lance-toi : la premi�re place est libre !'));
     for (const x of d.top || []) {
-      const li = el('li', null, x.moi ? 'moi' : ''); li.append(el('span', ['🥇', '🥈', '🥉'][x.rang - 1] || String(x.rang), 'r'), el('span', x.nom + (x.moi ? ' (toi)' : '')), el('span', `🪙 ${x.jetons}`, 'j'), el('span', `moy. ${fr(x.moyenne)}/20 · ${x.rendus} rendu${x.rendus > 1 ? 's' : ''}`, 'm'));
+      const li = el('li', null, x.moi ? 'moi' : ''); li.append(el('span', ['??', '??', '??'][x.rang - 1] || String(x.rang), 'r'), el('span', x.nom + (x.moi ? ' (toi)' : '')), el('span', `?? ${x.jetons}`, 'j'), el('span', `moy. ${fr(x.moyenne)}/20 � ${x.rendus} rendu${x.rendus > 1 ? 's' : ''}`, 'm'));
       list.append(li);
     }
     const moi = el('div', null, 'cl-moi');
-    if (d.moi) moi.append(el('span', null), Object.assign(el('span'), { innerHTML: `Ta place : <b>${d.moi.rang}</b> sur ${d.participants}` }), Object.assign(el('span'), { innerHTML: `Jetons sur la période : <b>🪙 ${d.moi.jetons}</b>` }), Object.assign(el('span'), { innerHTML: `Ta moyenne : <b>${fr(d.moi.moyenne)}</b>/20` }));
-    else moi.append(el('span', 'Tu n’apparais pas encore : rends un exercice pour entrer dans le classement.'));
-    const tot = d.jetons_total || 0, total = el('span', null); total.innerHTML = `Tous tes jetons : <b>🪙 ${tot}</b>`; moi.append(total);
+    if (d.moi) moi.append(el('span', null), Object.assign(el('span'), { innerHTML: `Ta place : <b>${d.moi.rang}</b> sur ${d.participants}` }), Object.assign(el('span'), { innerHTML: `Jetons sur la p�riode : <b>?? ${d.moi.jetons}</b>` }), Object.assign(el('span'), { innerHTML: `Ta moyenne : <b>${fr(d.moi.moyenne)}</b>/20` }));
+    else moi.append(el('span', 'Tu n'apparais pas encore : rends un exercice pour entrer dans le classement.'));
+    const tot = d.jetons_total || 0, total = el('span', null); total.innerHTML = `Tous tes jetons : <b>?? ${tot}</b>`; moi.append(total);
     if (dernierTotal != null && tot > dernierTotal) moi.classList.add('cl-pop');
     dernierTotal = tot;
-    const regle = el('p', `Jetons : pour chaque exercice, 1er = 3 jetons, 2e = 2, 3e = 1, et +1 jeton pour une note d’au moins 14/20 (meilleure note de chacun). Mise à jour automatique toutes les 20 secondes · ${new Date(d.mis_a_jour).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}.`, 'cl-regle');
+    const regle = el('p', `Jetons : pour chaque exercice, 1er = 3 jetons, 2e = 2, 3e = 1, et +1 jeton pour une note d'au moins 14/20 (meilleure note de chacun). Mise � jour automatique toutes les 20 secondes � ${new Date(d.mis_a_jour).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}.`, 'cl-regle');
     wrap.append(head, list, moi, regle); h.replaceChildren(wrap);
   }
   function ouvrir() {
@@ -62,10 +62,11 @@
   function fermer() { document.getElementById('catalog')?.classList.remove('vue-classement'); clearInterval(timer); }
   function bouton() {
     const n = document.getElementById('eleveOnglets'); if (!n || !n.childElementCount || n.querySelector('[data-vue=classement]')) return;
-    const b = el('button', '🏆 Classement live'); b.type = 'button'; b.dataset.vue = 'classement'; b.onclick = ouvrir; n.append(b);
+    const b = el('button', '?? Classement live'); b.type = 'button'; b.dataset.vue = 'classement'; b.onclick = ouvrir; n.append(b);
     n.addEventListener('click', e => { const x = e.target.closest('button'); if (x && x.dataset.vue !== 'classement') fermer(); }, true);
   }
   const go = () => { bouton(); new MutationObserver(bouton).observe(document.getElementById('eleveOnglets') || document.body, { childList: true }); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go, { once: true }); else go();
   window.GATLClassement = { ouvrir, dessiner };
 })();
+
