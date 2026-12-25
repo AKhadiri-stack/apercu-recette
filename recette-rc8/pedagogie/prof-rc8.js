@@ -314,6 +314,16 @@
       if (!window.GATLCproBilan) { s.replaceChildren(el('h2', '🎯 Bilan CPro'), el('p', 'Module non chargé : actualise la page.')); return; }
       return window.GATLCproBilan.ouvrir(s, rpc);
     },
+    // Suivi de classe : progression, compétences, bulletins, comportement, planning (pedagogie/suivi-classe.js)
+    suivi() {
+      const s = document.getElementById('rc9Suivi'); if (!s) return;
+      if (!window.GATLSuivi) { s.replaceChildren(el('h2', '🧭 Suivi de classe'), el('p', 'Module non chargé : actualise la page.')); return; }
+      return window.GATLSuivi.ouvrir(s, rpc, { parcours: PARCOURS_3D }).then(() => {
+        const d = el('details', null, 'bloc'), z = el('div'), ul = el('ul'); d.append(el('summary', 'Supports à consulter'), z);
+        for (const [t, h, note] of [['Entraînement · compétences sans activité', 'modules-entrepot/entrainement-competences.html', 'Proposition non notée, à valider avant de la donner aux élèves'], ['Dossier PFMP de l’élève', 'pedagogie/PFMP-Carnet.html', 'Recherche, CV, lettre, entretien et carnet ; reste sur l’ordinateur de l’élève']]) { const li = el('li'), a = el('a', t); a.href = h; a.target = '_blank'; a.rel = 'noopener'; li.append(a, ' · ' + note); ul.append(li); }
+        z.append(ul); s.append(d);
+      });
+    },
     // RC9 · Correction assistée des copies papier (pedagogie/copies-papier.js)
     papier() {
       const s = document.getElementById('rc9Papier'); if (!s) return;
@@ -449,6 +459,30 @@
       select.onchange = per.onchange = render; render();
       clearInterval(this._clTimer); this._clTimer = setInterval(() => { if (!document.hidden) render(); }, 20000);
     }
+  };
+  // « Copies et corrections » : réponses dans l'ordre des étapes, textes des choix et intitulés des cases au lieu des codes.
+  // Affichage seulement : ni la réponse enregistrée ni le corrigé ne sont modifiés.
+  RC8Prof.lignesCopie = (copy, corrigeParDefaut) => {
+    const contenu = copy.mission.content || {}, cles = copy.mission.answer_key || {}, reponses = copy.attempt.answers || {};
+    const questions = (contenu.steps || []).flatMap(step => step.questions || []);
+    const bilans = (contenu.reflection || []).map((label, i) => ({ id: 'bilan' + (i + 1), label: String(label) }));
+    const connues = [...questions, ...bilans], ids = new Set(connues.map(q => q.id));
+    const autres = Object.keys(reponses).filter(id => !ids.has(id)).map(id => ({ id, label: id }));
+    const texte = v => v == null || v === '' ? '(sans réponse)' : typeof v === 'object' ? JSON.stringify(v) : String(v);
+    const libelle = (q, v) => { const o = [...(q.options || []), ...(q.items || [])].find(x => String(x?.v ?? x) === String(v)); return o ? String(o.label ?? o.v ?? o) : texte(v); };
+    const liste = (q, v) => q.type === 'order' ? v.map(x => libelle(q, x)).join(' → ')
+      : [...(q.options || []).filter(o => v.some(x => String(x) === String(o.v ?? o))).map(o => String(o.label ?? o.v ?? o)), ...v.filter(x => !(q.options || []).some(o => String(o.v ?? o) === String(x))).map(texte)].join(' · ') || '(sans réponse)';
+    // Cases d'un tableau, dans l'ordre des lignes : « intitulé de ligne, colonne : valeur ».
+    const cases = (q, valeur) => { const vues = new Set(), L = [];
+      for (const ligne of q.rows || []) { if (!Array.isArray(ligne)) continue; const champs = ligne.filter(c => c && typeof c === 'object' && c.input), nom = ligne.filter(c => typeof c !== 'object' || c === null).map(texte).join(' · ');
+        ligne.forEach((c, i) => { if (!c || typeof c !== 'object' || !c.input) return; const v = valeur(c.input); vues.add(c.input); if (v === undefined) return; L.push([nom, champs.length > 1 || !nom ? q.columns?.[i] : ''].filter(Boolean).join(', ') + ' : ' + texte(v)); }); }
+      return { L, vues }; };
+    const reponse = (q, v) => { if (Array.isArray(v)) return liste(q, v); if (v && typeof v === 'object') { const { L, vues } = cases(q, k => v[k] ?? ''); return [...L, ...Object.keys(v).filter(k => !vues.has(k)).map(k => k + ' : ' + texte(v[k]))].join(' · ') || '(sans réponse)'; } return libelle(q, v); };
+    const attendu = (q, k) => { if (!k || k.criteria?.length) return corrigeParDefaut(k);
+      if (k.cells && q.rows) return cases(q, c => k.cells[c]?.value).L.join(' · ') || corrigeParDefaut(k);
+      if (q.options || q.items) { if (k.values?.length) return q.type === 'choice' ? k.values.map(v => libelle(q, v)).join(' / ') : liste(q, k.values); if (k.value != null) return libelle(q, k.value); }
+      return corrigeParDefaut(k); };
+    return [...connues, ...autres].filter(q => q.id in reponses).map(q => [q.label || q.id, reponse(q, reponses[q.id]), attendu(q, cles[q.id]) || 'Voir le barème de l’activité']);
   };
   window.RC8Prof = RC8Prof;
   // L'onglet Entrepôt 3D appartient à la section Exercices de la barre latérale.

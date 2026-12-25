@@ -33,6 +33,23 @@
       (style === 'ok' ? 'background:#0d628d;color:#fff' : style === 'or' ? 'background:#f07628;border-color:#f07628;color:#fff' : 'background:#fff;color:#0d628d');
     b.onclick = fn; return b;
   };
+  // Tableau à compléter, en lecture : chaque case à remplir montre la réponse attendue quand la clé la donne.
+  const apercuTableau = (q, k) => {
+    const w = el('div'); w.style.cssText = 'overflow-x:auto;margin:6px 0';
+    const t = el('table'); t.style.cssText = 'border-collapse:collapse;font:400 14px system-ui,sans-serif';
+    const ligne = (cells, tag) => { const tr = el('tr'); for (const c of cells) {
+      const attendu = c && typeof c === 'object' && c.input ? k.cells?.[c.input] : null;
+      const txt = c && typeof c === 'object' ? (attendu ? '✎ ' + attendu.value + (attendu.tol ? ' (± ' + attendu.tol + ')' : '') : '✎ à compléter') : String(c ?? '');
+      const td = el(tag, txt); td.style.cssText = 'border:1px solid #d6e0ea;padding:5px 8px;text-align:left' + (c && typeof c === 'object' ? ';background:#eef5fb' : ''); tr.append(td);
+    } t.append(tr); };
+    if (q.columns?.length) ligne(q.columns, 'th');
+    for (const r of q.rows || []) ligne(r, 'td');
+    w.append(t);
+    if (k.keywords?.length) w.append(el('p', 'Mots-clés attendus : ' + k.keywords.map(g => g.join(' | ')).join(' ; '), 'subtle'));
+    if (k.variants?.length > 1) w.append(el('p', k.variants.length + ' variantes de réponse sont acceptées.', 'subtle'));
+    if (k.manual) w.append(el('p', 'Correction à la main.', 'subtle'));
+    return w;
+  };
   const carte = () => { const d = el('div'); d.style.cssText = 'background:#fff;border:1px solid #d6e0ea;border-radius:12px;padding:12px 14px;margin:10px 0'; return d; };
 
   let rpc = null, racine = null, etat = null, msg = null;
@@ -133,29 +150,39 @@
         t._i.oninput = () => { d.title = t._i.value; };
         const sel = el('select'); sel.style.cssText = 'padding:6px;border-radius:8px;border:1px solid #aebdcb;margin:4px 0';
         sel.append(new Option('Texte', 'texte'), new Option('Tableau', 'table'));
-        sel.value = d.kind === 'table' ? 'table' : 'texte';
+        // Un format que la fiche ne sait pas modifier (courriel…) est affiché et conservé tel quel.
+        const fige = d.kind && !['table', 'texte', 'text', 'html'].includes(d.kind);
+        if (fige) { sel.append(new Option(d.kind === 'mail' ? 'Courriel' : d.kind, d.kind)); sel.disabled = true; }
+        sel.value = fige || d.kind === 'table' ? d.kind : 'texte';
         const zone = el('div');
-        const dessiner = () => {
+        const dessiner = (change) => {
           zone.replaceChildren();
-          if (sel.value === 'table') {
-            d.kind = 'table'; delete d.html;
-            const cols = champ('Colonnes (séparées par « ; »)', (d.columns || []).join(' ; '), { placeholder: 'Référence ; Quantité ; Emplacement' });
-            const lignes = champ('Lignes · une par ligne, cellules séparées par « ; »', (d.rows || []).map(r => r.join(' ; ')).join('\n'), { multi: true, rows: 5, placeholder: 'REF-120 ; 24 ; A-02-1' });
+          if (fige) {
+            for (const [k, lib] of [['from', 'De'], ['to', 'À'], ['date', 'Date'], ['subject', 'Objet'], ['body', '']]) if (d[k]) {
+              const p = el('p', (lib ? lib + ' : ' : '') + d[k]); p.style.cssText = 'margin:4px 0;white-space:pre-wrap'; zone.append(p);
+            }
+            zone.append(el('p', 'Ce document est conservé tel quel : son contenu ne se modifie pas dans cette fiche.', 'subtle'));
+          } else if (sel.value === 'table') {
+            if (change) { d.kind = 'table'; delete d.html; }
+            // Séparateur absent des cellules : une cellule contenant « ; » ne doit pas être coupée en deux.
+            const toutes = [...(d.columns || []), ...(d.rows || []).flat()].map(String);
+            const sep = [';', '|', '¦'].find(s => !toutes.some(t => t.includes(s))) || '\t';
+            const cols = champ('Colonnes (séparées par « ' + sep + ' »)', (d.columns || []).join(' ' + sep + ' '), { placeholder: ['Référence', 'Quantité', 'Emplacement'].join(' ' + sep + ' ') });
+            const lignes = champ('Lignes · une par ligne, cellules séparées par « ' + sep + ' »', (d.rows || []).map(r => r.join(' ' + sep + ' ')).join('\n'), { multi: true, rows: 5, placeholder: ['REF-120', '24', 'A-02-1'].join(' ' + sep + ' ') });
             const maj = () => {
-              d.columns = cols._i.value.split(';').map(x => x.trim()).filter(Boolean);
-              d.rows = lignes._i.value.split('\n').map(l => l.split(';').map(x => x.trim())).filter(r => r.some(Boolean));
+              d.columns = cols._i.value.split(sep).map(x => x.trim()).filter(Boolean);
+              d.rows = lignes._i.value.split('\n').map(l => l.split(sep).map(x => x.trim())).filter(r => r.some(Boolean));
             };
-            cols._i.oninput = lignes._i.oninput = maj; maj();
+            cols._i.oninput = lignes._i.oninput = maj; if (change) maj();
             zone.append(cols, lignes);
           } else {
-            delete d.kind; delete d.columns; delete d.rows;
+            if (change) { delete d.kind; delete d.columns; delete d.rows; }
             const c = champ('Contenu du document (texte ; les balises simples sont acceptées : <p>, <ul>, <strong>)', d.html || d.text || '', { multi: true, rows: 4 });
             c._i.oninput = () => { d.html = c._i.value; delete d.text; };
-            if (!d.html && d.text) { d.html = d.text; delete d.text; }
             zone.append(c);
           }
         };
-        sel.onchange = dessiner; dessiner();
+        sel.onchange = () => dessiner(true); dessiner();
         const note = champ('Note sous le document (facultatif)', d.note || '');
         note._i.oninput = () => { d.note = note._i.value || undefined; };
         b.append(t, el('div', 'Présentation :'), sel, zone, note, bouton('🗑 Retirer ce document', () => { contenu.documents.splice(i, 1); dessinerDocs(); }));
@@ -179,12 +206,15 @@
         br._i.oninput = () => { st.brief = br._i.value; };
         bloc.append(t, br);
         st.questions.forEach((q, qi) => {
-          const k = cle[q.id] || (cle[q.id] = { type: q.type === 'short' || q.type === 'long' ? 'text' : (q.type || 'choice'), points: 1 });
+          const k = cle[q.id] || (cle[q.id] = { type: ['short', 'long', 'text'].includes(q.type) ? 'text' : (q.type || 'choice'), points: 1 });
           const qb = el('div'); qb.style.cssText = 'background:#fff;border:1px solid #d6e0ea;border-radius:10px;padding:10px;margin:8px 0';
           const qid = champ('Repère de la question (sans espace)', q.id || '', { placeholder: 'q' + (qi + 1) });
           const sel = el('select'); sel.style.cssText = 'padding:6px;border-radius:8px;border:1px solid #aebdcb;margin:4px 0';
-          for (const [v, lib] of Object.entries(TYPES)) { const o = new Option(lib, v); sel.append(o); }
-          sel.value = TYPES[q.type] ? q.type : 'choice';
+          // « text » est l'autre nom de la réponse rédigée ; un tableau (ou un type inconnu) est conservé tel quel, jamais pris pour un choix.
+          const fige = !!q.type && q.type !== 'text' && !TYPES[q.type];
+          for (const [v, lib] of Object.entries(TYPES)) sel.append(new Option(lib, v === 'long' && q.type === 'text' ? 'text' : v));
+          if (fige) { sel.append(new Option(q.type === 'table' ? 'Tableau à compléter' : q.type, q.type)); sel.disabled = true; }
+          sel.value = q.type || 'choice';
           const lab = champ('Question posée', q.label || '', { multi: true, rows: 2 });
           const pts = champ('Points', k.points ?? 1, { type: 'number' });
           const fb = champ('Commentaire affiché après la réponse', k.feedback || '', { multi: true, rows: 2 });
@@ -193,25 +223,39 @@
           const majId = (ancien, nouveau) => { if (ancien !== nouveau && cle[ancien]) { cle[nouveau] = cle[ancien]; delete cle[ancien]; } };
           qid._i.oninput = () => { const a = q.id; q.id = qid._i.value.trim(); majId(a, q.id); };
           lab._i.oninput = () => { q.label = lab._i.value; };
-          pts._i.oninput = () => { k.points = Number(pts._i.value) || 1; };
+          pts._i.oninput = () => { k.points = Number(pts._i.value) || 1; if ('points' in q) q.points = k.points; };
           fb._i.oninput = () => { k.feedback = fb._i.value; };
           comp._i.oninput = () => { k.competence = comp._i.value || undefined; };
-          const dessinerReponse = () => {
+          // change : le professeur vient de choisir un autre type. Sinon la question et sa clé restent intactes.
+          const dessinerReponse = (change) => {
             zoneRep.replaceChildren();
             const type = sel.value;
             q.type = type;
-            if (type === 'choice' || type === 'multi' || type === 'order') {
+            if (fige) {
+              if (type === 'table') zoneRep.append(apercuTableau(q, k));
+              zoneRep.append(el('p', 'Contenu et réponses attendues conservés tels quels : ils ne se modifient pas dans cette fiche. Le texte de la question, les points et le commentaire restent modifiables.', 'subtle'));
+            } else if (type === 'choice' || type === 'multi' || type === 'order') {
               const champsListe = type === 'order' ? 'items' : 'options';
               q[champsListe] = Array.isArray(q[champsListe]) ? q[champsListe] : [];
-              k.type = type;
+              if (change) k.type = type;
+              // Remise en ordre : la fiche montre l'ordre ATTENDU (la clé), qui peut différer de l'ordre de rangement.
+              let montrees = q[champsListe];
+              if (type === 'order') {
+                const parCle = (Array.isArray(k.values) ? k.values : []).map(v => q.items.find(o => String(o.v) === String(v)));
+                if (Array.isArray(k.values) && parCle.length === q.items.length && parCle.every(Boolean) && new Set(parCle).size === parCle.length) montrees = parCle;
+                else k.values = q.items.map(o => String(o.v));
+              }
               const l = el('div');
-              q[champsListe].forEach((o, oi) => {
-                const ligne = el('div'); ligne.style.cssText = 'display:flex;gap:8px;align-items:center;margin:4px 0';
-                const txt = el('input'); txt.type = 'text'; txt.setAttribute('aria-label', 'Proposition ' + String.fromCharCode(65 + oi)); txt.value = o.label || ''; txt.style.cssText = 'flex:1;padding:6px 8px;border:1px solid #aebdcb;border-radius:8px';
+              montrees.forEach((o, oi) => {
+                // Grille plutôt que flex : le texte reste visible sur un écran étroit et
+                // ne pousse pas le bouton de suppression hors de la fiche.
+                const ligne = el('div'); ligne.style.cssText = 'display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:start;margin:4px 0;min-width:0';
+                const txt = el('input'); txt.type = 'text'; txt.setAttribute('aria-label', 'Proposition ' + String.fromCharCode(65 + oi)); txt.value = o.label || ''; txt.style.cssText = 'width:100%;min-width:0;box-sizing:border-box;padding:6px 8px;border:1px solid #aebdcb;border-radius:8px';
                 txt.oninput = () => { o.label = txt.value; };
                 ligne.append(el('span', String.fromCharCode(65 + oi)), txt);
                 if (type !== 'order') {
                   const coche = el('input'); coche.type = type === 'multi' ? 'checkbox' : 'radio'; coche.name = 'rep-' + si + '-' + qi;
+                  coche.style.cssText = 'flex:none;width:auto';   // le tableau de bord étire les boutons radio à 100 % : le texte du choix devenait illisible
                   const vals = type === 'multi' ? (Array.isArray(k.values) ? k.values : []) : [k.value];
                   coche.checked = vals.includes(String(o.v));
                   coche.onchange = () => {
@@ -220,14 +264,14 @@
                   };
                   ligne.append(coche, el('small', 'bonne réponse'));
                 }
-                ligne.append(bouton('✕', () => { q[champsListe].splice(oi, 1); dessinerReponse(); }));
+                ligne.append(bouton('✕', () => { q[champsListe].splice(q[champsListe].indexOf(o), 1); if (type === 'order') k.values = montrees.filter(x => x !== o).map(x => String(x.v)); dessinerReponse(); }));
                 l.append(ligne);
               });
               zoneRep.append(el('p', type === 'order' ? 'Écris les éléments DANS LE BON ORDRE : c’est cet ordre qui sera attendu.' : 'Coche la ou les bonnes réponses.', 'subtle'), l,
-                bouton('➕ Ajouter une proposition', () => { q[champsListe].push({ v: String(q[champsListe].length), label: '' }); dessinerReponse(); }));
-              if (type === 'order') k.values = q.items.map(o => String(o.v));
+                bouton('➕ Ajouter une proposition', () => { let libre = q[champsListe].length; while (q[champsListe].some(o => String(o.v) === String(libre))) libre++;   // jamais deux propositions avec le même repère
+                  const v = String(libre); q[champsListe].push({ v, label: '' }); if (type === 'order') k.values = [...k.values, v]; dessinerReponse(); }));
             } else if (type === 'number') {
-              k.type = 'number';
+              if (change) k.type = 'number';
               const v = champ('Réponse attendue', k.value ?? '', { type: 'number' });
               const tol = champ('Tolérance acceptée (+/-)', k.tol ?? 0, { type: 'number' });
               v._i.oninput = () => { k.value = Number(v._i.value); };
@@ -248,11 +292,12 @@
                   k.keywords = mc._i.value.split('\n').map(l => l.split('|').map(x => x.trim()).filter(Boolean)).filter(g => g.length);
                 }
               };
-              c.onchange = maj; mc._i.oninput = maj; maj();
+              c.onchange = maj; mc._i.oninput = maj;
+              if (change) maj(); else if (c.checked) mc.style.display = 'none';
               zoneRep.append(manuel, mc);
             }
           };
-          sel.onchange = dessinerReponse; dessinerReponse();
+          sel.onchange = () => dessinerReponse(true); dessinerReponse();
           qb.append(qid, el('div', null), sel, lab, zoneRep, pts, fb, comp,
             bouton('🗑 Supprimer la question', () => { delete cle[q.id]; st.questions.splice(qi, 1); dessinerEtapes(); }));
           bloc.append(qb);
@@ -285,7 +330,7 @@
       .map(code => window.GATLCompetences?.refObjet(contenu.competences, code) ?? code);
       c.documents = contenu.documents.filter(d => (d.title || '').trim()).map(d => ({ ...d, title: (d.title || '').trim() }));
       c.steps = contenu.steps;
-      if (c.showAutoScore === undefined) c.showAutoScore = true;
+      if (!m && c.showAutoScore === undefined) c.showAutoScore = true;   // réglage posé à la création seulement : une mission existante n’est pas modifiée en silence
       return c;
     };
     const verifier = c => {

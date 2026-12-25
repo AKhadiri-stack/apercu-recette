@@ -18,7 +18,7 @@ header,.panel{padding:8px 11px;margin-bottom:8px;break-inside:avoid}h1{font-size
 textarea,input:not([type=checkbox]),select{padding:3px;border-radius:0}.matrix textarea{min-height:27px}.matrix select{min-width:0}
 .print-value{display:block;min-height:2em;white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid #718b95}.print-control{display:none!important}}
 @media screen{.print-value{display:none}}
-</style><link rel="stylesheet" href="charte-gatl.css"><script src="../pedagogie/fenetres-docs.js" defer></script></head>
+</style><link rel="stylesheet" href="charte-gatl.css"><script src="../pedagogie/fenetres-docs.js" defer></script><script src="pfmp-commun.js"></script></head>
 <body><main>
 <header><div class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
 <defs><linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#42a5f5"/><stop offset="1" stop-color="#0d47a1"/></linearGradient></defs>
@@ -31,8 +31,7 @@ textarea,input:not([type=checkbox]),select{padding:3px;border-radius:0}.matrix t
 </svg><span>Château d’Épluches · Seconde GATL · Objectif premier stage</span></div>
 <h1>CV et lettre de motivation</h1><p>Prépare ta candidature pour une première PFMP.</p>
 <p class="note"><strong>Compétence visée</strong> · Domaine D1 — Gérer les relations interpersonnelles.</p>
-<ol class="steps" aria-label="Déroulé"><li>Cibler</li><li>Préparer le CV</li><li>Rédiger la lettre</li><li>Relire</li></ol><button id="print" class="screen" type="button">Imprimer / Enregistrer en PDF</button>
-<p class="muted screen">Les saisies sont temporaires. Enregistre le PDF avant de fermer la page.</p></header>
+<ol class="steps" aria-label="Déroulé"><li>Cibler</li><li>Préparer le CV</li><li>Rédiger la lettre</li><li>Relire</li></ol><div class="pfmp-outils"><button id="pdfCv" type="button">Mon CV en PDF</button><button id="pdfLettre" type="button">Ma lettre en PDF</button><button id="print" class="screen leger" type="button">Imprimer la fiche de travail</button></div></header>
 
 <section class="panel"><h2>1. Choisir l’entreprise et préparer ses arguments</h2>
 <p>Tu cherches une première PFMP. Le responsable doit comprendre pourquoi tu le contactes, ce que tu sais déjà faire et ce que tu veux apprendre chez lui.</p>
@@ -44,8 +43,8 @@ textarea,input:not([type=checkbox]),select{padding:3px;border-radius:0}.matrix t
 <label>Formation actuelle<textarea placeholder="Classe, lycée, année"></textarea></label><label>Expériences, projets ou activités<textarea placeholder="Contexte → tâche → résultat"></textarea></label>
 <label>Deux ou trois compétences avec un exemple<textarea></textarea></label><label>Centres d’intérêt utiles à la candidature (facultatif)<textarea></textarea></label></div></section>
 <section class="panel"><h2>3. Rédiger la lettre en trois paragraphes</h2>
-<p>Ajoute le destinataire, la date et l’objet « Demande de PFMP du … au … ». Termine par une formule de politesse et ta signature.</p>
-<div class="fields"><label>Ma demande · classe, dates et objectif<textarea></textarea></label><label>Pourquoi cette entreprise · un élément précis<textarea></textarea></label>
+<p>Indique le destinataire, la date et l’objet « Demande de PFMP du … au … ». Termine par une formule de politesse et ta signature.</p>
+<div class="fields"><label>Destinataire · fonction, entreprise, adresse<textarea></textarea></label><label>Lieu et date<input placeholder="Exemple · Fosses, le 12 janvier 2027"></label><label>Objet<input placeholder="Demande de PFMP du … au …"></label><label>Formule de politesse<input placeholder="Je vous prie d’agréer, Madame, Monsieur, mes salutations respectueuses."></label><label>Signature · prénom et nom<input></label><label>Ma demande · classe, dates et objectif<textarea></textarea></label><label>Pourquoi cette entreprise · un élément précis<textarea></textarea></label>
 <label>Ce que j’apporte et ce que je veux apprendre · un exemple et une proposition d’échange<textarea></textarea></label></div></section>
 <section class="panel"><h2>4. Relire avant d’envoyer</h2>
 <label class="tick"><input type="checkbox">L’entreprise, son activité et les dates sont exactes.</label>
@@ -69,5 +68,12 @@ const syncPrint = () => {
 };
 addEventListener('beforeprint', syncPrint);
 document.getElementById('print').onclick = () => {syncPrint(); window.print();};
+GATLPfmp.installer(); GATLPfmp.sauverPage('cv-lettre-v1');
+{ // CV et lettre mis en page seuls : les rubriques vides ne sont pas imprimées
+  const champ = debut => { const l = [...document.querySelectorAll('main label')].find(x => x.firstChild?.data?.startsWith(debut)); return l?.querySelector('input,textarea')?.value.trim() || ''; };
+  const rubrique = (titre, debut) => champ(debut) ? [['h2', titre], ['p', champ(debut)]] : [];
+  document.getElementById('pdfCv').onclick = () => GATLPfmp.imprimer('CV', [['h1', champ('Titre du CV') || 'Recherche de PFMP en logistique'], ['p', champ('Coordonnées utiles')], ...rubrique('Formation', 'Formation actuelle'), ...rubrique('Expériences, projets et activités', 'Expériences'), ...rubrique('Compétences', 'Deux ou trois compétences'), ...rubrique('Centres d’intérêt', 'Centres d’intérêt')]);
+  document.getElementById('pdfLettre').onclick = () => GATLPfmp.imprimer('Lettre-de-motivation', [['p', champ('Coordonnées utiles')], ['p', champ('Destinataire'), 'droite'], ['p', champ('Lieu et date'), 'droite espace'], ['p', 'Objet : ' + (champ('Objet') || 'Demande de PFMP'), 'espace'], ['p', 'Madame, Monsieur,', 'espace'], ['p', champ('Ma demande')], ['p', champ('Pourquoi cette entreprise')], ['p', champ('Ce que j’apporte')], ['p', champ('Formule de politesse') || 'Je vous prie d’agréer, Madame, Monsieur, mes salutations respectueuses.'], ['p', champ('Signature'), 'droite espace']]);
+}
 </script>
 </body></html>

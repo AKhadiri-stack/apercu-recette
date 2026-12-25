@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr" data-g="fiche"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GATL · Entraînement aux compétences peu travaillées</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f9ff;color:#16304a;font:16px/1.5 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:22px 16px 90px}
+header{background:#102b48;color:#fff;border-radius:16px;padding:16px 20px;border-bottom:5px solid #f07628}h1{margin:0 0 4px;font-size:clamp(1.4rem,4vw,1.9rem)}header p{margin:0}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}button{font:inherit;font-weight:700;border:0;border-radius:9px;padding:9px 14px;background:#145c9e;color:#fff;cursor:pointer}button.leger,nav button{background:#fff;color:#145c9e;border:1px solid #b9cfe3}nav button[aria-pressed=true]{background:#145c9e;color:#fff}
+section{background:#fff;border:1px solid #d3e4f3;border-radius:14px;padding:18px;margin:12px 0}h2{margin:0 0 6px;font-size:1.3rem}h3{margin:18px 0 6px;font-size:1.05rem}
+.situation{background:#e4f2fe;border-left:4px solid #1a73c4;padding:10px 12px;border-radius:6px}.defile{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:7px 9px;border:1px solid #d3e4f3;text-align:left;vertical-align:top}th{background:#e4f2fe}
+.q{border:1px solid #d3e4f3;border-radius:10px;padding:10px 12px;margin:9px 0}.q label{display:block;font-weight:650}.q.juste{border-color:#1f8a5b;background:#f1faf5}.q.faux{border-color:#c0672b;background:#fff6ef}.q small{display:block;margin-top:5px}
+input,select,textarea{font:inherit;padding:8px;border:1px solid #8aa2b6;border-radius:8px;max-width:100%;margin-top:4px}textarea{width:100%;min-height:80px}.outils{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.bilan{font-weight:700}
+@media print{nav,.outils,button{display:none!important}body{background:#fff}main{padding:0}section{border:0;padding:0}.q{break-inside:avoid}header{color:#111;background:#fff}}
+</style><link rel="stylesheet" href="../pedagogie/charte-gatl.css"></head>
+<body><main><header><h1>Entraînement aux compétences peu travaillées</h1><p>Non noté · rien n’est envoyé au professeur · entreprises et documents fictifs</p></header>
+<nav aria-label="Choisir une situation"></nav><section id="zone"></section></main>
+<script>
+'use strict';
+(() => {
+  const el = (t, x, c) => { const e = document.createElement(t); if (x != null) e.textContent = x; if (c) e.className = c; return e; };
+  const entre = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), tirer = L => L[entre(0, L.length - 1)];
+  const melanger = L => L.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  const heure = m => String(Math.floor(m / 60)).padStart(2, '0') + ' h ' + String(m % 60).padStart(2, '0');
+  /* Une situation : {code, titre, duree, situation, documents:[titre, entetes, lignes], questions:[...]}.
+     question : {t, n (nombre attendu)} ou {t, choix, bon} avec aide (indice) et pourquoi (retour). libre : question ouverte à discuter avec le professeur. */
+  const S = {
+    reception() {
+      const pal = entre(18, 26), vrac = entre(90, 140), froid = entre(6, 10), base = 480 + 15 * entre(0, 2), minPal = 2, tpsPal = pal * minPal, tpsFroid = froid * 3, arr = [base, base + 10, base + 20];
+      return { code: 'C1.3.1', titre: 'Trois camions ce matin : qui, où, avec quoi ?', duree: '30 min',
+        situation: 'Tu remplaces le chef de quai du Château d’Épluches Log ce matin. Trois camions arrivent presque ensemble. Tu dois prévoir les personnes, les engins et les quais avant leur arrivée.',
+        documents: [['Planning d’arrivée', ['Camion', 'Arrivée', 'Chargement', 'Contrainte'], [['A · Ordivia', heure(arr[0]), pal + ' palettes homogènes', 'Aucune'], ['B · Avelin', heure(arr[1]), vrac + ' colis en vrac', 'Déchargement à la main'], ['C · Frais du Val', heure(arr[2]), froid + ' palettes entre 0 et 4 °C', 'La chaîne du froid ne doit pas être rompue']]],
+          ['Moyens disponibles', ['Moyen', 'Disponible', 'Repère'], [['Quais libres', '1, 2 et 3', 'Le quai 3 donne dans la chambre froide'], ['Caristes autorisés', '1', '2 min par palette, 3 min pour une palette froide contrôlée'], ['Manutentionnaires', '2', 'Transpalette manuel et convoyeur à colis']]]],
+        questions: [{ t: 'Quel camion passe en priorité pour le cariste ?', choix: ['A · Ordivia', 'B · Avelin', 'C · Frais du Val'], bon: 'C · Frais du Val', aide: 'Quelle marchandise s’abîme si elle attend ?', pourquoi: 'Les palettes froides ne peuvent pas attendre sur le quai.' },
+          { t: 'Vers quel quai diriges-tu ce camion ?', choix: ['Quai 1', 'Quai 2', 'Quai 3'], bon: 'Quai 3', aide: 'Lis la colonne « Repère » des quais.', pourquoi: 'Le quai 3 donne directement dans la chambre froide.' },
+          { t: 'Combien de minutes le cariste met-il pour les palettes froides ?', n: tpsFroid, aide: 'Nombre de palettes froides × temps par palette froide.', pourquoi: `${froid} × 3 = ${tpsFroid} min.` },
+          { t: 'Combien de minutes faut-il ensuite pour les palettes du camion A ?', n: tpsPal, aide: 'Nombre de palettes × 2 min.', pourquoi: `${pal} × ${minPal} = ${tpsPal} min.` },
+          { t: 'Qui décharge le camion B ?', choix: ['Le cariste, avec le chariot', 'Les deux manutentionnaires, avec le convoyeur', 'Le chauffeur, seul'], bon: 'Les deux manutentionnaires, avec le convoyeur', aide: 'Un colis en vrac ne se prend pas avec des fourches.', pourquoi: 'Ils travaillent en même temps que le cariste.' }],
+        libre: 'Écris en deux phrases la consigne que tu donnes à l’équipe avant l’arrivée du premier camion.' };
+    },
+    degroupage() {
+      const colis = tirer([12, 24, 36]); let q; do q = [entre(3, 9), entre(6, 15), entre(10, 22)]; while ((q[0] + q[1] + q[2]) % colis === 0);
+      const besoin = q[0] + q[1] + q[2], ouvrir = Math.ceil(besoin / colis), reste = ouvrir * colis - besoin, stock = ouvrir + entre(3, 8);
+      return { code: 'C1.5.2', titre: 'Un colis entier, des petites commandes', duree: '30 min',
+        situation: `Le magasin reçoit des gobelets par colis fermés de ${colis} pièces. Trois clients en demandent moins. Tu dois ouvrir le bon nombre de colis, reconditionner et garder un stock juste.`,
+        documents: [['Bons de préparation du jour', ['Client', 'Référence', 'Quantité'], [['Atelier Nord', 'GOB-25', q[0] + ' pièces'], ['Proliance', 'GOB-25', q[1] + ' pièces'], ['Numéria', 'GOB-25', q[2] + ' pièces']]],
+          ['Fiche article et consigne', ['Rubrique', 'Information'], [['Conditionnement', 'Colis de ' + colis + ' pièces'], ['Stock avant préparation', stock + ' colis fermés'], ['Consigne du magasin', 'Ouvrir le moins de colis possible. Toute unité ouverte reçoit une étiquette : référence, quantité réelle, date. Le reste va à l’emplacement de détail.']]]],
+        questions: [{ t: 'Combien de pièces faut-il en tout ?', n: besoin, aide: 'Additionne les trois bons.', pourquoi: `${q.join(' + ')} = ${besoin} pièces.` },
+          { t: 'Combien de colis ouvres-tu ?', n: ouvrir, aide: `Un colis contient ${colis} pièces. On n’ouvre que des colis entiers.`, pourquoi: `${ouvrir} colis donnent ${ouvrir * colis} pièces ; un de moins ne suffit pas.` },
+          { t: 'Combien de pièces restent après la préparation ?', n: reste, aide: 'Pièces sorties des colis − pièces demandées.', pourquoi: `${ouvrir * colis} − ${besoin} = ${reste} pièces.` },
+          { t: 'Combien de colis fermés restent en stock ?', n: stock - ouvrir, aide: 'Stock avant préparation − colis ouverts.', pourquoi: `${stock} − ${ouvrir} = ${stock - ouvrir} colis.` },
+          { t: 'Que fais-tu des pièces restantes ?', choix: ['Je les remets dans un colis fermé sans rien écrire', 'Je les étiquette avec la quantité réelle et je les range au détail', 'Je les ajoute à la commande de Numéria'], bon: 'Je les étiquette avec la quantité réelle et je les range au détail', aide: 'Relis la consigne du magasin.', pourquoi: 'Sans étiquette juste, le prochain préparateur se tromperait.' }],
+        libre: 'Rédige l’étiquette de l’unité restante : référence, quantité, date.' };
+    },
+    produits() {
+      const L = melanger([['Flacons de parfum', 'Fragile', 'Calage et mention « Fragile »'], ['Bidons de solvant', 'Dangereux', 'Séparer des autres et lire la fiche de sécurité'], ['Sacs de ciment', 'Lourd', 'Placer en bas et utiliser un engin'], ['Yaourts', 'Périssable', 'Chambre froide et date la plus proche en premier'], ['Ordinateurs portables', 'De valeur', 'Zone fermée et contrôle du nombre à la sortie'], ['Couettes', 'Volumineux', 'Prévoir la place plutôt que la masse']]).slice(0, 5);
+      if (!L.some(x => x[1] === 'Dangereux')) L[4] = ['Bidons de solvant', 'Dangereux', 'Séparer des autres et lire la fiche de sécurité'];
+      const mesures = melanger(L.map(x => x[2]));
+      return { code: 'C2.1.1', titre: 'Lire une fiche produit avant de préparer', duree: '25 min',
+        situation: 'Une commande mélange des produits très différents. Avant de préparer, tu repères ce qui rend chaque produit particulier et la précaution à prendre.',
+        documents: [['Produits de la commande', ['Produit', 'Caractéristique principale'], L.map(x => [x[0], x[1]])]],
+        questions: [...L.map(x => ({ t: `Quelle précaution pour « ${x[0]} » ?`, choix: mesures, bon: x[2], aide: `Ce produit est : ${x[1].toLowerCase()}.`, pourquoi: 'La précaution répond à la caractéristique du produit.' })), { t: 'Quel produit ne prépares-tu pas avec les autres sans vérification ?', choix: L.map(x => x[0]), bon: 'Bidons de solvant', aide: 'Cherche le produit qui peut blesser ou provoquer un feu.', pourquoi: 'Un produit dangereux suit ses propres règles de stockage et de transport.' }],
+        libre: 'Choisis un de ces produits et explique à un nouvel employé ce qu’il doit vérifier sur l’étiquette.' };
+    },
+    conduite() {
+      const cas = tirer([['L’autorisation de conduite', 'Autorisation de conduite · chariot frontal', 'Absente du dossier'], ['La vérification du chariot', 'Dernière vérification générale périodique', 'Il y a 8 mois'], ['La fiche de prise de poste', 'Fiche de prise de poste du jour', 'Freins : anomalie signalée']]);
+      const etat = (nom, bon) => nom === cas[1] ? cas[2] : bon;
+      return { code: 'C4.1 · C4.4', titre: 'Contrôler les documents avant de conduire', duree: '20 min',
+        situation: 'Ton chef te confie un chariot frontal pour rentrer des palettes. Avant de monter, tu vérifies les documents. Un seul point t’empêche de démarrer.',
+        documents: [['Dossier du poste', ['Document', 'Ce que tu lis'], [['Formation à la conduite', 'Suivie et validée'], ['Autorisation de conduite · chariot frontal', etat('Autorisation de conduite · chariot frontal', 'Signée par l’employeur, en cours')], ['Dernière vérification générale périodique', etat('Dernière vérification générale périodique', 'Il y a 3 mois')], ['Fiche de prise de poste du jour', etat('Fiche de prise de poste du jour', 'Freins, direction, avertisseur : corrects')], ['Plaque de charge', 'Présente et lisible']]],
+          ['Rappel affiché au poste', ['Règle', ''], [['Autorisation', 'Délivrée par l’employeur, pour l’engin utilisé'], ['Vérification générale périodique', 'Tous les 6 mois pour ce chariot'], ['Prise de poste', 'Toute anomalie de sécurité arrête l’engin']]]],
+        questions: [{ t: 'Quel élément t’empêche de démarrer ?', choix: ['L’autorisation de conduite', 'La vérification du chariot', 'La fiche de prise de poste', 'La plaque de charge'], bon: cas[0], aide: 'Compare chaque ligne avec le rappel affiché.', pourquoi: `${cas[1]} : ${cas[2].toLowerCase()}.` },
+          { t: 'Que fais-tu ?', choix: ['Je conduis lentement', 'Je ne démarre pas, je retire la clé et je préviens mon responsable', 'Je demande à un collègue de conduire ce chariot à ma place'], bon: 'Je ne démarre pas, je retire la clé et je préviens mon responsable', aide: 'Le risque existe quel que soit le conducteur.', pourquoi: 'Tu mets le chariot à l’arrêt et tu rends compte.' },
+          { t: 'Le certificat CACES suffit-il pour conduire dans l’entreprise ?', choix: ['Oui, partout', 'Non, il faut aussi l’autorisation de l’employeur'], bon: 'Non, il faut aussi l’autorisation de l’employeur', aide: 'Lis la première ligne du rappel.', pourquoi: 'L’employeur délivre l’autorisation pour l’engin et le lieu de travail.' }],
+        libre: 'Écris le message que tu transmets à ton responsable : quoi, où, et ce que tu as fait.' };
+    }
+  };
+  const nav = document.querySelector('nav'), zone = document.getElementById('zone');
+  const table = (t, h, L) => { const d = el('div', null, 'defile'), T = el('table'), a = el('thead'), b = el('tbody'), r = el('tr'); h.forEach(x => r.append(el('th', x))); a.append(r); for (const l of L) { const tr = el('tr'); l.forEach(x => tr.append(el('td', x))); b.append(tr); } T.append(a, b); d.append(T); return [el('h3', t), d]; };
+  function ouvrir(id) {
+    nav.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
+    const x = S[id](), bilan = el('p', '', 'bilan'); bilan.setAttribute('role', 'status');
+    zone.replaceChildren(el('h2', x.titre), el('p', `Compétence ${x.code} · environ ${x.duree}`), el('p', x.situation, 'situation'), ...x.documents.flatMap(d => table(...d)), el('h3', 'À toi'));
+    const Q = x.questions.map((q, i) => { const d = el('div', null, 'q'), l = el('label', `${i + 1}. ${q.t}`), e = el(q.choix ? 'select' : 'input'), r = el('small'); if (q.choix) { e.append(new Option('Choisir…', '')); q.choix.forEach(c => e.append(new Option(c))); } else { e.inputMode = 'numeric'; e.size = 8; }
+      e.style.display = 'block'; l.append(e); const ind = el('details'); ind.append(el('summary', 'Indice'), el('p', q.aide)); d.append(l, r, ind); zone.append(d); return { q, d, e, r }; });
+    const lib = el('div', null, 'q'), l = el('label', 'À discuter avec ton professeur. ' + x.libre), ta = el('textarea'); l.append(ta); lib.append(l); zone.append(lib);
+    const v = el('button', 'Vérifier mes réponses'), n = el('button', 'Nouvelle série', 'leger'), p = el('button', 'Imprimer', 'leger'), o = el('div', null, 'outils');
+    v.onclick = () => { let ok = 0, vide = 0; for (const { q, d, e, r } of Q) { const t = e.value.trim(); if (!t) { vide++; d.className = 'q'; r.textContent = ''; continue; } const juste = q.choix ? t === q.bon : Number(t.replace(',', '.')) === q.n; if (juste) ok++; d.className = 'q ' + (juste ? 'juste' : 'faux'); r.textContent = juste ? '✓ Juste. ' + q.pourquoi : 'À revoir. ' + q.aide; }
+      bilan.textContent = `${ok} réponse(s) juste(s) sur ${Q.length}` + (vide ? ` · ${vide} sans réponse` : ok === Q.length ? ' · tu peux essayer une nouvelle série' : ''); };
+    n.onclick = () => ouvrir(id); p.onclick = () => print(); o.append(v, n, p); zone.append(o, bilan);
+  }
+  for (const [id, t] of [['reception', 'Prévoir une réception'], ['degroupage', 'Dégrouper'], ['produits', 'Connaître les produits'], ['conduite', 'Avant de conduire']]) { const b = el('button', t); b.type = 'button'; b.dataset.id = id; b.onclick = () => ouvrir(id); nav.append(b); }
+  window.GATLEntrainement = { S }; ouvrir('reception');
+})();
+</script></body></html>

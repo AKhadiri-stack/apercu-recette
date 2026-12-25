@@ -373,6 +373,11 @@ async function openCopy(row) {
     if (!canEdit) form.append(el('p','Ce brouillon est consultable. La notation s’ouvre quand l’élève remet sa copie.','muted'));
     const data=questions(mission.content);
     const grading = attempt.auto_detail?.items || {};
+    // L'estimation d'une rédaction (mots-clés) n'est jamais comptée : seul le professeur attribue ces points.
+    const corriges=Object.values(grading);
+    // Copie calculée avant la correction du score provisoire : son score enregistré peut contenir l'estimation, on reprend les points automatiques.
+    const scoreAuto = corriges.some(item=>item.manual) && attempt.auto_detail.points_a_corriger == null
+      ? Math.round(corriges.reduce((sum,item)=>sum+(item.manual?0:Number(item.score)||0),0)*100)/100 : attempt.auto_score;
     const table=grid(['Question','Réponse de l’élève','Points auto','Relecture','Points retenus'],data.map(q=>{
       const item=grading[q.id];
       const raw=attempt.answers[q.id];
@@ -382,10 +387,10 @@ async function openCopy(row) {
       const answer=el('div',answerText,'monosmall');
       const input=el('input'); input.type='number'; input.step='.01'; input.min=0; input.max=item?.max ?? 0; input.required=true;
       input.disabled=!canEdit || !item || !isBankCopy;
-      input.value=grade?.item_points?.[q.id] ?? item?.score ?? 0;
+      input.value=grade?.item_points?.[q.id] ?? (item?.manual ? 0 : item?.score) ?? 0;
       input.setAttribute('aria-label','Points · '+q.label);
       if (item) fields.set(q.id,input);
-      return [q.annex+' · '+q.label,answer,item?fmt.format(item.score)+' / '+item.max:'—',item?.manual?'À relire':'',isBankCopy && item?input:'—'];
+      return [q.annex+' · '+q.label,answer,!item?'—':item.manual && item.score>0?'Estimation non comptée · '+fmt.format(item.score)+' / '+item.max:fmt.format(item.score)+' / '+item.max,item?.manual?'À relire':'',isBankCopy && item?input:'—'];
     }));
     const answers=el('div',null,'scroll'); answers.append(table); form.append(answers);
     if (mission.content.reflection?.length) form.append(expandable(mission.id==='CAP-BUS-27'?'Réponses écrites de l’élève':'Retour réflexif de l’élève',grid(['Question','Réponse'],mission.content.reflection.map((question,i)=>[question,response(attempt.answers['bilan'+(i+1)])]))));
@@ -395,7 +400,7 @@ async function openCopy(row) {
       // Barème réel de la copie, jamais supposé : sans barème connu, aucune note n'est enregistrée.
       const brut = grade?.max ?? attempt.auto_max, bareme = brut === null || brut === undefined || brut === '' ? NaN : Number(brut), baremeConnu = Number.isFinite(bareme) && bareme > 0 && (!isBankCopy || bareme === 20); // cel_t_review_bank enregistre toujours sur 20
       if (baremeConnu) final.max=bareme; else final.disabled=true;
-      final.value=grade?.score ?? (isBankCopy ? '' : attempt.auto_score ?? '');
+      final.value=grade?.score ?? (isBankCopy ? '' : scoreAuto ?? '');
       const finalLabel=el('label',baremeConnu?'Note finale / '+fmt.format(bareme):'Barème inconnu ou non pris en charge ici : note non enregistrable'); finalLabel.htmlFor=final.id;
       if (isBankCopy) final.placeholder='Total des points';
       const comment=el('textarea'); comment.id='comment'; comment.maxLength=4000; comment.value=grade?.comment || '';
@@ -405,9 +410,24 @@ async function openCopy(row) {
       const valid=el('button','Valider et transmettre'); valid.type='submit';
       actions.append(draft,valid); if (!baremeConnu) draft.disabled=valid.disabled=true;
       const line=el('p',grade?.released?'Correction validée.':'Correction à valider.','status'); line.setAttribute('role','status');
-      function total() { points.textContent='Total des points retenus · '+fmt.format([...fields.values()].reduce((sum,input)=>sum+Number(input.value),0))+' / '+(baremeConnu?fmt.format(bareme):'barème à vérifier'); }
-      if (isBankCopy) { form.append(points);form.addEventListener('input',total);total(); }
-      form.append(finalLabel,final,commentLabel,comment,actions,line);
+      const ecart=el('p',null,'signal'); ecart.setAttribute('role','status'); ecart.hidden=true; ecart.style.cssText='display:block;margin:.5rem 0 .8rem';
+      const somme=()=>Math.round([...fields.values()].reduce((sum,input)=>sum+Number(input.value),0)*100)/100;
+      // Une note enregistrée égale au total de ses points suit ce total. Toute autre note a été fixée par le professeur : elle n'est jamais recalculée.
+      let fixee = grade?.score != null && !(Object.keys(grade.item_points || {}).length && Math.abs(Number(grade.score)-somme())<0.005);
+      function total() {
+        const t=somme();
+        points.textContent='Total des points retenus · '+fmt.format(t)+' / '+(baremeConnu?fmt.format(bareme):'barème à vérifier');
+        const d=Math.round((Number(final.value)-t)*100)/100;
+        ecart.hidden=!(baremeConnu && fixee && d);
+        ecart.textContent=ecart.hidden?'':'Note fixée à '+fmt.format(Number(final.value))+' / '+fmt.format(bareme)+', total des points '+fmt.format(t)+' / '+fmt.format(bareme)+' : écart de '+(d>0?'+':'−')+fmt.format(Math.abs(d))+'. La note fixée est conservée. Pour suivre le total, videz la case.';
+      }
+      function modifier(event) {
+        if (event.target===final) fixee=final.value!=='';
+        else if ([...fields.values()].includes(event.target) && !fixee && baremeConnu) final.value=somme();
+        total();
+      }
+      if (isBankCopy) { form.append(points);form.addEventListener('input',modifier);total(); }
+      form.append(finalLabel,final,ecart,commentLabel,comment,actions,line);
       let updated=grade?.updated_at || null;
       form.onsubmit=async event=>{
         event.preventDefault(); if (!baremeConnu) return;

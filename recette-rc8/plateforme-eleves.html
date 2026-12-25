@@ -262,7 +262,10 @@ async function showCorrige(mission) {
     if (box) { if (footer) footer.before(box); return; }
   }
   let data = null;
-  try { data = await rpc('cel_corrige_get', {p_token: user.token, p_mission: current.item.id}); } catch { return; }
+  // Le corrigé de la version de la copie ouverte, jamais celui d'une autre version.
+  const version = Number(current.version);
+  try { data = await rpc('cel_corrige_get', {p_token: user.token, p_mission: current.item.id, p_version: version}); } catch { return; }
+  if (Number(data?.version) !== version) return;
   if (!data?.answer_key || document.getElementById('corrige')) return;
   const keys = data.answer_key, section = el('section', null, 'paginated');
   section.id = 'corrige';
@@ -680,6 +683,24 @@ async function saveSignals(state,token) {
   try { await rpc('cel_log_events',{p_token:token,p_attempt:state.id,p_events:list}); }
   catch { state.events.unshift(...list); }
 }
+// Courriel remis comme document : en-tête (expéditeur, destinataire, date, objet) puis texte. Tout est posé comme texte, jamais comme code HTML.
+function courriel(doc) {
+  const bloc = el('div',null,'courriel');
+  bloc.style.cssText = 'border:1px solid #cfdbe6;border-radius:10px;padding:12px 14px;margin:8px 0;background:#fff;color:#14324f;overflow-wrap:anywhere';
+  const entete = el('div');
+  entete.style.cssText = 'border-bottom:1px solid #cfdbe6;padding-bottom:8px;margin-bottom:10px';
+  for (const [cle, nom] of [['from','De'],['to','À'],['date','Date'],['subject','Objet']]) {
+    if (!doc[cle]) continue;
+    const ligne = el('div');
+    ligne.append(el('strong',nom + ' : '),document.createTextNode(doc[cle]));
+    entete.append(ligne);
+  }
+  const texte = el('div',valeursSimulateur(doc.body));
+  texte.style.whiteSpace = 'pre-line';
+  if (entete.childElementCount) bloc.append(entete);
+  bloc.append(texte);
+  return bloc;
+}
 function safeDocument(markup) {
   const allowed = new Set(['P','DIV','SPAN','BR','B','STRONG','EM','I','U','UL','OL','LI','TABLE','THEAD','TBODY','TR','TH','TD','H3','H4','BLOCKQUOTE','DL','DT','DD','SUP','SUB']);
   const excluded = new Set(['SCRIPT','STYLE','IFRAME','OBJECT','SVG','MATH']);
@@ -725,7 +746,9 @@ function changed(id, value) {
 }
 function question(q, position) {
   const field = el('fieldset');
-  const legend = el('legend', position + '. ' + q.label + (q.unit ? ' (' + q.unit + ')' : ''));
+  // L'unité n'est ajoutée que si l'intitulé ne la donne pas déjà : « (€) » ou « (€ HT) ».
+  const unite = q.unit && !['(' + q.unit + ')', '(' + q.unit + ' '].some(u => q.label.includes(u)) ? ' (' + q.unit + ')' : '';
+  const legend = el('legend', position + '. ' + q.label + unite);
   field.append(legend);
   if (q.help) field.append(el('p',q.help,'muted'));
   const value = current.answers[q.id];
@@ -1455,6 +1478,7 @@ function render(mission) {
         data.append(el('summary','Voir le relevé en tableau'),grid); paper.append(data);
       } else paper.append(grid);
     }
+    else if (doc.kind === 'mail' && doc.body) paper.append(courriel(doc));
     else if (doc.html) paper.append(safeDocument(valeursSimulateur(doc.html)));
     else if (doc.text) paper.append(el('p',valeursSimulateur(doc.text)));
     if (mission.id === 'CEL-LOG-01' && ref === 'dr3') {
@@ -1714,7 +1738,9 @@ async function checkAvailability() {
       if (current && user?.token) {
         const active = current;
         const listing = await rpc('gatl_platform_catalog', { p_token: user.token });
-        if (current === active && !listing.missions.some(item => item.id === active.item.id && item.version === active.version)) {
+        // Une copie déjà enregistrée garde sa version, même si une plus récente est publiée.
+        // Si le professeur ferme l'exercice, il quitte la liste : retour au catalogue, quelle que soit la version.
+        if (current === active && !listing.missions.some(item => item.id === active.item.id && (active.id || item.version === active.version))) {
           localDraft(); stopAudio(); current = null; await catalog();
         }
       }

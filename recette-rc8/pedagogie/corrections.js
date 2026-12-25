@@ -100,7 +100,8 @@
     // L'énoncé déjà chargé dans la page donne les intitulés de lignes et de colonnes des tableaux.
     const parId = {}; (enonce?.steps || []).forEach(st => (st.questions || []).forEach(x => { parId[x.id] = x; }));
     d.questions.forEach(q => { const e = parId[q.id]; if (e) { q.rows = e.rows || q.rows; q.columns = e.columns; q.options = e.options || q.options; } });
-    const tot = d.questions.reduce((s, q) => s + Number(q.points || 0), 0), max = d.questions.reduce((s, q) => s + Number(q.max || 0), 0);
+    // Une rédaction reste à corriger par le professeur : l'estimation du serveur (mots-clés) n'entre pas dans le total.
+    const tot = d.questions.reduce((s, q) => s + (q.manuelle ? 0 : Number(q.points || 0)), 0), max = d.questions.reduce((s, q) => s + Number(q.max || 0), 0);
     // Le total provisoire ne doit pas se mesurer sur des points que la machine ne peut pas attribuer.
     const maxAuto = d.questions.reduce((s, q) => s + (q.manuelle ? 0 : Number(q.max || 0)), 0);
     const maxManuel = max - maxAuto;

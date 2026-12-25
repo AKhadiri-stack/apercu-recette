@@ -53,6 +53,8 @@ const GATLFeuille=(()=>{
     if(q.type==='number')return '<p class="court">Réponse : <span></span> '+h(q.unit||'')+'</p>';
     return lignes(q.lignes||(q.type==='long'?6:2));
   }
+  // L'unité n'est ajoutée au titre que si l'intitulé ne la donne pas déjà : « (€) » ou « (€ HT) ».
+  const uniteTitre=q=>q.unit&&!['('+q.unit+')','('+q.unit+' '].some(u=>String(q.label).includes(u))?' ('+q.unit+')':'';
   const nombre=v=>typeof v==='number'?fr(v):v;
   const criteres=c=>c?.criteria?.length?'<p class="cle">'+c.criteria.map(h).join('<br>')+'</p>':'';
   const CSS=`@page{size:A4;margin:16mm 15mm 18mm;@bottom-right{content:"Page " counter(page) " / " counter(pages);font:9pt Arial,Helvetica,sans-serif;color:#444}}*{box-sizing:border-box}body{font:11.5pt/1.45 Arial,Helvetica,sans-serif;color:#111;margin:0 auto;max-width:180mm;padding:8mm 0}
@@ -77,7 +79,7 @@ table{width:100%;border-collapse:collapse;margin:2mm 0}th,td{border:1px solid #7
       let etape=null;
       for(const it of p.questions){
         if(it.etape&&it.etape!==etape){etape=it.etape;x+='<h3>'+h(etape)+'</h3>'+(corrige||!it.consigne?'':'<p class="consigne">'+h(it.consigne)+'</p>');}
-        n++;x+='<div class="question'+((it.q.rows||[]).length>9?' longue':'')+'">'+(it.points?'<span class="pts">'+(corrige?fr(it.points)+' pt':'… / '+fr(it.points))+'</span>':'')+'<h4>'+n+'. '+h(it.q.label)+(it.q.unit?' ('+h(it.q.unit)+')':'')+'</h4>'+(it.q.help&&!corrige?'<p class="note">'+h(it.q.help)+'</p>':'')+champ(it.q,it.reponse,corrige?it.cle||{}:null)+'</div>';
+        n++;x+='<div class="question'+((it.q.rows||[]).length>9?' longue':'')+'">'+(it.points?'<span class="pts">'+(corrige?fr(it.points)+' pt':'… / '+fr(it.points))+'</span>':'')+'<h4>'+n+'. '+h(it.q.label)+h(uniteTitre(it.q))+'</h4>'+(it.q.help&&!corrige?'<p class="note">'+h(it.q.help)+'</p>':'')+champ(it.q,it.reponse,corrige?it.cle||{}:null)+'</div>';
       }
       if(!corrige&&p.bilan?.length)x+='<h3>Bilan</h3>'+p.bilan.map((t,j)=>'<div class="question"><h4>'+h(t)+'</h4>'+(p.reponsesBilan?.[j]?'<div class="rep">'+para(p.reponsesBilan[j])+'</div>':lignes(3))+'</div>').join('');
       x+='</div>';

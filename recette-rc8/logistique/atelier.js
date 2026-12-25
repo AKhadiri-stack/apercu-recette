@@ -180,6 +180,24 @@ async function saveSignals(state,token) {
   try { await rpc('cel_log_events',{p_token:token,p_attempt:state.id,p_events:list}); }
   catch { state.events.unshift(...list); }
 }
+// Courriel remis comme document : en-tête (expéditeur, destinataire, date, objet) puis texte. Tout est posé comme texte, jamais comme code HTML.
+function courriel(doc) {
+  const bloc = el('div',null,'courriel');
+  bloc.style.cssText = 'border:1px solid #cfdbe6;border-radius:10px;padding:12px 14px;margin:8px 0;background:#fff;color:#14324f;overflow-wrap:anywhere';
+  const entete = el('div');
+  entete.style.cssText = 'border-bottom:1px solid #cfdbe6;padding-bottom:8px;margin-bottom:10px';
+  for (const [cle, nom] of [['from','De'],['to','À'],['date','Date'],['subject','Objet']]) {
+    if (!doc[cle]) continue;
+    const ligne = el('div');
+    ligne.append(el('strong',nom + ' : '),document.createTextNode(doc[cle]));
+    entete.append(ligne);
+  }
+  const texte = el('div',valeursSimulateur(doc.body));
+  texte.style.whiteSpace = 'pre-line';
+  if (entete.childElementCount) bloc.append(entete);
+  bloc.append(texte);
+  return bloc;
+}
 function safeDocument(markup) {
   const allowed = new Set(['P','DIV','SPAN','BR','B','STRONG','EM','I','U','UL','OL','LI','TABLE','THEAD','TBODY','TR','TH','TD','H3','H4','BLOCKQUOTE','DL','DT','DD','SUP','SUB']);
   const excluded = new Set(['SCRIPT','STYLE','IFRAME','OBJECT','SVG','MATH']);
@@ -225,7 +243,9 @@ function changed(id, value) {
 }
 function question(q, position) {
   const field = el('fieldset');
-  const legend = el('legend', position + '. ' + q.label + (q.unit ? ' (' + q.unit + ')' : ''));
+  // L'unité n'est ajoutée que si l'intitulé ne la donne pas déjà : « (€) » ou « (€ HT) ».
+  const unite = q.unit && !['(' + q.unit + ')', '(' + q.unit + ' '].some(u => q.label.includes(u)) ? ' (' + q.unit + ')' : '';
+  const legend = el('legend', position + '. ' + q.label + unite);
   field.append(legend);
   if (q.help) field.append(el('p',q.help,'muted'));
   const value = current.answers[q.id];
@@ -300,7 +320,8 @@ async function openMission(item, access, button) {
     const saved = user.demo ? null : await rpc('cel_load_attempt',{p_token:user.token,p_mission:item.id,p_team:null});
     const version = saved?.mission_version || access?.version || item.version;
     let mission;
-    if (direct && version === 1) {
+    // Aperçu d'un brouillon : l'énoncé est fourni par la page, quelle que soit sa version.
+    if (direct && (version === 1 || window.GATL_APERCU_LOCAL)) {
       const inline = document.getElementById('bank-content')?.textContent;
       if (inline) {try {mission = JSON.parse(inline);} catch {}}
     }
@@ -621,6 +642,7 @@ function render(mission) {
         data.append(el('summary','Voir le relevé en tableau'),grid); disclosure.append(data);
       } else disclosure.append(grid);
     }
+    else if (doc.kind === 'mail' && doc.body) disclosure.append(courriel(doc));
     else if (doc.html) disclosure.append(safeDocument(valeursSimulateur(doc.html)));
     else if (doc.text) disclosure.append(el('p',valeursSimulateur(doc.text)));
     if (doc.note) disclosure.append(el('p',doc.note,'muted'));
