@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr" data-g="fiche"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mon carnet PFMP · GATL</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f9ff;color:#16304a;font:17px/1.55 system-ui,sans-serif}
+main{max-width:1020px;margin:auto;padding:18px 16px 90px}h1{font-size:clamp(1.5rem,5vw,2.1rem);margin:0 0 4px}h2{font-size:1.25rem;margin:0 0 8px}h3{font-size:1.05rem;margin:0}
+.panel{background:#fff;border:1px solid #d3e4f3;border-radius:14px;padding:16px 18px;margin:0 0 14px}
+[role=tablist]{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}[role=tab]{background:#fff;color:#145c9e;border:1px solid #9cc4e6}[role=tab][aria-selected=true]{background:#145c9e;color:#fff}
+button,.bouton{font:inherit;font-weight:700;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid #145c9e;background:#145c9e;color:#fff;cursor:pointer}
+button.second,.bouton.second{background:#fff;color:#145c9e}button.danger{background:#fff;color:#9a1c1c;border-color:#9a1c1c}
+.barre{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:10px 14px}
+label{display:block;font-weight:650}label input:not([type=checkbox]),label select,label textarea{width:100%;font:inherit;padding:8px;margin-top:3px;min-height:44px}textarea{resize:vertical}
+.large{grid-column:1/-1}.fiche{border:1px solid #d3e4f3;border-left:6px solid #1a73c4;border-radius:12px;padding:12px 14px;margin:12px 0}.fiche>.barre{justify-content:space-between;margin-bottom:8px}
+.doux{color:#4c6479}.alerte{border-left:6px solid #b65200;background:#fff6e8;padding:8px 12px;border-radius:8px;margin:6px 0}.alerte.urgent{border-color:#9a1c1c;background:#fdeeee}
+.chiffres{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}.chiffres div{background:#e4f2fe;border-radius:12px;padding:10px 12px}.chiffres b{display:block;font-size:1.5rem}
+.jauge{height:12px;background:#d3e4f3;border-radius:9px;overflow:hidden}.jauge i{display:block;height:100%;background:#1f8a5b}
+fieldset{border:1px solid #d3e4f3;border-radius:10px;margin:0;padding:8px 12px}legend{font-weight:650}.codes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:2px 12px;max-height:260px;overflow:auto}
+.codes label{font-weight:400;display:flex;gap:8px;align-items:flex-start;padding:6px 0}.codes input{width:20px;height:20px;flex:none;margin-top:3px}details summary{cursor:pointer;font-weight:650;padding:8px 0}
+html[data-g] main button.second,html[data-g] main [role=tab][aria-selected=false]{background:#fff!important;color:#145c9e!important;border:1px solid #145c9e!important}html[data-g] main [role=tab][aria-selected=true]{background:#145c9e!important;color:#fff!important}
+html[data-g] main button.danger{background:#fff!important;color:#9a1c1c!important;border:1px solid #9a1c1c!important}
+[hidden]{display:none!important}
+</style><link rel="stylesheet" href="charte-gatl.css"></head>
+<body><main>
+<section class="panel"><h1>Mon carnet PFMP</h1><p>Cherche ton entreprise, prépare ton départ, puis note ce que tu fais chaque jour.</p>
+<p class="doux" id="etat" role="status">Enregistrement automatique sur cet appareil.</p>
+<details><summary>Mes données et ma vie privée</summary><p>Ton carnet reste dans ce navigateur. Rien n’est envoyé. Utilise ton code, pas ton nom. N’écris ni numéro personnel, ni adresse, ni information de santé, ni nom de client. Sur un ordinateur partagé, télécharge ton carnet, puis efface-le.</p></details></section>
+<section class="panel" id="alertes" aria-label="À faire" aria-live="polite"></section>
+<div role="tablist" aria-label="Parties du carnet" id="onglets"></div>
+<section class="panel" id="vue" role="tabpanel" tabindex="-1"></section>
+</main>
+<script>window.CPRO_NO_AUTO=true;</script><script src="../cpro-v4.js"></script><script src="impression.js"></script><script src="pfmp-commun.js"></script><script src="pfmp-carnet.js"></script>
+</body></html>

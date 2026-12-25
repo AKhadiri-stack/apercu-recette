@@ -157,6 +157,22 @@
       const annual = el('div'); if (window.GATLAnnual) window.GATLAnnual.render(annual, base, saisies, PARCOURS_3D);
       host.replaceChildren(annual, top, resume, el('p', 'Le planning indique ce qui était prévu ; seules vos déclarations dans « Ma semaine » attestent ce qui a été fait. Les saisies actuelles restent dans ce navigateur. Publiez leur état dans « Mémos élèves » pour que les élèves le voient.', 'subtle'), detail);
     },
+    // Suivi de classe : page de même origine, qui lit la classe par ce pont (aucune fonction de base ajoutée).
+    pontSuivi: {
+      async classes() { return (await rpc('cel_t_classes') || []).filter(c => !c.archived).map(c => ({id: c.id, nom: c.code + ' · ' + c.label})); },
+      async donnees(id) {
+        const c = (await this.classes()).find(x => x.id === id);
+        const d = await rpc('gatl_t_cpro_preuves', {p_class: id, p_depuis: '2026-09-01T00:00:00+02:00'});
+        return {id, nom: c?.nom || 'Classe', eleves: (d.eleves || []).map(e => ({id: e.id, nom: e.nom || e.identifiant})), preuves: d.preuves || []};
+      },
+      ouvrir(activite, classe, ouvert) { return rpc('gatl_t_activity_access_set', {p_activity: activite, p_class: classe, p_state: ouvert ? 'ouvert' : 'ferme', p_scope: 'class', p_target: classe}); }
+    },
+    suivi() {
+      const host = document.getElementById('rc9Suivi'); if (!host || host.querySelector('iframe')) return;
+      const frame = el('iframe'); frame.src = 'pedagogie/suivi-classe.html'; frame.title = 'Suivi de classe';
+      frame.style.cssText = 'width:100%;height:min(86vh,1100px);min-height:600px;border:1px solid #cfe3f3;border-radius:14px;background:white';
+      host.replaceChildren(frame);
+    },
     inspection() {
       const host = document.getElementById('rc8Inspection');
       if (!host) return;

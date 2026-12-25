@@ -198,7 +198,7 @@ body.claude-layout{margin:0;min-height:100vh;background:linear-gradient(180deg,#
 <script src="pedagogie/alertes-note.js"></script>
 <script src="pedagogie/corrections.js"></script>
 <script src="pedagogie/graphiques.js"></script><script src="pedagogie/impression.js"></script>
-<script src="pedagogie/portfolio.js"></script><script src="pedagogie/classement-live.js"></script>
+<script src="pedagogie/portfolio.js"></script><script src="pedagogie/suivi-commun.js"></script><script src="pedagogie/progression-eleve.js"></script><script src="pedagogie/classement-live.js"></script>
 <script src="pedagogie/schemas.js"></script>
 <script src="pedagogie/memos-base.js"></script>
 <script src="pedagogie/memos-commun.js"></script>
@@ -505,6 +505,7 @@ async function catalog({background = false} = {}) {
     try { window.GATLParcours?.afficher({missions:listing.missions, attempts, gameStatus, boutons:boutonsParId, isWms, avant:$('courseFilter')}); } catch (e) { console.warn('Parcours guidé indisponible', e); }
     progressBox(listing.missions, attempts, gameStatus, extra?.items || [], progressionPub);
     window.GATLPortfolio?.donnees({token, user, rpc, missions:listing.missions, attempts, jeux:gameStatus, assignations:dashboard.assignments || []});
+    window.GATLProgression?.donnees({token, user, missions:listing.missions, attempts, jeux:gameStatus, extra:extra?.items || [], isWms, verrou:m => verrous.get(m.id), ouvrir:(m, b) => openMission(m, null, b)});
     cproBox(token, listing.missions, attempts, gameStatus, extra?.items || []).catch(() => { $('cproBox').hidden = true; });
     $('courseFilter').hidden = !total;
     $('courseSearch').dispatchEvent(new Event('input'));
@@ -594,6 +595,7 @@ async function cproBox(token, missions, attempts, gameStatus, extra) {
   let mine = null;
   try { mine = await rpc('gatl_cpro_mine', {p_token: token}); } catch { mine = null; }
   const pos = new Map((mine?.visible ? mine.positions : []).map(p => [p.competence, p]));
+  window.GATLProgression?.positions(new Map(pos));
   for (const c of pos.keys()) codes.add(c);
   if (!codes.size) { box.hidden = true; return; }
   const list = el('div', null, 'cpro-list');
@@ -1629,6 +1631,7 @@ $('submit').addEventListener('click', async () => {
 async function logout() {
   if (!await flush()) return;
   if (window.GATLPortfolio && await GATLPortfolio.fermer() === false) return;
+  window.GATLProgression?.fermer();
   stopAudio();
   if (user?.token) {
     try { await rpc('cel_student_logout',{p_token:user.token}); } catch {}
