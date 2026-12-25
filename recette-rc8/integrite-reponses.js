@@ -1,10 +1,10 @@
-// Signaux des champs de réponse et de la visibilité de cette page uniquement.
+// Signaux des champs de r�ponse et de la visibilit� de cette page uniquement.
 export function protectResponse(field, { onSignal, onNotice, isRestoring, threshold = 60, blockReplacement = false } = {}) {
   let previous = field.value || '';
   const block = event => {
     event.preventDefault();
     onSignal?.('paste_blocked');
-    onNotice?.('Le collage est désactivé dans les zones de réponse.');
+    onNotice?.('Le collage est d�sactiv� dans les zones de r�ponse.');
   };
   for (const type of ['paste', 'drop']) field.addEventListener(type, block);
   for (const type of ['copy', 'cut', 'contextmenu']) field.addEventListener(type, event => event.preventDefault());
@@ -43,3 +43,4 @@ export function observeTab({ active, onExit, onReturn, target = document, clock 
   target.addEventListener('visibilitychange', changed);
   return settle;
 }
+
