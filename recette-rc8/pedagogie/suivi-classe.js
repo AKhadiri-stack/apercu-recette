@@ -33,9 +33,10 @@
     return { id: 'fictive-' + site, nom: `Classe fictive · ${N ? 'Noroît' : 'Château d’Épluches'}`, fictive: true, site, eleves, preuves };
   }
   async function catalogue() {
-    if (activites.length) return;
+    const site = classe.site || 'chateau', sit = window.GATL_SITUATIONS(site).map(s => ({ id: 'SITUATION-' + s.id, titre: 'Situation : ' + s.titre, cpro: s.codes, ouvrir: `modules-entrepot/situations.html?site=${site}&situation=${s.id}`, ouverture: 'lien' }));
+    activites = [...activites.filter(a => a.ouverture !== 'lien'), ...sit]; if (activites.length > sit.length) return;
     const t = await (await fetch('../plateforme-eleves.html')).text(), j = JSON.parse(new DOMParser().parseFromString(t, 'text/html').getElementById('catalogue-inline').textContent);
-    activites = j.activites.filter(a => S.codesDe(a).length && a.ouverture !== 'aucune' && !/copie du groupe/i.test(a.titre));
+    activites = [...sit, ...j.activites.filter(a => S.codesDe(a).length && a.ouverture !== 'aucune' && !/copie du groupe/i.test(a.titre))];
   }
   async function charger(id) {
     dire('Chargement de la classe…');
@@ -163,7 +164,7 @@
       const b = el('div', null, 'barre'); if (x.statut === 'propose') b.append(bouton('Valider', () => { x.statut = 'valide'; garder(); dessiner(); }));
       if (x.statut === 'valide') b.append(confirmer('Ouvrir aux élèves', async () => {
         if (classe.fictive) { x.statut = 'ouvert'; garder(); dessiner(); return dire('Essai : ouverture simulée, rien n’a été envoyé.'); }
-        if (!pont?.ouvrir || act?.ouverture === 'serveur-mission' || x.pour !== 'classe') return dire('Cette activité s’ouvre dans « Ouvrir ou fermer des exercices ». La sélection reste notée ici.');
+        if (!pont?.ouvrir || ['serveur-mission', 'lien'].includes(act?.ouverture) || x.pour !== 'classe') return dire(act?.ouverture === 'lien' ? 'Situation accessible par son lien : bouton « Voir l’exercice », à transmettre à la classe.' : 'Cette activité s’ouvre dans « Ouvrir ou fermer des exercices ». La sélection reste notée ici.');
         try { await pont.ouvrir(x.id, classe.id, true); x.statut = 'ouvert'; garder(); dessiner(); dire('Activité ouverte à la classe.'); } catch (e) { dire('Ouverture impossible : ' + (e?.message || 'réessaie.')); }
       }));
       if (fige) b.append(confirmer('Refermer', async () => { try { if (!classe.fictive) await pont.ouvrir(x.id, classe.id, false); x.statut = 'valide'; garder(); dessiner(); } catch (e) { dire('Fermeture impossible : ' + (e?.message || 'réessaie.')); } }));
