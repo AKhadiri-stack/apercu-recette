@@ -25,6 +25,8 @@ Branche `recette/lots-gatl`. **Le brief n'est pas terminé** : les parties qui r
 | Modules CAP-R | Réseau de bus fictif | Réseau de bus fictif | 5 modules, serveur simulé | Simulée | Fait |
 | Exercices existants scénarisés | Oui | Oui, dont 9 dossiers liés au Château | 73 dossiers et 18 modules ouverts | Aucune | Fait |
 | Confort de lecture | Commun | Commun | 7 pages, ordinateur et smartphone | Aucune | Fait |
+| Documents à côté des questions | Oui | Oui | Dossier 66 en détail ; 142 pages ouvertes sans erreur | Aucune | Fait |
+| Entrepôt 3D sur téléphone | Oui | Oui | Portrait et paysage simulés, levée au doigt | Aucune | Fait, vrai téléphone non testé |
 | Bilan PDF d'un exercice 3D | Oui | Oui | Mission latérale, 1 page | Aucune | Fait |
 
 « Base utilisée » : **réelle** = `gatl-dev` a répondu ; **simulée** = le script d'essai répond à la place du serveur ; **aucune** = la fonction n'envoie rien, ou l'envoi n'a pas été essayé.
@@ -33,7 +35,7 @@ Branche `recette/lots-gatl`. **Le brief n'est pas terminé** : les parties qui r
 
 - `demo-chateau-3d/entrepot-v34-portail.html` : modules `jeu3d`, `monde3d`, `vie3d`, `perso3d`, `parcours3d`, `interface3d`.
 - `modules-entrepot/` : `index`, `indicateurs`, `inventaire`, `palettisation`. Nouveaux : `situations.html`, `situations.js`, `situations-donnees.js`.
-- `pedagogie/` : `impression.js`, `prof-rc8.js`. Nouveaux : `PFMP-Carnet-de-suivi.html`, `pfmp-carnet.js`, `pfmp-commun.js`, `suivi-classe.html`, `suivi-classe.js`, `suivi-commun.js`, `planning-auto.js`, `progression-eleve.js`, `scenario.js`, `fiches-scenarisation.html`, `fiches-scenarisation.js`, `confort.js`.
+- `pedagogie/` : `impression.js`, `prof-rc8.js`. Nouveaux : `PFMP-Carnet-de-suivi.html`, `pfmp-carnet.js`, `pfmp-commun.js`, `suivi-classe.html`, `suivi-classe.js`, `suivi-commun.js`, `planning-auto.js`, `progression-eleve.js`, `scenario.js`, `fiches-scenarisation.html`, `fiches-scenarisation.js`, `confort.js`. Modifié aussi : `fenetres-docs.js`.
 - 18 modules de `modules-entrepot/`, `logistique/atelier.js`, `logistique/atelier.css`, `logistique/cel-log-66.html`, `integrite-reponses.js`, `integrite-reponses-direct.js`.
 - `plateforme-eleves.html`, `plateforme-professeur.html`, `logistique/catalogue.html`.
 - `modules-entrepot/epreuves*` (entraînements), `resultats-modules.js`, les 5 pages CAP-R et leur `resultats.js`.
@@ -53,11 +55,12 @@ Aucun fichier supprimé.
 - **3D** : bilan imprimable à la fin de l'exercice, salariés en mouvement à Noroît.
 - **Épreuves** : entraînements E21, E22 et E32 avec minuteur, tiers temps et corrigé professeur.
 - **3D** : façade et intérieur de Noroît éclairés comme au Château, qualité « maximale » en option, baisse automatique si l'appareil ralentit.
+- **Documents** : panneau fixe à côté des questions, document précédent et suivant, position de lecture mémorisée, bouton « DR1 » dans la consigne.
 - **Situations** : chaîne logistique, réception, dégroupage, produits, panne de ligne, rupture, poste de travail, équipe, fin de poste.
 
 ## 3 et 9. Corrections
 
-Anomalies A3 et A6 à A19 du journal corrigées. La plus gênante : au Château, les missions ENGIN-2, 3 et 4 refusaient de démarrer 33 fois sur 36, déjà sur la version d'origine. À Noroît, l'entrepôt affichait les rayonnages du Château dans les siens : leur retrait fait passer la vue de contrôle de 339 942 à 192 188 triangles.
+Anomalies A3 et A6 à A21 du journal corrigées. La plus gênante : au Château, les missions ENGIN-2, 3 et 4 refusaient de démarrer 33 fois sur 36, déjà sur la version d'origine. À Noroît, l'entrepôt affichait les rayonnages du Château dans les siens : leur retrait fait passer la vue de contrôle de 339 942 à 192 188 triangles.
 
 ## 4, 5 et 8. Tests et résultats
 
@@ -77,6 +80,15 @@ Trois éléments n'étaient pas dans les conditions d'une classe :
 - la session de l'élève fictif a été ouverte directement en base, sans passer par l'écran de connexion ;
 - l'horaire général était simulé « ouvert », à cause des vacances ;
 - un outil d'essai relayait les échanges entre la page et la base, sans changer les réponses.
+
+**Validation par Alix, le 25/12/2026** : dans le Bilan CPro de la classe fictive `2GATL-DEV`, Delta Test apparaît bien avec 4 compétences au niveau 4, et les résultats sont remontés dans `gatl-dev`.
+
+Ce constat concorde avec les 4 notes envoyées. Deux exercices ont été joués, chacun dans les deux entreprises. Ils portent sur quatre compétences différentes, et 100 % de réussite donne le niveau 4 (à partir de 85 %).
+
+| Exercice | Notes envoyées | Compétences alimentées |
+|---|---|---|
+| Situation « Suivre un produit dans la chaîne logistique » | 2 notes de 20/20 | C1.1 |
+| Déchargement latéral 3D | 2 notes de 20/20 | C1.3.2, C1.4.1, C4.2.2 |
 
 ### B. Vraie base, sans navigateur
 
@@ -104,7 +116,10 @@ Les pages sont vraiment jouées, mais aucune donnée ne part vers la base. Ces e
 | Déchargement latéral, palette conforme ou avec anomalie | Mission complète dans les deux entreprises |
 | Quai arrière, chargement et déchargement | Missions complètes, 20/20 dans les deux entreprises. Trajets entre deux manœuvres raccourcis |
 | ENGIN-1 à 4 | 48 démarrages sur 48 dans chaque entreprise |
-| Obstacles et personnages 3D | 0 traversée, 0 saut, 0 erreur |
+| Obstacles et personnages 3D | 0 traversée, 0 saut, 0 erreur. Aucun volume de plus de 1,70 m sans obstacle |
+| Entrepôt 3D sur téléphone, portrait et paysage | 9 commandes visibles, fourches levées au doigt, dans les deux entreprises |
+| Documents à côté des questions | Dossier 66 dans les deux entreprises : panneau latéral, précédent et suivant, lecture retrouvée après rechargement, réponses gardées, impression |
+| 73 dossiers et 18 modules, dans les deux entreprises | Tous ouverts, aucune erreur |
 | Entraînements E21, E22 et E32 | Tout juste, tout faux, reprise et tiers temps, dans les deux entreprises |
 | Carnet PFMP et 12 feuilles PDF | Aucune erreur |
 
@@ -118,7 +133,6 @@ Les pages sont vraiment jouées, mais aucune donnée ne part vers la base. Ces e
 ### Pas encore testé
 
 - Connexion avec un code élève.
-- Bilan CPro du professeur : vérification en cours par Alix.
 - Huit des neuf situations, du navigateur à la vraie base.
 - Suivi de classe, « Ma progression » et CAP-R avec la vraie base.
 - Vrai Chromebook et impression papier.
@@ -136,12 +150,13 @@ Les 5 modules CAP-R ont aussi leur carte de mission. Le plateau technique 3D gar
 ## 10. Anomalies et travaux restants
 
 - Fluidité 3D : mesurée sans carte graphique seulement. Noroît intérieur demande environ un quart de temps en plus qu'avant.
-- Collisions : la coupe automatique ne voit pas les objets de plus de 1,70 m ; les engins en mouvement ne sont pas couverts.
+- Collisions : les engins en mouvement et les panneaux sans épaisseur ne sont pas couverts par le contrôle automatique.
 - Pages CEL-LOG-03 à 48 : absentes de la table des missions en base.
 - Calculs : dans cinq dossiers (17, 18, 19, 22, 39), le relevé correctif ne change pas le résultat. À relire par le professeur.
 - Le simulateur Noroît séparé ne remonte toujours pas ses résultats au professeur.
 - Situations et déchargement latéral : 8 des 9 situations n'ont pas été envoyées depuis le navigateur vers la vraie base. La note est calculée dans le navigateur : entraînement seulement.
-- Au smartphone, l'entrepôt 3D reste chargé en panneaux.
+- Au téléphone, l'entrepôt 3D est utilisable mais la fiche de mission cache une partie de la scène : la replier pour conduire. Non essayé sur un vrai téléphone.
+- Documents : le bouton « DR1 » n'apparaît que si la consigne cite le document et si celui-ci porte ce numéro. Sinon, le bouton « Documents » les liste tous.
 - Tableau de bord d'origine non refondu : il est stocké en base. Notes, modules, documents et statistiques restent dans leurs onglets actuels.
 - Entraînements E21, E22 et E32 : résultats gardés dans le navigateur. Les écrits sont à noter par le professeur.
 

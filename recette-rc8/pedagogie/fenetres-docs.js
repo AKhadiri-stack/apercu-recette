@@ -24,14 +24,17 @@
   .gdf-head button{border:0;border-radius:7px;background:#ffffff22;color:#fff;min-width:30px;height:28px;cursor:pointer;font:700 14px system-ui,sans-serif}
   .gdf-head button:hover{background:#f07628}
   .gdf-body{overflow:auto;padding:10px 12px;flex:1}
+  .gdf-win.gdf-cote{top:0!important;right:0!important;left:auto!important;bottom:0!important;width:min(44vw,620px)!important;height:100vh!important;max-height:100vh;border-radius:0;resize:none}
+  @media (min-width:701px){html.gdf-avec-cote body{margin-right:min(44vw,620px)!important}html.gdf-avec-cote .gdf-dock{right:calc(min(44vw,620px) + 14px)}}
   .gdf-win.gdf-min .gdf-body{display:none}.gdf-win.gdf-min{height:auto!important;min-height:0;resize:none}
   .gdf-place{border:2px dashed #9fb3c6;border-radius:10px;padding:8px 10px;color:#53677b;font:500 13.5px system-ui,sans-serif;margin:6px 0}
   .gdf-place button{border:0;background:none;color:#0d628d;font-weight:700;cursor:pointer;text-decoration:underline}
-  @media (max-width:700px){.gdf-win{left:2vw!important;right:2vw;width:96vw!important;top:auto!important;bottom:70px;height:55vh!important}}
+  @media (max-width:700px){.gdf-head [data-a=cote]{display:none}.gdf-win,.gdf-win.gdf-cote{left:2vw!important;right:2vw;width:96vw!important;top:auto!important;bottom:70px;height:55vh!important}}
   .gdf-pin, .gdf-pin *{cursor:crosshair!important}.gdf-hover{outline:3px dashed #f07628!important;outline-offset:2px}
   .gdf-barre-doc{text-align:right;margin:-4px 0 4px}
   .gdf-note-champs{margin:0 0 8px;padding:6px 9px;border-radius:8px;background:#eef5fb;color:#14263c;font:600 12.5px system-ui,sans-serif}
-  @media print{.gdf-dock,.gdf-open,.gdf-win{display:none!important}}`;
+  .gdf-liens{display:inline-flex;gap:6px;flex-wrap:wrap;margin-left:6px;vertical-align:middle}.gdf-liens .gdf-open{margin-left:0;min-height:28px}
+  @media print{.gdf-liens,.gdf-dock,.gdf-open,.gdf-win{display:none!important}}`;
   const style = document.createElement('style'); style.textContent = css; document.head.append(style);
 
   const DOCS = '#sheet .docs > details, details.workDoc, details.gdf-doc';
@@ -45,13 +48,28 @@
   const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
   const fsToggle = el => { try { if (fsEl()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else (el.requestFullscreen || el.webkitRequestFullscreen).call(el); } catch {} };
 
+  // Position de lecture : gardée par page et par document pendant la session, retrouvée à la réouverture ou après un rechargement.
+  const cleLecture = 'gatl-docs-lecture:' + location.pathname + location.search;
+  let lecture = {}; try { lecture = JSON.parse(sessionStorage.getItem(cleLecture) || '{}') || {}; } catch {}
+  const garderLecture = () => { try { sessionStorage.setItem(cleLecture, JSON.stringify(lecture)); } catch {} };
+  const majCote = () => document.documentElement.classList.toggle('gdf-avec-cote', !!document.querySelector('.gdf-win.gdf-cote:not(.gdf-min)'));
+  // Documents dans l'ordre de la page, ceux déjà détachés compris (repérés par la place qu'ils ont laissée).
+  function ordre() {
+    const rang = d => wins.has(d) ? wins.get(d).place : d;
+    return [...new Set([...docs(), ...wins.keys()])].filter(d => rang(d).isConnected).sort((a, b) => rang(a).compareDocumentPosition(rang(b)) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
+  }
+  function voisin(d, pas) { // remplace le document affiché, dans la même fenêtre et au même endroit
+    const L = ordre(), n = L[(L.indexOf(d) + pas + L.length) % L.length]; if (!n || n === d) return;
+    const e = wins.get(d).el, cote = e.classList.contains('gdf-cote'), { left, top, width, height } = e.style; wins.get(d).close();
+    const w = openWin(n); if (cote) w.cote(true); Object.assign(w.el.style, { left, top, width, height }); w.el.querySelector(`[data-a=${pas > 0 ? 'suiv' : 'prec'}]`).focus();
+  }
   function openWin(d) {
     if (wins.has(d)) { const w = wins.get(d); w.el.classList.remove('gdf-min'); w.el.style.zIndex = ++zTop; return w; }
     const win = document.createElement('section'); win.className = 'gdf-win'; win.dataset.gfIgnore = ''; win.setAttribute('role', 'dialog'); win.setAttribute('aria-label', titleOf(d));
     const W = Math.min(560, innerWidth * 0.46), H = Math.min(innerHeight * 0.72, 640), off = (cascade++ % 5) * 28;
     Object.assign(win.style, { width: W + 'px', height: H + 'px', left: Math.max(8, innerWidth - W - 24 - off) + 'px', top: (70 + off) + 'px', zIndex: ++zTop });
     const head = document.createElement('div'); head.className = 'gdf-head';
-    head.innerHTML = `<span></span><button type="button" data-a="fs" title="Plein écran">⛶</button><button type="button" data-a="min" title="Réduire">–</button><button type="button" data-a="x" title="Fermer et remettre le document dans la page">✕</button>`;
+    head.innerHTML = `<span></span><button type="button" data-a="prec" title="Document précédent" aria-label="Document précédent">◀</button><button type="button" data-a="suiv" title="Document suivant" aria-label="Document suivant">▶</button><button type="button" data-a="cote" title="Panneau fixe à droite, à côté des questions" aria-label="Panneau latéral" aria-pressed="false">◨</button><button type="button" data-a="fs" title="Plein écran" aria-label="Plein écran">⛶</button><button type="button" data-a="min" title="Réduire">–</button><button type="button" data-a="x" title="Fermer et remettre le document dans la page">✕</button>`;
     head.querySelector('span').textContent = '📄 ' + titleOf(d);
     // Les champs déplacés gardent leurs écouteurs (collage bloqué) et leurs réponses restent
     // enregistrées : atelier.js conserve les réponses en mémoire, pas en relisant la page.
@@ -66,15 +84,19 @@
     else { d.replaceWith(place); body.append(d); }
     if (champs.length) { const n = document.createElement('p'); n.className = 'gdf-note-champs'; n.textContent = '✍️ Tu peux répondre ici : tes réponses sont enregistrées comme dans la page, et le collage y reste bloqué.'; body.prepend(n); }
     win.append(head, body); document.body.append(win);
-    const w = { el: win, d, moved, place };
-    const close = () => { if (fsEl() === win) fsToggle(win); if (isDetails) { for (const n of moved) d.insertBefore(n, place); place.remove(); } else place.replaceWith(d); win.remove(); wins.delete(d); };
+    const titre = titleOf(d); body.tabIndex = 0; body.scrollTop = lecture[titre] || 0;
+    body.addEventListener('scroll', () => { if (!win.isConnected) return; lecture[titre] = Math.round(body.scrollTop); clearTimeout(body.gdfT); body.gdfT = setTimeout(garderLecture, 200); }, { passive: true });
+    const cote = on => { win.classList.toggle('gdf-cote', on); head.querySelector('[data-a=cote]').setAttribute('aria-pressed', String(on)); if (on) for (const [o, x] of wins) if (o !== d && x.el.classList.contains('gdf-cote')) x.cote(false); majCote(); };
+    if (ordre().length + (wins.has(d) ? 0 : 1) < 2) head.querySelectorAll('[data-a=prec],[data-a=suiv]').forEach(b => { b.hidden = true; });
+    const w = { el: win, d, moved, place, cote };
+    const close = () => { if (fsEl() === win) fsToggle(win); if (isDetails) { for (const n of moved) d.insertBefore(n, place); place.remove(); } else place.replaceWith(d); win.remove(); wins.delete(d); garderLecture(); majCote(); };
     w.close = close; wins.set(d, w);
     place.querySelector('button').onclick = close;
-    head.onclick = e => { const a = e.target.closest('button')?.dataset.a; if (a === 'x') close(); else if (a === 'min') win.classList.toggle('gdf-min'); else if (a === 'fs') fsToggle(win); };
+    head.onclick = e => { const a = e.target.closest('button')?.dataset.a; if (a === 'x') close(); else if (a === 'min') { win.classList.toggle('gdf-min'); majCote(); } else if (a === 'cote') cote(!win.classList.contains('gdf-cote')); else if (a === 'prec' || a === 'suiv') voisin(d, a === 'suiv' ? 1 : -1); else if (a === 'fs') fsToggle(win); };
     win.addEventListener('pointerdown', () => { win.style.zIndex = ++zTop; });
     // déplacement par la barre de titre
     head.addEventListener('pointerdown', e => {
-      if (e.target.closest('button') || fsEl() === win) return;
+      if (e.target.closest('button') || fsEl() === win || win.classList.contains('gdf-cote')) return;
       const r = win.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top; head.setPointerCapture(e.pointerId);
       const mv = ev => { win.style.left = Math.min(innerWidth - 80, Math.max(-r.width + 120, ev.clientX - dx)) + 'px'; win.style.top = Math.min(innerHeight - 40, Math.max(0, ev.clientY - dy)) + 'px'; };
       const up = () => { head.removeEventListener('pointermove', mv); head.removeEventListener('pointerup', up); head.removeEventListener('pointercancel', up); };
@@ -124,9 +146,21 @@
     const h = document.createElement('div'); h.style.cssText = 'padding:6px 10px;font:700 12.5px system-ui;color:#53677b'; h.textContent = 'Ouvrir un document à côté des questions'; list.append(h);
     for (const d of all) { const b = document.createElement('button'); b.type = 'button'; b.textContent = '📄 ' + titleOf(d); b.onclick = () => { list.hidden = true; openWin(d); }; list.append(b); }
   }
+  // « Utilise DR1 et DR2 » : chaque document cité dans une consigne ou une question s'ouvre d'un clic, juste à côté du texte.
+  function lier() {
+    const parNumero = new Map(); for (const d of ordre()) { const m = titleOf(d).match(/^\W*DR\s?(\d+)\b/i); if (m && !parNumero.has(m[1])) parNumero.set(m[1], d); }
+    if (!parNumero.size) return;
+    for (const e of document.querySelectorAll('#sheet p, #sheet legend, #sheet label, #sheet li')) {
+      if (e.closest('.gdf-win, .gdf-dock, .scn, .docs') || e.querySelector('p, li, label, .gdf-liens') || [...parNumero.values()].some(d => d.contains(e))) continue;
+      const nums = [...new Set([...e.textContent.matchAll(/\bDR\s?(\d+)\b/gi)].map(m => m[1]))].filter(n => parNumero.has(n)); if (!nums.length) continue;
+      const s = document.createElement('span'); s.className = 'gdf-liens';
+      for (const n of nums) { const b = document.createElement('button'); b.type = 'button'; b.className = 'gdf-open'; b.textContent = '📄 DR' + n; b.setAttribute('aria-label', 'Ouvrir le document DR' + n + ' à côté'); b.onclick = ev => { ev.preventDefault(); ev.stopPropagation(); const d = ordre().find(x => new RegExp('^\\W*DR\\s?' + n + '\\b', 'i').test(titleOf(x))); if (d) openWin(d); }; s.append(b); }
+      e.append(s);
+    }
+  }
   function scan() {
     attach();
-    for (const [d, w] of wins) if (!d.isConnected) { w.el.remove(); wins.delete(d); } // la page a été reconstruite
+    for (const [d, w] of wins) if (!d.isConnected) { w.el.remove(); wins.delete(d); majCote(); } // la page a été reconstruite
     const all = docs();
     for (const d of all) {
       const s = headOf(d) || (() => { const x = document.createElement('div'); x.className = 'gdf-barre-doc'; d.prepend(x); return x; })();
@@ -136,6 +170,7 @@
         s.append(b);
       }
     }
+    lier();
     docsBtn.hidden = !all.length; const lab = `📄 Documents (${all.length})`; if (docsBtn.textContent !== lab) docsBtn.textContent = lab;
     if (!all.length) list.hidden = true;
   }

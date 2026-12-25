@@ -79,6 +79,8 @@ Branche de test : `recette/lots-gatl`, créée depuis le commit `49f0685` (état
 | A17 | Noroît 3D : gilets marqués « Château d'Épluches Log », aucun salarié en mouvement | Moyenne |
 | A18 | CAP-R : le brouillon des jeux de rôle n'arrivait jamais au professeur (corrigé) | Haute |
 | A19 | Château 3D : ENGIN-2, 3 et 4 refusaient de démarrer dès qu'il fallait vider un emplacement garni de cartons (corrigé) | Haute |
+| A20 | Entrepôt 3D sur téléphone : commandes de levée cachées par la fiche ou hors de l'écran (corrigé) | Haute |
+| A21 | Camions à quai : l'avant de la cabine dépassait son obstacle de 40 cm ; mât traversable à Noroît (corrigé) | Faible |
 
 A1 est levée pour les dossiers CEL-LOG-74 à 87 : ils sont publiés en base de développement (lecture seule). Les pages CEL-LOG-03 à 48 n'y figurent pas : à vérifier avec un compte fictif.
 
@@ -115,6 +117,7 @@ Base volontairement coupée, contrôle des horaires simulé « ouvert ».
 | 12 | Entraînements E21, E22 et E32 | Fait, testé sur les deux sites |
 | 13 | Textures, éclairage et qualité 3D réglable (A19) | Fait, testé sur les deux sites |
 | 14 | Déchargement latéral relié au portail ; [plan de la modification de base](base-de-donnees/PLAN.md) | Fait, appliqué et essayé sur `gatl-dev` |
+| 15 | Documents à côté des questions, 3D sur téléphone, obstacles hauts (A20, A21) | Fait, testé sur les deux sites |
 
 Le bilan complet est dans [RAPPORT-RECETTE.md](RAPPORT-RECETTE.md).
 
@@ -136,6 +139,9 @@ Les scripts sont dans `outils-recette/`, à lancer depuis la racine. Playwright 
 | `scenarisation.cjs` | Cartes de mission et fiches, `PARTIE=dossiers`, `modules`, `fiches` ou `portail` |
 | `confort.cjs` | Confort de lecture et blocage du collage |
 | `personnages.cjs 4` | Traversées, sauts, superpositions sur 4 minutes simulées par site |
+| `documents.cjs chateau`, puis `noroit` | Documents à côté des questions |
+| `telephone-3d.cjs CEL`, puis `NOR` | Commandes 3D sur téléphone |
+| `obstacles-hauts.cjs` | Volumes de plus de 1,70 m sans obstacle |
 | `obstacles-3d.cjs` | Objets bas visibles sans obstacle. Les chariots et camions mobiles sont signalés : c'est normal |
 | `epreuves.cjs`, `capr.cjs` | Entraînements E21, E22 et E32, modules CAP-R |
 | `quai-portail.cjs CEL`, puis `NOR` | Élève fictif : mission latérale ouverte depuis le portail, note gardée puis envoyée, exercice fermé |
@@ -150,7 +156,8 @@ Les scripts sont dans `outils-recette/`, à lancer depuis la racine. Playwright 
 
 **Consigne d'Alix du 25/12/2026** : aucune autre opération de base, aucune nouvelle demande d'accès réseau. Tests non destructifs seulement ; ne pas lancer `envoi-reel.cjs`.
 
-1. Alix ouvre le Bilan CPro de la classe fictive `2GATL-DEV` : l'élève Delta doit avoir 4 nouvelles notes.
-2. Alix relit les compétences associées aux 10 modules.
-3. Alix essaie la branche sur un vrai Chromebook et imprime une feuille.
-4. Ensuite : résultats du simulateur Noroît séparé (demande un autre accord sur la base).
+**Validé par Alix le 25/12/2026** : Delta Test a 4 compétences au niveau 4 dans le Bilan CPro. Rien n'est publié pour le moment.
+
+1. Alix relit les compétences associées aux 10 modules.
+2. Alix essaie la branche sur un vrai Chromebook et imprime une feuille.
+3. Ensuite : résultats du simulateur Noroît séparé (demande un autre accord sur la base).
