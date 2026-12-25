@@ -52,8 +52,8 @@
   .gatl-guide-flow>li::before{color:#000;background:#fff;border:1px solid #666}
 }
 
-/* ===== RC7.8 · finitions communes à tous les dossiers (bleu ciel, plus simple) ===== */
-body:has(.cpro-bandeau) .gatl-guide-skills{display:none}          /* compétences déjà dans le bandeau CPRO */
+/* ===== RC7.8 � finitions communes � tous les dossiers (bleu ciel, plus simple) ===== */
+body:has(.cpro-bandeau) .gatl-guide-skills{display:none}          /* comp�tences d�j� dans le bandeau CPRO */
 .gatl-guide-objectives>li{border-inline-start-color:#ff8a2b}
 .gatl-guide-schema svg{background:#fff;border:1px solid #d3e4f3;border-radius:.8rem;padding:.6rem}
 .gatlProgress{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;
@@ -61,7 +61,7 @@ body:has(.cpro-bandeau) .gatl-guide-skills{display:none}          /* compétence
   padding:.4rem .6rem;margin:1rem 0;box-shadow:0 6px 18px -12px rgba(22,48,74,.45)}
 .gatlProgress a{border-radius:999px;border:1px solid #d3e4f3;background:#f3f9ff;padding:.28rem .75rem;text-decoration:none;font-weight:700;color:#1a5a96;font-size:.88rem}
 .gatlProgress a.done{background:#e3f6ec;border-color:#9fd8b8;color:#17643f}
-.gatlProgress a.done::after{content:" ✓"}
+.gatlProgress a.done::after{content:" V"}
 .gatlProgressBar{flex:1 1 120px;height:.5rem;border-radius:999px;background:#e6eef6;overflow:hidden;min-width:80px}
 .gatlProgressBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4aa8ff,#1a73c4);transition:width .3s}
 .gatlProgressMeter{font-size:.84rem;font-weight:700;color:#4c6479;white-space:nowrap}
@@ -75,3 +75,4 @@ body:has(.cpro-bandeau) .gatl-guide-skills{display:none}          /* compétence
 .gatl-guide-illu{aspect-ratio:auto!important;background:#dcefff;overflow:hidden}
 .gatl-guide-illu svg{border-radius:.72rem}
 @media print{.gatl-guide-illu{display:none}}
+
