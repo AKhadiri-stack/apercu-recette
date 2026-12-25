@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><script src="resultats-modules.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GATL · Coût de revient d'un transport</title>
+<title>GATL � Co�t de revient d'un transport</title>
 <style>:root{--navy:#102b48;--navy2:#173b60;--orange:#f07628;--orange2:#f4ad37;--blue:#0d628d;--green:#1f8a52;--red:#c0392b;--ink:#14263c;--muted:#53677b;--line:#dbe3eb;--bg:#f3f6fa}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
 button,input,select,textarea{font:inherit}main{max-width:1320px;margin:auto;padding:14px}
@@ -39,23 +39,23 @@ header .right{margin-left:auto;display:flex;flex-direction:column;align-items:fl
 .bar{display:flex;height:26px;border-radius:7px;overflow:hidden;margin:6px 0;font-size:11.5px;color:#fff;font-weight:700}.bar span{display:grid;place-items:center;white-space:nowrap;overflow:hidden}
 </style><script src="../pedagogie/fenetres-docs.js" defer></script></head>
 <body><main>
-<header><div><span class="badge">GATL · Transport · Gestion</span><h1>Coût de revient d'un transport</h1><p>Calcule ce que coûte une tournée à l'entreprise (méthode « trinôme » : km, heures, jours), puis fixe son prix de vente.</p></div><div class="right"><a class="back" href="index.html">← Tous les modules</a></div></header>
+<header><div><span class="badge">GATL � Transport � Gestion</span><h1>Co�t de revient d'un transport</h1><p>Calcule ce que co�te une tourn�e � l'entreprise (m�thode � trin�me � : km, heures, jours), puis fixe son prix de vente.</p></div><div class="right"><a class="back" href="index.html"> Tous les modules</a></div></header>
 <div class="layout">
 <section class="card">
-  <h2>Données de l'entreprise et de la tournée</h2>
+  <h2>Donn�es de l'entreprise et de la tourn�e</h2>
   <div id="data"></div>
-  <p class="info" style="font-size:12.5px">Les montants sont des <b>hypothèses de l'exercice</b> (arrondies) : dans la réalité, on utilise les coûts réels de l'entreprise ou les indices publiés par le Comité national routier (CNR).</p>
-  <h3>Décomposition du coût (après vérification)</h3><div id="decomp"><p style="color:var(--muted);font-size:13px">Apparaît une fois tes calculs vérifiés.</p></div>
+  <p class="info" style="font-size:12.5px">Les montants sont des <b>hypoth�ses de l'exercice</b> (arrondies) : dans la r�alit�, on utilise les co�ts r�els de l'entreprise ou les indices publi�s par le Comit� national routier (CNR).</p>
+  <h3>D�composition du co�t (apr�s v�rification)</h3><div id="decomp"><p style="color:var(--muted);font-size:13px">Appara�t une fois tes calculs v�rifi�s.</p></div>
 </section>
 <section class="card panel">
   <div id="steps"></div>
-  <div class="actions"><button class="btn ok" id="check">✓ Vérifier</button><button class="btn sec" id="reset">Recommencer</button><button class="btn sec" onclick="print()">🖨 Imprimer</button></div>
+  <div class="actions"><button class="btn ok" id="check">V V�rifier</button><button class="btn sec" id="reset">Recommencer</button><button class="btn sec" onclick="print()">?? Imprimer</button></div>
   <div id="fb" role="status" aria-live="polite"></div>
 </section>
 </div></main>
 <script>
-// --- Séries (variantes aléatoires reproductibles) ---
-// Chaque élève reçoit une série (numéro à 4 chiffres) ; ?serie=1234 dans l'adresse impose la même série à toute la classe.
+// --- S�ries (variantes al�atoires reproductibles) ---
+// Chaque �l�ve re�oit une s�rie (num�ro � 4 chiffres) ; ?serie=1234 dans l'adresse impose la m�me s�rie � toute la classe.
 const GATLSerie = (MOD, SALT) => {
   const url = new URLSearchParams(location.search).get('serie'), imposee = !!(url && /^\d{1,6}$/.test(url));
   let n = imposee ? +url : 0;
@@ -67,8 +67,8 @@ const GATLSerie = (MOD, SALT) => {
     shuffle: a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; },
     key: k => `gatl-modules:${MOD}:${k}:${n}`,
     badge(host) { const d = document.createElement('div'); d.className = 'serie';
-      d.innerHTML = `<span title="Numéro de ta série d'exercices">Série <b>${n}</b>${imposee ? ' (imposée)' : ''}</span>` + (imposee ? '' : ' <button type="button">🔀 Nouvelle série</button>');
-      const b = d.querySelector('button'); if (b) b.onclick = () => { if (!confirm('Changer de série ? Tes réponses de la série actuelle restent enregistrées, mais tu recommences avec de nouvelles données.')) return;
+      d.innerHTML = `<span title="Num�ro de ta s�rie d'exercices">S�rie <b>${n}</b>${imposee ? ' (impos�e)' : ''}</span>` + (imposee ? '' : ' <button type="button">?? Nouvelle s�rie</button>');
+      const b = d.querySelector('button'); if (b) b.onclick = () => { if (!confirm('Changer de s�rie ? Tes r�ponses de la s�rie actuelle restent enregistr�es, mais tu recommences avec de nouvelles donn�es.')) return;
         try { localStorage.setItem('gatl-modules:serie:' + MOD, 1000 + Math.floor(Math.random() * 9000)); } catch {} location.reload(); };
       host.append(d); } };
   return api;
@@ -78,27 +78,27 @@ const GATLSerie = (MOD, SALT) => {
 'use strict';
 const $ = id => document.getElementById(id), SR = GATLSerie('cout', 41); SR.badge(document.querySelector('header .right'));
 const fr = (x, d = 2) => x.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d }), r2 = x => Math.round(x * 100) / 100, r3 = x => Math.round(x * 1000) / 1000;
-// ---------- données (série) ----------
+// ---------- donn�es (s�rie) ----------
 const CONSO = SR.int(28, 36), GAZOLE = SR.int(150, 185) / 100, PNEUS = SR.int(25, 40) / 1000, ENTR = SR.int(60, 110) / 1000;
 const SAL = SR.int(26, 34), FIXES = SR.int(30, 48) * 1000, JOURS = SR.pick([210, 220, 225, 230]);
 const KM = SR.int(28, 62) * 10, H = SR.int(16, 22) / 2, J = 1, MARGE = SR.pick([8, 10, 12, 15]), PAL = SR.int(18, 33);
 const CK = r3(CONSO / 100 * GAZOLE + PNEUS + ENTR), CJ = r2(FIXES / JOURS), CR = r2(CK * KM + SAL * H + CJ * J), PV = r2(CR * (1 + MARGE / 100)), PP = r2(PV / PAL);
 const QCM = [
-  { q: 'Le prix du gazole augmente de 20 %. Quel terme du coût de revient augmente ?', o: SR.shuffle([['Le coût kilométrique', true], ['Le coût horaire', false], ['Le coût journalier', false]]) },
-  { q: 'Le chauffeur attend 2 heures chez le client avant d’être déchargé. Pourquoi est-ce un coût pour le transporteur ?', o: SR.shuffle([['Le temps du chauffeur est payé (coût horaire) et le camion est immobilisé', true], ['Ce n’est pas un coût : le camion ne roule pas', false], ['Seul le carburant consommé compte', false]]) },
-  { q: 'Le camion revient à vide au dépôt. Que faire pour améliorer la rentabilité ?', o: SR.shuffle([['Chercher un chargement pour le retour (fret de retour)', true], ['Rouler plus vite au retour', false], ['Augmenter la marge sur l’aller uniquement', false]]) }
+  { q: 'Le prix du gazole augmente de 20 %. Quel terme du co�t de revient augmente ?', o: SR.shuffle([['Le co�t kilom�trique', true], ['Le co�t horaire', false], ['Le co�t journalier', false]]) },
+  { q: 'Le chauffeur attend 2 heures chez le client avant d'�tre d�charg�. Pourquoi est-ce un co�t pour le transporteur ?', o: SR.shuffle([['Le temps du chauffeur est pay� (co�t horaire) et le camion est immobilis�', true], ['Ce n'est pas un co�t : le camion ne roule pas', false], ['Seul le carburant consomm� compte', false]]) },
+  { q: 'Le camion revient � vide au d�p�t. Que faire pour am�liorer la rentabilit� ?', o: SR.shuffle([['Chercher un chargement pour le retour (fret de retour)', true], ['Rouler plus vite au retour', false], ['Augmenter la marge sur l'aller uniquement', false]]) }
 ];
 $('data').innerHTML = `<table><tbody>
-  <tr><th colspan="2">Véhicule (semi-remorque)</th></tr><tr><td>Consommation</td><td>${CONSO} L / 100 km</td></tr><tr><td>Prix du gazole</td><td>${fr(GAZOLE)} € HT / L</td></tr><tr><td>Pneumatiques</td><td>${fr(PNEUS, 3)} € / km</td></tr><tr><td>Entretien et réparations</td><td>${fr(ENTR, 3)} € / km</td></tr>
-  <tr><th colspan="2">Personnel</th></tr><tr><td>Coût horaire du conducteur (salaire + charges)</td><td>${SAL},00 € / h</td></tr>
-  <tr><th colspan="2">Coûts fixes du véhicule par an</th></tr><tr><td>Amortissement, assurance, taxes, frais de structure</td><td>${fr(FIXES, 0)} €</td></tr><tr><td>Jours d'exploitation par an</td><td>${JOURS} jours</td></tr>
-  <tr><th colspan="2">Tournée à chiffrer</th></tr><tr><td>Distance totale</td><td>${KM} km</td></tr><tr><td>Durée de service du conducteur</td><td>${fr(H, 1)} h</td></tr><tr><td>Immobilisation du véhicule</td><td>${J} jour</td></tr><tr><td>Marge souhaitée</td><td>${MARGE} % du coût de revient</td></tr><tr><td>Palettes transportées</td><td>${PAL}</td></tr></tbody></table>`;
+  <tr><th colspan="2">V�hicule (semi-remorque)</th></tr><tr><td>Consommation</td><td>${CONSO} L / 100 km</td></tr><tr><td>Prix du gazole</td><td>${fr(GAZOLE)} ? HT / L</td></tr><tr><td>Pneumatiques</td><td>${fr(PNEUS, 3)} ? / km</td></tr><tr><td>Entretien et r�parations</td><td>${fr(ENTR, 3)} ? / km</td></tr>
+  <tr><th colspan="2">Personnel</th></tr><tr><td>Co�t horaire du conducteur (salaire + charges)</td><td>${SAL},00 ? / h</td></tr>
+  <tr><th colspan="2">Co�ts fixes du v�hicule par an</th></tr><tr><td>Amortissement, assurance, taxes, frais de structure</td><td>${fr(FIXES, 0)} ?</td></tr><tr><td>Jours d'exploitation par an</td><td>${JOURS} jours</td></tr>
+  <tr><th colspan="2">Tourn�e � chiffrer</th></tr><tr><td>Distance totale</td><td>${KM} km</td></tr><tr><td>Dur�e de service du conducteur</td><td>${fr(H, 1)} h</td></tr><tr><td>Immobilisation du v�hicule</td><td>${J} jour</td></tr><tr><td>Marge souhait�e</td><td>${MARGE} % du co�t de revient</td></tr><tr><td>Palettes transport�es</td><td>${PAL}</td></tr></tbody></table>`;
 const STEPS = [
-  { id: 'ck', t: '1. Coût kilométrique (CK)', f: 'CK = consommation ÷ 100 × prix du gazole + pneus + entretien', u: '€ / km', v: CK, d: 3, tol: 0.0011, pts: 4 },
-  { id: 'cj', t: '2. Coût journalier (CJ)', f: 'CJ = coûts fixes annuels ÷ jours d’exploitation', u: '€ / jour', v: CJ, d: 2, tol: 0.011, pts: 3 },
-  { id: 'cr', t: '3. Coût de revient de la tournée', f: 'CR = CK × km + coût horaire × heures + CJ × jours', u: '€', v: CR, d: 2, tol: 0.6, pts: 5 },
-  { id: 'pv', t: '4. Prix de vente HT', f: `PV = CR × (1 + ${MARGE} %)`, u: '€', v: PV, d: 2, tol: 0.6, pts: 3 },
-  { id: 'pp', t: '5. Prix par palette', f: 'PV ÷ nombre de palettes', u: '€ / palette', v: PP, d: 2, tol: 0.05, pts: 2 }
+  { id: 'ck', t: '1. Co�t kilom�trique (CK)', f: 'CK = consommation � 100 � prix du gazole + pneus + entretien', u: '? / km', v: CK, d: 3, tol: 0.0011, pts: 4 },
+  { id: 'cj', t: '2. Co�t journalier (CJ)', f: 'CJ = co�ts fixes annuels � jours d'exploitation', u: '? / jour', v: CJ, d: 2, tol: 0.011, pts: 3 },
+  { id: 'cr', t: '3. Co�t de revient de la tourn�e', f: 'CR = CK � km + co�t horaire � heures + CJ � jours', u: '?', v: CR, d: 2, tol: 0.6, pts: 5 },
+  { id: 'pv', t: '4. Prix de vente HT', f: `PV = CR � (1 + ${MARGE} %)`, u: '?', v: PV, d: 2, tol: 0.6, pts: 3 },
+  { id: 'pp', t: '5. Prix par palette', f: 'PV � nombre de palettes', u: '? / palette', v: PP, d: 2, tol: 0.05, pts: 2 }
 ];
 let st = { v: {}, q: {}, done: false };
 try { const s = JSON.parse(localStorage.getItem(SR.key('etat')) || 'null'); if (s) st = s; } catch {}
@@ -106,7 +106,7 @@ const save = () => { try { localStorage.setItem(SR.key('etat'), JSON.stringify(s
 const num = v => parseFloat(String(v ?? '').replace(',', '.').replace(/\s/g, ''));
 const good = s => Math.abs(num(st.v[s.id]) - s.v) <= s.tol;
 function render() {
-  $('steps').innerHTML = STEPS.map(s => `<div class="step"><h4>${s.t}</h4><span class="formule">${s.f}</span><div class="row"><input class="num" style="width:110px" data-v="${s.id}" inputmode="decimal" value="${st.v[s.id] ?? ''}" aria-label="${s.t}"> ${s.u} <small style="color:var(--muted)">(${s.d} décimales)</small>${st.done ? (good(s) ? ' <span class="okc">✓</span>' : ` <span class="ko">✗ ${fr(s.v, s.d)}</span>`) : ''}</div></div>`).join('') +
+  $('steps').innerHTML = STEPS.map(s => `<div class="step"><h4>${s.t}</h4><span class="formule">${s.f}</span><div class="row"><input class="num" style="width:110px" data-v="${s.id}" inputmode="decimal" value="${st.v[s.id] ?? ''}" aria-label="${s.t}"> ${s.u} <small style="color:var(--muted)">(${s.d} d�cimales)</small>${st.done ? (good(s) ? ' <span class="okc">V</span>' : ` <span class="ko">? ${fr(s.v, s.d)}</span>`) : ''}</div></div>`).join('') +
     `<h3>Questions</h3>` + QCM.map((q, k) => `<div class="q"><b>${q.q}</b>${q.o.map(([t, ok], i) => { const sel = st.q[k] === i, cls = st.done ? (ok ? 'ok' : sel ? 'or' : 'sec') : sel ? 'or' : 'sec'; return `<button class="btn ${cls}" style="display:block;width:100%;text-align:left;margin:4px 0" data-k="${k}" data-i="${i}" ${st.done ? 'disabled' : ''}>${t}</button>`; }).join('')}</div>`).join('');
   document.querySelectorAll('[data-v]').forEach(e => e.oninput = () => { st.v[e.dataset.v] = e.value.trim(); save(); });
   document.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { st.q[b.dataset.k] = +b.dataset.i; save(); render(); });
@@ -116,14 +116,15 @@ $('check').onclick = () => {
   const pts = STEPS.reduce((s, x) => s + (good(x) ? x.pts : 0), 0), q = QCM.filter((x, k) => x.o[st.q[k]]?.[1]).length, tot = pts + q;
   const kmc = r2(CK * KM), hc = r2(SAL * H), jc = r2(CJ * J);
   $('fb').innerHTML = `<p><span class="score">${tot} / 20</span></p><table>${STEPS.map(s => `<tr><td>${s.t}</td><td><b>${good(s) ? s.pts : 0} / ${s.pts}</b></td></tr>`).join('')}<tr><td>Questions</td><td><b>${q} / 3</b></td></tr></table>
-   <p class="info">Détail : ${CONSO} ÷ 100 × ${fr(GAZOLE)} + ${fr(PNEUS, 3)} + ${fr(ENTR, 3)} = <b>${fr(CK, 3)} €/km</b> ; ${fr(CK, 3)} × ${KM} + ${SAL} × ${fr(H, 1)} + ${fr(CJ)} × ${J} = <b>${fr(CR)} €</b> ; × ${fr(1 + MARGE / 100)} = <b>${fr(PV)} €</b>.</p>`;
+   <p class="info">D�tail : ${CONSO} � 100 � ${fr(GAZOLE)} + ${fr(PNEUS, 3)} + ${fr(ENTR, 3)} = <b>${fr(CK, 3)} ?/km</b> ; ${fr(CK, 3)} � ${KM} + ${SAL} � ${fr(H, 1)} + ${fr(CJ)} � ${J} = <b>${fr(CR)} ?</b> ; � ${fr(1 + MARGE / 100)} = <b>${fr(PV)} ?</b>.</p>`;
   const T = kmc + hc + jc, part = x => Math.round(x / T * 100);
   $('decomp').innerHTML = `<div class="bar"><span style="width:${part(kmc)}%;background:#0d628d">km ${part(kmc)} %</span><span style="width:${part(hc)}%;background:#f07628">heures ${part(hc)} %</span><span style="width:${100 - part(kmc) - part(hc)}%;background:#1f8a52">jour ${100 - part(kmc) - part(hc)} %</span></div>
-   <p style="font-size:13px">Terme kilométrique ${fr(kmc)} € · terme horaire ${fr(hc)} € · terme journalier ${fr(jc)} €. Le <b>carburant</b> pèse à lui seul ${part(CONSO / 100 * GAZOLE * KM)} % du coût de la tournée.</p>`;
+   <p style="font-size:13px">Terme kilom�trique ${fr(kmc)} ? � terme horaire ${fr(hc)} ? � terme journalier ${fr(jc)} ?. Le <b>carburant</b> p�se � lui seul ${part(CONSO / 100 * GAZOLE * KM)} % du co�t de la tourn�e.</p>`;
   try { localStorage.setItem('gatl-modules:cout', JSON.stringify({ note: tot, serie: SR.n, date: Date.now() })); } catch {}
 };
-$('reset').onclick = () => { st = { v: {}, q: {}, done: false }; save(); render(); $('fb').replaceChildren(); $('decomp').innerHTML = '<p style="color:var(--muted);font-size:13px">Apparaît une fois tes calculs vérifiés.</p>'; };
+$('reset').onclick = () => { st = { v: {}, q: {}, done: false }; save(); render(); $('fb').replaceChildren(); $('decomp').innerHTML = '<p style="color:var(--muted);font-size:13px">Appara�t une fois tes calculs v�rifi�s.</p>'; };
 render();
 window.__module = { STEPS: STEPS.map(s => ({ id: s.id, v: s.v, d: s.d })), QCM };
 })();
 </script></body></html>
+
