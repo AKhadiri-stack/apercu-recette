@@ -4,7 +4,7 @@
   python3 modules3d.py extraire PAGE.html DOSSIER
   python3 modules3d.py inserer  PAGE.html DOSSIER module.js [module.js ...]
 
-L'insertion ne touche que les modules nommés : le reste du fichier est conservé à l'octet près.
+Un module absent du paquet est ajouté. L'insertion ne touche que les modules nommés : le reste du fichier est conservé à l'octet près.
 """
 import json
 import pathlib
@@ -41,6 +41,9 @@ def main():
     elif action == 'inserer':
         for nom in noms:
             source = (dossier / nom).read_bytes().decode('utf-8')
+            if json.dumps(PREFIXE + nom) + ':' not in texte:   # module nouveau : ajouté en tête du paquet
+                ou = texte.index('{', texte.index('"modules"')) + 1
+                texte = texte[:ou] + json.dumps(PREFIXE + nom) + ':"",' + texte[ou:]
             i, fin = position(texte, nom)
             texte = texte[:i] + json.dumps(source, ensure_ascii=False).replace('</', '<\\/') + texte[fin:]
         pathlib.Path(page).write_bytes(texte.encode('utf-8'))

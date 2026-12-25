@@ -17,6 +17,9 @@
   try {
     const d = new DOMParser().parseFromString(await lire('../demo-chateau-3d/entrepot-v34-portail.html'), 'text/html'), P = JSON.parse(d.getElementById('cel-package').textContent);
     for (const [k, m] of Object.entries(P.data)) if (/^data\/missions\//.test(k)) L.push(deFiche('Missions Château d’Épluches', S.fiche(m)));
+    // Cas du quai : la fiche vient du module que joue l'élève, pas d'une copie.
+    const u = URL.createObjectURL(new Blob([P.modules['@cel/js/casquai3d.js']], { type: 'text/javascript' })), Q = await import(u); URL.revokeObjectURL(u);
+    for (const id of Object.keys(Q.CAS_QUAI)) L.push(deFiche('Simulations 3D au quai', { ...Q.ficheCas(id), entreprise: DEUX + ', au choix' }));
   } catch { manques.push('missions 3D'); }
   for (const [id, m] of Object.entries(S.MODULES)) L.push(deFiche(m.entreprise ? 'CAP R · relation client' : 'Modules d’entraînement', { ...m, id, titre: S.titreModule(id),
     contexte: m.contexte.replace('@', DEUX), consignes: 1, documents: ['Données affichées à l’écran, renouvelées à chaque série'], etapes: ['Lire la situation', 'Répondre', 'Vérifier et corriger'], bareme: 'Note sur 20 calculée par le module', corrige: 'Affiché après vérification',

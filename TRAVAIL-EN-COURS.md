@@ -118,6 +118,7 @@ Base volontairement coupée, contrôle des horaires simulé « ouvert ».
 | 13 | Textures, éclairage et qualité 3D réglable (A19) | Fait, testé sur les deux sites |
 | 14 | Déchargement latéral relié au portail ; [plan de la modification de base](base-de-donnees/PLAN.md) | Fait, appliqué et essayé sur `gatl-dev` |
 | 15 | Documents à côté des questions, 3D sur téléphone, obstacles hauts (A20, A21) | Fait, testé sur les deux sites |
+| 16 | Quatre cas du quai dans les deux entreprises : latéral côté par côté, livraison express, pont mobile et tente, chariot embarqué. Textes et barème dans `casquai3d.js`, décors dans `decorquai3d.js`, moteur dans `jeu3d.js` | Fait, notes des nouveaux modules non reçues par la base |
 
 Le bilan complet est dans [RAPPORT-RECETTE.md](RAPPORT-RECETTE.md).
 
@@ -150,6 +151,7 @@ Les scripts sont dans `outils-recette/`, à lancer depuis la racine. Playwright 
 | `envoi-notes.cjs` | Situations : note gardée puis envoyée une seule fois |
 | `demarrage-engins.cjs CEL`, puis `NOR` | 48 démarrages de missions en rayonnage |
 | `perf-3d.cjs` | Coût d'affichage par site et par qualité |
+| `cas-quai.cjs CEL side avarie`, puis `NOR` | Un cas du quai de bout en bout : `side`, `express`, `pont`, `tente`, `embarque` ; constats `conforme`, `manquant`, `avarie`, `reference` |
 | `modules3d.py` | Extraire ou réinsérer un module du paquet 3D |
 
 ## 4. Prochaine action
@@ -161,3 +163,4 @@ Les scripts sont dans `outils-recette/`, à lancer depuis la racine. Playwright 
 1. Alix relit les compétences associées aux 10 modules.
 2. Alix essaie la branche sur un vrai Chromebook et imprime une feuille.
 3. Ensuite : résultats du simulateur Noroît séparé (demande un autre accord sur la base).
+4. Accord d'Alix à demander avant de recevoir en base les notes des quatre nouveaux cas. `envoi-reel.cjs` suit l'ancien déroulé du latéral : l'adapter avant de le relancer.

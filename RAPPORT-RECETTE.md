@@ -6,7 +6,11 @@ Branche `recette/lots-gatl`. **Le brief n'est pas terminé** : les parties qui r
 
 | Fonctionnalité | Noroît | Château d'Épluches | Tests | Base utilisée | Statut |
 |---|---|---|---|---|---|
-| Déchargement par le côté, 11 étapes | Oui | Oui | Mission complète sur les deux sites ; prise au clavier | Aucune | Fait |
+| Déchargement latéral, un seul côté à la fois | Oui | Oui | Deux palettes, autre côté verrouillé, erreurs volontaires, bilan | Simulée | Fait |
+| Livraison express, camionnette et une palette | Oui | Oui | Mission complète, erreurs volontaires, bilan | Aucune | Fait, note gardée sur l'appareil |
+| Pont mobile quand le quai est occupé | Oui | Oui | Mission complète, pont franchi au clavier, bilan | Aucune | Fait, note gardée sur l'appareil |
+| Tente extérieure du parking | Oui | Oui | Mission complète, équipements, zone tampon, bilan | Aucune | Fait, note gardée sur l'appareil |
+| Chariot embarqué du transporteur | Oui | Oui | Mission complète, contrôle avant stock, bilan | Aucune | Fait, note gardée sur l'appareil |
 | Arrivée du camion en marche arrière | Oui | Oui | Images et contrôle des obstacles fixes | Aucune | Fait |
 | Déchargement latéral ouvert depuis le portail | Oui | Oui | Mission complète avec un élève fictif, note envoyée une fois | Réelle et simulée | Fait, note reçue par `gatl-dev` |
 | Missions en rayonnage (ENGIN-1 à 4) | Oui | Corrigé | 48 démarrages sur 48 par site | Aucune | Fait |
@@ -45,6 +49,8 @@ Branche `recette/lots-gatl`. **Le brief n'est pas terminé** : les parties qui r
 Aucun fichier supprimé.
 
 ## 2. Fonctionnalités ajoutées
+
+- **Cas du quai (lot 16)** : latéral côté par côté, livraison express, pont mobile, tente du parking, chariot embarqué. Chaque cas a un contexte, un rôle, des consignes, des erreurs possibles, des compétences, un barème sur 20 et une reprise des erreurs. Les fiches professeur lisent le même fichier que l'exercice.
 
 - **Quai** : camion bâché, accès latéral, mise en sécurité imposée, contrôle, anomalie, zones STOCK et LITIGE.
 - **PFMP** : entreprises, candidatures, relances, entretiens, démarches, journal, bilan, auto-évaluation, alertes, PDF.
@@ -130,6 +136,27 @@ Les pages sont vraiment jouées, mais aucune donnée ne part vers la base. Ces e
 | Modification et retour arrière sur une base locale jetable | Acceptés, sans perte |
 | 221 scripts | Valides ; `integrite-reponses.js`, qui est un module, est signalé à tort |
 
+### F. Quatre nouveaux cas du quai (lot 16)
+
+Navigateur réel, aperçu professeur, sans envoi à un serveur. Chaque cas est joué à Noroît **et** au Château d'Épluches, de l'arrivée du véhicule au bilan.
+
+| Contrôle, pour chaque cas et chaque site | Résultat |
+|---|---|
+| Mauvais choix, geste trop tôt, geste interdit, mauvais constat, « ranger avant de contrôler » | Refusés, expliqués et comptés |
+| Chariot bloqué avant le feu vert | Oui |
+| Contacts avec un obstacle pendant la manœuvre (camion, bâche, barrière, pont, poteaux) | 0 aux points contrôlés |
+| Palette conforme vers le stock (ou la zone tampon), palette avec anomalie vers LITIGE | Oui |
+| Note sur 20 en 7 critères, erreurs revues par des questions | Oui |
+| Bilan A4 au nom de la bonne entreprise | Oui |
+| Erreurs de page | 0 |
+
+- Latéral : ouvrir l'autre côté pendant le travail est refusé. Le côté 2 est fermé par sa bâche et une barrière, qui sont de vrais obstacles. Il s'ouvre seulement quand le côté 1 est fermé et verrouillé.
+- Pont mobile : passage réel au clavier sur 8,5 m, sans contact.
+- Chariot embarqué : la palette au sol ne peut pas être prise avant le contrôle.
+- Élève fictif, serveur simulé, deux sites : la note du latéral part une seule fois. Les quatre nouvelles notes restent sur l'ordinateur, sans envoi.
+- Anciens exercices rejoués : quai arrière, missions en rayonnage, obstacles, personnages, téléphone, fiches (123 complètes), suivi de classe et ouverture de toutes les pages en trois formats, sans erreur.
+- Limites : une partie des déplacements est placée par l'essai, puis la prise et la dépose sont faites par l'aide à la manœuvre. Le trajet complet au volant par un élève reste à essayer.
+
 ### Pas encore testé
 
 - Connexion avec un code élève.
@@ -161,6 +188,11 @@ Les 5 modules CAP-R ont aussi leur carte de mission. Le plateau technique 3D gar
 - Entraînements E21, E22 et E32 : résultats gardés dans le navigateur. Les écrits sont à noter par le professeur.
 
 ## 11. Points nécessitant une validation
+
+- **Notes des quatre nouveaux cas** : `gatl-dev` ne connaît pas les modules `quai-express`, `quai-pont-mobile`, `quai-tente` et `quai-embarque`. Les notes restent sur l'ordinateur et le bilan s'imprime. Les recevoir dans le Bilan CPro demande une nouvelle modification de base. **Rien n'est appliqué, rien n'est lancé.**
+- **Ouverture par le professeur** : pour la même raison, ces quatre cas s'ouvrent depuis l'entrepôt 3D (touche J, « Manutention au quai »), pas encore par un réglage du tableau de bord.
+- **Compétences des nouveaux cas** : C1.3.2, C1.4.1 et C4.2.2, reprises du déchargement latéral. À relire.
+- **Barème du déchargement latéral** : il passe aux 7 critères des nouveaux cas, toujours sur 20. Les anciennes notes ne changent pas.
 
 1. Intitulé « 2CAPR – CAP Relation Clientèle », **à confirmer**.
 2. Nombre de semaines de PFMP : 20 par défaut, modifiable par l'élève.

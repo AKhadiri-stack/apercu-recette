@@ -1,38 +1,5 @@
-// Déchargement latéral, de bout en bout, sur un site : node cote1.cjs CEL|NOR cas
-const {ouvrir}=require('./commun3d.cjs');const site=process.argv[2]||'CEL',cas=process.argv[3]||'conforme';
-const sortie=(process.argv[4]||require('os').tmpdir())+'/';
-(async()=>{const t=await ouvrir(require('path').resolve(__dirname,'..'),site=='CEL'?8126:8127);
-const p=await t.page('demo-chateau-3d/entrepot-v34-portail.html?demo=1#!monde3d.html?demo=1&q=bas',()=>sessionStorage.setItem('cel:demo:teacher','1'));
-for(let i=0;i<80&&!(await p.evaluate(()=>!!window.__cel3d?.ready).catch(()=>0));i++)await p.waitForTimeout(700);
-await p.evaluate(s=>{__cel3d.player.g.position.set(s=='NOR'?406:41,0,s=='NOR'?112:52);__cel3d.game.start('ENGIN-1',{dockMode:'side'});},site);
-await p.waitForTimeout(200);const et=()=>p.evaluate(()=>({e:__cel3d.game.banc.etape(),v:__cel3d.game.banc.veh(),p:__cel3d.game.banc.palettes(),q:__cel3d.game.banc.quaiEtat()}));
-const jusqu=async(e,max=40)=>{for(let i=0;i<max*2;i++){if((await et()).e===e)return true;await p.waitForTimeout(500)}throw Error('attendu '+e+' : '+JSON.stringify(await et()))};
-const clic=s=>p.evaluate(s=>document.querySelector(s).click(),s);
-await p.evaluate(c=>__cel3d.game.banc.quaiCas(c),cas);
-await p.waitForTimeout(700);await p.screenshot({path:sortie+`cote-${site}-0arrive.png`});if(await p.evaluate(()=>!!document.querySelector('[data-acces]')))throw Error('accès proposé pendant l’arrivée');await clic('#q-passer');console.log(site,JSON.stringify(await et()));await p.screenshot({path:sortie+`cote-${site}-1ferme.png`});
-await clic('[data-acces=quai]');console.log('erreur accès comptée',(await et()).q.erreurs.acces);
-await clic('[data-acces=cote]');await jusqu('securite');
-await clic('[data-geste=bache]');console.log('bâche trop tôt refusée',(await et()).q.erreurs.securite,(await et()).q.gestes);
-for(const g of ['arret','cales','documents','zone','bache','ridelles'])await clic(`[data-geste=${g}]`);
-await jusqu('scan');await p.screenshot({path:sortie+`cote-${site}-2ouvert.png`});
-await clic('#g-scan');await jusqu('pick');
-await p.evaluate(()=>__cel3d.game.debug.startAuto());await p.waitForTimeout(3500);await p.screenshot({path:sortie+`cote-${site}-3prise.png`});
-await jusqu('transport');for(let i=0;i<60&&(await p.evaluate(()=>__cel3d.game.debug.autoOp()));i++)await p.waitForTimeout(500);
-console.log('après prise',JSON.stringify((await et()).v));
-await p.evaluate(()=>{const b=__cel3d.game.banc,q=b.quaiEtat();b.placer(q.x,q.z+8,Math.PI,.15)});
-console.log('plan dépose',await p.evaluate(()=>JSON.stringify(__cel3d.game.debug.autoPlan())));
-await p.evaluate(()=>__cel3d.game.debug.startAuto());await jusqu('controle');
-console.log('posée',JSON.stringify((await et()).p));await p.screenshot({path:sortie+`cote-${site}-4controle.png`});
-for(let i=0;i<60&&(await p.evaluate(()=>__cel3d.game.debug.autoOp()));i++)await p.waitForTimeout(500);
-await p.evaluate(c=>{document.querySelector('#q-constat').value=c;document.querySelector('#q-valider').click()},cas);await jusqu('reprise');
-await p.evaluate(()=>__cel3d.game.debug.startAuto());await jusqu('rangement');for(let i=0;i<60&&(await p.evaluate(()=>__cel3d.game.debug.autoOp()));i++)await p.waitForTimeout(500);
-await p.evaluate(c=>{const b=__cel3d.game.banc,q=b.quaiEtat(),z=q.zones[c==='conforme'?0:1];b.placer(z.x-3.3,z.z,Math.PI/2,.15)},cas);
-await p.evaluate(()=>__cel3d.game.debug.startAuto());await jusqu('fin');
-await p.screenshot({path:sortie+`cote-${site}-5fin.png`});await clic('#g-end');await p.waitForSelector('#g-imprimer',{state:'attached',timeout:30000});
-console.log('mesures',await p.evaluate(()=>JSON.stringify(__cel3d.game.banc.mesures())));
-console.log('bilan',await p.evaluate(()=>[...document.querySelectorAll('*')].find(e=>e.id&&/game-panel|game-shell/.test(e.id))?.innerText?.slice(0,900)));
-// Bilan imprimable : la feuille A4 produite par le bouton est rendue en PDF
-await p.evaluate(()=>{const b=document.querySelector('#g-imprimer');b.click();const f=document.getElementById('g-feuille');f.onload=null;window.__feuille=f.srcdoc});
-const feuille=await p.evaluate(()=>window.__feuille),pg=await t.ctx.newPage();await pg.setContent(feuille);await pg.pdf({path:sortie+`bilan-3d-${site}.pdf`,preferCSSPageSize:true,printBackground:true});
-if(!feuille.includes(site=='NOR'?'Noroît Distribution':'Château d’Épluches Log')||!/Résultat : \d+ \/ \d+/.test(feuille))throw Error('bilan imprimé incomplet');console.log('bilan PDF',sortie+`bilan-3d-${site}.pdf`);
-console.log('ERREURS',p.erreurs);await t.fin()})().catch(e=>{console.log('ECHEC',e.message);process.exit(1)});
+// Déchargement latéral, côté 1 puis côté 2 : node quai-lateral.cjs CEL|NOR [conforme|manquant|avarie|reference] [dossier]
+// L'exercice fait maintenant partie des cas du quai : cas-quai.cjs le joue de bout en bout.
+const [, , site = 'CEL', cas = 'conforme', dossier = require('os').tmpdir()] = process.argv;
+process.argv = [process.argv[0], process.argv[1], site, 'side', cas, dossier, site === 'CEL' ? '8126' : '8127'];
+require('./cas-quai.cjs');

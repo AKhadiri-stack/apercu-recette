@@ -6,7 +6,7 @@ for(let i=0;i<80&&!(await p.evaluate(()=>!!window.__cel3d?.ready).catch(()=>0));
 await p.evaluate(s=>{__cel3d.player.g.position.set(s=='NOR'?406:41,0,s=='NOR'?112:52);__cel3d.game.start('ENGIN-1',{dockMode:'side'});},site);
 await p.waitForTimeout(800);const S=()=>p.evaluate(()=>{const b=__cel3d.game.banc;return{e:b.etape(),v:b.veh(),m:b.mesures(),p:b.palettes()[0]}});
 await p.keyboard.down('z');await p.waitForTimeout(800);await p.keyboard.up('z');console.log(site,'avant sécurisation, chariot bloqué :',(await S()).v.z);
-for(const s of ['#q-passer','[data-acces=cote]','[data-geste=arret]','[data-geste=cales]','[data-geste=documents]','[data-geste=zone]','[data-geste=bache]','[data-geste=ridelles]','#g-scan'])await p.evaluate(s=>document.querySelector(s).click(),s);
+for(const s of ['#q-passer','[data-acces=cote]','[data-geste=arret]','[data-geste=cales]','[data-geste=documents]','[data-geste=verrou2]','[data-geste=zone]','[data-geste=bache]','[data-geste=ridelles]','#g-scan'])await p.evaluate(s=>document.querySelector(s).click(),s);
 await p.evaluate(()=>{document.activeElement?.blur()});
 const tenir=async(k,ok,max=25)=>{await p.keyboard.down(k);const t0=Date.now();let s;do{await p.waitForTimeout(60);s=await S()}while(!ok(s)&&Date.now()-t0<max*1000);await p.keyboard.up(k);await p.waitForTimeout(300);return S()};
 // 1. fourches basses : le plateau doit arrêter le chariot
