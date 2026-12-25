@@ -1,6 +1,6 @@
-// Fermeture commune à tous les dossiers élève, y compris les liens directs.
-// 17/12 · hors simulateur 3D, un repère {{sim.xxx|valeur}} affiche sa valeur par défaut au lieu des accolades.
-const valeursSimulateur = t => String(t ?? '').replace(/\{\{\s*sim\.[A-Za-z0-9_]+\s*(?:\|\s*([^}]*?))?\s*\}\}/g, (_, v) => (v ?? '').trim() || '—');
+// Fermeture commune � tous les dossiers �l�ve, y compris les liens directs.
+// 17/12 � hors simulateur 3D, un rep�re {{sim.xxx|valeur}} affiche sa valeur par d�faut au lieu des accolades.
+const valeursSimulateur = t => String(t ?? '').replace(/\{\{\s*sim\.[A-Za-z0-9_]+\s*(?:\|\s*([^}]*?))?\s*\}\}/g, (_, v) => (v ?? '').trim() || '-');
 {
   const guard = document.createElement('script');
   guard.src = new URL('../horaires-eleves.js', document.currentScript.src).href;
@@ -42,17 +42,17 @@ function show(id) {
   if ($('accessWrap')) $('accessWrap').hidden = id !== 'login';
   $('logout').hidden = id === 'login';
 }
-const MESSAGES_ACCES = {EXERCICE_FERME:'Cet exercice vient d’être fermé par ton professeur.', MISSION_NON_AFFECTEE:'Cet exercice n’est pas ouvert à ta classe.', EXERCICE_ARCHIVE:'Cet exercice a été retiré par ton professeur. Ta copie et ta note sont conservées : demande-les-lui si tu veux les revoir.', VERSION_NON_AFFECTEE:'Cette version de l’exercice n’est plus celle de ta classe. Recharge la page.', SESSION_INVALIDE:'Ta session a expiré. Reconnecte-toi avec ton code.', ACCES_ELEVES_FERME:'L’accès élève est fermé en dehors des heures de cours.'};
+const MESSAGES_ACCES = {EXERCICE_FERME:'Cet exercice vient d'�tre ferm� par ton professeur.', MISSION_NON_AFFECTEE:'Cet exercice n'est pas ouvert � ta classe.', EXERCICE_ARCHIVE:'Cet exercice a �t� retir� par ton professeur. Ta copie et ta note sont conserv�es : demande-les-lui si tu veux les revoir.', VERSION_NON_AFFECTEE:'Cette version de l'exercice n'est plus celle de ta classe. Recharge la page.', SESSION_INVALIDE:'Ta session a expir�. Reconnecte-toi avec ton code.', ACCES_ELEVES_FERME:'L'acc�s �l�ve est ferm� en dehors des heures de cours.'};
 const texteAcces = e => MESSAGES_ACCES[String(e?.message || '').trim()] || e?.message || 'Exercice indisponible';
-function errText() { return 'Connexion au serveur impossible. Réessaie dans un instant.'; }
+function errText() { return 'Connexion au serveur impossible. R�essaie dans un instant.'; }
 $('login').addEventListener('submit', async event => {
   event.preventDefault();
   const button = event.currentTarget.querySelector('button');
   button.disabled = true;
-  $('loginStatus').textContent = 'Vérification du code…';
+  $('loginStatus').textContent = 'V�rification du code.';
   try {
     const result = await rpc('gatl_portal_login', {p_code: $('code').value});
-    if (result.error) { $('loginStatus').textContent = 'Code incorrect ou expiré. Vérifie le message reçu sur Pronote.'; return; }
+    if (result.error) { $('loginStatus').textContent = 'Code incorrect ou expir�. V�rifie le message re�u sur Pronote.'; return; }
     if (!result.demo) sessionStorage.setItem(sessionKey, result.token);
     if (result.demo) result.demoCode = $('code').value;
     user = result;
@@ -64,9 +64,9 @@ $('login').addEventListener('submit', async event => {
 });
 async function catalog() {
   show('catalog');
-  $('welcome').textContent = user.demo ? 'Démo professeur' : 'Tes activités';
+  $('welcome').textContent = user.demo ? 'D�mo professeur' : 'Tes activit�s';
   $('cards').replaceChildren();
-  $('catalogStatus').textContent = 'Chargement…';
+  $('catalogStatus').textContent = 'Chargement.';
   if ($('courseFilter')) $('courseFilter').hidden = true;
   try {
     const [listing, dashboard] = await Promise.all([
@@ -102,8 +102,8 @@ async function catalog() {
         const art=el('div',null,'cardPictogram'); art.dataset.station=key; art.append(pictogram(icon)); card.append(art);
       }
       card.dataset.title = [item.title,item.service,item.summary].filter(Boolean).join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-      card.append(el('small', [item.service,item.duration+' min'].filter(Boolean).join(' · ')), el('h2',item.title), el('p',item.summary));
-      if (record?.grade) card.append(el('p', 'Note : ' + new Intl.NumberFormat('fr-FR').format(record.grade.score) + '/' + record.grade.max + (record.grade.comment ? ' · ' + record.grade.comment : '')));
+      card.append(el('small', [item.service,item.duration+' min'].filter(Boolean).join(' � ')), el('h2',item.title), el('p',item.summary));
+      if (record?.grade) card.append(el('p', 'Note : ' + new Intl.NumberFormat('fr-FR').format(record.grade.score) + '/' + record.grade.max + (record.grade.comment ? ' � ' + record.grade.comment : '')));
       const button = el('button', record?.status === 'submitted' ? 'Voir ma copie' : (record ? 'Reprendre' : 'Ouvrir la mission'));
       button.disabled = Boolean(access && !access.unlocked);
       button.addEventListener('click', () => {
@@ -112,9 +112,9 @@ async function catalog() {
       card.append(button);
       $('cards').append(card);
     }
-    // 16/12 · Exercices retirés par le professeur (version archivée) : carte en LECTURE SEULE.
-    // On n'affiche que ce qui a déjà été communiqué à l'élève : le serveur ne renvoie « grade »
-    // que si la note a été publiée (cel_grades.released). Aucun bouton, aucun corrigé, pas d'énoncé.
+    // 16/12 � Exercices retir�s par le professeur (version archiv�e) : carte en LECTURE SEULE.
+    // On n'affiche que ce qui a d�j� �t� communiqu� � l'�l�ve : le serveur ne renvoie � grade �
+    // que si la note a �t� publi�e (cel_grades.released). Aucun bouton, aucun corrig�, pas d'�nonc�.
     const retires = new Map();
     if (!user.demo) {
       const auCatalogue = new Set(listing.map(m => m.id));
@@ -130,23 +130,23 @@ async function catalog() {
       card.dataset.retire = '1';
       card.style.cssText = 'opacity:.92;border-left:4px solid #8a93a0';
       card.dataset.title = [titre, missionId].join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-      card.append(el('small', 'Exercice retiré par le professeur'), el('h2', titre),
-        el('p', 'Version ' + (record.mission_version ?? '?') + ' · ' + (record.status === 'submitted' ? 'copie rendue' : 'travail commencé') + '. L’énoncé n’est plus accessible.'));
+      card.append(el('small', 'Exercice retir� par le professeur'), el('h2', titre),
+        el('p', 'Version ' + (record.mission_version ?? '?') + ' � ' + (record.status === 'submitted' ? 'copie rendue' : 'travail commenc�') + '. L'�nonc� n'est plus accessible.'));
       if (record.grade) {
         card.append(el('p', 'Note : ' + new Intl.NumberFormat('fr-FR').format(record.grade.score) + '/' + record.grade.max
-          + (record.grade.comment ? ' · ' + record.grade.comment : '')));
+          + (record.grade.comment ? ' � ' + record.grade.comment : '')));
       } else {
-        card.append(el('p', 'Aucune note publiée pour cet exercice.'));
+        card.append(el('p', 'Aucune note publi�e pour cet exercice.'));
       }
       $('cards').append(card);
     }
     if ($('courseSearch')) {
       $('courseSearch').value = '';
-      $('courseCount').textContent = modules.length + ' exercice(s)' + (retires.size ? ' + ' + retires.size + ' retiré(s)' : '');
+      $('courseCount').textContent = modules.length + ' exercice(s)' + (retires.size ? ' + ' + retires.size + ' retir�(s)' : '');
     }
-    $('catalogStatus').textContent = user.demo ? 'Explore les missions. Les réponses saisies en démo restent dans cette page.' : (modules.length ? '' : (retires.size ? 'Aucun exercice ouvert en ce moment. Les exercices retirés par ton professeur restent affichés avec leur note publiée.' : 'Aucune activité attribuée pour le moment.'));
+    $('catalogStatus').textContent = user.demo ? 'Explore les missions. Les r�ponses saisies en d�mo restent dans cette page.' : (modules.length ? '' : (retires.size ? 'Aucun exercice ouvert en ce moment. Les exercices retir�s par ton professeur restent affich�s avec leur note publi�e.' : 'Aucune activit� attribu�e pour le moment.'));
   } catch (error) {
-    if (/SESSION_INVALIDE/.test(error.message)) { await logout(); $('loginStatus').textContent = 'Session expirée. Entre de nouveau ton code.'; }
+    if (/SESSION_INVALIDE/.test(error.message)) { await logout(); $('loginStatus').textContent = 'Session expir�e. Entre de nouveau ton code.'; }
     else $('catalogStatus').textContent = errText();
   }
 }
@@ -179,6 +179,24 @@ async function saveSignals(state,token) {
   const list=state.events.splice(0);
   try { await rpc('cel_log_events',{p_token:token,p_attempt:state.id,p_events:list}); }
   catch { state.events.unshift(...list); }
+}
+// Courriel remis comme document : en-t�te (exp�diteur, destinataire, date, objet) puis texte. Tout est pos� comme texte, jamais comme code HTML.
+function courriel(doc) {
+  const bloc = el('div',null,'courriel');
+  bloc.style.cssText = 'border:1px solid #cfdbe6;border-radius:10px;padding:12px 14px;margin:8px 0;background:#fff;color:#14324f;overflow-wrap:anywhere';
+  const entete = el('div');
+  entete.style.cssText = 'border-bottom:1px solid #cfdbe6;padding-bottom:8px;margin-bottom:10px';
+  for (const [cle, nom] of [['from','De'],['to','�'],['date','Date'],['subject','Objet']]) {
+    if (!doc[cle]) continue;
+    const ligne = el('div');
+    ligne.append(el('strong',nom + ' : '),document.createTextNode(doc[cle]));
+    entete.append(ligne);
+  }
+  const texte = el('div',valeursSimulateur(doc.body));
+  texte.style.whiteSpace = 'pre-line';
+  if (entete.childElementCount) bloc.append(entete);
+  bloc.append(texte);
+  return bloc;
 }
 function safeDocument(markup) {
   const allowed = new Set(['P','DIV','SPAN','BR','B','STRONG','EM','I','U','UL','OL','LI','TABLE','THEAD','TBODY','TR','TH','TD','H3','H4','BLOCKQUOTE','DL','DT','DD','SUP','SUB']);
@@ -219,13 +237,15 @@ function changed(id, value) {
   current.dirty = true;
   localDraft();
   if (user.demo) return;
-  $('saveStatus').textContent = 'Enregistrement…';
+  $('saveStatus').textContent = 'Enregistrement.';
   clearTimeout(timer);
   timer = setTimeout(() => flush(), 650);
 }
 function question(q, position) {
   const field = el('fieldset');
-  const legend = el('legend', position + '. ' + q.label + (q.unit ? ' (' + q.unit + ')' : ''));
+  // L'unit� n'est ajout�e que si l'intitul� ne la donne pas d�j� : � (?) � ou � (? HT) �.
+  const unite = q.unit && !['(' + q.unit + ')', '(' + q.unit + ' '].some(u => q.label.includes(u)) ? ' (' + q.unit + ')' : '';
+  const legend = el('legend', position + '. ' + q.label + unite);
   field.append(legend);
   if (q.help) field.append(el('p',q.help,'muted'));
   const value = current.answers[q.id];
@@ -237,7 +257,7 @@ function question(q, position) {
   const input = (name, value, update, type = 'text') => {
     const control = mark(el(type === 'long' ? 'textarea' : 'input'),name);
     if (type === 'number') control.inputMode = 'decimal';
-    if (type === 'text' && q.type === 'short') { const lim = Number(q.maxLength) || 40; control.maxLength = lim; control.placeholder ||= lim + ' caractères maximum'; control.title = 'Réponse courte : ' + lim + ' caractères maximum'; } // RC9 · réponses courtes limitées à 40 caractères
+    if (type === 'text' && q.type === 'short') { const lim = Number(q.maxLength) || 40; control.maxLength = lim; control.placeholder ||= lim + ' caract�res maximum'; control.title = 'R�ponse courte : ' + lim + ' caract�res maximum'; } // RC9 � r�ponses courtes limit�es � 40 caract�res
     control.value = value ?? '';
     responseGuard.protectResponse(control, {
       threshold: type === 'long' ? 60 : 20,
@@ -264,14 +284,14 @@ function question(q, position) {
     const cells = {...(value || {})};
     field.append(table(q.columns,q.rows,cell => {
       if (cell && typeof cell === 'object' && cell.input) {
-        return input(q.label + ' · ' + cell.input,cells[cell.input],v => { cells[cell.input] = v; changed(q.id,{...cells}); });
+        return input(q.label + ' � ' + cell.input,cells[cell.input],v => { cells[cell.input] = v; changed(q.id,{...cells}); });
       }
       return document.createTextNode(String(cell ?? ''));
     }));
   } else if (q.type === 'order') {
     const choices = el('div',null,'order');
     for (let i = 0; i < q.items.length; i++) {
-      const select = mark(el('select'),q.label + ' · position ' + (i + 1));
+      const select = mark(el('select'),q.label + ' � position ' + (i + 1));
       select.append(new Option('Position ' + (i + 1), ''));
       const sorted = [...q.items].sort((a,b) => a.label.localeCompare(b.label,'fr'));
       sorted.forEach(item => select.append(new Option(item.label,item.v)));
@@ -281,14 +301,14 @@ function question(q, position) {
     }
     field.append(choices);
   } else {
-    if (q.minWords) field.append(el('small','Minimum conseillé : ' + q.minWords + ' mots.'));
+    if (q.minWords) field.append(el('small','Minimum conseill� : ' + q.minWords + ' mots.'));
     field.append(input(q.label,value,v => changed(q.id,v),q.type === 'number' ? 'number' : q.type === 'short' ? 'text' : 'long'));
   }
   return field;
 }
 async function openMission(item, access, button) {
   button.disabled = true;
-  $('catalogStatus').textContent = 'Ouverture de la mission…';
+  $('catalogStatus').textContent = 'Ouverture de la mission.';
   try {
     responseGuard ||= await responseGuardReady;
     settleExerciseTab ||= responseGuard.observeTab({
@@ -300,7 +320,8 @@ async function openMission(item, access, button) {
     const saved = user.demo ? null : await rpc('cel_load_attempt',{p_token:user.token,p_mission:item.id,p_team:null});
     const version = saved?.mission_version || access?.version || item.version;
     let mission;
-    if (direct && version === 1) {
+    // Aper�u d'un brouillon : l'�nonc� est fourni par la page, quelle que soit sa version.
+    if (direct && (version === 1 || window.GATL_APERCU_LOCAL)) {
       const inline = document.getElementById('bank-content')?.textContent;
       if (inline) {try {mission = JSON.parse(inline);} catch {}}
     }
@@ -339,16 +360,16 @@ const illustrations = {
   map:['M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15']
 };
 const operations = {
-  'reception':['truck','De l’arrivée du lot au compte rendu',['Identifier les lots','Rapprocher les documents','Décider du sort des lots','Transmettre le contrôle']],
-  'adressage':['map','De l’étiquette à l’emplacement',['Lire les codes de zone','Vérifier les emplacements','Choisir une affectation','Consigner la décision']],
-  'rangement':['pallet','Du quai à la zone de stockage',['Lire le plan et les étiquettes','Comparer les emplacements','Préparer les transferts','Informer le responsable']],
-  'inventaire':['scan','Du comptage au rapprochement',['Repérer les références','Comparer terrain et stock','Traiter les écarts','Rendre compte']],
-  'qualite':['target','Du contrôle à la décision',['Identifier le lot','Contrôler les données','Choisir une action','Rédiger le compte rendu']],
-  'securite':['safety','Du repérage au signalement',['Repérer les zones','Contrôler les consignes','Décider de l’action','Transmettre l’alerte']],
-  'reapprovisionnement':['moves','De l’écart au réapprovisionnement',['Repérer le besoin','Comparer les quantités','Décider des mouvements','Transmettre la demande']],
-  'preparation':['box','Des références au bon de préparation',['Lire les références','Vérifier les quantités','Décider des actions','Remettre le relevé']],
-  'palettisation':['pallet','Des colis au contrôle de la palette',['Identifier les lots','Contrôler les données','Justifier la décision','Consigner le résultat']],
-  'expedition':['truck','Du dossier au départ du lot',['Vérifier les dossiers','Rapprocher les informations','Décider du départ','Compléter le document']]
+  'reception':['truck','De l'arriv�e du lot au compte rendu',['Identifier les lots','Rapprocher les documents','D�cider du sort des lots','Transmettre le contr�le']],
+  'adressage':['map','De l'�tiquette � l'emplacement',['Lire les codes de zone','V�rifier les emplacements','Choisir une affectation','Consigner la d�cision']],
+  'rangement':['pallet','Du quai � la zone de stockage',['Lire le plan et les �tiquettes','Comparer les emplacements','Pr�parer les transferts','Informer le responsable']],
+  'inventaire':['scan','Du comptage au rapprochement',['Rep�rer les r�f�rences','Comparer terrain et stock','Traiter les �carts','Rendre compte']],
+  'qualite':['target','Du contr�le � la d�cision',['Identifier le lot','Contr�ler les donn�es','Choisir une action','R�diger le compte rendu']],
+  'securite':['safety','Du rep�rage au signalement',['Rep�rer les zones','Contr�ler les consignes','D�cider de l'action','Transmettre l'alerte']],
+  'reapprovisionnement':['moves','De l'�cart au r�approvisionnement',['Rep�rer le besoin','Comparer les quantit�s','D�cider des mouvements','Transmettre la demande']],
+  'preparation':['box','Des r�f�rences au bon de pr�paration',['Lire les r�f�rences','V�rifier les quantit�s','D�cider des actions','Remettre le relev�']],
+  'palettisation':['pallet','Des colis au contr�le de la palette',['Identifier les lots','Contr�ler les donn�es','Justifier la d�cision','Consigner le r�sultat']],
+  'expedition':['truck','Du dossier au d�part du lot',['V�rifier les dossiers','Rapprocher les informations','D�cider du d�part','Compl�ter le document']]
 };
 function pictogram(name) {
   const ns='http://www.w3.org/2000/svg';
@@ -360,12 +381,12 @@ function pictogram(name) {
 }
 function stationFor(service) {
   const key=(service || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-  return {key,work:operations[key] || ['depot','Parcours de la mission',['Repérer','Vérifier','Décider','Transmettre']]};
+  return {key,work:operations[key] || ['depot','Parcours de la mission',['Rep�rer','V�rifier','D�cider','Transmettre']]};
 }
 function brand(name='depot') {
   const unit=el('span',null,'logBrand');
   const mark=el('span',null,'logMark'); mark.append(pictogram(name));
-  unit.append(mark,el('strong','Château d’Épluches Log'));
+  unit.append(mark,el('strong','Ch�teau d'�pluches Log'));
   return unit;
 }
 function resourceLink(text,id,icon) {
@@ -384,7 +405,7 @@ function missionDiagram(mission) {
   const root=el('section',null,'missionDiagram'); root.dataset.station=key;
   const head=el('div',null,'diagramHead');
   const heading=el('h2',title);
-  head.append(heading,el('p','Sélectionne une étape pour aller à l’annexe correspondante.'));
+  head.append(heading,el('p','S�lectionne une �tape pour aller � l'annexe correspondante.'));
   const em=el('span',null,'stationIcon'); em.append(pictogram(icon)); head.append(em); root.append(head);
   const flow=el('ol',null,'missionFlow');
   mission.steps.forEach((step,index)=>{
@@ -397,7 +418,7 @@ function missionDiagram(mission) {
   const tools=el('div',null,'resourceLinks');
   if (mission.documents.some(doc=>Array.isArray(doc.map))) tools.append(resourceLink('Explorer le plan','dr1','map'));
   const proofDocs=mission.documents.filter(doc=>/^Preuve visuelle/.test(doc.title));
-  proofDocs.forEach((doc,i)=>tools.append(resourceLink(i===0?'Voir les repères terrain':'Voir le relevé de contrôle','preuve-'+(i+1),i===0?'label':'list')));
+  proofDocs.forEach((doc,i)=>tools.append(resourceLink(i===0?'Voir les rep�res terrain':'Voir le relev� de contr�le','preuve-'+(i+1),i===0?'label':'list')));
   if (tools.childElementCount) root.append(tools);
   return root;
 }
@@ -432,7 +453,7 @@ function evidenceDiagram(doc,icon) {
 }
 function sectorPlan(map) {
   const figure=el('figure',null,'sectorPlan');
-  figure.append(el('figcaption','Plan d’entrepôt · vue de dessus'));
+  figure.append(el('figcaption','Plan d'entrep�t � vue de dessus'));
   const diagram=el('div',null,'planBands');
   map.forEach((row,i)=>{
     const band=el('div',null,'planBand');
@@ -453,20 +474,20 @@ function briefing(mission) {
   const intro=mission.intro?.[0]?.text || mission.summary;
   const titles=['Prise de poste','Documents de travail','Remise au responsable'];
   const scripts=mission.id==='CEL-LOG-01' ? [
-    'Bienvenue chez Château d’Épluches Log. Trois palettes attendent au quai et le WMS affiche une adresse que l’équipe a fermée sur le terrain. Garde la sécurité en tête et vérifie les contraintes de poids et de hauteur avant de prévoir chaque mouvement.',
-    'Prends le plan DR1, l’état du WMS dans DR2, la procédure DR3 et le journal DR4. Consulte aussi les étiquettes et le relevé terrain. Utilise ces documents pour avancer de l’annexe AC1 jusqu’à l’annexe AC4.',
-    'Avant de transmettre ton travail au responsable, relis ton journal et ta justification. Vérifie que l’équipe suivante pourra exécuter les mouvements dans l’ordre. Précise quel signalement doit être transmis et comment le suivi sera contrôlé.'
+    'Bienvenue chez Ch�teau d'�pluches Log. Trois palettes attendent au quai et le WMS affiche une adresse que l'�quipe a ferm�e sur le terrain. Garde la s�curit� en t�te et v�rifie les contraintes de poids et de hauteur avant de pr�voir chaque mouvement.',
+    'Prends le plan DR1, l'�tat du WMS dans DR2, la proc�dure DR3 et le journal DR4. Consulte aussi les �tiquettes et le relev� terrain. Utilise ces documents pour avancer de l'annexe AC1 jusqu'� l'annexe AC4.',
+    'Avant de transmettre ton travail au responsable, relis ton journal et ta justification. V�rifie que l'�quipe suivante pourra ex�cuter les mouvements dans l'ordre. Pr�cise quel signalement doit �tre transmis et comment le suivi sera contr�l�.'
   ] : [
     intro,
-    'Ouvre d’abord le briefing DR1. Consulte le registre DR2 et compare-le aux preuves visuelles. Vérifie ensuite les contraintes de la procédure DR3.',
-    'Complète les quatre annexes dans l’ordre. Utilise le modèle du document DR4 pour rédiger la synthèse. Relis ta copie avant de rendre ton travail.'
+    'Ouvre d'abord le briefing DR1. Consulte le registre DR2 et compare-le aux preuves visuelles. V�rifie ensuite les contraintes de la proc�dure DR3.',
+    'Compl�te les quatre annexes dans l'ordre. Utilise le mod�le du document DR4 pour r�diger la synth�se. Relis ta copie avant de rendre ton travail.'
   ];
   const block=el('section',null,'missionBrief screen-only');
-  block.setAttribute('aria-label','Briefing guidé');
+  block.setAttribute('aria-label','Briefing guid�');
   const title=el('h2','Briefing de prise de poste');
   const nav=el('div',null,'briefTabs');
   const chapter=el('h3'), reading=el('p'), controls=el('div',null,'toolbar');
-  const audio=el('button','Écouter','secondary'), stop=el('button','Arrêter la lecture','secondary');
+  const audio=el('button','�couter','secondary'), stop=el('button','Arr�ter la lecture','secondary');
   audio.type=stop.type='button'; stop.hidden=true;
   let selected=0;
   const choose=i=>{
@@ -495,20 +516,20 @@ function briefing(mission) {
     video.playsInline=true;
     video.preload='metadata';
     video.src=(individualPage?'':'logistique/')+mediaFile;
-    video.setAttribute('aria-label','Capsule vidéo de briefing');
-    const directLink=el('a','Ouvrir le fichier vidéo','missionVideoLink');
+    video.setAttribute('aria-label','Capsule vid�o de briefing');
+    const directLink=el('a','Ouvrir le fichier vid�o','missionVideoLink');
     directLink.href=video.src;
     directLink.target='_blank';
     directLink.rel='noopener';
-    block.append(el('h3','Capsule vidéo NotebookLM'),video,directLink);
+    block.append(el('h3','Capsule vid�o NotebookLM'),video,directLink);
   }
   if (mission.id==='CEL-LOG-01') {
     const notes=el('details',null,'notebookNotes');
-    notes.append(el('summary','Résumé de la mission'),el('p','Au Château d’Épluches Log, les données du logiciel et la réalité du terrain ne concordent pas. Tu identifies les marchandises, tu compares les informations des documents avec le relevé sur place, puis tu planifies les transferts en respectant les consignes de sécurité. Tes choix et ton compte rendu doivent permettre à l’équipe suivante de reprendre le travail.'),el('small','Résumé élaboré avec NotebookLM.'));
+    notes.append(el('summary','R�sum� de la mission'),el('p','Au Ch�teau d'�pluches Log, les donn�es du logiciel et la r�alit� du terrain ne concordent pas. Tu identifies les marchandises, tu compares les informations des documents avec le relev� sur place, puis tu planifies les transferts en respectant les consignes de s�curit�. Tes choix et ton compte rendu doivent permettre � l'�quipe suivante de reprendre le travail.'),el('small','R�sum� �labor� avec NotebookLM.'));
     block.append(notes);
     const image=el('img',null,'canvaBrief');
     image.src=individualPage?'briefing-rack-canva.jpg':'logistique/briefing-rack-canva.jpg';
-    image.alt='Diapositive Château d’Épluches Log. Lire le plan, contrôler les emplacements, tracer les transferts.';
+    image.alt='Diapositive Ch�teau d'�pluches Log. Lire le plan, contr�ler les emplacements, tracer les transferts.';
     image.loading='lazy'; image.addEventListener('error',()=>image.remove());
     block.prepend(image);
   }
@@ -519,14 +540,14 @@ function render(mission) {
   const pageTitle = el('h1',mission.title);
   pageTitle.tabIndex=-1;
   sheet.replaceChildren(pageTitle,el('p',mission.summary));
-  if (!user.demo && !current.closed) sheet.append(el('p','Pendant le TP, les sorties de cette page, leur durée, les collages bloqués et les ajouts soudains de texte sont signalés au professeur.','muted'));
+  if (!user.demo && !current.closed) sheet.append(el('p','Pendant le TP, les sorties de cette page, leur dur�e, les collages bloqu�s et les ajouts soudains de texte sont signal�s au professeur.','muted'));
   if (mission.bank) {
     const cls = user.class?.code || user.student?.class_code || mission.levels.join(' / ');
     const titleBar=el('div',null,'missionBrandBar');
-    titleBar.append(brand(),el('span',[mission.service,cls,mission.duration+' min'].filter(Boolean).join(' · '),'identity'));
+    titleBar.append(brand(),el('span',[mission.service,cls,mission.duration+' min'].filter(Boolean).join(' � '),'identity'));
     sheet.prepend(titleBar);
-    if (user.student) sheet.append(el('p', [user.student.display_name || user.student.identifier, new Date().toLocaleDateString('fr-FR')].filter(Boolean).join(' · '),'identity'));
-    sheet.append(el('p','Compétences · ' + mission.competences.join(' / '),'info'));
+    if (user.student) sheet.append(el('p', [user.student.display_name || user.student.identifier, new Date().toLocaleDateString('fr-FR')].filter(Boolean).join(' � '),'identity'));
+    sheet.append(el('p','Comp�tences � ' + mission.competences.join(' / '),'info'));
     if (mission.objectives) {
       const list = el('ul');
       mission.objectives.forEach(goal => list.append(el('li',goal)));
@@ -535,7 +556,7 @@ function render(mission) {
       sheet.append(objectives);
     }
     const toc = el('nav',null,'toc screen-only');
-    toc.setAttribute('aria-label','Aller à une annexe');
+    toc.setAttribute('aria-label','Aller � une annexe');
     ['AC1','AC2','AC3','AC4','Bilan'].forEach((label,i) => {
       const a = el('a',label);
       a.href = i === 4 ? '#bilan' : '#ac' + (i + 1);
@@ -545,9 +566,9 @@ function render(mission) {
   }
   for (const entry of mission.intro || []) if (entry.text) sheet.append(el('p',entry.text,'notice'));
 
-  // 17/12 · Les documents rejoignent la question qui les utilise : les élèves n'ont plus à remonter
+  // 17/12 � Les documents rejoignent la question qui les utilise : les �l�ves n'ont plus � remonter
   // en haut de page pour chercher lequel consulter. On suit step.docs quand l'exercice le renseigne,
-  // sinon les renvois écrits dans la consigne (DR2, preuve visuelle 1, document 3).
+  // sinon les renvois �crits dans la consigne (DR2, preuve visuelle 1, document 3).
   function styleDocsEtape() {
     if (document.getElementById('gatl-docs-etape')) return;
     const st = document.createElement('style'); st.id = 'gatl-docs-etape';
@@ -608,7 +629,7 @@ function render(mission) {
     disclosure.append(el('summary',doc.title));
     if (proof && doc.rows?.length && doc.columns?.length && mission.bank) disclosure.append(evidenceDiagram(doc,proofIndex===1?'label':'list'));
     if (doc.map) {
-      const map = table(['Repère','Ouest','Centre','Est'],doc.map,v => document.createTextNode(v));
+      const map = table(['Rep�re','Ouest','Centre','Est'],doc.map,v => document.createTextNode(v));
       map.classList.add('plan');
       if (mission.bank) disclosure.append(sectorPlan(doc.map));
       else disclosure.append(map);
@@ -618,9 +639,10 @@ function render(mission) {
       if (/Preuve visuelle/.test(doc.title)) grid.classList.add('evidence');
       if (proof && mission.bank) {
         const data=el('details',null,'evidenceOriginal');
-        data.append(el('summary','Voir le relevé en tableau'),grid); disclosure.append(data);
+        data.append(el('summary','Voir le relev� en tableau'),grid); disclosure.append(data);
       } else disclosure.append(grid);
     }
+    else if (doc.kind === 'mail' && doc.body) disclosure.append(courriel(doc));
     else if (doc.html) disclosure.append(safeDocument(valeursSimulateur(doc.html)));
     else if (doc.text) disclosure.append(el('p',valeursSimulateur(doc.text)));
     if (doc.note) disclosure.append(el('p',doc.note,'muted'));
@@ -628,7 +650,7 @@ function render(mission) {
     noeudsDoc.set(doc, disclosure);
   }
   const plansEtapes = documentsParEtape(mission);
-  const premiereEtape = new Map();                     // document -> première étape qui l'affiche
+  const premiereEtape = new Map();                     // document -> premi�re �tape qui l'affiche
   plansEtapes.forEach((l, i) => { for (const d of l) if (!premiereEtape.has(d)) premiereEtape.set(d, i); });
   for (const [doc, noeud] of noeudsDoc) if (!premiereEtape.has(doc)) docs.append(noeud);
   if (docs.childElementCount) sheet.append(el('h2', premiereEtape.size ? 'Autres documents de la mission' : 'Documents de travail'), docs);
@@ -643,11 +665,11 @@ function render(mission) {
     const docsIci = (plansEtapes[i] || []).filter(d => noeudsDoc.has(d));
     if (docsIci.length) {
       const bloc = el('div', null, 'docs docsEtape');
-      bloc.append(el('p', docsIci.length > 1 ? 'Documents à utiliser pour cette partie' : 'Document à utiliser pour cette partie', 'docsEtapeTitre'));
+      bloc.append(el('p', docsIci.length > 1 ? 'Documents � utiliser pour cette partie' : 'Document � utiliser pour cette partie', 'docsEtapeTitre'));
       for (const d of docsIci) {
         const noeud = noeudsDoc.get(d);
         if (premiereEtape.get(d) === i) { if (docsIci.length === 1) noeud.open = true; bloc.append(noeud); }
-        else bloc.append(rappelDocument(noeud, d));     // déjà posé à une partie précédente : rappel cliquable
+        else bloc.append(rappelDocument(noeud, d));     // d�j� pos� � une partie pr�c�dente : rappel cliquable
       }
       section.append(bloc);
     }
@@ -667,15 +689,15 @@ function render(mission) {
   if (mission.bank) {
     const consolidation = el('section',null,'paginated');
     consolidation.id = 'bilan';
-    consolidation.append(el('h2','Ce qu’il faut retenir'),table(['Notion','À réutiliser'],mission.consolidation,v => document.createTextNode(v)));
+    consolidation.append(el('h2','Ce qu'il faut retenir'),table(['Notion','� r�utiliser'],mission.consolidation,v => document.createTextNode(v)));
     const reflection = el('section',null,'paginated');
-    reflection.append(el('h2','Retour réflexif'),el('p','Ces réponses servent au bilan de séance.'));
+    reflection.append(el('h2','Retour r�flexif'),el('p','Ces r�ponses servent au bilan de s�ance.'));
     mission.reflection.forEach((label,i) => reflection.append(question({id:'bilan'+(i+1),label,type:'long'},i+1)));
     const rubric = el('section',null,'paginated');
-    rubric.append(el('h2','Grille d’évaluation'),table(['Objectif','N1 · Non atteint','N2 · Partiellement atteint','N3 · Atteint','N4 · Dépassé'],mission.rubric,v => document.createTextNode(v)));
-    sheet.append(consolidation,reflection,rubric,el('footer','Dossier élève','sheetFooter'));
+    rubric.append(el('h2','Grille d'�valuation'),table(['Objectif','N1 � Non atteint','N2 � Partiellement atteint','N3 � Atteint','N4 � D�pass�'],mission.rubric,v => document.createTextNode(v)));
+    sheet.append(consolidation,reflection,rubric,el('footer','Dossier �l�ve','sheetFooter'));
   }
-  $('saveStatus').textContent = user.demo ? 'Mode démo' : (current.closed ? 'Copie remise.' : (current.id ? 'Brouillon récupéré.' : 'Les réponses s’enregistrent pendant la saisie.'));
+  $('saveStatus').textContent = user.demo ? 'Mode d�mo' : (current.closed ? 'Copie remise.' : (current.id ? 'Brouillon r�cup�r�.' : 'Les r�ponses s'enregistrent pendant la saisie.'));
   $('submit').hidden = current.closed || user.demo;
 }
 async function flush() {
@@ -690,12 +712,12 @@ async function flush() {
     state.dirty = false;
     try {
       const result = await rpc('cel_save_attempt',{p_token:token,p_mission:state.item.id,p_version:state.version,p_team:null,p_answers:payload,p_step:state.bank ? state.step : 0,p_steps_done:[],p_base_rev:state.rev});
-      if (result.error || !result.attempt_id || !Number.isInteger(result.rev)) throw new Error(result.error || 'Écriture non confirmée');
+      if (result.error || !result.attempt_id || !Number.isInteger(result.rev)) throw new Error(result.error || '�criture non confirm�e');
       state.id = result.attempt_id;
       state.rev = result.rev;
       if (!state.dirty) sessionStorage.removeItem(state.storage);
       await saveSignals(state,token);
-      $('saveStatus').textContent = state.dirty ? 'Enregistrement…' : 'Brouillon enregistré en ligne.';
+      $('saveStatus').textContent = state.dirty ? 'Enregistrement.' : 'Brouillon enregistr� en ligne.';
       return true;
     } catch {
       state.dirty = true;
@@ -725,22 +747,22 @@ $('imprimer').addEventListener('click', () => window.print());
 $('submit').addEventListener('click', async () => {
   settleExerciseTab?.();
   if (!current) return;
-  if (!Object.values(current.answers).some(filled)) { $('saveStatus').textContent = 'Saisis au moins une réponse avant de remettre ta copie.'; return; }
+  if (!Object.values(current.answers).some(filled)) { $('saveStatus').textContent = 'Saisis au moins une r�ponse avant de remettre ta copie.'; return; }
   if (!confirm('Veux-tu remettre ta copie ? Elle deviendra non modifiable.')) return;
-  window.GATLDocsFlottants?.fermerTout?.();   // 16/12 : les documents détachés reviennent dans la page avant la remise
+  window.GATLDocsFlottants?.fermerTout?.();   // 16/12 : les documents d�tach�s reviennent dans la page avant la remise
   const button = $('submit');
   button.disabled = true;
   const inputs = [...$('sheet').querySelectorAll('input,textarea,select')];
   inputs.forEach(input => {input.disabled = true;});
   try {
     if (!await flush()) return;
-    if (!current.id) { $('saveStatus').textContent = 'Saisis au moins une réponse avant de remettre ta copie.'; return; }
+    if (!current.id) { $('saveStatus').textContent = 'Saisis au moins une r�ponse avant de remettre ta copie.'; return; }
     const receipt = await rpc('cel_submit_attempt',{p_token:user.token,p_attempt:current.id});
-    if (receipt.status !== 'submitted') throw new Error('Remise non confirmée');
+    if (receipt.status !== 'submitted') throw new Error('Remise non confirm�e');
     current.closed = true;
-    $('saveStatus').textContent = 'Copie reçue par M. Khadiri à ' + new Date(receipt.submitted_at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}) + '.';
+    $('saveStatus').textContent = 'Copie re�ue par M. Khadiri � ' + new Date(receipt.submitted_at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}) + '.';
     button.hidden = true;
-  } catch { $('saveStatus').textContent = 'Remise non confirmée. Réessaie.'; }
+  } catch { $('saveStatus').textContent = 'Remise non confirm�e. R�essaie.'; }
   finally { button.disabled = false; if (!current.closed) inputs.forEach(input => {input.disabled = false;}); }
 });
 async function logout() {
@@ -763,8 +785,8 @@ window.addEventListener('online', () => flush());
 
 async function entry() {
   if (!direct) return catalog();
-  // P4 · 16/12 : aperçu d'un brouillon depuis l'atelier du professeur. L'énoncé est fourni par la page
-  // (balise #bank-content) et n'existe pas encore au catalogue : on ouvre directement, en mode démo.
+  // P4 � 16/12 : aper�u d'un brouillon depuis l'atelier du professeur. L'�nonc� est fourni par la page
+  // (balise #bank-content) et n'existe pas encore au catalogue : on ouvre directement, en mode d�mo.
   if (window.GATL_APERCU_LOCAL) {
     const brouillon = JSON.parse(document.getElementById('bank-content').textContent);
     show('catalog');
@@ -799,3 +821,4 @@ if (preview) {
       .catch(() => {sessionStorage.removeItem(sessionKey); user = null;});
   }
 }
+
