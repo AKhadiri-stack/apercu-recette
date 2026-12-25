@@ -38,7 +38,14 @@ h2{font-size:1.05rem;margin:.2rem 0 .7rem;color:var(--nuit)}
   <div class="ligne"><a class="gros" id="entrer" aria-disabled="true" href="#">? Entrer dans l'entrep�t</a>
   <span>Monde libre, tous les niveaux d�bloqu�s. Le menu ? du simulateur contient la section � Professeur �.</span></div>
 </section>
+<section class="carte" id="direct"><h2>Avec mes �l�ves en ligne</h2>
+<div class="ligne"><button class="gros" id="rejoindre" type="button" disabled>Rejoindre mes �l�ves dans l'entrep�t</button></div>
+<p>Choisis ta classe une fois entr�. Tu vois tes �l�ves connect�s se d�placer et tu peux aller � c�t� d'eux. <b>Ils ne te voient pas</b>. Rien n'est envoy� � la classe : tu observes et tu conduis de ton c�t�.</p></section>
 <section class="carte"><h2>Ou lancer directement une mission</h2><div class="grille" id="missions"></div></section>
+<section class="carte"><h2>S'entra�ner au quai et dans la cour</h2>
+<p>Chaque exercice guide pas � pas : s�curiser, scanner, prendre, d�poser, contr�ler. Note de d�monstration, non enregistr�e.</p>
+<div class="ligne" style="margin-bottom:.7rem"><label for="site"><b>Entrep�t</b></label><select id="site" class="secondaire"><option value="CEL">Ch�teau d'�pluches</option><option value="NOR">Noro�t</option></select></div>
+<div class="grille" id="quais"></div></section>
 <section class="carte"><h2>Outils</h2><div class="ligne">
   <button class="secondaire" id="reinit" type="button">? R�initialiser la simulation de test</button>
   <a class="secondaire" href="../modules-entrepot/index.html" target="_blank" rel="noopener">?? Modules GATL 2de / 1re (19 modules dont le plateau technique 3D, quiz, bilan, illustrations)</a>
@@ -69,6 +76,15 @@ h2{font-size:1.05rem;margin:.2rem 0 .7rem;color:var(--nuit)}
     d.append(Object.assign(document.createElement('b'), { textContent: titre }), Object.assign(document.createElement('small'), { textContent: famille + ' � ' + pts + ' pts � ' + id }), b);
     liste.append(d); boutons.push(b);
   }
+  const QUAIS = [['UNLOAD', 'D�charger au quai', 'Semi-remorque � quai'], ['LOAD', 'Charger au quai', 'Semi-remorque � quai'], ['EXPRESS', 'Livraison express', 'Petite camionnette, une palette'],
+    ['LATERAL', 'D�charger par le c�t�', 'Cour, sous abri, un seul c�t� ouvert � la fois'], ['EMBARQUE', 'Transporteur avec son chariot', 'Chariot fix� � l'arri�re du camion']];
+  for (const [code, titre, lieu] of QUAIS) {
+    const d = document.createElement('div'); d.className = 'act';
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Tester'; b.disabled = true;
+    b.onclick = () => { location.href = monde('') + '&activite=WMS-QUAI-' + code + '&site=' + document.getElementById('site').value; };
+    d.append(Object.assign(document.createElement('b'), { textContent: titre }), Object.assign(document.createElement('small'), { textContent: lieu }), b);
+    document.getElementById('quais').append(d); boutons.push(b);
+  }
   function jeton() {
     try {
       const t = JSON.parse(localStorage.getItem('gatl-mode-test-prof') || 'null'); if (t?.token && t.exp > Date.now()) return t.token;
@@ -82,13 +98,22 @@ h2{font-size:1.05rem;margin:.2rem 0 .7rem;color:var(--nuit)}
       const r = await fetch(projet + '/rest/v1/rpc/cel_is_teacher', { method: 'POST', cache: 'no-store', headers: { apikey: cle, Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body: '{}' });
       if (!r.ok || (await r.json()) !== true) return refuser('Session professeur expir�e ou non reconnue. Reconnectez-vous au tableau de bord, puis cliquez de nouveau sur � Tester l'entrep�t 3D �.');
     } catch { return refuser('V�rification impossible (connexion). R�essayez dans un instant.'); }
+    document.getElementById('rejoindre').disabled = false; document.getElementById('rejoindre').onclick = () => entrerEnDirect(t);
     // Mode professeur de d�monstration du simulateur (aucune �criture serveur), valable pour cet onglet.
     sessionStorage.setItem('cel:demo:teacher', '1');
     etat.className = 'carte etat ok'; etat.textContent = '? Session professeur v�rifi�e. Mode test activ� pour cet onglet.';
     entrer.href = monde(''); entrer.setAttribute('aria-disabled', 'false'); boutons.forEach(b => { b.disabled = false; });
     entrer.focus();
   }
+  // Entr�e en direct : m�me session professeur, sans jeton de renouvellement (le tableau de bord reste seul � renouveler la sienne).
+  function entrerEnDirect(t) {
+    let exp = 0; try { exp = JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).exp * 1000; } catch {}
+    if (!(exp > Date.now() + 60000)) return refuser('Ta session professeur se termine. Reconnecte-toi au tableau de bord, puis reviens ici.');
+    sessionStorage.setItem('cel:teacher', JSON.stringify({ access_token: t, expires_at: exp }));
+    location.href = 'entrepot-v34-portail.html#!monde3d.html?prof=1';
+  }
   function refuser(texte) {
+    sessionStorage.removeItem('cel:teacher'); document.getElementById('rejoindre').disabled = true;
     sessionStorage.removeItem('cel:demo:teacher');
     etat.className = 'carte etat'; etat.textContent = texte;
   }
