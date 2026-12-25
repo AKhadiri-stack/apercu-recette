@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><script src="resultats-modules.js"></script>
+<meta charset="utf-8"><script src="resultats-modules.js"></script><script src="../pedagogie/scenario.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GATL · Plan de tournée chauffeur · Château d'Épluches Log</title>
 <style>
@@ -197,7 +197,9 @@ textarea{width:100%;min-height:86px;border:1px solid #aebdcb;border-radius:8px;p
 (() => {
 'use strict';
 // ---------- Données ----------
-const DEPOT = { name: "Dépôt Château d'Épluches Log", short: 'Dépôt', sub: "Saint-Ouen-l'Aumône (95)", lat: 49.036, lon: 2.103 };
+const ENT = window.GATLScenario?.site() === 'noroit' ? 'Noroît' : "Château d'Épluches Log";   // le dépôt suit l'entreprise choisie
+document.querySelector('header .badge').textContent = 'GATL · Transport · ' + ENT;
+const DEPOT = { name: 'Dépôt ' + ENT, short: 'Dépôt', sub: "Saint-Ouen-l'Aumône (95)", lat: 49.036, lon: 2.103 };
 const CITIES = {
   'Lille':[50.629,3.057],'Amiens':[49.894,2.296],'Rouen':[49.443,1.099],'Le Havre':[49.494,0.107],'Caen':[49.183,-0.371],
   'Évreux':[49.024,1.151],'Beauvais':[49.430,2.081],'Compiègne':[49.418,2.826],'Soissons':[49.381,3.323],'Reims':[49.258,4.032],

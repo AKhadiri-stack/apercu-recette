@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GATL · Fiches de scénarisation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#14263c;font:16px/1.5 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:16px 14px 60px}
+h1{margin:0 0 4px;font-size:1.6rem;color:#14324f}h2{color:#14324f;margin:0 0 8px;font-size:1.25rem}.muet{color:#4d6276;margin:0 0 12px}
+.barre{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:12px 0}.barre label{display:grid;gap:2px;font-weight:600;flex:1 1 180px}
+input,select,button{font:inherit;min-height:44px;padding:8px 10px;border:1px solid #7a8da1;border-radius:9px;background:#fff;color:#14263c;max-width:100%}button{cursor:pointer;font-weight:700}
+#liste{display:grid;gap:8px}details{background:#fff;border:1px solid #cfdae6;border-radius:11px;padding:4px 14px}summary{cursor:pointer;padding:9px 0;font-weight:700;overflow-wrap:anywhere}summary small{font-weight:400;color:#4d6276;display:block}
+dl{display:grid;grid-template-columns:minmax(130px,210px) 1fr;gap:6px 14px;margin:4px 0 14px}dt{font-weight:700}dd{margin:0;overflow-wrap:anywhere}dd ul{margin:0;padding-left:20px}.absent{color:#9b2c1f;font-weight:700}
+@media(max-width:560px){dl{grid-template-columns:1fr}dd{margin-bottom:8px}}
+@media print{body{background:#fff}.barre,#retour{display:none}main{padding:0;max-width:none}details{break-inside:avoid;border-color:#999}details:not([open]){display:none}@page{size:A4;margin:14mm}}
+</style></head><body><main>
+<p id="retour"><a href="suivi-classe.html">← Suivi de classe</a></p>
+<h1>Fiches de scénarisation</h1>
+<p class="muet">Une fiche par exercice, pour préparer une séance. Les réponses chiffrées ne sont pas ici : elles restent dans le corrigé du tableau de bord professeur.</p>
+<div class="barre"><label>Rechercher<input id="cherche" type="search" placeholder="titre, compétence, rôle…"></label><label>Famille<select id="famille"></select></label><label>Niveau<select id="niveau"></select></label><button id="imprimer" type="button">Imprimer les fiches ouvertes</button></div>
+<p id="etat" role="status">Chargement…</p><div id="liste"></div>
+</main>
+<script src="scenario.js"></script><script src="../modules-entrepot/situations-donnees.js"></script><script src="fiches-scenarisation.js"></script></body></html>

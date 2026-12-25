@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><script src="resultats-modules.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="fr"><head><meta charset="utf-8"><script src="resultats-modules.js"></script><script src="../pedagogie/scenario.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GATL · Lettre de voiture CMR</title>
 <style>:root{--navy:#102b48;--navy2:#173b60;--orange:#f07628;--orange2:#f4ad37;--blue:#0d628d;--green:#1f8a52;--red:#c0392b;--ink:#14263c;--muted:#53677b;--line:#dbe3eb;--bg:#f3f6fa}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
@@ -43,7 +43,7 @@ header .right{margin-left:auto;display:flex;flex-direction:column;align-items:fl
 .case.ok{background:#eaf7ef}.case.ko{background:#fdecea}.case .sol{font-size:12px;color:#8d2219;margin-top:3px}
 .cmrhead{grid-column:span 2;background:#c0392b;color:#fff;font-weight:800;padding:5px 9px;font-size:13px}
 .fixed{font-size:12.5px;color:#53677b;padding-left:30px}
-</style><script src="../pedagogie/fenetres-docs.js" defer></script></head>
+@media screen and (max-width:560px){.cmr{grid-template-columns:minmax(0,1fr)}.cmr>*{grid-column:auto!important;min-width:0}.cmr select,.cmr input{max-width:100%}}</style><script src="../pedagogie/fenetres-docs.js" defer></script></head>
 <body><main>
 <header><div><span class="badge">GATL · Transport · Documents</span><h1>Remplir une lettre de voiture CMR</h1><p>À partir de l'ordre de transport, complète les cases de la lettre de voiture internationale, puis réponds aux questions.</p></div><div class="right"><a class="back" href="index.html">← Tous les modules</a></div></header>
 <div class="layout">
@@ -83,20 +83,21 @@ const GATLSerie = (MOD, SALT) => {
 (() => {
 'use strict';
 const $ = id => document.getElementById(id), SR = GATLSerie('cmr', 23); SR.badge(document.querySelector('header .right'));
-const EXP = "Château d'Épluches Log · 4 rue du Port · 95310 Saint-Ouen-l'Aumône · France";
+const NOROIT = window.GATLScenario?.site() === 'noroit', ENT = NOROIT ? 'Noroît' : "Château d'Épluches Log";   // l'expéditeur suit l'entreprise choisie
+const EXP = ENT + " · 4 rue du Port · 95310 Saint-Ouen-l'Aumône · France";
 const DEST = SR.pick([
   { nom: 'Belgo Distribution SA · Avenue Louise 120 · 1050 Bruxelles · Belgique', liv: 'Entrepôt Belgo · Zoning Nord, Quai 4 · 1800 Vilvoorde · Belgique', pays: 'Belgique' },
   { nom: 'Iberlog SL · Carrer de Balmes 88 · 08008 Barcelona · Espagne', liv: 'Plataforma Iberlog · Polígono Zona Franca, Nave 12 · 08040 Barcelona · Espagne', pays: 'Espagne' },
   { nom: 'Rheinwaren GmbH · Domstraße 15 · 50668 Köln · Allemagne', liv: 'Lager Rheinwaren · Industriestraße 40, Tor 3 · 50354 Hürth · Allemagne', pays: 'Allemagne' },
   { nom: 'Lombarda Forniture SpA · Via Torino 21 · 20123 Milano · Italie', liv: 'Magazzino Lombarda · Via dell’Industria 7, Baia 2 · 20090 Segrate · Italie', pays: 'Italie' } ]);
-const TR = SR.pick(['Transports Leroy · Zone des Bellevues · 95610 Éragny · France', 'Noroît Logistique · 12 av. de l’Europe · 95100 Argenteuil · France', 'Fret Vexin · ZI du Vert Galant · 95310 Saint-Ouen-l’Aumône · France']);
+const TR = SR.pick(['Transports Leroy · Zone des Bellevues · 95610 Éragny · France', (NOROIT ? 'Transports Seine Fret' : 'Noroît Logistique') + ' · 12 av. de l’Europe · 95100 Argenteuil · France', 'Fret Vexin · ZI du Vert Galant · 95310 Saint-Ouen-l’Aumône · France']);
 const NAT = SR.pick([['Équipements de protection individuelle', 'EPI-'], ['Fournitures d’emballage', 'EMB-'], ['Petit outillage', 'OUT-'], ['Articles de papeterie', 'PAP-']]);
 const NPAL = SR.int(4, 12), CART = SR.int(16, 40), KGC = SR.int(8, 22) / 2, H = SR.pick([1.2, 1.4, 1.5, 1.6, 1.8]);
 const DAY = SR.int(14, 19), DATE = `${DAY}/12/2026`, CMD = NAT[1] + SR.int(2400, 2999), FACT = 'F-' + SR.int(10500, 10999);
 const POIDS = Math.round(NPAL * CART * KGC + NPAL * 25), VOL = Math.round(NPAL * 1.2 * 0.8 * H * 100) / 100;
 const FRANCO = SR.r() < 0.5;
 // ---------- cases (valeur attendue + options) ----------
-const ADDR = SR.shuffle([EXP, DEST.nom, DEST.liv, TR, "Château d'Épluches Log · Entrepôt B · 95000 Cergy · France"]);
+const ADDR = SR.shuffle([EXP, DEST.nom, DEST.liv, TR, ENT + " · Entrepôt B · 95000 Cergy · France"]);
 const CASES = [
   { n: 1, t: 'Expéditeur', ok: EXP, o: ADDR }, { n: 2, t: 'Destinataire', ok: DEST.nom, o: ADDR },
   { n: 3, t: 'Lieu prévu pour la livraison', ok: DEST.liv, o: ADDR },
