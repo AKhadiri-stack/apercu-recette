@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="acces.js"></script>
-<title>CAP R · Relation clientèle · Conducteur de bus</title>
+<title>CAP R � Relation client�le � Conducteur de bus</title>
 <style>:root{--navy:#102b48;--navy2:#173b60;--orange:#f07628;--orange2:#f4ad37;--blue:#0d628d;--green:#1f8a52;--red:#c0392b;--ink:#14263c;--muted:#53677b;--line:#dbe3eb;--bg:#f3f6fa}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
 button,input,select,textarea{font:inherit}main{max-width:1320px;margin:auto;padding:14px}
@@ -42,13 +42,13 @@ header{background:linear-gradient(120deg,#0b4a6b,#0d628d);flex-wrap:nowrap}
 #bil input{padding:7px 9px;border:1px solid #aebdcb;border-radius:8px;width:180px}
 </style><script src="../pedagogie/fenetres-docs.js" defer></script><script src="resultats.js"></script></head>
 <body><main>
-<header><div style="font-size:44px" aria-hidden="true">🚌</div><div><span class="badge">CAP R · Conducteur agent d'accueil · Recette RC8</span><h1>Gestion de la relation clientèle</h1><p>4 modules ludiques d'une heure chacun pour les futurs conducteurs de bus et de car. Espace séparé des modules GATL. Chaque module se termine par une note sur 20, enregistrée sur cet ordinateur.</p></div><a class="back" href="../plateforme-eleves.html">← Portail élèves</a></header>
-<p class="info">Compétences du pôle « Relation client » : <b>prendre en charge le client</b>, <b>traiter l'information liée au service</b>, <b>suivre et fidéliser le client</b>. Les situations changent d'un élève à l'autre (<b>série</b> numérotée) ; pour donner la même série à toute la classe, ajoute <code>?serie=1234</code> à l'adresse de cette page. Les règles exactes (titres, vente à bord…) dépendent de chaque réseau de transport : à préciser en classe.</p>
+<header><div style="font-size:44px" aria-hidden="true">??</div><div><span class="badge">CAP R � Conducteur agent d'accueil � Recette RC8</span><h1>Gestion de la relation client�le</h1><p>4 modules ludiques d'une heure chacun pour les futurs conducteurs de bus et de car. Espace s�par� des modules GATL. Chaque module se termine par une note sur 20, enregistr�e sur cet ordinateur.</p></div><a class="back" href="../plateforme-eleves.html"> Portail �l�ves</a></header>
+<p class="info">Comp�tences du p�le � Relation client � : <b>prendre en charge le client</b>, <b>traiter l'information li�e au service</b>, <b>suivre et fid�liser le client</b>. Les situations changent d'un �l�ve � l'autre (<b>s�rie</b> num�rot�e) ; pour donner la m�me s�rie � toute la classe, ajoute <code>?serie=1234</code> � l'adresse de cette page. Les r�gles exactes (titres, vente � bord.) d�pendent de chaque r�seau de transport : � pr�ciser en classe.</p>
 <div class="grid ordre" id="grid"></div>
-<section class="card" id="bil" style="margin-top:14px"><h2>📊 Mon bilan CAP R</h2>
-  <div class="actions"><input id="nom" placeholder="Nom et prénom"><input id="classe" placeholder="Classe (ex. 2CAPR)"></div>
+<section class="card" id="bil" style="margin-top:14px"><h2>?? Mon bilan CAP R</h2>
+  <div class="actions"><input id="nom" placeholder="Nom et pr�nom"><input id="classe" placeholder="Classe (ex. 2CAPR)"></div>
   <table style="margin-top:8px"><tbody id="tb"></tbody></table><p id="moy"></p>
-  <div class="actions"><button class="btn" id="copy">📋 Copier mon bilan pour le professeur</button><button class="btn sec" onclick="print()">🖨 Imprimer</button></div><p id="cp" style="font-size:13px;color:var(--muted)"></p>
+  <div class="actions"><button class="btn" id="copy">?? Copier mon bilan pour le professeur</button><button class="btn sec" onclick="print()">?? Imprimer</button></div><p id="cp" style="font-size:13px;color:var(--muted)"></p>
 </section>
 </main>
 <script>
@@ -56,25 +56,26 @@ header{background:linear-gradient(120deg,#0b4a6b,#0d628d);flex-wrap:nowrap}
 await (window.GATLCapR?.pret || 0);   // 16/12 : notes et brouillons repris depuis le serveur
 const $ = id => document.getElementById(id), f = x => String(x).replace('.', ',');
 const M = [
-  ['ligne-95.html', 'capr-ligne95', 'Une journée sur la ligne 95', 'Jeu de situations : 12 arrêts, 12 voyageurs (titre oublié, fauteuil roulant, touriste, malaise, conflit…). Garde satisfaction, sécurité et ponctualité au vert.', 'Prendre en charge le client', '🚌', '#e3f1fa'],
-  ['bons-mots.html', 'capr-mots', 'Les bons mots', 'Je dis / je ne dis pas en 8 secondes, reformulations, non-verbal, et 10 phrases d’anglais pour le bus avec la prononciation.', 'Communiquer', '🗣️', '#eaf7ef'],
-  ['info-voyageurs.html', 'capr-info', 'Info voyageurs', 'Lis le plan et la fiche horaire pour renseigner 12 voyageurs, construis les annonces de perturbation au micro.', 'Traiter l’information', '📢', '#fff3e6'],
-  ['client-mecontent.html', 'capr-reclam', 'Client mécontent', 'Fais redescendre le thermomètre de la colère de 3 voyageurs, réponds par écrit à une réclamation, sache ce que tu peux promettre.', 'Suivre et fidéliser', '😤', '#fdecea'],
-  ['jeux-de-role.html', 'capr-roles', 'Jeux de rôle au volant', 'Par trois (conducteur, voyageur, observateur) : 8 situations jouées à l’oral (sans titre, fauteuil roulant, touriste, conflit, retard, poussette, personne âgée, bagage abandonné), grille d’observation sur 20.', 'Accueillir et gérer une situation', '🎭', '#eef0ff']
+  ['ligne-95.html', 'capr-ligne95', 'Une journ�e sur la ligne 95', 'Jeu de situations : 12 arr�ts, 12 voyageurs (titre oubli�, fauteuil roulant, touriste, malaise, conflit.). Garde satisfaction, s�curit� et ponctualit� au vert.', 'Prendre en charge le client', '??', '#e3f1fa'],
+  ['bons-mots.html', 'capr-mots', 'Les bons mots', 'Je dis / je ne dis pas en 8 secondes, reformulations, non-verbal, et 10 phrases d'anglais pour le bus avec la prononciation.', 'Communiquer', '???', '#eaf7ef'],
+  ['info-voyageurs.html', 'capr-info', 'Info voyageurs', 'Lis le plan et la fiche horaire pour renseigner 12 voyageurs, construis les annonces de perturbation au micro.', 'Traiter l'information', '??', '#fff3e6'],
+  ['client-mecontent.html', 'capr-reclam', 'Client m�content', 'Fais redescendre le thermom�tre de la col�re de 3 voyageurs, r�ponds par �crit � une r�clamation, sache ce que tu peux promettre.', 'Suivre et fid�liser', '??', '#fdecea'],
+  ['jeux-de-role.html', 'capr-roles', 'Jeux de r�le au volant', 'Par trois (conducteur, voyageur, observateur) : 8 situations jou�es � l'oral (sans titre, fauteuil roulant, touriste, conflit, retard, poussette, personne �g�e, bagage abandonn�), grille d'observation sur 20.', 'Accueillir et g�rer une situation', '??', '#eef0ff']
 ];
 const res = k => { try { return JSON.parse(localStorage.getItem('gatl-modules:' + k) || 'null'); } catch { return null; } };
 const col = n => n >= 14 ? ['#eaf7ef', '#175b38'] : n >= 10 ? ['#fff5e3', '#8a5a00'] : ['#fdecea', '#922b21'];
 $('grid').innerHTML = M.map(([href, key, t, d, cat, em, bg]) => { const r = res(key), c = r && col(r.note);
-  return `<a class="mod" href="${href}${location.search}"><div class="ill" style="background:${bg}">${em}</div><div class="body"><h2>${t}</h2><p>${d}</p></div><div class="meta"><span>${cat} · 1 h</span>${r ? `<span class="pill" style="background:${c[0]};color:${c[1]}">${f(r.note)} / 20</span>` : '<span style="color:var(--muted)">à faire</span>'}</div></a>`; }).join('');
+  return `<a class="mod" href="${href}${location.search}"><div class="ill" style="background:${bg}">${em}</div><div class="body"><h2>${t}</h2><p>${d}</p></div><div class="meta"><span>${cat} � 1 h</span>${r ? `<span class="pill" style="background:${c[0]};color:${c[1]}">${f(r.note)} / 20</span>` : '<span style="color:var(--muted)">� faire</span>'}</div></a>`; }).join('');
 const R = M.map(m => ({ t: m[2], r: res(m[1]) })), faits = R.filter(x => x.r), moy = faits.length ? Math.round(faits.reduce((s, x) => s + x.r.note, 0) / faits.length * 10) / 10 : null;
-$('tb').innerHTML = R.map(x => `<tr><td>${x.t}</td><td><b>${x.r ? f(x.r.note) + ' / 20' : '—'}</b></td><td style="color:var(--muted)">${x.r ? 'série ' + x.r.serie + ' · ' + new Date(x.r.date).toLocaleDateString('fr-FR') : 'à faire'}</td></tr>`).join('');
-$('moy').innerHTML = moy != null ? `Moyenne : <b>${f(moy)} / 20</b> sur ${faits.length} module${faits.length > 1 ? 's' : ''}` : 'Aucun module terminé sur cet ordinateur.';
+$('tb').innerHTML = R.map(x => `<tr><td>${x.t}</td><td><b>${x.r ? f(x.r.note) + ' / 20' : '-'}</b></td><td style="color:var(--muted)">${x.r ? 's�rie ' + x.r.serie + ' � ' + new Date(x.r.date).toLocaleDateString('fr-FR') : '� faire'}</td></tr>`).join('');
+$('moy').innerHTML = moy != null ? `Moyenne : <b>${f(moy)} / 20</b> sur ${faits.length} module${faits.length > 1 ? 's' : ''}` : 'Aucun module termin� sur cet ordinateur.';
 try { $('nom').value = localStorage.getItem('gatl-capr:nom') || ''; $('classe').value = localStorage.getItem('gatl-capr:classe') || ''; } catch {}
 $('nom').oninput = $('classe').oninput = () => { try { localStorage.setItem('gatl-capr:nom', $('nom').value); localStorage.setItem('gatl-capr:classe', $('classe').value); } catch {} };
-$('copy').onclick = async () => { const t = [`Bilan CAP R · Relation clientèle · ${$('nom').value || 'Élève'} (${$('classe').value || 'classe ?'}) · ${new Date().toLocaleDateString('fr-FR')}`, ...R.map(x => `- ${x.t} : ${x.r ? f(x.r.note) + '/20 (série ' + x.r.serie + ')' : 'à faire'}`), moy != null ? `Moyenne : ${f(moy)}/20 sur ${faits.length} modules` : ''].join('\n');
-  try { await navigator.clipboard.writeText(t); $('cp').textContent = '✓ Copié : colle-le dans un message (ENT, mail) pour ton professeur.'; } catch { $('cp').textContent = t; } };
-if (window.GATLCapR?.mode === 'serveur') { const p = document.createElement('p'); p.className = 'info'; p.style.fontSize = '13px'; p.textContent = '☁️ Tes réponses et tes notes sont enregistrées sur le serveur du lycée : tu les retrouves sur n’importe quel ordinateur, et ton professeur les reçoit.'; $('bil').append(p); }
+$('copy').onclick = async () => { const t = [`Bilan CAP R � Relation client�le � ${$('nom').value || '�l�ve'} (${$('classe').value || 'classe ?'}) � ${new Date().toLocaleDateString('fr-FR')}`, ...R.map(x => `- ${x.t} : ${x.r ? f(x.r.note) + '/20 (s�rie ' + x.r.serie + ')' : '� faire'}`), moy != null ? `Moyenne : ${f(moy)}/20 sur ${faits.length} modules` : ''].join('\n');
+  try { await navigator.clipboard.writeText(t); $('cp').textContent = 'V Copi� : colle-le dans un message (ENT, mail) pour ton professeur.'; } catch { $('cp').textContent = t; } };
+if (window.GATLCapR?.mode === 'serveur') { const p = document.createElement('p'); p.className = 'info'; p.style.fontSize = '13px'; p.textContent = '?? Tes r�ponses et tes notes sont enregistr�es sur le serveur du lyc�e : tu les retrouves sur n'importe quel ordinateur, et ton professeur les re�oit.'; $('bil').append(p); }
 window.__index = { M, R };
 })();
 </script></body></html>
+
 
