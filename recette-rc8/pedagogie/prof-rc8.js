@@ -314,6 +314,16 @@
       if (!window.GATLCproBilan) { s.replaceChildren(el('h2', '?? Bilan CPro'), el('p', 'Module non charg� : actualise la page.')); return; }
       return window.GATLCproBilan.ouvrir(s, rpc);
     },
+    // Suivi de classe : progression, comp�tences, bulletins, comportement, planning (pedagogie/suivi-classe.js)
+    suivi() {
+      const s = document.getElementById('rc9Suivi'); if (!s) return;
+      if (!window.GATLSuivi) { s.replaceChildren(el('h2', '?? Suivi de classe'), el('p', 'Module non charg� : actualise la page.')); return; }
+      return window.GATLSuivi.ouvrir(s, rpc, { parcours: PARCOURS_3D }).then(() => {
+        const d = el('details', null, 'bloc'), z = el('div'), ul = el('ul'); d.append(el('summary', 'Supports � consulter'), z);
+        for (const [t, h, note] of [['Entra�nement � comp�tences sans activit�', 'modules-entrepot/entrainement-competences.html', 'Proposition non not�e, � valider avant de la donner aux �l�ves'], ['Dossier PFMP de l'�l�ve', 'pedagogie/PFMP-Carnet.html', 'Recherche, CV, lettre, entretien et carnet ; reste sur l'ordinateur de l'�l�ve']]) { const li = el('li'), a = el('a', t); a.href = h; a.target = '_blank'; a.rel = 'noopener'; li.append(a, ' � ' + note); ul.append(li); }
+        z.append(ul); s.append(d);
+      });
+    },
     // RC9 � Correction assist�e des copies papier (pedagogie/copies-papier.js)
     papier() {
       const s = document.getElementById('rc9Papier'); if (!s) return;
