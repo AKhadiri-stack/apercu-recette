@@ -35,14 +35,14 @@
     }
     const mode = root.dataset.gatlStudentHours;
     const vacationClosed = mode === 'closed' && vacation;
-    const label = vacationClosed ? 'Vacances scolaires' : mode === 'closed' ? 'Accès élèves fermé' : 'Disponibilité des exercices';
+    const label = vacationClosed ? 'Vacances scolaires' : mode === 'closed' ? 'Acc�s �l�ves ferm�' : 'Disponibilit� des exercices';
     const detail = vacationClosed
-      ? (Number.isFinite(vacation.reopens) ? `Les exercices rouvriront le ${parisDate.format(vacation.reopens)} (heure de Paris).` : 'Les exercices sont fermés pendant les vacances scolaires.')
+      ? (Number.isFinite(vacation.reopens) ? `Les exercices rouvriront le ${parisDate.format(vacation.reopens)} (heure de Paris).` : 'Les exercices sont ferm�s pendant les vacances scolaires.')
       : mode === 'closed'
-      ? 'Tu peux consulter les exercices et reprendre ton travail du lundi au vendredi, de 8 h 30 à 18 h, heure de Paris.'
+      ? 'Tu peux consulter les exercices et reprendre ton travail du lundi au vendredi, de 8 h 30 � 18 h, heure de Paris.'
       : mode === 'unavailable'
-        ? 'La vérification des horaires est momentanément indisponible. Une nouvelle tentative se fera automatiquement.'
-        : 'Vérification des horaires…';
+        ? 'La v�rification des horaires est momentan�ment indisponible. Une nouvelle tentative se fera automatiquement.'
+        : 'V�rification des horaires.';
     section.hidden = mode === 'open';
     if (section.firstChild.textContent !== label) section.firstChild.textContent = label;
     if (section.lastChild.textContent !== detail) section.lastChild.textContent = detail;
@@ -91,8 +91,8 @@
       });
       if (!result.ok) throw new Error('Horaires indisponibles');
       const status = await result.json();
-      // Un compte fictif doté d'une exception horaire reste utilisable après 18 h.
-      // Le jeton est vérifié par le serveur ; les autres élèves restent bloqués.
+      // Un compte fictif dot� d'une exception horaire reste utilisable apr�s 18 h.
+      // Le jeton est v�rifi� par le serveur ; les autres �l�ves restent bloqu�s.
       if (!status.open) {
         let token = null;
         try { token = sessionStorage.getItem('cel:student:chateau-3d') || sessionStorage.getItem('gatl-plateforme-eleve'); } catch {}
@@ -119,7 +119,7 @@
         throw new Error('Horaires invalides');
       }
 
-      // En cas de latence, fermer un peu plus tôt et ouvrir un peu plus tard.
+      // En cas de latence, fermer un peu plus t�t et ouvrir un peu plus tard.
       deadline = { open: status.open, time: (status.open ? started : performance.now()) + elapsedUntilChange };
       const mode = status.open && performance.now() < deadline.time ? 'open' : 'closed';
       vacation = mode === 'closed' && status.closure_reason === 'school_holiday'
@@ -143,10 +143,10 @@
     if (!pending) pending = check().finally(() => { pending = null; });
   }
 
-  /* RC8 · Mode test professeur. Actif seulement si l'adresse contient prof=1 ET qu'une session professeur
-     valide est vérifiée auprès du serveur (jeton déposé par le portail professeur, durée 2 h, contrôle
-     cel_is_teacher). Un élève ne peut donc pas l'activer. Les horaires des élèves ne changent pas, et le
-     serveur continue d'appliquer ses propres contrôles à toute donnée élève. */
+  /* RC8 � Mode test professeur. Actif seulement si l'adresse contient prof=1 ET qu'une session professeur
+     valide est v�rifi�e aupr�s du serveur (jeton d�pos� par le portail professeur, dur�e 2 h, contr�le
+     cel_is_teacher). Un �l�ve ne peut donc pas l'activer. Les horaires des �l�ves ne changent pas, et le
+     serveur continue d'appliquer ses propres contr�les � toute donn�e �l�ve. */
   async function modeTestProfesseur() {
     const params = new URLSearchParams(location.search + '&' + (location.hash.split('?')[1] || ''));
     if (params.get('prof') !== '1') return false;
@@ -163,14 +163,14 @@
   function bandeauTest() {
     if (!document.body || document.getElementById('gatl-bandeau-test-prof')) return;
     const b = document.createElement('div'); b.id = 'gatl-bandeau-test-prof'; b.setAttribute('role', 'status'); b.dataset.gfIgnore = '';
-    b.textContent = 'Mode test professeur · hors horaires · démonstration : rien n’est enregistré';
-    const encart = document.querySelector('.sim3d');   // simulateur 3D : on s'intègre à l'encart existant, sans masquer la barre d'outils
+    b.textContent = 'Mode test professeur � hors horaires � d�monstration : rien n'est enregistr�';
+    const encart = document.querySelector('.sim3d');   // simulateur 3D : on s'int�gre � l'encart existant, sans masquer la barre d'outils
     if (encart) { b.style.cssText = 'display:block;font-weight:700;color:#112841'; encart.prepend(b); }
     else {
       b.style.cssText = 'position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:2147483646;background:#112841;color:#fff;border:2px solid #f1a648;border-radius:999px;padding:.25rem .8rem;font:600 12px system-ui;pointer-events:none;max-width:calc(100vw - 20px);text-align:center;opacity:.95';
       document.body.append(b);
     }
-    // Écran de connexion de démonstration (code fictif DEMO-0001 proposé) : le professeur entre directement.
+    // �cran de connexion de d�monstration (code fictif DEMO-0001 propos�) : le professeur entre directement.
     const essai = () => {
       const f = [...document.querySelectorAll('form')].find(x => /DEMO-0001/.test(x.textContent || ''));
       if (!f || f.dataset.gatlTestProf) return false;
@@ -193,3 +193,4 @@
     sync();
   });
 })();
+
