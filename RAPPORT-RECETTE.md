@@ -46,7 +46,7 @@ Anomalies A3 et A6 à A11 du journal corrigées.
 | Test | Résultat |
 |---|---|
 | 141 pages en 1366 × 768 et 390 × 844 | 0 erreur, 0 fichier manquant, 0 débordement |
-| Les mêmes en média impression | 1 débordement, corrigé ensuite sans nouvelle mesure. 78 pages sans contenu imprimable avant connexion |
+| Les mêmes en média impression | 1 débordement (catalogue), corrigé et remesuré à 0. 78 pages sans contenu imprimable avant connexion |
 | 216 scripts | Tous valides |
 | Carnet, suivi, situations, 3D, PDF | Tous réussis sur les deux sites |
 
