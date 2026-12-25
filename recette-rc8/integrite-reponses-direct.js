@@ -1,12 +1,12 @@
-/* Même contenu que integrite-reponses.js, chargeable aussi quand la page est ouverte par double-clic. */
+/* M�me contenu que integrite-reponses.js, chargeable aussi quand la page est ouverte par double-clic. */
 (()=>{'use strict';
-// Signaux des champs de réponse et de la visibilité de cette page uniquement.
+// Signaux des champs de r�ponse et de la visibilit� de cette page uniquement.
 function protectResponse(field, { onSignal, onNotice, isRestoring, threshold = 60, blockReplacement = false } = {}) {
   let previous = field.value || '';
   const block = event => {
     event.preventDefault();
     onSignal?.('paste_blocked');
-    onNotice?.('Le collage est désactivé dans les zones de réponse.');
+    onNotice?.('Le collage est d�sactiv� dans les zones de r�ponse.');
   };
   for (const type of ['paste', 'drop']) field.addEventListener(type, block);
   for (const type of ['copy', 'cut', 'contextmenu']) field.addEventListener(type, event => event.preventDefault());
@@ -47,3 +47,4 @@ function observeTab({ active, onExit, onReturn, target = document, clock = Date.
 }
 
 window.GATLIntegrite={protectResponse,observeTab};})();
+
