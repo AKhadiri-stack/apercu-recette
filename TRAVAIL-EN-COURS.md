@@ -62,7 +62,12 @@ Branche de test : `recette/lots-gatl`, créée depuis le commit `49f0685` (état
 | A3 | Entrepôt 3D vers 1 000 px de large : la consigne du bandeau s'écrase sur un mot par ligne et passe sous les boutons | Moyenne |
 | A4 | Le tableau de bord professeur n'est pas dans le dépôt : toute refonte passe par un complément dans `pedagogie/` ou par la base (accord nécessaire) | Structurante |
 | A5 | Trois variantes de l'entrepôt 3D coexistent (`entrepot.html`, `entrepot-v34-portail.html`, `entrepot-test-depose.html`) | Moyenne |
-| A6 | 17 champs ou boutons sans nom accessible, sur 5 pages | Moyenne |
+| A6 | 12 champs sans nom accessible, sur 3 pages (17 relevés d'abord, dont 5 faux positifs dans des blocs repliés) | Moyenne |
+| A7 | Noroît : la vue « Suivi » montrait l'avant du chariot | Moyenne |
+| A8 | Quai : l'assistance annoncée « libre » retirait 6 points | Moyenne |
+| A9 | PDF : un tableau de deux lignes poussait la suite à la page suivante | Moyenne |
+| A10 | PDF : un mot très long (lien) sortait de la feuille | Moyenne |
+| A11 | Catalogue logistique : tableau trop large à l'impression | Faible |
 
 ### Tests de départ
 
@@ -82,10 +87,34 @@ Base volontairement coupée, contrôle des horaires simulé « ouvert ».
 | Lot | Contenu | État |
 |---|---|---|
 | 0 | État des lieux | Fait |
-| 1 | Corrections A3 et A6 | À faire |
-| 2 | Quai : déchargement latéral sur les deux sites | À faire |
-| 3 | Carnet PFMP autonome | À faire |
+| 1 | Bandeau 3D, noms accessibles (A3, A6) | Fait, testé |
+| 2 | Déchargement latéral, arrivée du camion, bon de livraison (A7, A8) | Fait, testé sur les deux sites |
+| 3 | Carnet PFMP autonome | Fait, testé |
+| 4 | Ma progression (portail élèves) | Fait, testé avec une base simulée |
+| 5 | Suivi de classe : vue générale, planning, bulletin, comportement, PFMP, exports | Fait, testé avec des classes fictives et une base simulée |
+| 6 | Neuf situations professionnelles | Fait, testé sur les deux sites |
+| 7 | Contrôle des PDF (A9 à A11) et recette | Fait sur les modèles de feuilles |
 
-## 3. Prochaine action
+Le bilan complet est dans [RAPPORT-RECETTE.md](RAPPORT-RECETTE.md).
 
-Lot 1.
+## 3. Rejouer les tests
+
+Les scripts sont dans `outils-recette/`, à lancer depuis la racine. Playwright est nécessaire.
+
+| Script | Contrôle |
+|---|---|
+| `parcours.cjs` | Toutes les pages : Chromebook, smartphone, impression |
+| `syntaxe.py .` | Tous les scripts. `integrite-reponses.js` est signalé à tort : c'est un module |
+| `pfmp.cjs` | Carnet PFMP |
+| `suivi.cjs` | Suivi de classe et portail élèves, base simulée |
+| `situations.cjs` | Les situations, tout juste puis tout faux |
+| `quai-lateral.cjs CEL conforme`, `quai-lateral-clavier.cjs NOR` | Mission latérale |
+| `non-regression-3d.cjs CEL` | Quai arrière et rangement. ENGIN-1 et 2 donnent « plan null » au Château : même résultat sur la version d'origine |
+| `pdf.cjs` | Feuilles élèves et corrigés |
+| `modules3d.py` | Extraire ou réinsérer un module du paquet 3D |
+
+## 4. Prochaine action
+
+1. Alix essaie la branche avec un compte fictif.
+2. Accords à donner : voir « Points nécessitant une validation » du rapport.
+3. Ensuite : relire la scénarisation des exercices existants, puis reprendre les personnages et les décors 3D.

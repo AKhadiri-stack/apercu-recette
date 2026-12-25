@@ -5,7 +5,8 @@ const p=await t.page('demo-chateau-3d/entrepot-v34-portail.html?demo=1#!monde3d.
 for(let i=0;i<80&&!(await p.evaluate(()=>!!window.__cel3d?.ready).catch(()=>0));i++)await p.waitForTimeout(500);
 for(const [id,o] of [['ENGIN-1',{dockMode:'unload'}],['ENGIN-1',{dockMode:'load'}],['ENGIN-1',{}],['ENGIN-2',{}]]){try{
  await p.evaluate(([s,id,o])=>{__cel3d.player.g.position.set(s=='NOR'?406:41,0,s=='NOR'?112:52);__cel3d.game.start(id,o);},[site,id,o]);await p.waitForTimeout(700);
- if(o.dockMode)for(const s of ['[data-acces=quai]','[data-geste=arret]','[data-geste=cales]','[data-geste=plancher]','[data-geste=pont]'])await p.evaluate(s=>document.querySelector(s).click(),s);
+ if(o.dockMode)await p.screenshot({path:`${process.argv[3]||require('os').tmpdir()}/arriere-${site}-${o.dockMode}.png`});
+ if(o.dockMode)for(const s of ['#q-passer','[data-acces=quai]','[data-geste=arret]','[data-geste=cales]','[data-geste=documents]','[data-geste=plancher]','[data-geste=pont]'])await p.evaluate(s=>document.querySelector(s).click(),s);
  await p.evaluate(()=>document.querySelector('#g-scan')?.click());
  const plan=await p.evaluate(()=>{__cel3d.game.debug.startAuto();return __cel3d.game.debug.autoOp()});
  let pris=null;for(let i=0;i<40&&!pris;i++){await p.waitForTimeout(400);pris=await p.evaluate(()=>__cel3d.game.banc.veh()?.carried)}
