@@ -1,16 +1,16 @@
-/* RC9 lot 4 · Diffusion des corrections après remise définitive.
-   Professeur : onglet « ✅ Corrections » (choisir, par classe et par mission, quand corrigé et explications deviennent visibles).
-   Élève : « Ma correction » sous une copie remise, seulement si le professeur l'a ouverte.
-   Par défaut rien n'est visible. Les corrigés ne sont jamais dans ce fichier : le serveur les envoie
-   (gatl_s_correction) uniquement à un élève dont la copie est remise et dont la classe a reçu l'ouverture. */
+/* RC9 lot 4 � Diffusion des corrections apr�s remise d�finitive.
+   Professeur : onglet � ? Corrections � (choisir, par classe et par mission, quand corrig� et explications deviennent visibles).
+   �l�ve : � Ma correction � sous une copie remise, seulement si le professeur l'a ouverte.
+   Par d�faut rien n'est visible. Les corrig�s ne sont jamais dans ce fichier : le serveur les envoie
+   (gatl_s_correction) uniquement � un �l�ve dont la copie est remise et dont la classe a re�u l'ouverture. */
 (() => {
   'use strict';
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const MODES = [
-    ['ferme', 'Fermée', 'Aucun élève ne voit la correction (réglage par défaut).'],
-    ['ouvert', 'Ouverte maintenant', 'Visible tout de suite pour chaque élève dont la copie est remise. Conseillé pour un devoir sur table, une fois toutes les copies ramassées.'],
-    ['date', 'Ouverte à une date', 'Visible à la date choisie, seulement pour les copies remises.'],
-    ['apres_remise', 'Dès la remise de chaque copie', 'Chaque élève voit sa correction dès qu’il remet. Déconseillé pour un devoir sur table : un élève peut la montrer à ceux qui composent encore.'],
+    ['ferme', 'Ferm�e', 'Aucun �l�ve ne voit la correction (r�glage par d�faut).'],
+    ['ouvert', 'Ouverte maintenant', 'Visible tout de suite pour chaque �l�ve dont la copie est remise. Conseill� pour un devoir sur table, une fois toutes les copies ramass�es.'],
+    ['date', 'Ouverte � une date', 'Visible � la date choisie, seulement pour les copies remises.'],
+    ['apres_remise', 'D�s la remise de chaque copie', 'Chaque �l�ve voit sa correction d�s qu'il remet. D�conseill� pour un devoir sur table : un �l�ve peut la montrer � ceux qui composent encore.'],
   ];
   const libMode = m => (MODES.find(x => x[0] === m) || MODES[0])[1];
   const css = `
@@ -34,21 +34,21 @@
 
   // ------------------------------------------------------------------ professeur
   async function ouvrir(section, rpc) {
-    style(); section.innerHTML = `<div class="gc-wrap"><h2>✅ Corrections après remise</h2>
-      <p class="gc-note">Par défaut, <b>aucune correction n’est visible</b>. Pour chaque mission, choisis quand tes élèves verront le corrigé, leurs points par question et les explications.
-      Dans tous les cas, seul un élève dont la copie est <b>définitivement remise</b> peut la voir.</p>
-      <label>Classe <select id="gc-classe"><option>Chargement…</option></select></label><div id="gc-liste"></div></div>`;
+    style(); section.innerHTML = `<div class="gc-wrap"><h2>? Corrections apr�s remise</h2>
+      <p class="gc-note">Par d�faut, <b>aucune correction n'est visible</b>. Pour chaque mission, choisis quand tes �l�ves verront le corrig�, leurs points par question et les explications.
+      Dans tous les cas, seul un �l�ve dont la copie est <b>d�finitivement remise</b> peut la voir.</p>
+      <label>Classe <select id="gc-classe"><option>Chargement.</option></select></label><div id="gc-liste"></div></div>`;
     const sel = section.querySelector('#gc-classe'), liste = section.querySelector('#gc-liste');
     let classes = [];
     try { classes = (await rpc('cel_t_classes') || []).filter(c => !c.archived); }
-    catch (e) { liste.innerHTML = `<p class="gc-warn">Classes indisponibles : ${esc(e.message || 'réessaie')}</p>`; return; }
+    catch (e) { liste.innerHTML = `<p class="gc-warn">Classes indisponibles : ${esc(e.message || 'r�essaie')}</p>`; return; }
     sel.innerHTML = classes.map(c => `<option value="${esc(c.id)}">${esc(c.label || c.name || c.code || c.id)}</option>`).join('');
     let generation = 0;
     const charger = async () => {
       const classe = sel.value, courant = ++generation;
-      liste.innerHTML = '<p>Chargement…</p>'; let L;
+      liste.innerHTML = '<p>Chargement.</p>'; let L;
       try { L = await rpc('gatl_t_corrections', { p_class: classe }); }
-      catch (e) { if (courant !== generation) return; liste.innerHTML = `<p class="gc-warn">Liste indisponible : ${esc(e.message || '')}. La migration 15 est-elle appliquée sur cette base ?</p>`; return; }
+      catch (e) { if (courant !== generation) return; liste.innerHTML = `<p class="gc-warn">Liste indisponible : ${esc(e.message || '')}. La migration 15 est-elle appliqu�e sur cette base ?</p>`; return; }
       if (courant !== generation || sel.value !== classe) return;
       if (!L?.length) { liste.innerHTML = '<p>Aucune mission pour cette classe.</p>'; return; }
       liste.innerHTML = `<table class="gc-table"><thead><tr><th>Mission</th><th>Copies</th><th>Correction</th><th>Changer</th></tr></thead><tbody>${L.map((m, i) => `
@@ -60,29 +60,29 @@
       liste.querySelectorAll('select[data-i]').forEach(s => s.onchange = () => {
         const i = s.dataset.i, m = L[i], w = liste.querySelector(`[data-w="${i}"]`);
         liste.querySelector(`[data-d="${i}"]`).hidden = s.value !== 'date';
-        w.innerHTML = (m.dst && s.value === 'apres_remise') ? `<p class="gc-warn">${esc(MODES[3][2])}</p>` : (m.en_cours && s.value === 'ouvert') ? `<p class="gc-warn">${m.en_cours} copie(s) encore en cours : ces élèves ne verront rien tant qu’ils n’ont pas remis, mais ceux qui ont remis pourront leur montrer.</p>` : '';
+        w.innerHTML = (m.dst && s.value === 'apres_remise') ? `<p class="gc-warn">${esc(MODES[3][2])}</p>` : (m.en_cours && s.value === 'ouvert') ? `<p class="gc-warn">${m.en_cours} copie(s) encore en cours : ces �l�ves ne verront rien tant qu'ils n'ont pas remis, mais ceux qui ont remis pourront leur montrer.</p>` : '';
       });
       liste.querySelectorAll('button[data-ok]').forEach(b => b.onclick = async () => {
         if (courant !== generation || sel.value !== classe) return;
         const i = b.dataset.ok, m = L[i], mode = liste.querySelector(`select[data-i="${i}"]`).value, d = liste.querySelector(`[data-d="${i}"]`).value;
-        if (mode === 'date' && !d) { alert('Choisis la date d’ouverture.'); return; }
-        if (mode !== 'ferme' && !confirm(`${m.mission} : « ${libMode(mode)} ».\n${(MODES.find(x => x[0] === mode) || [])[2] || ''}\n\nConfirmer ?`)) return;
+        if (mode === 'date' && !d) { alert('Choisis la date d'ouverture.'); return; }
+        if (mode !== 'ferme' && !confirm(`${m.mission} : � ${libMode(mode)} �.\n${(MODES.find(x => x[0] === mode) || [])[2] || ''}\n\nConfirmer ?`)) return;
         b.disabled = true;
         try { await rpc('cel_t_corrige_access_set', { p_class: classe, p_mission: m.mission, p_mode: mode, p_opens_at: mode === 'date' ? new Date(d).toISOString() : null }); if (courant === generation && sel.value === classe) await charger(); }
-        catch (e) { b.disabled = false; alert('Réglage refusé : ' + (e.message || 'réessaie')); }
+        catch (e) { b.disabled = false; alert('R�glage refus� : ' + (e.message || 'r�essaie')); }
       });
     };
     sel.onchange = charger; await charger();
   }
 
-  // ------------------------------------------------------------------ élève
+  // ------------------------------------------------------------------ �l�ve
   const texte = (v, q) => {
-    if (v == null || v === '') return '<i>(sans réponse)</i>';
+    if (v == null || v === '') return '<i>(sans r�ponse)</i>';
     const lib = x => (q?.options || []).find(o => (o.v ?? o.value ?? o) === x)?.label ?? x;
-    if (Array.isArray(v)) return v.map(x => esc(lib(x))).join(q?.type === 'order' ? ' → ' : ', ');
-    if (typeof v === 'object') { // tableau : intitulés de l'énoncé (cellules de texte de la ligne), dans l'ordre des lignes
+    if (Array.isArray(v)) return v.map(x => esc(lib(x))).join(q?.type === 'order' ? '  ' : ', ');
+    if (typeof v === 'object') { // tableau : intitul�s de l'�nonc� (cellules de texte de la ligne), dans l'ordre des lignes
       const val = x => esc(x && typeof x === 'object' ? (x.value ?? JSON.stringify(x)) : x), vus = new Set(), li = [];
-      (q?.rows || []).forEach(r => { if (!Array.isArray(r)) return; const lab = r.filter(c => typeof c === 'string').join(' · ');
+      (q?.rows || []).forEach(r => { if (!Array.isArray(r)) return; const lab = r.filter(c => typeof c === 'string').join(' � ');
         r.forEach(c => { if (c && typeof c === 'object' && c.input && c.input in v) { vus.add(c.input); li.push(`<li>${esc(lab || c.input)} : <b>${val(v[c.input])}</b></li>`); } }); });
       Object.entries(v).forEach(([k, x]) => { if (!vus.has(k)) li.push(`<li>${esc(k)} : <b>${val(x)}</b></li>`); });
       return '<ul style="margin:0;padding-left:1.1em">' + li.join('') + '</ul>'; }
@@ -91,30 +91,32 @@
   async function eleve(parent, rpc, token, mission, enonce, noteFinale, version) {
     style(); if (!parent || document.getElementById('gc-eleve')) return;
     let d;
-    // La correction doit porter sur la copie de la version ouverte, et non sur la plus récente.
+    // La correction doit porter sur la copie de la version ouverte, et non sur la plus r�cente.
     const parametres = { p_token: token, p_mission: mission };
     if (Number.isInteger(Number(version))) parametres.p_version = Number(version);
     try { d = await rpc('gatl_s_correction', parametres); } catch { return; }
     const box = document.createElement('section'); box.id = 'gc-eleve'; box.className = 'gc-wrap paginated';
-    if (!d?.visible) { box.innerHTML = `<h2>Ma correction</h2><p class="gc-note">${esc(d?.message || 'Ton professeur n’a pas encore ouvert la correction.')}</p>`; parent.append(box); return; }
-    // L'énoncé déjà chargé dans la page donne les intitulés de lignes et de colonnes des tableaux.
+    if (!d?.visible) { box.innerHTML = `<h2>Ma correction</h2><p class="gc-note">${esc(d?.message || 'Ton professeur n'a pas encore ouvert la correction.')}</p>`; parent.append(box); return; }
+    // L'�nonc� d�j� charg� dans la page donne les intitul�s de lignes et de colonnes des tableaux.
     const parId = {}; (enonce?.steps || []).forEach(st => (st.questions || []).forEach(x => { parId[x.id] = x; }));
     d.questions.forEach(q => { const e = parId[q.id]; if (e) { q.rows = e.rows || q.rows; q.columns = e.columns; q.options = e.options || q.options; } });
-    const tot = d.questions.reduce((s, q) => s + Number(q.points || 0), 0), max = d.questions.reduce((s, q) => s + Number(q.max || 0), 0);
+    // Une r�daction reste � corriger par le professeur : l'estimation du serveur (mots-cl�s) n'entre pas dans le total.
+    const tot = d.questions.reduce((s, q) => s + (q.manuelle ? 0 : Number(q.points || 0)), 0), max = d.questions.reduce((s, q) => s + Number(q.max || 0), 0);
     // Le total provisoire ne doit pas se mesurer sur des points que la machine ne peut pas attribuer.
     const maxAuto = d.questions.reduce((s, q) => s + (q.manuelle ? 0 : Number(q.max || 0)), 0);
     const maxManuel = max - maxAuto;
-    // Deux résultats bien distincts : le calcul automatique, provisoire, et la note du professeur, définitive.
+    // Deux r�sultats bien distincts : le calcul automatique, provisoire, et la note du professeur, d�finitive.
     const bloc_note = noteFinale && noteFinale.score != null
-      ? `<p class="gc-note gc-finale">✅ Note finale de ton professeur : <b>${Number(noteFinale.score).toLocaleString('fr-FR')} / ${Number(noteFinale.max).toLocaleString('fr-FR')}</b>${noteFinale.comment ? ' · ' + esc(noteFinale.comment) : ''}<br><span class="gc-petit">C’est cette note qui compte. Elle tient compte de tes réponses rédigées.</span></p>`
-      : `<p class="gc-note gc-attente">⏳ Ton professeur n’a pas encore publié de note finale pour cette copie.</p>`;
-    box.innerHTML = `<h2>Ma correction</h2><p class="gc-note">Résultat automatique provisoire : <b>${tot.toLocaleString('fr-FR')} / ${maxAuto.toLocaleString('fr-FR')}</b> sur les réponses corrigées par la machine.${maxManuel > 0 ? `<br><span class="gc-petit">S’y ajoutent <b>${maxManuel.toLocaleString('fr-FR')} point(s)</b> pour les réponses rédigées, que ton professeur note lui-même. Barème total de l’exercice : ${max.toLocaleString('fr-FR')} points.</span>` : ''}</p>${bloc_note}
+      ? `<p class="gc-note gc-finale">? Note finale de ton professeur : <b>${Number(noteFinale.score).toLocaleString('fr-FR')} / ${Number(noteFinale.max).toLocaleString('fr-FR')}</b>${noteFinale.comment ? ' � ' + esc(noteFinale.comment) : ''}<br><span class="gc-petit">C'est cette note qui compte. Elle tient compte de tes r�ponses r�dig�es.</span></p>`
+      : `<p class="gc-note gc-attente">? Ton professeur n'a pas encore publi� de note finale pour cette copie.</p>`;
+    box.innerHTML = `<h2>Ma correction</h2><p class="gc-note">R�sultat automatique provisoire : <b>${tot.toLocaleString('fr-FR')} / ${maxAuto.toLocaleString('fr-FR')}</b> sur les r�ponses corrig�es par la machine.${maxManuel > 0 ? `<br><span class="gc-petit">S'y ajoutent <b>${maxManuel.toLocaleString('fr-FR')} point(s)</b> pour les r�ponses r�dig�es, que ton professeur note lui-m�me. Bar�me total de l'exercice : ${max.toLocaleString('fr-FR')} points.</span>` : ''}</p>${bloc_note}
       ${d.questions.map(q => { const c = q.manuelle ? 'gc-mi' : Number(q.points) >= Number(q.max) ? 'gc-ok' : Number(q.points) > 0 ? 'gc-mi' : 'gc-ko';
-        return `<div class="gc-q"><span class="gc-pts ${c}">${q.manuelle ? 'à corriger par le professeur' : `${Number(q.points).toLocaleString('fr-FR')} / ${Number(q.max).toLocaleString('fr-FR')}`}</span>
-        <h4>${esc(q.titre_etape || '')} · ${esc(q.question || q.id)}</h4><div class="gc-row"><b>Ta réponse</b><span>${texte(q.ta_reponse, q)}</span>
-        <b>${q.manuelle ? 'Exemple attendu' : 'Réponse attendue'}</b><span>${q.manuelle && (q.attendu == null || (Array.isArray(q.attendu) && !q.attendu.length)) ? '<i>Ton professeur corrige cette réponse rédigée et te donnera son commentaire.</i>' : texte(q.attendu, q)}</span></div>${q.explication ? `<div class="gc-expl">💡 ${esc(q.explication)}</div>` : ''}</div>`; }).join('')}
-      ${(d.aides || []).length ? `<details><summary>Les méthodes à retenir</summary><ul>${d.aides.map(h => `<li><b>${esc(h[0])}</b> : ${esc(h.slice(1).join(' '))}</li>`).join('')}</ul></details>` : ''}`;
+        return `<div class="gc-q"><span class="gc-pts ${c}">${q.manuelle ? '� corriger par le professeur' : `${Number(q.points).toLocaleString('fr-FR')} / ${Number(q.max).toLocaleString('fr-FR')}`}</span>
+        <h4>${esc(q.titre_etape || '')} � ${esc(q.question || q.id)}</h4><div class="gc-row"><b>Ta r�ponse</b><span>${texte(q.ta_reponse, q)}</span>
+        <b>${q.manuelle ? 'Exemple attendu' : 'R�ponse attendue'}</b><span>${q.manuelle && (q.attendu == null || (Array.isArray(q.attendu) && !q.attendu.length)) ? '<i>Ton professeur corrige cette r�ponse r�dig�e et te donnera son commentaire.</i>' : texte(q.attendu, q)}</span></div>${q.explication ? `<div class="gc-expl">?? ${esc(q.explication)}</div>` : ''}</div>`; }).join('')}
+      ${(d.aides || []).length ? `<details><summary>Les m�thodes � retenir</summary><ul>${d.aides.map(h => `<li><b>${esc(h[0])}</b> : ${esc(h.slice(1).join(' '))}</li>`).join('')}</ul></details>` : ''}`;
     parent.append(box);
   }
   window.GATLCorrections = { ouvrir, eleve };
 })();
+
