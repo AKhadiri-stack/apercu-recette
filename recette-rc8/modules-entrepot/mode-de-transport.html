@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><script src="resultats-modules.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GATL · Choisir le mode de transport</title>
+<title>GATL � Choisir le mode de transport</title>
 <style>:root{--navy:#102b48;--navy2:#173b60;--orange:#f07628;--orange2:#f4ad37;--blue:#0d628d;--green:#1f8a52;--red:#c0392b;--ink:#14263c;--muted:#53677b;--line:#dbe3eb;--bg:#f3f6fa}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
 button,input,select,textarea{font:inherit}main{max-width:1320px;margin:auto;padding:14px}
@@ -41,29 +41,29 @@ header .right{margin-left:auto;display:flex;flex-direction:column;align-items:fl
 .crit{display:grid;grid-template-columns:1.3fr 1fr;gap:6px;align-items:center;margin:4px 0;font-size:13.5px}.crit select{padding:5px;border:1px solid #aebdcb;border-radius:6px}
 </style><script src="../pedagogie/fenetres-docs.js" defer></script></head>
 <body><main>
-<header><div><span class="badge">GATL · Transport · Organisation</span><h1>Choisir le mode de transport</h1><p>Route, rail, fleuve, mer ou air : choisis le mode adapté à chaque envoi et justifie ton choix par le bon critère.</p></div><div class="right"><a class="back" href="index.html">← Tous les modules</a></div></header>
+<header><div><span class="badge">GATL � Transport � Organisation</span><h1>Choisir le mode de transport</h1><p>Route, rail, fleuve, mer ou air : choisis le mode adapt� � chaque envoi et justifie ton choix par le bon crit�re.</p></div><div class="right"><a class="back" href="index.html"> Tous les modules</a></div></header>
 <div class="layout">
 <section class="card">
   <h2>Les 5 modes</h2>
   <div class="modes" id="modes"></div>
-  <h3>1. Quel mode est le meilleur sur chaque critère ?</h3><div id="crits"></div>
+  <h3>1. Quel mode est le meilleur sur chaque crit�re ?</h3><div id="crits"></div>
   <details style="margin-top:8px"><summary><b>Rappel</b></summary><ul style="font-size:13.5px">
-    <li><b>Route</b> : porte-à-porte, souple, rapide sur courte et moyenne distance ; coûteuse et émettrice sur longue distance.</li>
-    <li><b>Ferroviaire</b> : gros volumes sur longue distance, peu émetteur ; nécessite souvent un pré- et post-acheminement routier.</li>
-    <li><b>Fluvial</b> : très gros volumes (vrac, conteneurs), lent mais économique et peu émetteur ; limité aux voies navigables.</li>
-    <li><b>Maritime</b> : l'essentiel du commerce mondial en volume, très économique à la tonne, mais lent.</li>
-    <li><b>Aérien</b> : le plus rapide, mais le plus cher et le plus émetteur à la tonne ; pour l'urgent, le léger, le précieux.</li>
-    <li>On combine souvent plusieurs modes : c'est le transport <b>multimodal</b> (ou <b>combiné</b> quand la marchandise reste dans la même unité, par exemple un conteneur).</li></ul></details>
+    <li><b>Route</b> : porte-�-porte, souple, rapide sur courte et moyenne distance ; co�teuse et �mettrice sur longue distance.</li>
+    <li><b>Ferroviaire</b> : gros volumes sur longue distance, peu �metteur ; n�cessite souvent un pr�- et post-acheminement routier.</li>
+    <li><b>Fluvial</b> : tr�s gros volumes (vrac, conteneurs), lent mais �conomique et peu �metteur ; limit� aux voies navigables.</li>
+    <li><b>Maritime</b> : l'essentiel du commerce mondial en volume, tr�s �conomique � la tonne, mais lent.</li>
+    <li><b>A�rien</b> : le plus rapide, mais le plus cher et le plus �metteur � la tonne ; pour l'urgent, le l�ger, le pr�cieux.</li>
+    <li>On combine souvent plusieurs modes : c'est le transport <b>multimodal</b> (ou <b>combin�</b> quand la marchandise reste dans la m�me unit�, par exemple un conteneur).</li></ul></details>
 </section>
 <section class="card panel">
   <h3>2. Choisis le mode pour chaque envoi</h3><div id="envois"></div>
-  <div class="actions"><button class="btn ok" id="check">✓ Vérifier</button><button class="btn sec" id="reset">Recommencer</button><button class="btn sec" onclick="print()">🖨 Imprimer</button></div>
+  <div class="actions"><button class="btn ok" id="check">V V�rifier</button><button class="btn sec" id="reset">Recommencer</button><button class="btn sec" onclick="print()">?? Imprimer</button></div>
   <div id="fb" role="status" aria-live="polite"></div>
 </section>
 </div></main>
 <script>
-// --- Séries (variantes aléatoires reproductibles) ---
-// Chaque élève reçoit une série (numéro à 4 chiffres) ; ?serie=1234 dans l'adresse impose la même série à toute la classe.
+// --- S�ries (variantes al�atoires reproductibles) ---
+// Chaque �l�ve re�oit une s�rie (num�ro � 4 chiffres) ; ?serie=1234 dans l'adresse impose la m�me s�rie � toute la classe.
 const GATLSerie = (MOD, SALT) => {
   const url = new URLSearchParams(location.search).get('serie'), imposee = !!(url && /^\d{1,6}$/.test(url));
   let n = imposee ? +url : 0;
@@ -75,8 +75,8 @@ const GATLSerie = (MOD, SALT) => {
     shuffle: a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; },
     key: k => `gatl-modules:${MOD}:${k}:${n}`,
     badge(host) { const d = document.createElement('div'); d.className = 'serie';
-      d.innerHTML = `<span title="Numéro de ta série d'exercices">Série <b>${n}</b>${imposee ? ' (imposée)' : ''}</span>` + (imposee ? '' : ' <button type="button">🔀 Nouvelle série</button>');
-      const b = d.querySelector('button'); if (b) b.onclick = () => { if (!confirm('Changer de série ? Tes réponses de la série actuelle restent enregistrées, mais tu recommences avec de nouvelles données.')) return;
+      d.innerHTML = `<span title="Num�ro de ta s�rie d'exercices">S�rie <b>${n}</b>${imposee ? ' (impos�e)' : ''}</span>` + (imposee ? '' : ' <button type="button">?? Nouvelle s�rie</button>');
+      const b = d.querySelector('button'); if (b) b.onclick = () => { if (!confirm('Changer de s�rie ? Tes r�ponses de la s�rie actuelle restent enregistr�es, mais tu recommences avec de nouvelles donn�es.')) return;
         try { localStorage.setItem('gatl-modules:serie:' + MOD, 1000 + Math.floor(Math.random() * 9000)); } catch {} location.reload(); };
       host.append(d); } };
   return api;
@@ -85,7 +85,7 @@ const GATLSerie = (MOD, SALT) => {
 (() => {
 'use strict';
 const $ = id => document.getElementById(id), SR = GATLSerie('modes', 47); SR.badge(document.querySelector('header .right'));
-const M = { route: 'Route', rail: 'Ferroviaire', fleuve: 'Fluvial', mer: 'Maritime', air: 'Aérien' };
+const M = { route: 'Route', rail: 'Ferroviaire', fleuve: 'Fluvial', mer: 'Maritime', air: 'A�rien' };
 const ICON = { route: '<rect x="4" y="10" width="34" height="18" rx="2" fill="#f07628"/><rect x="38" y="15" width="14" height="13" rx="2" fill="#102b48"/><circle cx="14" cy="31" r="5" fill="#1b2633"/><circle cx="44" cy="31" r="5" fill="#1b2633"/>',
   rail: '<rect x="2" y="12" width="26" height="16" rx="2" fill="#0d628d"/><rect x="31" y="12" width="26" height="16" rx="2" fill="#0d628d"/><circle cx="9" cy="31" r="4" fill="#1b2633"/><circle cx="22" cy="31" r="4" fill="#1b2633"/><circle cx="38" cy="31" r="4" fill="#1b2633"/><circle cx="51" cy="31" r="4" fill="#1b2633"/><line x1="0" y1="36" x2="64" y2="36" stroke="#53677b" stroke-width="2"/>',
   fleuve: '<path d="M4 22h52l-6 10H10z" fill="#53677b"/><rect x="12" y="12" width="30" height="10" fill="#c99a5a"/><path d="M0 36q8-4 16 0t16 0 16 0 16 0" stroke="#2e86c1" stroke-width="3" fill="none"/>',
@@ -93,37 +93,37 @@ const ICON = { route: '<rect x="4" y="10" width="34" height="18" rx="2" fill="#f
   air: '<path d="M4 22l22-4 12-12h6l-6 13 18-3 4-6h4l-2 10 2 10h-4l-4-6-18-3 6 13h-6L26 22z" fill="#0d628d"/>' };
 $('modes').innerHTML = Object.entries(M).map(([k, t]) => `<div class="mode"><svg viewBox="0 0 64 40">${ICON[k]}</svg><br><b>${t}</b></div>`).join('');
 const CRITS = [
-  ['Le plus rapide sur longue distance', 'air'], ['Le moins cher par tonne pour de très gros volumes intercontinentaux', 'mer'],
-  ['Le seul à faire du porte-à-porte sans changer de mode', 'route'], ['Le plus émetteur de CO₂ par tonne transportée sur 1 km', 'air'],
-  ['Pour des céréales en vrac de Rouen vers la région parisienne par la Seine', 'fleuve'], ['Pour des trains entiers de conteneurs entre deux plateformes terrestres', 'rail']
+  ['Le plus rapide sur longue distance', 'air'], ['Le moins cher par tonne pour de tr�s gros volumes intercontinentaux', 'mer'],
+  ['Le seul � faire du porte-�-porte sans changer de mode', 'route'], ['Le plus �metteur de CO� par tonne transport�e sur 1 km', 'air'],
+  ['Pour des c�r�ales en vrac de Rouen vers la r�gion parisienne par la Seine', 'fleuve'], ['Pour des trains entiers de conteneurs entre deux plateformes terrestres', 'rail']
 ];
 const CRIT = SR.shuffle(CRITS).slice(0, 5);
-const RAISONS = { delai: 'Délai très court / urgence', volume: 'Très gros volume ou vrac, coût à la tonne', souplesse: 'Petite quantité, porte-à-porte, souplesse', distance: 'Longue distance terrestre, massifié, peu émetteur', valeur: 'Marchandise légère et de grande valeur' };
+const RAISONS = { delai: 'D�lai tr�s court / urgence', volume: 'Tr�s gros volume ou vrac, co�t � la tonne', souplesse: 'Petite quantit�, porte-�-porte, souplesse', distance: 'Longue distance terrestre, massifi�, peu �metteur', valeur: 'Marchandise l�g�re et de grande valeur' };
 const ENVOIS = [
-  { t: '2 palettes de pièces détachées de Saint-Ouen-l’Aumône à Rouen, à livrer demain matin chez le client.', m: 'route', r: 'souplesse' },
-  { t: '30 conteneurs de jouets de Shanghai vers Le Havre, pour les ventes de Noël dans 3 mois.', m: 'mer', r: 'volume' },
-  { t: 'Vaccins (50 kg) à livrer en urgence à Montréal sous 48 heures.', m: 'air', r: 'delai' },
-  { t: '1 800 tonnes de sable d’une carrière en bord de Seine vers un chantier du port de Gennevilliers.', m: 'fleuve', r: 'volume' },
+  { t: '2 palettes de pi�ces d�tach�es de Saint-Ouen-l'Aum�ne � Rouen, � livrer demain matin chez le client.', m: 'route', r: 'souplesse' },
+  { t: '30 conteneurs de jouets de Shanghai vers Le Havre, pour les ventes de No�l dans 3 mois.', m: 'mer', r: 'volume' },
+  { t: 'Vaccins (50 kg) � livrer en urgence � Montr�al sous 48 heures.', m: 'air', r: 'delai' },
+  { t: '1 800 tonnes de sable d'une carri�re en bord de Seine vers un chantier du port de Gennevilliers.', m: 'fleuve', r: 'volume' },
   { t: 'Un train entier de semi-remorques entre Perpignan et Bettembourg (Luxembourg), chaque semaine.', m: 'rail', r: 'distance' },
-  { t: 'Composants électroniques de grande valeur (20 kg) de Singapour vers une usine à Toulouse, la semaine prochaine.', m: 'air', r: 'valeur' },
-  { t: 'Une palette de vin d’un producteur de Bourgogne vers un restaurant parisien.', m: 'route', r: 'souplesse' },
-  { t: '60 000 tonnes de minerai du Brésil vers Dunkerque.', m: 'mer', r: 'volume' }
+  { t: 'Composants �lectroniques de grande valeur (20 kg) de Singapour vers une usine � Toulouse, la semaine prochaine.', m: 'air', r: 'valeur' },
+  { t: 'Une palette de vin d'un producteur de Bourgogne vers un restaurant parisien.', m: 'route', r: 'souplesse' },
+  { t: '60 000 tonnes de minerai du Br�sil vers Dunkerque.', m: 'mer', r: 'volume' }
 ];
 const ENV = SR.shuffle(ENVOIS).slice(0, 5);
 let st = { c: {}, m: {}, r: {}, done: false };
 try { const s = JSON.parse(localStorage.getItem(SR.key('etat')) || 'null'); if (s) st = s; } catch {}
 const save = () => { try { localStorage.setItem(SR.key('etat'), JSON.stringify(st)); } catch {} };
-const sel = (attr, i, opts, v) => `<select data-${attr}="${i}"><option value="">—</option>${Object.entries(opts).map(([k, t]) => `<option value="${k}" ${v === k ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
+const sel = (attr, i, opts, v) => `<select data-${attr}="${i}"><option value="">-</option>${Object.entries(opts).map(([k, t]) => `<option value="${k}" ${v === k ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
 function render() {
-  $('crits').innerHTML = CRIT.map(([t, ok], i) => `<div class="crit"><span>${t}</span><span>${sel('c', i, M, st.c[i])}${st.done ? (st.c[i] === ok ? ' <span class="okc">✓</span>' : ` <span class="ko">${M[ok]}</span>`) : ''}</span></div>`).join('');
+  $('crits').innerHTML = CRIT.map(([t, ok], i) => `<div class="crit"><span>${t}</span><span>${sel('c', i, M, st.c[i])}${st.done ? (st.c[i] === ok ? ' <span class="okc">V</span>' : ` <span class="ko">${M[ok]}</span>`) : ''}</span></div>`).join('');
   $('envois').innerHTML = ENV.map((e, i) => { const ok = st.m[i] === e.m && st.r[i] === e.r, cls = st.done ? (ok ? ' ok' : ' ko') : '';
-    return `<div class="env${cls}"><h4>Envoi ${i + 1}</h4>${e.t}<div class="row"><label>Mode ${sel('m', i, M, st.m[i])}</label><label>Raison principale ${sel('r', i, RAISONS, st.r[i])}</label></div>${st.done && !ok ? `<div class="ko" style="font-size:12.5px;margin-top:4px">${M[e.m]} · ${RAISONS[e.r]}</div>` : ''}</div>`; }).join('');
+    return `<div class="env${cls}"><h4>Envoi ${i + 1}</h4>${e.t}<div class="row"><label>Mode ${sel('m', i, M, st.m[i])}</label><label>Raison principale ${sel('r', i, RAISONS, st.r[i])}</label></div>${st.done && !ok ? `<div class="ko" style="font-size:12.5px;margin-top:4px">${M[e.m]} � ${RAISONS[e.r]}</div>` : ''}</div>`; }).join('');
   document.querySelectorAll('[data-c],[data-m],[data-r]').forEach(e => e.onchange = () => { const k = e.dataset.c != null ? 'c' : e.dataset.m != null ? 'm' : 'r'; st[k][e.dataset[k]] = e.value; save(); });
 }
 $('check').onclick = () => {
   st.done = true; save(); render();
   const c = CRIT.filter(([, ok], i) => st.c[i] === ok).length, m = ENV.filter((e, i) => st.m[i] === e.m).length, r = ENV.filter((e, i) => st.r[i] === e.r).length, tot = c + m * 2 + r;
-  $('fb').innerHTML = `<p><span class="score">${tot} / 20</span></p><table><tr><td>Critères</td><td><b>${c} / 5</b></td></tr><tr><td>Mode choisi pour chaque envoi</td><td><b>${m * 2} / 10</b></td></tr><tr><td>Raison principale</td><td><b>${r} / 5</b></td></tr></table><p class="info">Le bon mode dépend de plusieurs critères à la fois : <b>délai</b>, <b>volume</b>, <b>distance</b>, <b>valeur</b> de la marchandise, <b>coût</b> et <b>impact environnemental</b>.</p>`;
+  $('fb').innerHTML = `<p><span class="score">${tot} / 20</span></p><table><tr><td>Crit�res</td><td><b>${c} / 5</b></td></tr><tr><td>Mode choisi pour chaque envoi</td><td><b>${m * 2} / 10</b></td></tr><tr><td>Raison principale</td><td><b>${r} / 5</b></td></tr></table><p class="info">Le bon mode d�pend de plusieurs crit�res � la fois : <b>d�lai</b>, <b>volume</b>, <b>distance</b>, <b>valeur</b> de la marchandise, <b>co�t</b> et <b>impact environnemental</b>.</p>`;
   try { localStorage.setItem('gatl-modules:modes', JSON.stringify({ note: tot, serie: SR.n, date: Date.now() })); } catch {}
 };
 $('reset').onclick = () => { st = { c: {}, m: {}, r: {}, done: false }; save(); render(); $('fb').replaceChildren(); };
@@ -131,3 +131,4 @@ render();
 window.__module = { CRIT, ENV };
 })();
 </script></body></html>
+
