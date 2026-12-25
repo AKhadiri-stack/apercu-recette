@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><script src="resultats-modules.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GATL · Inventaire et écarts</title>
+<title>GATL � Inventaire et �carts</title>
 <style>:root{--navy:#102b48;--navy2:#173b60;--orange:#f07628;--orange2:#f4ad37;--blue:#0d628d;--green:#1f8a52;--red:#c0392b;--ink:#14263c;--muted:#53677b;--line:#dbe3eb;--bg:#f3f6fa}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
 button,input,select,textarea{font:inherit}main{max-width:1320px;margin:auto;padding:14px}
@@ -41,35 +41,35 @@ td select{width:100%;padding:4px;border:1px solid #aebdcb;border-radius:6px;font
 .part{border-left:4px solid var(--orange);padding-left:10px;margin:6px 0 10px}
 </style><script src="../pedagogie/fenetres-docs.js" defer></script></head>
 <body><main>
-<header><div><span class="badge">GATL · Stock · Inventaire</span><h1>Inventaire et écarts</h1><p>Compte le stock réel, compare-le au WMS, calcule les écarts et trouve <b>pourquoi</b> ils existent.</p></div><div class="right"><a class="back" href="index.html">← Tous les modules</a></div></header>
+<header><div><span class="badge">GATL � Stock � Inventaire</span><h1>Inventaire et �carts</h1><p>Compte le stock r�el, compare-le au WMS, calcule les �carts et trouve <b>pourquoi</b> ils existent.</p></div><div class="right"><a class="back" href="index.html"> Tous les modules</a></div></header>
 <div class="layout">
 <section class="card">
   <h2>Zone d'inventaire tournant <small style="font-weight:400;color:var(--muted)">(vue de dessus des emplacements)</small></h2>
   <div class="emps" id="emps"></div>
-  <h3>Informations trouvées pendant l'inventaire</h3>
+  <h3>Informations trouv�es pendant l'inventaire</h3>
   <ul class="indices" id="indices"></ul>
 </section>
 <section class="card panel">
-  <div class="tabs"><button class="on" data-tab="compter">1. Compter</button><button data-tab="ecarts">2. Écarts</button><button data-tab="causes">3. Causes</button><button data-tab="cours">Rappel</button></div>
-  <div class="pane" id="p-compter"><div class="part">Compte les colis dans chaque emplacement et saisis le <b>stock physique</b>. Attention à la <b>référence</b> écrite sur les colis.</div><div id="t1"></div></div>
-  <div class="pane" id="p-ecarts" hidden><div class="part">Écart = physique − théorique. Valeur de l'écart = écart × prix unitaire.</div><div id="t2"></div>
-    <p>Valeur totale des écarts (avec le signe) : <input class="num" id="vt" inputmode="decimal" aria-label="Valeur totale des écarts"> €</p>
-    <p>Taux de fiabilité du stock (lignes <b>sans</b> écart ÷ lignes comptées) : <input class="num" id="tf" inputmode="numeric" aria-label="Taux de fiabilité"> %</p></div>
-  <div class="pane" id="p-causes" hidden><div class="part">Pour chaque ligne, choisis la <b>cause</b> de l'écart (ou « Pas d'écart »), en t'aidant des informations à gauche, puis l'<b>action corrective</b>.</div><div id="t3"></div>
-    <div class="actions"><button class="btn ok" id="check">✓ Valider l'inventaire</button><button class="btn sec" id="reset">Recommencer</button><button class="btn sec" onclick="print()">🖨 Imprimer</button></div>
+  <div class="tabs"><button class="on" data-tab="compter">1. Compter</button><button data-tab="ecarts">2. �carts</button><button data-tab="causes">3. Causes</button><button data-tab="cours">Rappel</button></div>
+  <div class="pane" id="p-compter"><div class="part">Compte les colis dans chaque emplacement et saisis le <b>stock physique</b>. Attention � la <b>r�f�rence</b> �crite sur les colis.</div><div id="t1"></div></div>
+  <div class="pane" id="p-ecarts" hidden><div class="part">�cart = physique - th�orique. Valeur de l'�cart = �cart � prix unitaire.</div><div id="t2"></div>
+    <p>Valeur totale des �carts (avec le signe) : <input class="num" id="vt" inputmode="decimal" aria-label="Valeur totale des �carts"> ?</p>
+    <p>Taux de fiabilit� du stock (lignes <b>sans</b> �cart � lignes compt�es) : <input class="num" id="tf" inputmode="numeric" aria-label="Taux de fiabilit�"> %</p></div>
+  <div class="pane" id="p-causes" hidden><div class="part">Pour chaque ligne, choisis la <b>cause</b> de l'�cart (ou � Pas d'�cart �), en t'aidant des informations � gauche, puis l'<b>action corrective</b>.</div><div id="t3"></div>
+    <div class="actions"><button class="btn ok" id="check">V Valider l'inventaire</button><button class="btn sec" id="reset">Recommencer</button><button class="btn sec" onclick="print()">?? Imprimer</button></div>
     <div id="fb" role="status" aria-live="polite"></div></div>
   <div class="pane" id="p-cours" hidden>
-    <ul><li><b>Inventaire tournant</b> : on compte une partie du stock régulièrement (une zone, une famille d'articles) sans arrêter l'entrepôt. L'<b>inventaire annuel</b> compte tout, une fois par an.</li>
-    <li><b>Écart</b> = stock physique − stock théorique (WMS). Négatif : il manque du stock ; positif : il y en a plus que prévu.</li>
-    <li><b>Taux de fiabilité</b> = lignes sans écart ÷ lignes comptées × 100.</li>
-    <li>Avant de corriger le stock dans le WMS, on <b>recompte</b> et on <b>cherche la cause</b> : une palette « manquante » est souvent simplement à un autre emplacement.</li>
-    <li>Chaque cause appelle une <b>action corrective</b> pour que l'écart ne revienne pas.</li></ul>
+    <ul><li><b>Inventaire tournant</b> : on compte une partie du stock r�guli�rement (une zone, une famille d'articles) sans arr�ter l'entrep�t. L'<b>inventaire annuel</b> compte tout, une fois par an.</li>
+    <li><b>�cart</b> = stock physique - stock th�orique (WMS). N�gatif : il manque du stock ; positif : il y en a plus que pr�vu.</li>
+    <li><b>Taux de fiabilit�</b> = lignes sans �cart � lignes compt�es � 100.</li>
+    <li>Avant de corriger le stock dans le WMS, on <b>recompte</b> et on <b>cherche la cause</b> : une palette � manquante � est souvent simplement � un autre emplacement.</li>
+    <li>Chaque cause appelle une <b>action corrective</b> pour que l'�cart ne revienne pas.</li></ul>
   </div>
 </section>
 </div></main>
 <script>
-// --- Séries (variantes aléatoires reproductibles) ---
-// Chaque élève reçoit une série (numéro à 4 chiffres) ; ?serie=1234 dans l'adresse impose la même série à toute la classe.
+// --- S�ries (variantes al�atoires reproductibles) ---
+// Chaque �l�ve re�oit une s�rie (num�ro � 4 chiffres) ; ?serie=1234 dans l'adresse impose la m�me s�rie � toute la classe.
 const GATLSerie = (MOD, SALT) => {
   const url = new URLSearchParams(location.search).get('serie'), imposee = !!(url && /^\d{1,6}$/.test(url));
   let n = imposee ? +url : 0;
@@ -81,8 +81,8 @@ const GATLSerie = (MOD, SALT) => {
     shuffle: a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; },
     key: k => `gatl-modules:${MOD}:${k}:${n}`,
     badge(host) { const d = document.createElement('div'); d.className = 'serie';
-      d.innerHTML = `<span title="Numéro de ta série d'exercices">Série <b>${n}</b>${imposee ? ' (imposée)' : ''}</span>` + (imposee ? '' : ' <button type="button">🔀 Nouvelle série</button>');
-      const b = d.querySelector('button'); if (b) b.onclick = () => { if (!confirm('Changer de série ? Tes réponses de la série actuelle restent enregistrées, mais tu recommences avec de nouvelles données.')) return;
+      d.innerHTML = `<span title="Num�ro de ta s�rie d'exercices">S�rie <b>${n}</b>${imposee ? ' (impos�e)' : ''}</span>` + (imposee ? '' : ' <button type="button">?? Nouvelle s�rie</button>');
+      const b = d.querySelector('button'); if (b) b.onclick = () => { if (!confirm('Changer de s�rie ? Tes r�ponses de la s�rie actuelle restent enregistr�es, mais tu recommences avec de nouvelles donn�es.')) return;
         try { localStorage.setItem('gatl-modules:serie:' + MOD, 1000 + Math.floor(Math.random() * 9000)); } catch {} location.reload(); };
       host.append(d); } };
   return api;
@@ -92,11 +92,11 @@ const GATLSerie = (MOD, SALT) => {
 'use strict';
 const $ = id => document.getElementById(id), SR = GATLSerie('inventaire', 19); SR.badge(document.querySelector('header .right'));
 const fr = n => n.toLocaleString('fr-FR', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
-const ARTS = SR.shuffle([['GAN-310', 'Gants nitrile', 6.4], ['FIL-500', 'Film étirable', 11.9], ['SCO-048', 'Ruban adhésif', 1.85], ['ETQ-A4', 'Étiquettes A4', 14.5], ['GIL-HV', 'Gilet HV', 3.2], ['CUT-018', 'Cutter sécurité', 4.75], ['CAS-090', 'Casque chantier', 8.9], ['LAM-160', 'Lampe frontale', 12.3]]);
-const CAUSES = [['aucun', 'Pas d’écart'], ['emplacement', 'Erreur d’emplacement (rangé ailleurs)'], ['double', 'Réception saisie deux fois'], ['casse', 'Casse non déclarée'], ['prepa', 'Erreur de préparation (trop sorti)']];
-const ACTIONS = { aucun: 'Aucune action nécessaire', emplacement: 'Scanner obligatoirement l’emplacement au rangement', double: 'Annuler la saisie en double et contrôler les réceptions avant validation', casse: 'Déclarer la casse dans le WMS et la mettre en zone litiges', prepa: 'Contrôler les colis au poste d’emballage (scan ou pesée)' };
+const ARTS = SR.shuffle([['GAN-310', 'Gants nitrile', 6.4], ['FIL-500', 'Film �tirable', 11.9], ['SCO-048', 'Ruban adh�sif', 1.85], ['ETQ-A4', '�tiquettes A4', 14.5], ['GIL-HV', 'Gilet HV', 3.2], ['CUT-018', 'Cutter s�curit�', 4.75], ['CAS-090', 'Casque chantier', 8.9], ['LAM-160', 'Lampe frontale', 12.3]]);
+const CAUSES = [['aucun', 'Pas d'�cart'], ['emplacement', 'Erreur d'emplacement (rang� ailleurs)'], ['double', 'R�ception saisie deux fois'], ['casse', 'Casse non d�clar�e'], ['prepa', 'Erreur de pr�paration (trop sorti)']];
+const ACTIONS = { aucun: 'Aucune action n�cessaire', emplacement: 'Scanner obligatoirement l'emplacement au rangement', double: 'Annuler la saisie en double et contr�ler les r�ceptions avant validation', casse: 'D�clarer la casse dans le WMS et la mettre en zone litiges', prepa: 'Contr�ler les colis au poste d'emballage (scan ou pes�e)' };
 const allee = SR.pick(['B', 'C', 'D']), adr = t => `${allee}-${String(t).padStart(2, '0')}-1`;
-// 8 emplacements : 2 = erreur d'emplacement (même article), 1 double saisie, 1 casse, 1 préparation, 3 conformes
+// 8 emplacements : 2 = erreur d'emplacement (m�me article), 1 double saisie, 1 casse, 1 pr�paration, 3 conformes
 const L = (() => { const t0 = SR.int(1, 4), lines = [];
   for (let i = 0; i < 8; i++) { const [ref, des, pu] = ARTS[i]; const th = SR.int(4, 12); lines.push({ i, adr: adr(t0 + i), ref, des, pu, th, ph: th, phRef: ref, cause: 'aucun' }); }
   const order = SR.shuffle([0, 1, 2, 3, 4, 5, 6, 7]);
@@ -109,12 +109,12 @@ const L = (() => { const t0 = SR.int(1, 4), lines = [];
   return { lines, A, B, D, C, P }; })();
 const LINES = L.lines, VT = Math.round(LINES.reduce((s, l) => s + l.val, 0) * 100) / 100, TF = Math.round(LINES.filter(l => l.ec === 0).length / LINES.length * 100);
 const INDICES = SR.shuffle([
-  `L'emplacement <b>${L.B.adr}</b> est vide dans le WMS, mais on y trouve des colis <b>${L.A.ref}</b>. Le cariste du 10/12 dit avoir « rangé ça au plus près ».`,
-  `Historique WMS : la réception du 12/12 de <b>${L.D.ref}</b> apparaît <b>deux fois</b> (${L.D.k} colis chaque fois) pour un seul bon de livraison.`,
-  `Dans le bac à déchets du quai, on trouve <b>${L.C.k} colis ${L.C.ref}</b> écrasés, jetés sans être déclarés.`,
-  `Réclamation client du 13/12 : il a reçu <b>${L.P.k} colis ${L.P.ref}</b> de plus que sa commande.`
+  `L'emplacement <b>${L.B.adr}</b> est vide dans le WMS, mais on y trouve des colis <b>${L.A.ref}</b>. Le cariste du 10/12 dit avoir � rang� �a au plus pr�s �.`,
+  `Historique WMS : la r�ception du 12/12 de <b>${L.D.ref}</b> appara�t <b>deux fois</b> (${L.D.k} colis chaque fois) pour un seul bon de livraison.`,
+  `Dans le bac � d�chets du quai, on trouve <b>${L.C.k} colis ${L.C.ref}</b> �cras�s, jet�s sans �tre d�clar�s.`,
+  `R�clamation client du 13/12 : il a re�u <b>${L.P.k} colis ${L.P.ref}</b> de plus que sa commande.`
 ]);
-// ---------- état ----------
+// ---------- �tat ----------
 let st = { ph: {}, ec: {}, val: {}, vt: '', tf: '', cause: {}, act: {}, done: false };
 try { const s = JSON.parse(localStorage.getItem(SR.key('etat')) || 'null'); if (s) st = s; } catch {}
 const save = () => { try { localStorage.setItem(SR.key('etat'), JSON.stringify(st)); } catch {} };
@@ -127,15 +127,15 @@ function emps() {
   $('indices').innerHTML = INDICES.map(t => `<li>${t}</li>`).join('');
 }
 const inp = (k, i, v, w) => `<input class="num" style="width:${w || 64}px" data-${k}="${i}" inputmode="decimal" value="${v ?? ''}">`;
-const mark = (ok, sol) => st.done ? (ok ? ' <span class="okc">✓</span>' : ` <span class="ko">✗ ${sol}</span>`) : '';
+const mark = (ok, sol) => st.done ? (ok ? ' <span class="okc">V</span>' : ` <span class="ko">? ${sol}</span>`) : '';
 const num = v => parseFloat(String(v ?? '').replace(',', '.').replace(/\s/g, ''));
-function t1() { $('t1').innerHTML = `<table><thead><tr><th>Emplacement</th><th>Article (WMS)</th><th>Théorique</th><th>Physique</th></tr></thead><tbody>${LINES.map(l => `<tr><td><b>${l.adr}</b></td><td>${l.th === 0 ? '<i>— emplacement vide —</i>' : l.ref + '<br><small>' + l.des + '</small>'}</td><td>${l.th}</td><td>${inp('ph', l.i, st.ph[l.i])}${mark(num(st.ph[l.i]) === l.ph, l.ph)}</td></tr>`).join('')}</tbody></table>`; bind(); }
-function t2() { $('t2').innerHTML = `<table><thead><tr><th>Empl.</th><th>Article</th><th>PU</th><th>Écart (qté)</th><th>Valeur (€)</th></tr></thead><tbody>${LINES.map(l => `<tr><td>${l.adr}</td><td>${l.ref}</td><td>${fr(l.pu)} €</td><td>${inp('ec', l.i, st.ec[l.i], 56)}${mark(num(st.ec[l.i]) === l.ec, l.ec)}</td><td>${inp('val', l.i, st.val[l.i], 72)}${mark(Math.abs(num(st.val[l.i]) - l.val) < 0.015, fr(l.val))}</td></tr>`).join('')}</tbody></table>`; bind(); }
+function t1() { $('t1').innerHTML = `<table><thead><tr><th>Emplacement</th><th>Article (WMS)</th><th>Th�orique</th><th>Physique</th></tr></thead><tbody>${LINES.map(l => `<tr><td><b>${l.adr}</b></td><td>${l.th === 0 ? '<i>- emplacement vide -</i>' : l.ref + '<br><small>' + l.des + '</small>'}</td><td>${l.th}</td><td>${inp('ph', l.i, st.ph[l.i])}${mark(num(st.ph[l.i]) === l.ph, l.ph)}</td></tr>`).join('')}</tbody></table>`; bind(); }
+function t2() { $('t2').innerHTML = `<table><thead><tr><th>Empl.</th><th>Article</th><th>PU</th><th>�cart (qt�)</th><th>Valeur (?)</th></tr></thead><tbody>${LINES.map(l => `<tr><td>${l.adr}</td><td>${l.ref}</td><td>${fr(l.pu)} ?</td><td>${inp('ec', l.i, st.ec[l.i], 56)}${mark(num(st.ec[l.i]) === l.ec, l.ec)}</td><td>${inp('val', l.i, st.val[l.i], 72)}${mark(Math.abs(num(st.val[l.i]) - l.val) < 0.015, fr(l.val))}</td></tr>`).join('')}</tbody></table>`; bind(); }
 function t3() { const pb = LINES;
-  $('t3').innerHTML = `<table><thead><tr><th>Empl.</th><th>Ton écart</th><th>Cause</th><th>Action corrective</th></tr></thead><tbody>${pb.map(l => `<tr><td>${l.adr}<br><small>${l.ref}</small></td><td>${st.ec[l.i] ?? '—'}</td>
-    <td><select data-cause="${l.i}" aria-label="Cause ${l.adr}"><option value="">— cause —</option>${CAUSES.map(([v, t]) => `<option value="${v}" ${st.cause[l.i] === v ? 'selected' : ''}>${t}</option>`).join('')}</select>${mark(st.cause[l.i] === l.cause, CAUSES.find(c => c[0] === l.cause)[1])}</td>
-    <td><select data-act="${l.i}" aria-label="Action ${l.adr}"><option value="">— action —</option>${Object.entries(ACTIONS).map(([v, t]) => `<option value="${v}" ${st.act[l.i] === v ? 'selected' : ''}>${t}</option>`).join('')}</select>${mark(st.act[l.i] === l.cause, ACTIONS[l.cause])}</td></tr>`).join('')}</tbody></table>
-    <p class="info" style="font-size:13px">« Ton écart » reprend ce que tu as saisi à l'étape 2 (revient sur cet onglet après l'avoir rempli).</p>`; bind(); }
+  $('t3').innerHTML = `<table><thead><tr><th>Empl.</th><th>Ton �cart</th><th>Cause</th><th>Action corrective</th></tr></thead><tbody>${pb.map(l => `<tr><td>${l.adr}<br><small>${l.ref}</small></td><td>${st.ec[l.i] ?? '-'}</td>
+    <td><select data-cause="${l.i}" aria-label="Cause ${l.adr}"><option value="">- cause -</option>${CAUSES.map(([v, t]) => `<option value="${v}" ${st.cause[l.i] === v ? 'selected' : ''}>${t}</option>`).join('')}</select>${mark(st.cause[l.i] === l.cause, CAUSES.find(c => c[0] === l.cause)[1])}</td>
+    <td><select data-act="${l.i}" aria-label="Action ${l.adr}"><option value="">- action -</option>${Object.entries(ACTIONS).map(([v, t]) => `<option value="${v}" ${st.act[l.i] === v ? 'selected' : ''}>${t}</option>`).join('')}</select>${mark(st.act[l.i] === l.cause, ACTIONS[l.cause])}</td></tr>`).join('')}</tbody></table>
+    <p class="info" style="font-size:13px">� Ton �cart � reprend ce que tu as saisi � l'�tape 2 (revient sur cet onglet apr�s l'avoir rempli).</p>`; bind(); }
 function bind() {
   for (const k of ['ph', 'ec', 'val']) document.querySelectorAll(`[data-${k}]`).forEach(e => e.oninput = () => { st[k][e.dataset[k]] = e.value.trim(); save(); });
   for (const k of ['cause', 'act']) document.querySelectorAll(`[data-${k}]`).forEach(e => e.onchange = () => { st[k][e.dataset[k]] = e.value; save(); });
@@ -151,11 +151,11 @@ $('check').onclick = () => {
   t1(); t2(); t3();
   $('fb').innerHTML = `<p><span class="score">${f(tot)} / 20</span></p><table>
    <tr><td>1. Comptage physique</td><td>${cpt} / 8 lignes</td><td><b>${f(s1)} / 6</b></td></tr>
-   <tr><td>2. Écarts en quantité et en valeur</td><td>${ecq} / 8 lignes</td><td><b>${f(s2)} / 4</b></td></tr>
-   <tr><td>2. Valeur totale et taux de fiabilité</td><td>${fr(VT)} € · ${TF} %</td><td><b>${s3} / 2</b></td></tr>
-   <tr><td>3. Causes (dont « pas d'écart »)</td><td>${cz} / ${LINES.length}</td><td><b>${f(s4)} / 5</b></td></tr>
-   <tr><td>3. Actions correctives (lignes en écart)</td><td>${ac} / ${pb.length}</td><td><b>${f(s5)} / 3</b></td></tr></table>
-   <p class="info">Bien vu ? Les écarts de <b>${L.A.adr}</b> (−${L.A.th}) et <b>${L.B.adr}</b> (+${L.A.th}) se compensent : le stock n'est pas perdu, il est <b>mal rangé</b>. On le replace (ou on corrige l'emplacement dans le WMS) au lieu de déclarer une perte.</p>`;
+   <tr><td>2. �carts en quantit� et en valeur</td><td>${ecq} / 8 lignes</td><td><b>${f(s2)} / 4</b></td></tr>
+   <tr><td>2. Valeur totale et taux de fiabilit�</td><td>${fr(VT)} ? � ${TF} %</td><td><b>${s3} / 2</b></td></tr>
+   <tr><td>3. Causes (dont � pas d'�cart �)</td><td>${cz} / ${LINES.length}</td><td><b>${f(s4)} / 5</b></td></tr>
+   <tr><td>3. Actions correctives (lignes en �cart)</td><td>${ac} / ${pb.length}</td><td><b>${f(s5)} / 3</b></td></tr></table>
+   <p class="info">Bien vu ? Les �carts de <b>${L.A.adr}</b> (-${L.A.th}) et <b>${L.B.adr}</b> (+${L.A.th}) se compensent : le stock n'est pas perdu, il est <b>mal rang�</b>. On le replace (ou on corrige l'emplacement dans le WMS) au lieu de d�clarer une perte.</p>`;
   try { localStorage.setItem('gatl-modules:inventaire', JSON.stringify({ note: tot, serie: SR.n, date: Date.now() })); } catch {}
 };
 $('reset').onclick = () => { st = { ph: {}, ec: {}, val: {}, vt: '', tf: '', cause: {}, act: {}, done: false }; save(); $('vt').value = $('tf').value = ''; t1(); t2(); t3(); $('fb').replaceChildren(); };
@@ -164,3 +164,4 @@ emps(); t1(); t2(); t3();
 window.__module = { LINES, VT, TF, ACTIONS };
 })();
 </script></body></html>
+
