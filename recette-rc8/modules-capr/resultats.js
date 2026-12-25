@@ -1,14 +1,14 @@
 'use strict';
-/* P1 · 16/12 · Résultats CAP R enregistrés côté serveur (gatl-dev).
-   Avant : brouillons et notes restaient dans le navigateur, et acces.js les effaçait au changement d'élève.
+/* P1 � 16/12 � R�sultats CAP R enregistr�s c�t� serveur (gatl-dev).
+   Avant : brouillons et notes restaient dans le navigateur, et acces.js les effa�ait au changement d'�l�ve.
    Maintenant :
-     · chaque module ouvre une « tentative » liée à l'élève, à sa classe, au module et à son numéro de tentative ;
-     · le brouillon part au serveur (au plus une fois toutes les 3 s) ; la note part à la remise ;
-     · au retour de l'élève, le brouillon et les notes reviennent du serveur, sur n'importe quel poste ;
-     · le stockage local reste utilisé comme copie de secours, mais rangé par élève : sur un poste partagé,
-       l'élève suivant ne voit pas les réponses du précédent et celles du précédent ne sont pas effacées.
-   Sans session élève (aperçu professeur), tout reste local : aucun appel au serveur.
-   À charger AVANT le script du module (balise sans defer). */
+     � chaque module ouvre une � tentative � li�e � l'�l�ve, � sa classe, au module et � son num�ro de tentative ;
+     � le brouillon part au serveur (au plus une fois toutes les 3 s) ; la note part � la remise ;
+     � au retour de l'�l�ve, le brouillon et les notes reviennent du serveur, sur n'importe quel poste ;
+     � le stockage local reste utilis� comme copie de secours, mais rang� par �l�ve : sur un poste partag�,
+       l'�l�ve suivant ne voit pas les r�ponses du pr�c�dent et celles du pr�c�dent ne sont pas effac�es.
+   Sans session �l�ve (aper�u professeur), tout reste local : aucun appel au serveur.
+   � charger AVANT le script du module (balise sans defer). */
 (() => {
   if (window.GATLCapR) return;
   const API = 'https://bknuhbaitmtmtvkfeyxf.supabase.co', KEY = 'sb_publishable_vu4hGF4zOuoVznb37djYMQ_IVRzmro0';
@@ -26,7 +26,7 @@
     return d;
   }
 
-  // --- rangement par élève : 'gatl-modules:x' devient 'gatl-modules:e<id>:x' ---
+  // --- rangement par �l�ve : 'gatl-modules:x' devient 'gatl-modules:e<id>:x' ---
   const prefixe = k => (eleve && typeof k === 'string' && k.startsWith('gatl-modules:')) ? 'gatl-modules:e' + eleve + ':' + k.slice(13) : k;
   localStorage.getItem = function (k) { return brut.get(prefixe(k)); };
   localStorage.setItem = function (k, v) { const r = brut.set(prefixe(k), v); try { pousser(k, v); } catch {} return r; };
@@ -43,15 +43,15 @@
   function pousser(cle, valeur) {
     if (!enLigne || !MODULE || typeof cle !== 'string' || !cle.startsWith('gatl-modules:')) return;
     const note = cle === 'gatl-modules:' + MODULE ? estNote(valeur) : null;
-    if (note) {                     // remise : note définitive du module
-      const det = detail();         // figé tout de suite : le module efface son brouillon juste après
+    if (note) {                     // remise : note d�finitive du module
+      const det = detail();         // fig� tout de suite : le module efface son brouillon juste apr�s
       (async () => { try {
         await ouvrirRun();
         const d = await rpc('capr_submit', { p_token: token(), p_run: run, p_score: note.note, p_max: 20, p_detail: det, p_serie: note.serie ?? null });
-        run = null;                 // la tentative suivante repartira sur un nouveau numéro
+        run = null;                 // la tentative suivante repartira sur un nouveau num�ro
         if (typeof d?.note === 'number' && d.note !== note.note) brut.set(prefixe(cle), JSON.stringify({ ...note, note: d.note, brut: note.note }));
-        signal('✓ Note envoyée à ton professeur : ' + String(d.note).replace('.', ',') + ' / 20 (tentative ' + d.tentative + ')');
-      } catch (e) { signal('⚠ Note gardée sur cet ordinateur : ' + e.message, true); } })();
+        signal('V Note envoy�e � ton professeur : ' + String(d.note).replace('.', ',') + ' / 20 (tentative ' + d.tentative + ')');
+      } catch (e) { signal('? Note gard�e sur cet ordinateur : ' + e.message, true); } })();
       return;
     }
     clearTimeout(minuteur);         // brouillon : au plus un envoi toutes les 3 s
@@ -63,7 +63,7 @@
     } catch {} }, 3000);
   }
   const serie = () => { const v = brut.get(prefixe('gatl-modules:serie:' + (MODULE || '').replace(/^capr-/, ''))) || brut.get(prefixe('gatl-modules:serie:' + MODULE)); return v ? Number(v) : null; };
-  // toutes les clés locales du module : brouillon de manche, série, note
+  // toutes les cl�s locales du module : brouillon de manche, s�rie, note
   function ramasserEtat() {
     const court = (MODULE || '').replace(/^capr-/, ''), out = {};
     for (let i = 0; i < localStorage.length; i++) {
@@ -83,7 +83,7 @@
     z.style.background = souci ? '#8a3b2f' : '#102b48'; z.textContent = texte; clearTimeout(z._t); z._t = setTimeout(() => z.remove(), souci ? 9000 : 5000);
   }
 
-  // --- démarrage : on récupère l'élève, son brouillon et ses notes avant que le module ne lise le stockage ---
+  // --- d�marrage : on r�cup�re l'�l�ve, son brouillon et ses notes avant que le module ne lise le stockage ---
   const pret = (async () => {
     const t = token(); if (!t) return { mode: 'local' };
     try {
@@ -99,7 +99,7 @@
         run = d.run; etatServeur = d.etat || {};
         for (const [k, v] of Object.entries(etatServeur)) if (typeof v === 'string') brut.set('gatl-modules:e' + eleve + ':' + k, v);
         dernierEtat = JSON.stringify(ramasserEtat());
-        if (d.tentative > 1 || Object.keys(etatServeur).length) setTimeout(() => signal('Tentative ' + d.tentative + ' · tes réponses précédentes ont été retrouvées.'), 400);
+        if (d.tentative > 1 || Object.keys(etatServeur).length) setTimeout(() => signal('Tentative ' + d.tentative + ' � tes r�ponses pr�c�dentes ont �t� retrouv�es.'), 400);
       }
       return { mode: 'serveur', eleve, run };
     } catch (e) { erreur = e.message; return { mode: 'local', erreur: e.message }; }
@@ -107,3 +107,4 @@
 
   window.GATLCapR = { pret, get mode() { return enLigne ? 'serveur' : 'local'; }, get eleve() { return eleve; }, get erreur() { return erreur; }, rpc, signal, ramasserEtat };
 })();
+
