@@ -52,6 +52,8 @@
           if (!silencieux || !d?.deja) signal('✓ Résultat reçu par le serveur : ' + String(d.note ?? item.note).replace('.', ',') + ' / 20' + (d.tentative ? ' (tentative ' + d.tentative + ')' : '') + (L.length ? ' · ' + L.length + ' envoi(s) encore en attente' : ''));
         } catch (e) {
           const m = String(e.message || '');
+          // Base pas encore mise à jour (base-de-donnees/PROPOSITION-situations-et-quai-lateral.sql) : la note attend ici, nouvel essai toutes les heures.
+          if (/MODULE_INCONNU/.test(m) && nouveau(item.module)) { item.apres = Date.now() + 3600e3; ecrireFile(L); if (!silencieux) signal('Résultat gardé sur cet ordinateur. Le professeur ne peut pas encore le recevoir : imprime ton bilan.', false); continue; }
           if (/MODULE_INCONNU|NOTE_INVALIDE|DETAIL_INVALIDE|IDENTIFIANT_INVALIDE/.test(m)) { L = L.filter(x => x.id !== item.id); ecrireFile(L); signal('Résultat refusé par le serveur (' + m + ').', false); continue; }
           item.essais = (item.essais || 0) + 1; item.erreur = m.slice(0, 60); ecrireFile(L);
           if (!silencieux) signal(/ACCES_ELEVES_FERME/.test(m) ? 'Hors des horaires d’ouverture : ton résultat est gardé et repartira automatiquement.' : /SESSION/.test(m) ? 'Session expirée : reconnecte-toi au portail, ton résultat repartira automatiquement.' : 'Pas de réseau : ton résultat est gardé et repartira automatiquement.', false);
@@ -70,12 +72,13 @@
   addEventListener('online', () => vider(false)); setInterval(() => { if (lireFile().length) vider(true); }, 60000);
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', () => vider(true), { once: true }); else vider(true);
   const lire = v => { try { return JSON.parse(v); } catch { return null; } };
+  const nouveau = m => /^situation-[a-z]+$/.test(m);
   const MODULES = new Set(['plateau-visite', 'plateau', 'risques', 'reception', 'adressage', 'stocks', 'inventaire', 'palettisation', 'emballage', 'picking', 'plaque', 'chargement', 'cmr', 'incoterms', 'modes', 'tournee', 'conduite', 'cout', 'indicateurs', 'quiz']);
   localStorage.setItem = function (k, v) {
     const r = set(k, v);
     try {
-      if (typeof k === 'string' && MODULES.has(k.slice(13)) && k.startsWith('gatl-modules:')) {
-        const o = lire(v); if (o && typeof o.note === 'number') envoyer(k.slice(13), o.note, { serie: o.serie ?? null, date: o.date ?? null });
+      if (typeof k === 'string' && k.startsWith('gatl-modules:') && (MODULES.has(k.slice(13)) || nouveau(k.slice(13)))) {
+        const o = lire(v); if (o && typeof o.note === 'number') envoyer(k.slice(13), o.note, { serie: o.serie ?? null, date: o.date ?? null, ...(o.entreprise ? { entreprise: o.entreprise, indices: o.indices ?? 0 } : {}) });
       } else if (typeof k === 'string' && /^gatl-tournee:res:m[1-4]$/.test(k)) {
         // même calcul que la page Bilan : moyenne des missions réalisées, ramenée sur 20
         const L = ['m1', 'm2', 'm3', 'm4'].map(m => lire(get('gatl-tournee:res:' + m))).filter(x => x && typeof x.auto === 'number');

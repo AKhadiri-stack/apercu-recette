@@ -33,7 +33,7 @@
     return { id: 'fictive-' + site, nom: `Classe fictive · ${N ? 'Noroît' : 'Château d’Épluches'}`, fictive: true, site, eleves, preuves };
   }
   async function catalogue() {
-    const site = classe.site || 'chateau', sit = window.GATL_SITUATIONS(site).map(s => ({ id: 'SITUATION-' + s.id, titre: 'Situation : ' + s.titre, cpro: s.codes, ouvrir: `modules-entrepot/situations.html?site=${site}&situation=${s.id}`, ouverture: 'lien' }));
+    const site = classe.site || 'chateau', sit = window.GATL_SITUATIONS(site).map(s => ({ id: 'situation-' + s.id, titre: 'Situation : ' + s.titre, cpro: s.codes, ouvrir: `modules-entrepot/situations.html?site=${site}&situation=${s.id}`, ouverture: 'lien' }));
     activites = [...activites.filter(a => a.ouverture !== 'lien'), ...sit]; if (activites.length > sit.length) return;
     const t = await (await fetch('../plateforme-eleves.html')).text(), j = JSON.parse(new DOMParser().parseFromString(t, 'text/html').getElementById('catalogue-inline').textContent);
     activites = [...sit, ...j.activites.filter(a => S.codesDe(a).length && a.ouverture !== 'aucune' && !/copie du groupe/i.test(a.titre))];

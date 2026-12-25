@@ -17,6 +17,9 @@ Branche de test : `recette/lots-gatl`, créée depuis le commit `49f0685` (état
 |---|---|---|
 | Classe 2CAPR | « 2CAPR – CAP Relation Clientèle » | **À confirmer** |
 | PFMP | Module autonome, sans lien ni modification de Pronote ou CPRO | Échanges éventuels à étudier plus tard |
+| Base de développement | Modification préparée, jamais appliquée sans l'accord écrit d'Alix | Accord attendu |
+| Bulletin et comportement | Données fictives seulement. Alix demandera l'avis du DPD avant l'usage réel | Avis attendu |
+| GitHub Pages | Laissé tel quel sur la version d'origine. Rien de nouveau publié | Décidé le 25/12/2026 |
 | Priorités | Comparatif des plateformes validé le 25/12/2026 | Validé |
 
 ## 1. État des lieux (avant toute modification)
@@ -74,6 +77,8 @@ Branche de test : `recette/lots-gatl`, créée depuis le commit `49f0685` (état
 | A15 | Noroît 3D : haie en travers de la voie du siège, bac à arbre traversable, escalier flottant | Moyenne |
 | A16 | 3D : salariés de bureau debout dans leur chaise, conducteur dans un camion garé | Moyenne |
 | A17 | Noroît 3D : gilets marqués « Château d'Épluches Log », aucun salarié en mouvement | Moyenne |
+| A18 | CAP-R : le brouillon des jeux de rôle n'arrivait jamais au professeur (corrigé) | Haute |
+| A19 | Château 3D : ENGIN-2, 3 et 4 refusaient de démarrer dès qu'il fallait vider un emplacement garni de cartons (corrigé) | Haute |
 
 A1 est levée pour les dossiers CEL-LOG-74 à 87 : ils sont publiés en base de développement (lecture seule). Les pages CEL-LOG-03 à 48 n'y figurent pas : à vérifier avec un compte fictif.
 
@@ -106,6 +111,10 @@ Base volontairement coupée, contrôle des horaires simulé « ouvert ».
 | 8 | Scénarisation des exercices existants, 112 fiches professeur | Fait, testé sur les deux sites |
 | 9 | Personnages et décors 3D (A14 à A17), bilan PDF de l'exercice 3D | Fait, testé sur les deux sites |
 | 10 | Confort de lecture, déplacement de son propre texte | Fait, testé |
+| 11 | Modules CAP-R scénarisés (A18) | Fait, testé avec un serveur simulé |
+| 12 | Entraînements E21, E22 et E32 | Fait, testé sur les deux sites |
+| 13 | Textures, éclairage et qualité 3D réglable (A19) | Fait, testé sur les deux sites |
+| 14 | Déchargement latéral relié au portail ; [plan de la modification de base](base-de-donnees/PLAN.md) | Fait sur la branche, **rien appliqué en base** |
 
 Le bilan complet est dans [RAPPORT-RECETTE.md](RAPPORT-RECETTE.md).
 
@@ -128,10 +137,16 @@ Les scripts sont dans `outils-recette/`, à lancer depuis la racine. Playwright 
 | `confort.cjs` | Confort de lecture et blocage du collage |
 | `personnages.cjs 4` | Traversées, sauts, superpositions sur 4 minutes simulées par site |
 | `obstacles-3d.cjs` | Objets bas visibles sans obstacle. Les chariots et camions mobiles sont signalés : c'est normal |
+| `epreuves.cjs`, `capr.cjs` | Entraînements E21, E22 et E32, modules CAP-R |
+| `quai-portail.cjs CEL`, puis `NOR` | Élève fictif : mission latérale ouverte depuis le portail, note gardée puis envoyée, exercice fermé |
+| `envoi-notes.cjs` | Situations : note gardée puis envoyée une seule fois |
+| `demarrage-engins.cjs CEL`, puis `NOR` | 48 démarrages de missions en rayonnage |
+| `perf-3d.cjs` | Coût d'affichage par site et par qualité |
 | `modules3d.py` | Extraire ou réinsérer un module du paquet 3D |
 
 ## 4. Prochaine action
 
-1. Alix essaie la branche avec un compte fictif et un vrai Chromebook.
-2. Accords à donner : voir « Points nécessitant une validation » du rapport.
-3. Ensuite : entraînements E21, E22 et E32, remontée des résultats du simulateur Noroît séparé (demande un accord sur la base).
+1. Alix donne ou refuse son accord pour appliquer la modification sur `gatl-dev` : [plan](base-de-donnees/PLAN.md).
+2. Après accord : appliquer, puis essayer avec un élève fictif dans les deux entreprises.
+3. Alix essaie la branche sur un vrai Chromebook et imprime une feuille.
+4. Ensuite : résultats du simulateur Noroît séparé (demande un autre accord sur la base).

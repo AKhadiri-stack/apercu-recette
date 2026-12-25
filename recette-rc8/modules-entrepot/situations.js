@@ -55,6 +55,8 @@
   }
   function bilan(s, e) {
     taire(); const n = points(s, e), pc = n * 5, niveau = pc >= 85 ? 4 : pc >= 60 ? 3 : pc >= 35 ? 2 : 1, NOM = ['', 'à retravailler avec de l’aide', 'fragile, à consolider', 'satisfaisante', 'très bonne'], aides = Object.keys(e.aide).length, rater = s.q.filter((q, i) => q.p && part(q, e.r[i]) < 1);
+    // La note part une seule fois par essai terminé (resultats-modules.js) ; relire son bilan ne renvoie rien.
+    if (!e.envoye) { e.envoye = Date.now(); garder('gatl-modules:situation-' + s.id, { note: n, date: e.envoye, entreprise: SITES[site], indices: aides }); }
     garder(cle(s), e);
     app.replaceChildren(mettre(el('section', null, 'carte'), el('h1', s.titre), el('h2', `${String(n).replace('.', ',')} / 20`), el('p', `Réussite ${NOM[niveau]} sur cette activité, ${aides ? `avec ${aides} indice(s)` : 'sans indice'}. Une seule activité ne suffit pas pour valider une compétence.`), el('p', 'Le texte n’est pas compté dans la note : ton professeur l’apprécie.')),
       mettre(el('section', null, 'carte'), el('h2', rater.length ? 'À reprendre' : 'Bravo'), ...(rater.length ? [mettre(el('ul'), ...rater.map(q => el('li', `${q.l} ${q.pourquoi}`)))] : [el('p', 'Toutes les réponses sont exactes. Essaie l’autre entreprise.')]), el('p', s.remed[1]), Object.assign(el('a', 'Ouvrir l’entraînement conseillé', 'btn second'), { href: s.remed[0] })),

@@ -8,6 +8,8 @@ Branche `recette/lots-gatl`. **Le brief n'est pas terminé** : les parties qui r
 |---|---|---|---|---|
 | Déchargement par le côté, 11 étapes | Oui | Oui | Mission complète sur les deux sites ; prise au clavier | Fait |
 | Arrivée du camion en marche arrière | Oui | Oui | Images et contrôle des obstacles fixes | Fait |
+| Déchargement latéral ouvert depuis le portail | Oui | Oui | Mission complète avec un élève fictif, note envoyée une fois, serveur simulé | Prêt, attend l'accord sur la base |
+| Missions en rayonnage (ENGIN-1 à 4) | Oui | Corrigé | 48 démarrages sur 48 par site | Fait |
 | Quai arrière : charger, décharger | Oui | Oui | Prise de palette ; la suite n'a pas été rejouée | Non-régression partielle |
 | Vues 3D (5 vues) | Vue « Suivi » corrigée | Inchangé | Contrôle visuel | Fait |
 | Neuf situations professionnelles | Oui | Oui | 20/20, 0/20, reprise, PDF | Fait |
@@ -17,8 +19,11 @@ Branche `recette/lots-gatl`. **Le brief n'est pas terminé** : les parties qui r
 | Ma progression | Commun | Commun | Portail avec base simulée | Fait, base réelle non testée |
 | PDF élèves et corrigés | Oui | Oui | 12 feuilles modèles, couleur et noir et blanc | Fait |
 | Personnages 3D | Oui | Oui | 4 minutes simulées par site : 0 traversée d'obstacle fixe | Fait |
-| Décors 3D | Objets en double, haie et escalier corrigés | Obstacles contrôlés | Coupe automatique et images | Fait ; textures non refaites |
-| Exercices existants scénarisés | Oui | Oui, dont 9 dossiers liés au Château | 73 dossiers et 18 modules ouverts | Fait, modules CAP-R exclus |
+| Décors 3D | Objets en double, haie et escalier corrigés | Obstacles contrôlés | Coupe automatique et images | Fait |
+| Textures et éclairage 3D | Oui | Oui | Images et coût mesuré par niveau de qualité | Fait, vrai Chromebook non mesuré |
+| Entraînements E21, E22 et E32 | Oui | Oui | Tout juste, tout faux, reprise, tiers temps, PDF | Fait |
+| Modules CAP-R | Réseau de bus fictif | Réseau de bus fictif | 5 modules, serveur simulé | Fait |
+| Exercices existants scénarisés | Oui | Oui, dont 9 dossiers liés au Château | 73 dossiers et 18 modules ouverts | Fait |
 | Confort de lecture | Commun | Commun | 7 pages, ordinateur et smartphone | Fait |
 | Bilan PDF d'un exercice 3D | Oui | Oui | Mission latérale, 1 page | Fait |
 
@@ -29,6 +34,8 @@ Branche `recette/lots-gatl`. **Le brief n'est pas terminé** : les parties qui r
 - `pedagogie/` : `impression.js`, `prof-rc8.js`. Nouveaux : `PFMP-Carnet-de-suivi.html`, `pfmp-carnet.js`, `pfmp-commun.js`, `suivi-classe.html`, `suivi-classe.js`, `suivi-commun.js`, `planning-auto.js`, `progression-eleve.js`, `scenario.js`, `fiches-scenarisation.html`, `fiches-scenarisation.js`, `confort.js`.
 - 18 modules de `modules-entrepot/`, `logistique/atelier.js`, `logistique/atelier.css`, `logistique/cel-log-66.html`, `integrite-reponses.js`, `integrite-reponses-direct.js`.
 - `plateforme-eleves.html`, `plateforme-professeur.html`, `logistique/catalogue.html`.
+- `modules-entrepot/epreuves*` (entraînements), `resultats-modules.js`, les 5 pages CAP-R et leur `resultats.js`.
+- `base-de-donnees/` : plan, proposition et retour arrière SQL, non appliqués.
 - `outils-recette/`, `TRAVAIL-EN-COURS.md` et ce rapport.
 
 Aucun fichier supprimé.
@@ -42,11 +49,13 @@ Aucun fichier supprimé.
 - **Exercices existants** : carte « Ta mission » avec choix de l'entreprise, et 112 fiches professeur de 16 rubriques.
 - **Lecture** : bouton « Aa Confort » (taille, espacement, police, fond, règle, écoute). L'élève peut déplacer son propre texte ; le collage extérieur reste bloqué.
 - **3D** : bilan imprimable à la fin de l'exercice, salariés en mouvement à Noroît.
+- **Épreuves** : entraînements E21, E22 et E32 avec minuteur, tiers temps et corrigé professeur.
+- **3D** : façade et intérieur de Noroît éclairés comme au Château, qualité « maximale » en option, baisse automatique si l'appareil ralentit.
 - **Situations** : chaîne logistique, réception, dégroupage, produits, panne de ligne, rupture, poste de travail, équipe, fin de poste.
 
 ## 3 et 9. Corrections
 
-Anomalies A3 et A6 à A17 du journal corrigées. À Noroît, l'entrepôt affichait les rayonnages du Château dans les siens : leur retrait fait passer la vue de contrôle de 339 942 à 192 188 triangles.
+Anomalies A3 et A6 à A19 du journal corrigées. La plus gênante : au Château, les missions ENGIN-2, 3 et 4 refusaient de démarrer 33 fois sur 36, déjà sur la version d'origine. À Noroît, l'entrepôt affichait les rayonnages du Château dans les siens : leur retrait fait passer la vue de contrôle de 339 942 à 192 188 triangles.
 
 ## 4, 5 et 8. Tests et résultats
 
@@ -55,9 +64,12 @@ Anomalies A3 et A6 à A17 du journal corrigées. À Noroît, l'entrepôt afficha
 | 141 pages en 1366 × 768 et 390 × 844 | 0 erreur, 0 fichier manquant, 0 débordement |
 | Correction de cette mesure | Incoterms et lettre de voiture débordaient bien à 390 px. Corrigés et remesurés |
 | Mission latérale complète après les changements 3D | Réussie sur les deux sites |
-| Quai arrière et rangement après les changements 3D | S'ouvrent, prise de palette correcte. ENGIN-1 au Château : « plan null », comme sur la version d'origine |
+| Quai arrière et rangement après les changements 3D | S'ouvrent, prise de palette correcte. ENGIN-1 au Château : pas de trajet automatique depuis le point d'essai, comme sur la version d'origine |
 | Les mêmes en média impression | 1 débordement (catalogue), corrigé et remesuré à 0. 78 pages sans contenu imprimable avant connexion |
-| 219 scripts | Valides ; `integrite-reponses.js`, qui est un module, est signalé à tort |
+| Lots 11 à 14, toutes les pages en 1366 × 768 et 390 × 844 | 142 pages : 0 erreur, 0 fichier manquant, 0 débordement, impression comprise |
+| Obstacles et personnages 3D après les textures | 0 traversée, 0 saut, 0 erreur |
+| Modification de la base sur une base locale jetable | Acceptée, annulée, sans perte |
+| 221 scripts | Valides ; `integrite-reponses.js`, qui est un module, est signalé à tort |
 | Carnet, suivi, situations, 3D, PDF | Tous réussis sur les deux sites |
 
 Environnement : Chromium sans carte graphique, base coupée ou simulée, données fictives.
@@ -70,30 +82,30 @@ Texte, grand tableau, schéma, exercice long, copie remplie, corrigé séparé, 
 
 ## 7. Exercices scénarisés
 
-Les neuf nouvelles situations, 73 dossiers et 18 modules. Une fiche professeur couvre chacune des 112 activités retenues. Neuf dossiers restent liés au Château par leur énoncé.
+Les neuf nouvelles situations, 73 dossiers et 18 modules. Une fiche professeur couvre chacune des 118 activités retenues. Neuf dossiers restent liés au Château par leur énoncé.
 
-Exclus : modules CAP-R (accès par code élève). Le plateau technique 3D garde sa propre présentation des missions.
+Les 5 modules CAP-R ont aussi leur carte de mission. Le plateau technique 3D garde sa propre présentation des missions.
 
 ## 10. Anomalies et travaux restants
 
-- Textures et éclairage 3D : non refaits.
+- Fluidité 3D : mesurée sans carte graphique seulement. Noroît intérieur demande environ un quart de temps en plus qu'avant.
 - Collisions : la coupe automatique ne voit pas les objets de plus de 1,70 m ; les engins en mouvement ne sont pas couverts.
 - Pages CEL-LOG-03 à 48 : absentes de la table des missions en base.
 - Calculs : dans cinq dossiers (17, 18, 19, 22, 39), le relevé correctif ne change pas le résultat. À relire par le professeur.
 - Le simulateur Noroît séparé ne remonte toujours pas ses résultats au professeur.
-- Les situations gardent leurs résultats dans le navigateur : le serveur refuse un module non déclaré.
+- Situations et déchargement latéral : les notes attendent sur l'appareil tant que la base n'est pas modifiée.
 - Au smartphone, l'entrepôt 3D reste chargé en panneaux.
 - Tableau de bord d'origine non refondu : il est stocké en base. Notes, modules, documents et statistiques restent dans leurs onglets actuels.
-- Entraînements E21, E22 et E32 : non faits.
+- Entraînements E21, E22 et E32 : résultats gardés dans le navigateur. Les écrits sont à noter par le professeur.
 
 ## 11. Points nécessitant une validation
 
 1. Intitulé « 2CAPR – CAP Relation Clientèle », **à confirmer**.
 2. Nombre de semaines de PFMP : 20 par défaut, modifiable par l'élève.
-3. Déclarer en base les situations et le déchargement latéral, pour que les notes remontent.
-4. Observations de comportement et appréciations : gardées dans le navigateur du professeur. Avis du DPD conseillé avant tout usage réel.
+3. **Accord attendu** : appliquer sur la base de développement la modification préparée. Voir le [plan](base-de-donnees/PLAN.md) et relire les compétences proposées.
+4. Observations de comportement et appréciations : gardées dans le navigateur du professeur. Alix demandera l'avis du DPD avant tout usage réel ; données fictives seulement d'ici là.
 5. Ouverture automatique sans clic : demanderait une tâche côté serveur.
-6. GitHub Pages était déjà actif sur `main` avant ce chantier, et le dépôt est public.
+6. GitHub Pages reste actif comme avant sur la version d'origine, à la demande d'Alix. Rien de nouveau n'est publié. Le dépôt est public.
 
 ## 12 à 14. Confirmations
 
@@ -105,5 +117,5 @@ Exclus : modules CAP-R (accès par code élève). Le plateau technique 3D garde 
 | Aucune migration lancée | Oui |
 | Les deux entreprises ont été testées | Oui, pour les ajouts |
 | Les PDF ont été contrôlés | Oui, à l'écran ; impression papier non testée |
-| Chaque exercice a été scénarisé | **Presque** : les modules CAP-R restent à faire |
+| Chaque exercice a été scénarisé | Oui ; le plateau 3D garde sa propre présentation |
 | Rapport disponible | Oui |
