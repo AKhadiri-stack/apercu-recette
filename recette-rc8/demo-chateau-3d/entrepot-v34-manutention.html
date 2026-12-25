@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Château d’Épluches Log · V34</title></head>
-<body><p id="status" role="status">Chargement de Château d’Épluches 3D…</p>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ch�teau d'�pluches Log � V34</title></head>
+<body><p id="status" role="status">Chargement de Ch�teau d'�pluches 3D.</p>
 <script>
 function applyPackage(bundle){
   const key='@cel/js/jeu3d.js';
@@ -11,7 +11,7 @@ function applyPackage(bundle){
   };
   replace(`    dyn.push(p); return p;`,`    p.origin = palletPosition(p);
     dyn.push(p); return p;`);
-  replace(`  // ---------------------------------------------------------------- engin : création, physique, collisions`, `  function palletPosition(p) {
+  replace(`  // ---------------------------------------------------------------- engin : cr�ation, physique, collisions`, `  function palletPosition(p) {
     return { x:p.obj.position.x,y:p.base,z:p.obj.position.z,yaw:p.obj.rotation.y,slot:p.onRack };
   }
   function placePallet(p, pose) {
@@ -21,7 +21,7 @@ function applyPackage(bundle){
     p.base = pose.y; p.onRack = pose.slot || null;
   }
 
-  // ---------------------------------------------------------------- engin : création, physique, collisions`);
+  // ---------------------------------------------------------------- engin : cr�ation, physique, collisions`);
   replace(`    for (const lvl of [3,2,1,0]) {
       const top = G.site === 'NOR' ? norRack.levels[lvl]`, `    for (const lvl of G.dockMode ? [] : [3,2,1,0]) {
       const top = G.site === 'NOR' ? norRack.levels[lvl]`);
@@ -35,7 +35,7 @@ function applyPackage(bundle){
     beep(660, 90, 0.04); toast('Palette prise : fourches basses pour transporter', 'good');`);
   replace(`  function dropLoad(reason) {
     const p = veh.carried; if (!p) return; veh.carried = null; scene.attach(p.obj); p.obj.position.y = 0; p.base = 0; p.onRack = null; p.obj.rotation.x = 0.25; p.obj.rotation.z = -0.2;
-    G.m.load_dropped = true; beep(90, 400, 0.1, 'sawtooth'); toast(\`Charge tombée (\${reason}) : faute grave de sécurité\`);
+    G.m.load_dropped = true; beep(90, 400, 0.1, 'sawtooth'); toast(\`Charge tomb�e (\${reason}) : faute grave de s�curit�\`);
   }`, `  function fallenPallet() {
     return !veh?.carried && dyn.find(p => G?.extra?.fallen?.[p.id]);
   }
@@ -83,9 +83,9 @@ function applyPackage(bundle){
   function recoverFallenLoad() {
     const p = fallenPallet();
     if (!p) return;
-    if (Math.abs(veh.v) > 0.05) { toast('Arrête le chariot avant de replacer la palette.'); return; }
+    if (Math.abs(veh.v) > 0.05) { toast('Arr�te le chariot avant de replacer la palette.'); return; }
     restoreLoadAtStart(p);
-    toast('Palette et chariot replacés au départ.', 'info');
+    toast('Palette et chariot replac�s au d�part.', 'info');
     canvas.focus();
   }
   function dropLoad(reason) {
@@ -102,14 +102,14 @@ function applyPackage(bundle){
       placePallet(p,{x:c.x,y:0,z:c.z,yaw}); syncVehiclePosition();
       G.extra.fallen[p.id] = palletPosition(p); G.engaged = null;
       pickStepAfterFall();
-      toast(\`Charge tombée (\${reason}). Reprends-la au sol ou replace-la au départ.\`);
+      toast(\`Charge tomb�e (\${reason}). Reprends-la au sol ou replace-la au d�part.\`);
     } else {
       restoreLoadAtStart(p);
-      toast(\`Charge tombée (\${reason}). Zone encombrée : chariot et palette replacés au départ.\`);
+      toast(\`Charge tomb�e (\${reason}). Zone encombr�e : chariot et palette replac�s au d�part.\`);
     }
     beep(90, 400, 0.1, 'sawtooth');
   }`);
-  replace(`      <div class="row">\${extra}<button class="hud-btn" id="g-stop"`, `      \${fallenPallet() ? '<p class="warn">Charge tombée. Reprends-la au sol ou replace-la au départ.</p>' : ''}
+  replace(`      <div class="row">\${extra}<button class="hud-btn" id="g-stop"`, `      \${fallenPallet() ? '<p class="warn">Charge tomb�e. Reprends-la au sol ou replace-la au d�part.</p>' : ''}
       <div class="row">\${extra}\${fallenPallet() ? '<button class="hud-btn" id="g-recover" type="button">Replacer la palette</button>' : ''}<button class="hud-btn" id="g-stop"`);
   replace(`  function bindFoot() {
     $('#g-stop').onclick`, `  function bindFoot() {
@@ -121,8 +121,8 @@ function applyPackage(bundle){
     G.extra = st.extra || {};
     G.recoveryVehicle = { x:COURSE.start[0],z:COURSE.start[1],yaw:COURSE.start[2],lift:0 };
     const sv = st.veh || G.recoveryVehicle;`);
-  replace(`    if (G.sc.loaded) { const p = spawnPallet({ id: 'CHARGE', ref: 'Charge école' }, 0, 0); veh.e.load.add(p.obj); p.obj.position.set(0, 0, 0); p.obj.rotation.set(0, 0, 0); veh.carried = p; }`, `    if (G.sc.loaded) {
-      const p = spawnPallet({id:'CHARGE',ref:'Charge école'},0,0);
+  replace(`    if (G.sc.loaded) { const p = spawnPallet({ id: 'CHARGE', ref: 'Charge �cole' }, 0, 0); veh.e.load.add(p.obj); p.obj.position.set(0, 0, 0); p.obj.rotation.set(0, 0, 0); veh.carried = p; }`, `    if (G.sc.loaded) {
+      const p = spawnPallet({id:'CHARGE',ref:'Charge �cole'},0,0);
       const fallen = G.extra.fallen?.[p.id], mount = G.extra.mount;
       if (fallen && !st.carried) placePallet(p,fallen);
       else {
@@ -177,7 +177,7 @@ function applyPackage(bundle){
   } catch (error) {
     console.error(error);
     const status = document.getElementById('status');
-    if (status) status.textContent = 'Le monde 3D n’a pas pu être chargé. Essaie de recharger la page.';
+    if (status) status.textContent = 'Le monde 3D n'a pas pu �tre charg�. Essaie de recharger la page.';
   }
 })();
 </script></body></html>
