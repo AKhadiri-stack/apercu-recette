@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GATL · Mon bilan des modules</title>
+<title>GATL � Mon bilan des modules</title>
 <style>:root{--navy:#102b48;--navy2:#173b60;--orange:#f07628;--orange2:#f4ad37;--blue:#0d628d;--green:#1f8a52;--red:#c0392b;--ink:#14263c;--muted:#53677b;--line:#dbe3eb;--bg:#f3f6fa}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
 button,input,select,textarea{font:inherit}main{max-width:1320px;margin:auto;padding:14px}
@@ -40,26 +40,26 @@ td.n{font-weight:800;text-align:right;white-space:nowrap}
 @media print{.id input{border:0;font-weight:700}}
 </style><script src="../pedagogie/fenetres-docs.js" defer></script></head>
 <body><main>
-<header><div><span class="badge">GATL · Château d'Épluches Log</span><h1>Mon bilan des modules</h1><p>Toutes tes notes sur cet ordinateur. Imprime-le, ou copie-le pour l'envoyer à ton professeur.</p></div><div class="right"><a class="back" href="index.html">← Tous les modules</a></div></header>
+<header><div><span class="badge">GATL � Ch�teau d'�pluches Log</span><h1>Mon bilan des modules</h1><p>Toutes tes notes sur cet ordinateur. Imprime-le, ou copie-le pour l'envoyer � ton professeur.</p></div><div class="right"><a class="back" href="index.html"> Tous les modules</a></div></header>
 <div class="layout">
 <section class="card">
-  <div class="id"><input id="nom" placeholder="Prénom NOM" aria-label="Prénom et nom"><input id="classe" placeholder="Classe" aria-label="Classe" style="min-width:90px"></div>
-  <table style="margin-top:10px"><thead><tr><th>Module</th><th>Thème</th><th>Série</th><th>Date</th><th></th><th style="text-align:right">Note</th></tr></thead><tbody id="rows"></tbody></table>
+  <div class="id"><input id="nom" placeholder="Pr�nom NOM" aria-label="Pr�nom et nom"><input id="classe" placeholder="Classe" aria-label="Classe" style="min-width:90px"></div>
+  <table style="margin-top:10px"><thead><tr><th>Module</th><th>Th�me</th><th>S�rie</th><th>Date</th><th></th><th style="text-align:right">Note</th></tr></thead><tbody id="rows"></tbody></table>
 </section>
 <section class="card">
-  <h2>Synthèse</h2><div id="synth"></div>
-  <div class="actions"><button class="btn" onclick="print()">🖨 Imprimer / PDF</button><button class="btn sec" id="copy">Copier le bilan</button></div><div id="msg"></div>
-  <p class="info" style="font-size:12.5px">Les notes sont <b>indicatives</b> : elles sont enregistrées dans ce navigateur, sur cet ordinateur. Si tu changes d'ordinateur, tes résultats n'y sont pas.</p>
+  <h2>Synth�se</h2><div id="synth"></div>
+  <div class="actions"><button class="btn" onclick="print()">?? Imprimer / PDF</button><button class="btn sec" id="copy">Copier le bilan</button></div><div id="msg"></div>
+  <p class="info" style="font-size:12.5px">Les notes sont <b>indicatives</b> : elles sont enregistr�es dans ce navigateur, sur cet ordinateur. Si tu changes d'ordinateur, tes r�sultats n'y sont pas.</p>
 </section>
 </div></main>
 <script>
 (() => {
 'use strict';
 const $ = id => document.getElementById(id);
-const MODS = [['plateau-visite', 'Plateau 3D · visite guidée', 'Plateau 3D'], ['plateau', 'Plateau 3D · préparation de commande', 'Plateau 3D'], ['risques', 'Chasse aux risques', 'Sécurité'], ['reception', 'Réception de marchandises', 'Réception'], ['adressage', 'Adressage des emplacements', 'Stock'], ['stocks', 'Gestion des stocks', 'Stock'], ['inventaire', 'Inventaire et écarts', 'Stock'],
-  ['palettisation', 'Plan de palettisation', 'Conditionnement'], ['emballage', 'Emballage et étiquetage', 'Conditionnement'], ['picking', 'Le parcours du préparateur', 'Préparation'], ['plaque', 'Plaque de charge du chariot', 'Conduite'],
-  ['chargement', 'Chargement de la semi-remorque', 'Transport'], ['cmr', 'Lettre de voiture CMR', 'Transport'], ['incoterms', 'Incoterms 2020', 'International'], ['modes', 'Choisir le mode de transport', 'Transport'], ['tournee', 'Plan de tournée chauffeur', 'Transport'],
-  ['conduite', 'Temps de conduite et de repos', 'Réglementation'], ['cout', 'Coût de revient d’un transport', 'Gestion'], ['indicateurs', 'Indicateurs logistiques', 'Pilotage'], ['quiz', 'Quiz de révision', 'Révision']];
+const MODS = [['plateau-visite', 'Plateau 3D � visite guid�e', 'Plateau 3D'], ['plateau', 'Plateau 3D � pr�paration de commande', 'Plateau 3D'], ['risques', 'Chasse aux risques', 'S�curit�'], ['reception', 'R�ception de marchandises', 'R�ception'], ['adressage', 'Adressage des emplacements', 'Stock'], ['stocks', 'Gestion des stocks', 'Stock'], ['inventaire', 'Inventaire et �carts', 'Stock'],
+  ['palettisation', 'Plan de palettisation', 'Conditionnement'], ['emballage', 'Emballage et �tiquetage', 'Conditionnement'], ['picking', 'Le parcours du pr�parateur', 'Pr�paration'], ['plaque', 'Plaque de charge du chariot', 'Conduite'],
+  ['chargement', 'Chargement de la semi-remorque', 'Transport'], ['cmr', 'Lettre de voiture CMR', 'Transport'], ['incoterms', 'Incoterms 2020', 'International'], ['modes', 'Choisir le mode de transport', 'Transport'], ['tournee', 'Plan de tourn�e chauffeur', 'Transport'],
+  ['conduite', 'Temps de conduite et de repos', 'R�glementation'], ['cout', 'Co�t de revient d'un transport', 'Gestion'], ['indicateurs', 'Indicateurs logistiques', 'Pilotage'], ['quiz', 'Quiz de r�vision', 'R�vision']];
 const get = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch { return null; } };
 const res = k => { if (k !== 'tournee') return get('gatl-modules:' + k);
   const r = ['m1', 'm2', 'm3', 'm4'].map(m => get('gatl-tournee:res:' + m)).filter(Boolean); if (!r.length) return null;
@@ -68,14 +68,15 @@ const who = get('gatl-tournee:who') || {}; $('nom').value = localStorage.getItem
 ['nom', 'classe'].forEach(id => $(id).oninput = e => { try { localStorage.setItem('gatl-bilan:' + id, e.target.value); } catch {} });
 const R = MODS.map(([k, t, th]) => ({ k, t, th, r: res(k) })), faits = R.filter(x => x.r && typeof x.r.note === 'number');
 const col = n => n >= 14 ? '#1f8a52' : n >= 10 ? '#f4ad37' : '#c0392b', f = n => String(n).replace('.', ',');
-$('rows').innerHTML = R.map(x => `<tr><td>${x.t}</td><td>${x.th}</td><td>${x.r?.serie ?? ''}</td><td>${x.r?.date ? new Date(x.r.date).toLocaleDateString('fr-FR') : ''}</td><td>${x.r ? `<div class="bar"><i style="width:${x.r.note * 5}%;background:${col(x.r.note)}"></i></div>` : ''}</td><td class="n">${x.r ? f(x.r.note) + ' / 20' : '<span style="color:#8aa;font-weight:400">à faire</span>'}</td></tr>`).join('');
+$('rows').innerHTML = R.map(x => `<tr><td>${x.t}</td><td>${x.th}</td><td>${x.r?.serie ?? ''}</td><td>${x.r?.date ? new Date(x.r.date).toLocaleDateString('fr-FR') : ''}</td><td>${x.r ? `<div class="bar"><i style="width:${x.r.note * 5}%;background:${col(x.r.note)}"></i></div>` : ''}</td><td class="n">${x.r ? f(x.r.note) + ' / 20' : '<span style="color:#8aa;font-weight:400">� faire</span>'}</td></tr>`).join('');
 const moy = faits.length ? Math.round(faits.reduce((s, x) => s + x.r.note, 0) / faits.length * 10) / 10 : null;
 const themes = [...new Set(MODS.map(m => m[2]))].map(th => { const l = faits.filter(x => x.th === th); return l.length ? [th, l.reduce((s, x) => s + x.r.note, 0) / l.length] : null; }).filter(Boolean).sort((a, b) => a[1] - b[1]);
-$('synth').innerHTML = faits.length ? `<p><span class="big">${f(moy)}</span> / 20 de moyenne · <b>${faits.length}</b> module${faits.length > 1 ? 's' : ''} sur ${MODS.length}</p>
-  <svg viewBox="0 0 320 ${themes.length * 26 + 10}" style="width:100%" aria-label="Moyenne par thème">${themes.map(([th, n], i) => `<text x="0" y="${i * 26 + 18}" font-size="12">${th}</text><rect x="120" y="${i * 26 + 6}" width="${n * 9}" height="16" rx="4" fill="${col(n)}"/><text x="${124 + n * 9}" y="${i * 26 + 18}" font-size="12" font-weight="700">${f(Math.round(n * 10) / 10)}</text>`).join('')}</svg>
-  ${themes[0] && themes[0][1] < 12 ? `<p class="note">À retravailler en priorité : <b>${themes[0][0]}</b>.</p>` : '<p class="good">Bon travail : aucun thème sous 12/20.</p>'}` : '<p class="note">Aucun module terminé sur cet ordinateur pour l’instant.</p>';
-$('copy').onclick = async () => { const t = [`Bilan GATL · ${$('nom').value || 'Élève'} (${$('classe').value || 'classe ?'}) · ${new Date().toLocaleDateString('fr-FR')}`, ...R.map(x => `- ${x.t} : ${x.r ? f(x.r.note) + '/20' + (x.r.serie ? ' (série ' + x.r.serie + ')' : '') : 'à faire'}`), moy != null ? `Moyenne : ${f(moy)}/20 sur ${faits.length} modules` : ''].join('\n');
-  try { await navigator.clipboard.writeText(t); $('msg').innerHTML = '<p class="good">Bilan copié.</p>'; } catch { $('msg').innerHTML = '<p class="note">Copie impossible ici : utilise Imprimer.</p>'; } };
+$('synth').innerHTML = faits.length ? `<p><span class="big">${f(moy)}</span> / 20 de moyenne � <b>${faits.length}</b> module${faits.length > 1 ? 's' : ''} sur ${MODS.length}</p>
+  <svg viewBox="0 0 320 ${themes.length * 26 + 10}" style="width:100%" aria-label="Moyenne par th�me">${themes.map(([th, n], i) => `<text x="0" y="${i * 26 + 18}" font-size="12">${th}</text><rect x="120" y="${i * 26 + 6}" width="${n * 9}" height="16" rx="4" fill="${col(n)}"/><text x="${124 + n * 9}" y="${i * 26 + 18}" font-size="12" font-weight="700">${f(Math.round(n * 10) / 10)}</text>`).join('')}</svg>
+  ${themes[0] && themes[0][1] < 12 ? `<p class="note">� retravailler en priorit� : <b>${themes[0][0]}</b>.</p>` : '<p class="good">Bon travail : aucun th�me sous 12/20.</p>'}` : '<p class="note">Aucun module termin� sur cet ordinateur pour l'instant.</p>';
+$('copy').onclick = async () => { const t = [`Bilan GATL � ${$('nom').value || '�l�ve'} (${$('classe').value || 'classe ?'}) � ${new Date().toLocaleDateString('fr-FR')}`, ...R.map(x => `- ${x.t} : ${x.r ? f(x.r.note) + '/20' + (x.r.serie ? ' (s�rie ' + x.r.serie + ')' : '') : '� faire'}`), moy != null ? `Moyenne : ${f(moy)}/20 sur ${faits.length} modules` : ''].join('\n');
+  try { await navigator.clipboard.writeText(t); $('msg').innerHTML = '<p class="good">Bilan copi�.</p>'; } catch { $('msg').innerHTML = '<p class="note">Copie impossible ici : utilise Imprimer.</p>'; } };
 window.__module = { R, moy };
 })();
 </script></body></html>
+
