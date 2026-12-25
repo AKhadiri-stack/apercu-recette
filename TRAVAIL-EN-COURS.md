@@ -139,6 +139,7 @@ Les scripts sont dans `outils-recette/`, à lancer depuis la racine. Playwright 
 | `obstacles-3d.cjs` | Objets bas visibles sans obstacle. Les chariots et camions mobiles sont signalés : c'est normal |
 | `epreuves.cjs`, `capr.cjs` | Entraînements E21, E22 et E32, modules CAP-R |
 | `quai-portail.cjs CEL`, puis `NOR` | Élève fictif : mission latérale ouverte depuis le portail, note gardée puis envoyée, exercice fermé |
+| `quai-arriere.cjs CEL unload`, puis `load` et `NOR` | Quai arrière joué jusqu'au bilan, sans base |
 | `envoi-reel.cjs` | Envoi réel vers `gatl-dev` : écrit des notes, élève fictif seulement |
 | `envoi-notes.cjs` | Situations : note gardée puis envoyée une seule fois |
 | `demarrage-engins.cjs CEL`, puis `NOR` | 48 démarrages de missions en rayonnage |
@@ -146,6 +147,8 @@ Les scripts sont dans `outils-recette/`, à lancer depuis la racine. Playwright 
 | `modules3d.py` | Extraire ou réinsérer un module du paquet 3D |
 
 ## 4. Prochaine action
+
+**Consigne d'Alix du 25/12/2026** : aucune autre opération de base, aucune nouvelle demande d'accès réseau. Tests non destructifs seulement ; ne pas lancer `envoi-reel.cjs`.
 
 1. Alix ouvre le Bilan CPro de la classe fictive `2GATL-DEV` : l'élève Delta doit avoir 4 nouvelles notes.
 2. Alix relit les compétences associées aux 10 modules.

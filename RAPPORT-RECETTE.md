@@ -4,28 +4,30 @@ Branche `recette/lots-gatl`. **Le brief n'est pas terminé** : les parties qui r
 
 ## Tableau de synthèse
 
-| Fonctionnalité | Noroît | Château d'Épluches | Tests | Statut |
-|---|---|---|---|---|
-| Déchargement par le côté, 11 étapes | Oui | Oui | Mission complète sur les deux sites ; prise au clavier | Fait |
-| Arrivée du camion en marche arrière | Oui | Oui | Images et contrôle des obstacles fixes | Fait |
-| Déchargement latéral ouvert depuis le portail | Oui | Oui | Mission complète avec un élève fictif, note envoyée une fois, serveur simulé | Fait, note reçue par `gatl-dev` |
-| Missions en rayonnage (ENGIN-1 à 4) | Oui | Corrigé | 48 démarrages sur 48 par site | Fait |
-| Quai arrière : charger, décharger | Oui | Oui | Prise de palette ; la suite n'a pas été rejouée | Non-régression partielle |
-| Vues 3D (5 vues) | Vue « Suivi » corrigée | Inchangé | Contrôle visuel | Fait |
-| Neuf situations professionnelles | Oui | Oui | 20/20, 0/20, reprise, PDF | Fait |
-| Carnet PFMP | Exemple fictif | Exemple fictif | Saisie, alertes, sauvegarde, PDF, smartphone | Fait |
-| Suivi de classe | Classe fictive | Classe fictive | Tous les onglets, ordinateur et smartphone | Fait, base réelle non testée |
-| Planning, trois modes | Oui | Oui | Rien ne s'ouvre sans clic | Fait, base réelle non testée |
-| Ma progression | Commun | Commun | Portail avec base simulée | Fait, base réelle non testée |
-| PDF élèves et corrigés | Oui | Oui | 12 feuilles modèles, couleur et noir et blanc | Fait |
-| Personnages 3D | Oui | Oui | 4 minutes simulées par site : 0 traversée d'obstacle fixe | Fait |
-| Décors 3D | Objets en double, haie et escalier corrigés | Obstacles contrôlés | Coupe automatique et images | Fait |
-| Textures et éclairage 3D | Oui | Oui | Images et coût mesuré par niveau de qualité | Fait, vrai Chromebook non mesuré |
-| Entraînements E21, E22 et E32 | Oui | Oui | Tout juste, tout faux, reprise, tiers temps, PDF | Fait |
-| Modules CAP-R | Réseau de bus fictif | Réseau de bus fictif | 5 modules, serveur simulé | Fait |
-| Exercices existants scénarisés | Oui | Oui, dont 9 dossiers liés au Château | 73 dossiers et 18 modules ouverts | Fait |
-| Confort de lecture | Commun | Commun | 7 pages, ordinateur et smartphone | Fait |
-| Bilan PDF d'un exercice 3D | Oui | Oui | Mission latérale, 1 page | Fait |
+| Fonctionnalité | Noroît | Château d'Épluches | Tests | Base utilisée | Statut |
+|---|---|---|---|---|---|
+| Déchargement par le côté, 11 étapes | Oui | Oui | Mission complète sur les deux sites ; prise au clavier | Aucune | Fait |
+| Arrivée du camion en marche arrière | Oui | Oui | Images et contrôle des obstacles fixes | Aucune | Fait |
+| Déchargement latéral ouvert depuis le portail | Oui | Oui | Mission complète avec un élève fictif, note envoyée une fois | Réelle et simulée | Fait, note reçue par `gatl-dev` |
+| Missions en rayonnage (ENGIN-1 à 4) | Oui | Corrigé | 48 démarrages sur 48 par site | Aucune | Fait |
+| Quai arrière : charger, décharger | Oui | Oui | Chargement et déchargement joués jusqu'au bilan (20/20) | Aucune | Fait |
+| Vues 3D (5 vues) | Vue « Suivi » corrigée | Inchangé | Contrôle visuel | Aucune | Fait |
+| Neuf situations professionnelles | Oui | Oui | 20/20, 0/20, reprise, PDF ; note envoyée une seule fois | Réelle et simulée | Fait ; 1 situation sur 9 envoyée à la vraie base |
+| Carnet PFMP | Exemple fictif | Exemple fictif | Saisie, alertes, sauvegarde, PDF, smartphone | Aucune | Fait |
+| Suivi de classe | Classe fictive | Classe fictive | Tous les onglets, ordinateur et smartphone | Simulée | Fait, vraie base non testée |
+| Planning, trois modes | Oui | Oui | Rien ne s'ouvre sans clic | Simulée | Fait, vraie base non testée |
+| Ma progression | Commun | Commun | Portail avec base simulée | Simulée | Fait, vraie base non testée |
+| PDF élèves et corrigés | Oui | Oui | 12 feuilles modèles, couleur et noir et blanc | Aucune | Fait |
+| Personnages 3D | Oui | Oui | 4 minutes simulées par site : 0 traversée d'obstacle fixe | Aucune | Fait |
+| Décors 3D | Objets en double, haie et escalier corrigés | Obstacles contrôlés | Coupe automatique et images | Aucune | Fait |
+| Textures et éclairage 3D | Oui | Oui | Images et coût mesuré par niveau de qualité | Aucune | Fait, vrai Chromebook non mesuré |
+| Entraînements E21, E22 et E32 | Oui | Oui | Tout juste, tout faux, reprise, tiers temps, PDF | Aucune | Fait |
+| Modules CAP-R | Réseau de bus fictif | Réseau de bus fictif | 5 modules, serveur simulé | Simulée | Fait |
+| Exercices existants scénarisés | Oui | Oui, dont 9 dossiers liés au Château | 73 dossiers et 18 modules ouverts | Aucune | Fait |
+| Confort de lecture | Commun | Commun | 7 pages, ordinateur et smartphone | Aucune | Fait |
+| Bilan PDF d'un exercice 3D | Oui | Oui | Mission latérale, 1 page | Aucune | Fait |
+
+« Base utilisée » : **réelle** = `gatl-dev` a répondu ; **simulée** = le script d'essai répond à la place du serveur ; **aucune** = la fonction n'envoie rien, ou l'envoi n'a pas été essayé.
 
 ## 1. Fichiers modifiés
 
@@ -59,25 +61,67 @@ Anomalies A3 et A6 à A19 du journal corrigées. La plus gênante : au Château,
 
 ## 4, 5 et 8. Tests et résultats
 
+Tous les essais utilisent des données fictives et Chromium sans carte graphique.
+
+### A. Navigateur et vraie base `gatl-dev`
+
+Seuls ces quatre essais ont vraiment traversé toute la chaîne, de la page à la base (25/12/2026).
+
+| Exercice joué en entier | Château d'Épluches | Noroît |
+|---|---|---|
+| Situation « Suivre un produit dans la chaîne logistique » | 20/20, reçue une fois | 20/20, reçue une fois |
+| Déchargement latéral 3D | 20/20, reçue une fois | 20/20, reçue une fois |
+
+Trois éléments n'étaient pas dans les conditions d'une classe :
+
+- la session de l'élève fictif a été ouverte directement en base, sans passer par l'écran de connexion ;
+- l'horaire général était simulé « ouvert », à cause des vacances ;
+- un outil d'essai relayait les échanges entre la page et la base, sans changer les réponses.
+
+### B. Vraie base, sans navigateur
+
 | Test | Résultat |
 |---|---|
-| 141 pages en 1366 × 768 et 390 × 844 | 0 erreur, 0 fichier manquant, 0 débordement |
-| Correction de cette mesure | Incoterms et lettre de voiture débordaient bien à 390 px. Corrigés et remesurés |
-| Mission latérale complète après les changements 3D | Réussie sur les deux sites |
-| Quai arrière et rangement après les changements 3D | S'ouvrent, prise de palette correcte. ENGIN-1 au Château : pas de trajet automatique depuis le point d'essai, comme sur la version d'origine |
-| Les mêmes en média impression | 1 débordement (catalogue), corrigé et remesuré à 0. 78 pages sans contenu imprimable avant connexion |
-| Lots 11 à 14, toutes les pages en 1366 × 768 et 390 × 844 | 142 pages : 0 erreur, 0 fichier manquant, 0 débordement, impression comprise |
-| Obstacles et personnages 3D après les textures | 0 traversée, 0 saut, 0 erreur |
-| Modification de la base sur une base locale jetable | Acceptée, annulée, sans perte |
 | Modification appliquée sur `gatl-dev` | 30 modules. Anciennes notes, libellés, droits et correspondances identiques |
 | Vraie fonction de réception, élève fictif | 10 modules acceptés dans chaque entreprise, doublon reconnu, module inventé refusé. Essai annulé, aucune trace |
-| Navigateur vers `gatl-dev`, élève fictif | Une situation et la mission latérale : note reçue une seule fois, dans chaque entreprise |
+
+### C. Navigateur réel, serveur simulé
+
+Les pages sont vraiment jouées, mais aucune donnée ne part vers la base. Ces essais ne prouvent pas l'enregistrement réel.
+
+| Test | Résultat |
+|---|---|
+| Neuf situations, dans chaque entreprise | Note gardée si le serveur refuse, puis envoyée une seule fois |
+| Déchargement latéral ouvert depuis le portail | Bonne entreprise, note envoyée une fois, exercice fermé non lancé |
+| Suivi de classe et « Ma progression » | 11 onglets sans débordement, export, bulletin, aucune erreur |
+| 5 modules CAP-R | Accès, mission, brouillon, note transmise, module fermé refusé |
+
+### D. Navigateur réel, sans envoi à un serveur
+
+| Test | Résultat |
+|---|---|
+| 142 pages en 1366 × 768, 390 × 844 et impression | 0 erreur, 0 fichier manquant, 0 débordement. 78 pages n'ont rien à imprimer avant connexion |
+| Déchargement latéral, palette conforme ou avec anomalie | Mission complète dans les deux entreprises |
+| Quai arrière, chargement et déchargement | Missions complètes, 20/20 dans les deux entreprises. Trajets entre deux manœuvres raccourcis |
+| ENGIN-1 à 4 | 48 démarrages sur 48 dans chaque entreprise |
+| Obstacles et personnages 3D | 0 traversée, 0 saut, 0 erreur |
+| Entraînements E21, E22 et E32 | Tout juste, tout faux, reprise et tiers temps, dans les deux entreprises |
+| Carnet PFMP et 12 feuilles PDF | Aucune erreur |
+
+### E. Hors navigateur
+
+| Test | Résultat |
+|---|---|
+| Modification et retour arrière sur une base locale jetable | Acceptés, sans perte |
 | 221 scripts | Valides ; `integrite-reponses.js`, qui est un module, est signalé à tort |
-| Carnet, suivi, situations, 3D, PDF | Tous réussis sur les deux sites |
 
-Environnement : Chromium sans carte graphique, base coupée ou simulée, données fictives.
+### Pas encore testé
 
-**Non testé** : connexion avec un code élève, écran du professeur avec ces nouvelles notes, vrai Chromebook, impression papier.
+- Connexion avec un code élève.
+- Bilan CPro du professeur : vérification en cours par Alix.
+- Huit des neuf situations, du navigateur à la vraie base.
+- Suivi de classe, « Ma progression » et CAP-R avec la vraie base.
+- Vrai Chromebook et impression papier.
 
 ## 6. Formats PDF vérifiés
 
