@@ -1,14 +1,14 @@
 'use strict';
-/* RC8 · « Que dois-je faire maintenant ? » — parcours guidé de l'élève dans le portail.
+/* RC8 � � Que dois-je faire maintenant ? � - parcours guid� de l'�l�ve dans le portail.
    Une seule action principale, choisie dans cet ordre :
-     1. reprendre le brouillon commencé le plus récemment ;
-     2. commencer le premier exercice attribué non commencé (ordre du catalogue du professeur) ;
+     1. reprendre le brouillon commenc� le plus r�cemment ;
+     2. commencer le premier exercice attribu� non commenc� (ordre du catalogue du professeur) ;
      3. sinon : tout est rendu, consulter ses notes.
-   Les simulations 3D n'entrent jamais dans ce parcours : elles restent un module libre à part
-   (leurs résultats continuent de remonter vers les notes et les compétences). */
+   Les simulations 3D n'entrent jamais dans ce parcours : elles restent un module libre � part
+   (leurs r�sultats continuent de remonter vers les notes et les comp�tences). */
 const GATLParcours = (() => {
   const el = (t, x, c) => { const e = document.createElement(t); if (x != null) e.textContent = x; if (c) e.className = c; return e; };
-  const ETAPES = ['Ouvre l’exercice', 'Lis la situation et les documents', 'Réponds : tout s’enregistre seul', 'Relis, puis « Rendre mon travail »'];
+  const ETAPES = ['Ouvre l'exercice', 'Lis la situation et les documents', 'R�ponds : tout s'enregistre seul', 'Relis, puis � Rendre mon travail �'];
   const css = document.createElement('style');
   css.textContent = `
   #gf-maintenant{background:#fff;border:2px solid #1e88e5;border-left:8px solid #f1a648;border-radius:1rem;padding:1rem 1.2rem;margin:0 0 1rem;box-shadow:0 6px 20px rgba(17,40,65,.08)}
@@ -42,21 +42,21 @@ const GATLParcours = (() => {
     const rendus = etat.filter(x => x.c?.status === 'submitted');
     const notes = rendus.filter(x => x.c.grade);
     const c = el('p', null, 'gp-compteurs');
-    c.innerHTML = `<span>À commencer : <b>${nouveaux.length}</b></span> · <span>En cours : <b>${brouillons.length}</b></span> · <span>Rendus : <b>${rendus.length}</b></span> · <span>Notés : <b>${notes.length}</b></span>`;
+    c.innerHTML = `<span>� commencer : <b>${nouveaux.length}</b></span> � <span>En cours : <b>${brouillons.length}</b></span> � <span>Rendus : <b>${rendus.length}</b></span> � <span>Not�s : <b>${notes.length}</b></span>`;
     const action = el('div', null, 'gp-action'); let ici = 0, cible = null, texte, libelle;
     if (brouillons.length) {
       cible = brouillons[0].m; ici = 2;
       const etape = Number(brouillons[0].c.current_step) || 0;
-      texte = `Tu as commencé « ${cible.title} »${etape ? ' (tu étais à l’étape ' + (etape + 1) + ')' : ''}. Termine-le avant d’en ouvrir un autre.`;
+      texte = `Tu as commenc� � ${cible.title} �${etape ? ' (tu �tais � l'�tape ' + (etape + 1) + ')' : ''}. Termine-le avant d'en ouvrir un autre.`;
       libelle = 'Reprendre mon brouillon';
     } else if (nouveaux.length) {
       cible = nouveaux[0].m; ici = 0;
-      texte = `Prochain exercice : « ${cible.title} »${cible.duration ? ' · environ ' + cible.duration + ' min' : ''}.`;
+      texte = `Prochain exercice : � ${cible.title} �${cible.duration ? ' � environ ' + cible.duration + ' min' : ''}.`;
       libelle = 'Commencer cet exercice';
     } else if (exos.length) {
-      ici = 3; texte = notes.length ? 'Tout est rendu. Tes notes publiées sont affichées sous chaque exercice.' : 'Tout est rendu. Ton professeur va corriger tes copies.';
+      ici = 3; texte = notes.length ? 'Tout est rendu. Tes notes publi�es sont affich�es sous chaque exercice.' : 'Tout est rendu. Ton professeur va corriger tes copies.';
     } else {
-      texte = 'Ton professeur n’a pas encore ouvert d’exercice. Reviens plus tard ou actualise la page.';
+      texte = 'Ton professeur n'a pas encore ouvert d'exercice. Reviens plus tard ou actualise la page.';
     }
     action.append(el('p', texte));
     if (cible && boutons.get(cible.id)) {
@@ -68,8 +68,8 @@ const GATLParcours = (() => {
     zone.append(c, action, ol);
     const jeux = missions.filter(m => isWms(m.id));
     if (jeux.length && boutons.get(jeux[0].id)) {
-      const p = el('p', 'Entrepôt 3D : module libre pour t’entraîner à la conduite et à la manutention. Il ne remplace pas tes exercices.', 'gp-3d');
-      const b = el('button', 'Aller à l’entrepôt 3D'); b.type = 'button';
+      const p = el('p', 'Entrep�t 3D : module libre pour t'entra�ner � la conduite et � la manutention. Il ne remplace pas tes exercices.', 'gp-3d');
+      const b = el('button', 'Aller � l'entrep�t 3D'); b.type = 'button';
       b.onclick = () => boutons.get(jeux[0].id).closest('section')?.scrollIntoView({ block: 'start' });
       p.append(b); zone.append(p);
     }
@@ -79,3 +79,4 @@ const GATLParcours = (() => {
   return { afficher };
 })();
 window.GATLParcours = GATLParcours;
+
