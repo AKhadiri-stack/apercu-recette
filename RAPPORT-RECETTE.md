@@ -1,0 +1,250 @@
+# Rapport de recette GATL · mis à jour le 29/12/2026
+
+Branche `recette/depuis-main`, créée depuis `main` (`b09444b`) à la demande d'Alix. Elle remplace `recette/lots-gatl`, conservée telle quelle. **Le brief n'est pas terminé** : les parties qui restent sont listées au point 10.
+
+## Tableau de synthèse
+
+| Fonctionnalité | Noroît | Château d'Épluches | Tests | Base utilisée | Statut |
+|---|---|---|---|---|---|
+| Déchargement latéral, un seul côté à la fois | Oui | Oui | Deux palettes, autre côté verrouillé, erreurs volontaires, bilan | Simulée | Fait |
+| Livraison express, camionnette et une palette | Oui | Oui | Mission complète, erreurs volontaires, bilan | Aucune | Fait, note gardée sur l'appareil |
+| Pont mobile quand le quai est occupé | Oui | Oui | Mission complète, pont franchi au clavier, bilan | Aucune | Fait, note gardée sur l'appareil |
+| Tente extérieure du parking | Oui | Oui | Mission complète, équipements, zone tampon, bilan | Aucune | Fait, note gardée sur l'appareil |
+| Chariot embarqué du transporteur | Oui | Oui | Mission complète, contrôle avant stock, bilan | Aucune | Fait, note gardée sur l'appareil |
+| Arrivée du camion en marche arrière | Oui | Oui | Images et contrôle des obstacles fixes | Aucune | Fait |
+| Déchargement latéral ouvert depuis le portail | Oui | Oui | Mission complète avec un élève fictif, note envoyée une fois | Réelle et simulée | Fait, note reçue par `gatl-dev` |
+| Missions en rayonnage (ENGIN-1 à 4) | Oui | Corrigé | 48 démarrages sur 48 par site | Aucune | Fait |
+| Quai arrière : charger, décharger | Oui | Oui | Chargement et déchargement joués jusqu'au bilan (20/20) | Aucune | Fait |
+| Vues 3D (5 vues) | Vue « Suivi » corrigée | Inchangé | Contrôle visuel | Aucune | Fait |
+| Neuf situations professionnelles | Oui | Oui | 20/20, 0/20, reprise, PDF ; note envoyée une seule fois | Réelle et simulée | Fait ; 1 situation sur 9 envoyée à la vraie base |
+| Carnet PFMP | Exemple fictif | Exemple fictif | Saisie, alertes, sauvegarde, PDF, smartphone | Aucune | Fait |
+| Suivi de classe | Classe fictive | Classe fictive | Tous les onglets, ordinateur et smartphone | Simulée | Fait, vraie base non testée |
+| Planning, trois modes | Oui | Oui | Rien ne s'ouvre sans clic | Simulée | Fait, vraie base non testée |
+| Ma progression | Commun | Commun | Portail avec base simulée | Simulée | Fait, vraie base non testée |
+| PDF élèves et corrigés | Oui | Oui | 12 feuilles modèles, couleur et noir et blanc | Aucune | Fait |
+| Personnages 3D | Oui | Oui | 4 minutes simulées par site : 0 traversée d'obstacle fixe | Aucune | Fait |
+| Décors 3D | Objets en double, haie et escalier corrigés | Obstacles contrôlés | Coupe automatique et images | Aucune | Fait |
+| Textures et éclairage 3D | Oui | Oui | Images et coût mesuré par niveau de qualité | Aucune | Fait, vrai Chromebook non mesuré |
+| Entraînements E21, E22 et E32 | Oui | Oui | Tout juste, tout faux, reprise, tiers temps, PDF | Aucune | Fait |
+| Modules CAP-R | Réseau de bus fictif | Réseau de bus fictif | 5 modules, serveur simulé | Simulée | Fait |
+| Exercices existants scénarisés | Oui | Oui, dont 9 dossiers liés au Château | 73 dossiers et 18 modules ouverts | Aucune | Fait |
+| Confort de lecture | Commun | Commun | 7 pages, ordinateur et smartphone | Aucune | Fait |
+| Documents à côté des questions | Oui | Oui | Dossier 66 en détail ; 142 pages ouvertes sans erreur | Aucune | Fait |
+| Entrepôt 3D sur téléphone | Oui | Oui | Portrait et paysage simulés, levée au doigt | Aucune | Fait, vrai téléphone non testé |
+| Bilan PDF d'un exercice 3D | Oui | Oui | Mission latérale, 1 page | Aucune | Fait |
+
+« Base utilisée » : **réelle** = `gatl-dev` a répondu ; **simulée** = le script d'essai répond à la place du serveur ; **aucune** = la fonction n'envoie rien, ou l'envoi n'a pas été essayé.
+
+## 0. Report depuis `main` (lot 18)
+
+`main` contenait déjà presque tout le travail des lots 1 à 16, parfois adapté. Rien de ce qui vient de `main` n'a été retiré ni remplacé par une version plus ancienne.
+
+| Élément | Dans `main` | Fait ici |
+|---|---|---|
+| Quatre cas du quai et latéral complet | Oui, sous le titre « Réceptions complètes » | Gardés tels quels, noms de `main` conservés (`livraison`, `transporteur`) |
+| Exercices courts du quai (express, latéral, chariot embarqué), rampe mobile | Oui, propres à `main` | Gardés |
+| Réglage qui dit quelles notes la base accepte, prêt pour l'accord d'Alix | Non | Reporté |
+| Compétences du quai marquées « provisoire » dans les fiches | Non | Reporté |
+| Déplacer son propre texte dans une réponse ; texte extérieur toujours bloqué | À moitié : le portail l'attendait, le script manquait | Reporté, message aux élèves remis en accord |
+| Proposition de base, retour arrière, vérifications, compétences examinées | Non | Reporté, **toujours non appliqué** |
+| Outils d'essai, journal et ce rapport | Non | Reportés, adaptés aux écrans de `main` |
+
+Le dossier PFMP, le suivi de classe, les horaires des modules et le tableau par compétences sont ceux de `main`.
+
+**Essais refaits sur cette branche** (navigateur réel, données fictives, aucun appel à la vraie base) :
+
+| Essai | Noroît | Château d'Épluches |
+|---|---|---|
+| Latéral, livraison, pont, tente, transporteur : joués jusqu'au bilan avec erreurs volontaires | 5 sur 5 | 5 sur 5 |
+| Latéral depuis le portail, note envoyée une fois ; quatre nouvelles notes gardées sans envoi | Oui | Oui |
+| Répétition de l'activation des quatre cas, serveur simulé | Oui | Oui |
+| Exercices courts de `main` : accès, gestes, départ sans contact (pas joués jusqu'au bilan) | 3 sur 3 | 3 sur 3 |
+| Quai arrière avec rampe mobile | Décharger 20/20, charger 20/20 | Décharger 20/20, charger 20/20 |
+| Neuf situations, épreuves E21, E22 et E32, documents, 3D sur téléphone | Oui | Oui |
+| Démarrage des missions en rayonnage | 48 sur 48 | 48 sur 48 |
+
+Communs : 145 pages en trois formats sans erreur, lien absent ni débordement ; 73 dossiers et 18 modules ; 123 fiches professeur complètes ; modules CAP-R ; carnet PFMP ; suivi de classe ; confort de lecture ; PDF ; obstacles et personnages 3D.
+
+Les parties qui suivent décrivent les essais du 25/12/2026 sur `recette/lots-gatl`, sauf indication contraire.
+
+## 1. Fichiers modifiés
+
+- `demo-chateau-3d/entrepot-v34-portail.html` : modules `jeu3d`, `monde3d`, `vie3d`, `perso3d`, `parcours3d`, `interface3d`.
+- `modules-entrepot/` : `index`, `indicateurs`, `inventaire`, `palettisation`. Nouveaux : `situations.html`, `situations.js`, `situations-donnees.js`.
+- `pedagogie/` : `impression.js`, `prof-rc8.js`. Nouveaux : `PFMP-Carnet-de-suivi.html`, `pfmp-carnet.js`, `pfmp-commun.js`, `suivi-classe.html`, `suivi-classe.js`, `suivi-commun.js`, `planning-auto.js`, `progression-eleve.js`, `scenario.js`, `fiches-scenarisation.html`, `fiches-scenarisation.js`, `confort.js`. Modifié aussi : `fenetres-docs.js`.
+- 18 modules de `modules-entrepot/`, `logistique/atelier.js`, `logistique/atelier.css`, `logistique/cel-log-66.html`, `integrite-reponses.js`, `integrite-reponses-direct.js`.
+- `plateforme-eleves.html`, `plateforme-professeur.html`, `logistique/catalogue.html`.
+- `modules-entrepot/epreuves*` (entraînements), `resultats-modules.js`, les 5 pages CAP-R et leur `resultats.js`.
+- `base-de-donnees/` : plan, modification (appliquée sur `gatl-dev` le 25/12/2026) et retour arrière SQL.
+- `outils-recette/`, `TRAVAIL-EN-COURS.md` et ce rapport.
+
+Aucun fichier supprimé.
+
+## 2. Fonctionnalités ajoutées
+
+- **Cas du quai (lot 16)** : latéral côté par côté, livraison express, pont mobile, tente du parking, chariot embarqué. Chaque cas a un contexte, un rôle, des consignes, des erreurs possibles, des compétences, un barème sur 20 et une reprise des erreurs. Les fiches professeur lisent le même fichier que l'exercice.
+
+- **Quai** : camion bâché, accès latéral, mise en sécurité imposée, contrôle, anomalie, zones STOCK et LITIGE.
+- **PFMP** : entreprises, candidatures, relances, entretiens, démarches, journal, bilan, auto-évaluation, alertes, PDF.
+- **Élève** : onglet « Ma progression » avec compétences, résultats, conseils et objectifs.
+- **Professeur** : onglet « Suivi de classe » avec vue générale, élèves, compétences, planning, PFMP, comportement, bulletin, alertes, exports et paramètres.
+- **Exercices existants** : carte « Ta mission » avec choix de l'entreprise, et 112 fiches professeur de 16 rubriques.
+- **Lecture** : bouton « Aa Confort » (taille, espacement, police, fond, règle, écoute). L'élève peut déplacer son propre texte ; le collage extérieur reste bloqué.
+- **3D** : bilan imprimable à la fin de l'exercice, salariés en mouvement à Noroît.
+- **Épreuves** : entraînements E21, E22 et E32 avec minuteur, tiers temps et corrigé professeur.
+- **3D** : façade et intérieur de Noroît éclairés comme au Château, qualité « maximale » en option, baisse automatique si l'appareil ralentit.
+- **Documents** : panneau fixe à côté des questions, document précédent et suivant, position de lecture mémorisée, bouton « DR1 » dans la consigne.
+- **Situations** : chaîne logistique, réception, dégroupage, produits, panne de ligne, rupture, poste de travail, équipe, fin de poste.
+
+## 3 et 9. Corrections
+
+Anomalies A3 et A6 à A21 du journal corrigées. La plus gênante : au Château, les missions ENGIN-2, 3 et 4 refusaient de démarrer 33 fois sur 36, déjà sur la version d'origine. À Noroît, l'entrepôt affichait les rayonnages du Château dans les siens : leur retrait fait passer la vue de contrôle de 339 942 à 192 188 triangles.
+
+## 4, 5 et 8. Tests et résultats
+
+Tous les essais utilisent des données fictives et Chromium sans carte graphique.
+
+### A. Navigateur et vraie base `gatl-dev`
+
+Seuls ces quatre essais ont vraiment traversé toute la chaîne, de la page à la base (25/12/2026).
+
+| Exercice joué en entier | Château d'Épluches | Noroît |
+|---|---|---|
+| Situation « Suivre un produit dans la chaîne logistique » | 20/20, reçue une fois | 20/20, reçue une fois |
+| Déchargement latéral 3D | 20/20, reçue une fois | 20/20, reçue une fois |
+
+Trois éléments n'étaient pas dans les conditions d'une classe :
+
+- la session de l'élève fictif a été ouverte directement en base, sans passer par l'écran de connexion ;
+- l'horaire général était simulé « ouvert », à cause des vacances ;
+- un outil d'essai relayait les échanges entre la page et la base, sans changer les réponses.
+
+**Validation par Alix, le 25/12/2026** : dans le Bilan CPro de la classe fictive `2GATL-DEV`, Delta Test apparaît bien avec 4 compétences au niveau 4, et les résultats sont remontés dans `gatl-dev`.
+
+Ce constat concorde avec les 4 notes envoyées. Deux exercices ont été joués, chacun dans les deux entreprises. Ils portent sur quatre compétences différentes, et 100 % de réussite donne le niveau 4 (à partir de 85 %).
+
+| Exercice | Notes envoyées | Compétences alimentées |
+|---|---|---|
+| Situation « Suivre un produit dans la chaîne logistique » | 2 notes de 20/20 | C1.1 |
+| Déchargement latéral 3D | 2 notes de 20/20 | C1.3.2, C1.4.1, C4.2.2 |
+
+### B. Vraie base, sans navigateur
+
+| Test | Résultat |
+|---|---|
+| Modification appliquée sur `gatl-dev` | 30 modules. Anciennes notes, libellés, droits et correspondances identiques |
+| Vraie fonction de réception, élève fictif | 10 modules acceptés dans chaque entreprise, doublon reconnu, module inventé refusé. Essai annulé, aucune trace |
+
+### C. Navigateur réel, serveur simulé
+
+Les pages sont vraiment jouées, mais aucune donnée ne part vers la base. Ces essais ne prouvent pas l'enregistrement réel.
+
+| Test | Résultat |
+|---|---|
+| Neuf situations, dans chaque entreprise | Note gardée si le serveur refuse, puis envoyée une seule fois |
+| Déchargement latéral ouvert depuis le portail | Bonne entreprise, note envoyée une fois, exercice fermé non lancé |
+| Suivi de classe et « Ma progression » | 11 onglets sans débordement, export, bulletin, aucune erreur |
+| 5 modules CAP-R | Accès, mission, brouillon, note transmise, module fermé refusé |
+
+### D. Navigateur réel, sans envoi à un serveur
+
+| Test | Résultat |
+|---|---|
+| 142 pages en 1366 × 768, 390 × 844 et impression | 0 erreur, 0 fichier manquant, 0 débordement. 78 pages n'ont rien à imprimer avant connexion |
+| Déchargement latéral, palette conforme ou avec anomalie | Mission complète dans les deux entreprises |
+| Quai arrière, chargement et déchargement | Missions complètes, 20/20 dans les deux entreprises. Trajets entre deux manœuvres raccourcis |
+| ENGIN-1 à 4 | 48 démarrages sur 48 dans chaque entreprise |
+| Obstacles et personnages 3D | 0 traversée, 0 saut, 0 erreur. Aucun volume de plus de 1,70 m sans obstacle |
+| Entrepôt 3D sur téléphone, portrait et paysage | 9 commandes visibles, fourches levées au doigt, dans les deux entreprises |
+| Documents à côté des questions | Dossier 66 dans les deux entreprises : panneau latéral, précédent et suivant, lecture retrouvée après rechargement, réponses gardées, impression |
+| 73 dossiers et 18 modules, dans les deux entreprises | Tous ouverts, aucune erreur |
+| Entraînements E21, E22 et E32 | Tout juste, tout faux, reprise et tiers temps, dans les deux entreprises |
+| Carnet PFMP et 12 feuilles PDF | Aucune erreur |
+
+### E. Hors navigateur
+
+| Test | Résultat |
+|---|---|
+| Modification et retour arrière sur une base locale jetable | Acceptés, sans perte |
+| 221 scripts | Valides ; `integrite-reponses.js`, qui est un module, est signalé à tort |
+
+### F. Quatre nouveaux cas du quai (lot 16)
+
+Navigateur réel, aperçu professeur, sans envoi à un serveur. Chaque cas est joué à Noroît **et** au Château d'Épluches, de l'arrivée du véhicule au bilan.
+
+| Contrôle, pour chaque cas et chaque site | Résultat |
+|---|---|
+| Mauvais choix, geste trop tôt, geste interdit, mauvais constat, « ranger avant de contrôler » | Refusés, expliqués et comptés |
+| Chariot bloqué avant le feu vert | Oui |
+| Contacts avec un obstacle pendant la manœuvre (camion, bâche, barrière, pont, poteaux) | 0 aux points contrôlés |
+| Palette conforme vers le stock (ou la zone tampon), palette avec anomalie vers LITIGE | Oui |
+| Note sur 20 en 7 critères, erreurs revues par des questions | Oui |
+| Bilan A4 au nom de la bonne entreprise | Oui |
+| Erreurs de page | 0 |
+
+- Latéral : ouvrir l'autre côté pendant le travail est refusé. Le côté 2 est fermé par sa bâche et une barrière, qui sont de vrais obstacles. Il s'ouvre seulement quand le côté 1 est fermé et verrouillé.
+- Pont mobile : passage réel au clavier sur 8,5 m, sans contact.
+- Chariot embarqué : la palette au sol ne peut pas être prise avant le contrôle.
+- Élève fictif, serveur simulé, deux sites : la note du latéral part une seule fois. Les quatre nouvelles notes restent sur l'ordinateur, sans envoi.
+- Anciens exercices rejoués : quai arrière, missions en rayonnage, obstacles, personnages, téléphone, fiches (123 complètes), suivi de classe et ouverture de toutes les pages en trois formats, sans erreur.
+- Répétition de l'activation (lot 17), élève fictif et serveur simulé : les quatre cas s'ouvrent depuis le portail et envoient chacun une note, dans les deux entreprises. Le site livré n'envoie toujours rien pour eux.
+- Script de base essayé sur une base locale jetable : application, doublon, refus et retour arrière conformes. Rien de lancé sur `gatl-dev`.
+- Limites : une partie des déplacements est placée par l'essai, puis la prise et la dépose sont faites par l'aide à la manœuvre. Le trajet complet au volant par un élève reste à essayer.
+
+### Pas encore testé
+
+- Connexion avec un code élève.
+- Huit des neuf situations, du navigateur à la vraie base.
+- Suivi de classe, « Ma progression » et CAP-R avec la vraie base.
+- Vrai Chromebook et impression papier.
+
+## 6. Formats PDF vérifiés
+
+Texte, grand tableau, schéma, exercice long, copie remplie, corrigé séparé, carnet PFMP, bulletin, situations. Bilan de l'exercice 3D : contrôlé sur la mission latérale, dans les deux entreprises.
+
+## 7. Exercices scénarisés
+
+Les neuf nouvelles situations, 73 dossiers et 18 modules. Une fiche professeur couvre chacune des 118 activités retenues. Neuf dossiers restent liés au Château par leur énoncé.
+
+Les 5 modules CAP-R ont aussi leur carte de mission. Le plateau technique 3D garde sa propre présentation des missions.
+
+## 10. Anomalies et travaux restants
+
+- Fluidité 3D : mesurée sans carte graphique seulement. Noroît intérieur demande environ un quart de temps en plus qu'avant.
+- Collisions : les engins en mouvement et les panneaux sans épaisseur ne sont pas couverts par le contrôle automatique.
+- Pages CEL-LOG-03 à 48 : absentes de la table des missions en base.
+- Calculs : dans cinq dossiers (17, 18, 19, 22, 39), le relevé correctif ne change pas le résultat. À relire par le professeur.
+- Le simulateur Noroît séparé ne remonte toujours pas ses résultats au professeur.
+- Situations et déchargement latéral : 8 des 9 situations n'ont pas été envoyées depuis le navigateur vers la vraie base. La note est calculée dans le navigateur : entraînement seulement.
+- Au téléphone, l'entrepôt 3D est utilisable mais la fiche de mission cache une partie de la scène : la replier pour conduire. Non essayé sur un vrai téléphone.
+- Documents : le bouton « DR1 » n'apparaît que si la consigne cite le document et si celui-ci porte ce numéro. Sinon, le bouton « Documents » les liste tous.
+- Tableau de bord d'origine non refondu : il est stocké en base. Notes, modules, documents et statistiques restent dans leurs onglets actuels.
+- Entraînements E21, E22 et E32 : résultats gardés dans le navigateur. Les écrits sont à noter par le professeur.
+
+## 11. Points nécessitant une validation
+
+- **Exercices proches dans l'entrepôt 3D** : l'express, le latéral et le chariot embarqué existent en version courte (venue de `main`) et en version complète. Les deux sont gardées, sous deux titres du menu. À décider : garder les deux ou une seule.
+- **Notes des quatre nouveaux cas** : elles restent sur l'ordinateur et le bilan s'imprime. La modification de `gatl-dev` qui permettrait de les recevoir est **préparée pour relecture, non appliquée** : [plan et impact](base-de-donnees/PLAN-QUAI.md). La base n'a pas été ouverte pour la préparer.
+- **Ouverture par le professeur** : correction de ce rapport. Le site sait déjà ouvrir ces cas depuis le portail. Reste à vérifier en base que la fonction d'ouverture et l'écran du professeur les acceptent.
+- **Compétences des missions du quai** : C1.3.2, C1.4.1 et C4.2.2 gardées à titre provisoire. [Examen mission par mission](base-de-donnees/COMPETENCES-QUAI.md) : elles conviennent à l'express, au pont et à la tente ; un remplacement est proposé pour le chariot embarqué et le latéral.
+- **Barème du déchargement latéral** : il passe aux 7 critères des nouveaux cas, toujours sur 20. Les anciennes notes ne changent pas.
+
+1. Intitulé « 2CAPR – CAP Relation Clientèle », **à confirmer**.
+2. Nombre de semaines de PFMP : 20 par défaut, modifiable par l'élève.
+3. Compétences associées aux 10 nouveaux modules : appliquées comme proposé, à relire. Voir le [plan et les preuves](base-de-donnees/PLAN.md).
+4. Observations de comportement et appréciations : gardées dans le navigateur du professeur. Alix demandera l'avis du DPD avant tout usage réel ; données fictives seulement d'ici là.
+5. Ouverture automatique sans clic : demanderait une tâche côté serveur.
+6. GitHub Pages reste actif comme avant sur la version d'origine, à la demande d'Alix. Rien de nouveau n'est publié. Le dépôt est public.
+
+## 12 à 14. Confirmations
+
+| Point | Réponse |
+|---|---|
+| Seule la branche de test a été modifiée | Oui |
+| `main` et portail principal | Non modifiés par ce travail |
+| Rien n'a été publié ni fusionné | Oui |
+| Migrations | Une seule, accordée par Alix, sur `gatl-dev` uniquement |
+| Les deux entreprises ont été testées | Oui, pour les ajouts |
+| Les PDF ont été contrôlés | Oui, à l'écran ; impression papier non testée |
+| Chaque exercice a été scénarisé | Oui ; le plateau 3D garde sa propre présentation |
+| Rapport disponible | Oui |

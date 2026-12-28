@@ -1345,7 +1345,7 @@ function render(mission) {
   sheet.replaceChildren(pageTitle);
   if(window.GATLPresentation){try{window.GATLPresentation.fromMission(pageTitle,mission);}catch(err){console.warn('Présentation facultative indisponible',err);sheet.append(el('p',mission.summary||''));}}
   else sheet.append(el('p',mission.summary));
-  sheet.append(el('p','Saisis tes propres réponses. Le copier-coller est bloqué et les insertions inhabituelles peuvent être signalées au professeur.','muted screen-only'));
+  sheet.append(el('p','Saisis tes propres réponses. Tu peux déplacer ton propre texte. Un texte copié ailleurs est bloqué et les insertions inhabituelles peuvent être signalées au professeur.','muted screen-only'));
   if (mission.bank || mission.module === 'Atelier logistique V4' || mission.scenario) {
     const isWorkshop = mission.module === 'Atelier logistique V4';
     const cls = user.class?.code || user.student?.class_code || (Array.isArray(mission.levels) ? mission.levels.join(' / ') : '');

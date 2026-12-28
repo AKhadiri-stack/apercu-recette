@@ -1,5 +1,5 @@
 'use strict';
-/* Collage et copier-coller bloqués dans les réponses rédigées ou chiffrées de la page (règle du projet).
+/* Texte venu d'ailleurs bloqué dans les réponses rédigées ou chiffrées de la page ; l'élève peut déplacer son propre texte.
    Réutilise integrite-reponses-direct.js, à charger avant. */
 (() => {
   const vus = new WeakSet(); let avis = null, fin = 0;
