@@ -35,6 +35,10 @@ Deux points ne peuvent pas être confirmés sans lire la base :
 - si `gatl_t_activity_access_set` accepte ces quatre identifiants comme elle accepte `WMS-QUAI-SIDE` ;
 - si l'écran « Ouvrir ou fermer des exercices », stocké en base, les affiche. Sinon, l'ouverture passerait par le planning du suivi de classe.
 
+### `main` a changé depuis le 25/12/2026
+
+Trois versions ont été enregistrées sur `main` le 25/12/2026 au soir, en dehors de cette branche. Elles reprennent les quatre cas, avec les mêmes noms de modules : la proposition de base convient donc aux deux versions. En revanche, `MODULES_RECUS` n'existe que dans cette branche. L'étape « Site » se fera sur la version retenue par Alix.
+
 ## 4. Fichiers
 
 - [Proposition](PROPOSITION-quai-nouveaux-cas.sql)

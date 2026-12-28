@@ -191,6 +191,7 @@ Les 5 modules CAP-R ont aussi leur carte de mission. Le plateau technique 3D gar
 
 ## 11. Points nécessitant une validation
 
+- **Deux versions du site** : `main` a reçu trois versions le 25/12/2026 au soir (`fbce113`, `288fe25`, `b09444b`), qui ne viennent pas de cette branche. Elles reprennent une partie de ce travail et ajoutent d'autres écrans. Une fusion d'essai, non enregistrée, donne 51 conflits. Les essais de ce rapport portent sur `recette/lots-gatl`, pas sur ces versions. À décider : quelle version sert de base pour la suite.
 - **Notes des quatre nouveaux cas** : elles restent sur l'ordinateur et le bilan s'imprime. La modification de `gatl-dev` qui permettrait de les recevoir est **préparée pour relecture, non appliquée** : [plan et impact](base-de-donnees/PLAN-QUAI.md). La base n'a pas été ouverte pour la préparer.
 - **Ouverture par le professeur** : correction de ce rapport. Le site sait déjà ouvrir ces cas depuis le portail. Reste à vérifier en base que la fonction d'ouverture et l'écran du professeur les acceptent.
 - **Compétences des missions du quai** : C1.3.2, C1.4.1 et C4.2.2 gardées à titre provisoire. [Examen mission par mission](base-de-donnees/COMPETENCES-QUAI.md) : elles conviennent à l'express, au pont et à la tente ; un remplacement est proposé pour le chariot embarqué et le latéral.
@@ -208,7 +209,7 @@ Les 5 modules CAP-R ont aussi leur carte de mission. Le plateau technique 3D gar
 | Point | Réponse |
 |---|---|
 | Seule la branche de test a été modifiée | Oui |
-| `main` et portail principal intacts | Oui |
+| `main` et portail principal | Non modifiés par ce travail. `main` a changé le 25/12/2026 au soir par ailleurs, voir partie 11 |
 | Rien n'a été publié ni fusionné | Oui |
 | Migrations | Une seule, accordée par Alix, sur `gatl-dev` uniquement |
 | Les deux entreprises ont été testées | Oui, pour les ajouts |
