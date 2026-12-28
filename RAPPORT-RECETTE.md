@@ -155,6 +155,8 @@ Navigateur réel, aperçu professeur, sans envoi à un serveur. Chaque cas est j
 - Chariot embarqué : la palette au sol ne peut pas être prise avant le contrôle.
 - Élève fictif, serveur simulé, deux sites : la note du latéral part une seule fois. Les quatre nouvelles notes restent sur l'ordinateur, sans envoi.
 - Anciens exercices rejoués : quai arrière, missions en rayonnage, obstacles, personnages, téléphone, fiches (123 complètes), suivi de classe et ouverture de toutes les pages en trois formats, sans erreur.
+- Répétition de l'activation (lot 17), élève fictif et serveur simulé : les quatre cas s'ouvrent depuis le portail et envoient chacun une note, dans les deux entreprises. Le site livré n'envoie toujours rien pour eux.
+- Script de base essayé sur une base locale jetable : application, doublon, refus et retour arrière conformes. Rien de lancé sur `gatl-dev`.
 - Limites : une partie des déplacements est placée par l'essai, puis la prise et la dépose sont faites par l'aide à la manœuvre. Le trajet complet au volant par un élève reste à essayer.
 
 ### Pas encore testé
@@ -189,9 +191,9 @@ Les 5 modules CAP-R ont aussi leur carte de mission. Le plateau technique 3D gar
 
 ## 11. Points nécessitant une validation
 
-- **Notes des quatre nouveaux cas** : `gatl-dev` ne connaît pas les modules `quai-express`, `quai-pont-mobile`, `quai-tente` et `quai-embarque`. Les notes restent sur l'ordinateur et le bilan s'imprime. Les recevoir dans le Bilan CPro demande une nouvelle modification de base. **Rien n'est appliqué, rien n'est lancé.**
-- **Ouverture par le professeur** : pour la même raison, ces quatre cas s'ouvrent depuis l'entrepôt 3D (touche J, « Manutention au quai »), pas encore par un réglage du tableau de bord.
-- **Compétences des nouveaux cas** : C1.3.2, C1.4.1 et C4.2.2, reprises du déchargement latéral. À relire.
+- **Notes des quatre nouveaux cas** : elles restent sur l'ordinateur et le bilan s'imprime. La modification de `gatl-dev` qui permettrait de les recevoir est **préparée pour relecture, non appliquée** : [plan et impact](base-de-donnees/PLAN-QUAI.md). La base n'a pas été ouverte pour la préparer.
+- **Ouverture par le professeur** : correction de ce rapport. Le site sait déjà ouvrir ces cas depuis le portail. Reste à vérifier en base que la fonction d'ouverture et l'écran du professeur les acceptent.
+- **Compétences des missions du quai** : C1.3.2, C1.4.1 et C4.2.2 gardées à titre provisoire. [Examen mission par mission](base-de-donnees/COMPETENCES-QUAI.md) : elles conviennent à l'express, au pont et à la tente ; un remplacement est proposé pour le chariot embarqué et le latéral.
 - **Barème du déchargement latéral** : il passe aux 7 critères des nouveaux cas, toujours sur 20. Les anciennes notes ne changent pas.
 
 1. Intitulé « 2CAPR – CAP Relation Clientèle », **à confirmer**.
