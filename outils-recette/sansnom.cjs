@@ -1,0 +1,4 @@
+const {ouvrir}=require('./commun3d.cjs');(async()=>{const t=await ouvrir(require('path').resolve(__dirname,'..'),8130);
+let n=0;for(const u of ['demo-chateau-3d/rappel-economie-droit.html','eco-droit-contrat-institutions.html','modules-entrepot/indicateurs.html','modules-entrepot/inventaire.html','modules-entrepot/palettisation.html']){const p=await t.page(u);await p.waitForTimeout(1200);
+const r=await p.evaluate(()=>[...document.querySelectorAll('button,a[href],input:not([type=hidden]),select,textarea')].filter(x=>x.offsetParent&&!((x.innerText||'').trim()||x.getAttribute('aria-label')||x.title||x.labels?.length||x.placeholder||x.getAttribute('aria-labelledby')||x.querySelector('img[alt],svg[aria-label]'))).map(x=>x.outerHTML.slice(0,160)+' << '+x.parentElement.innerText.slice(0,80)));n+=r.length;console.log(u,r)}
+console.log('TOTAL',n);await t.fin()})();

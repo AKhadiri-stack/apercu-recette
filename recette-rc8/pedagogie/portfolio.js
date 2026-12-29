@@ -120,7 +120,7 @@ const GATLPortfolio=(()=>{
       for(const [k,t,a] of MISSION)f.append(zone(m,k,t,a));
       const bilan=el('fieldset',null,'pf-bilan');bilan.append(el('legend','Bilan professionnel · E31 (première / terminale)'));
       bilan.append(el('p','Situe ta mission dans la supply chain, indique tes difficultés, tes points d’appui et tes apprentissages. Pour l’épreuve E31, le bilan des découvertes et apprentissages est limité à 150 mots.'));
-      bilan.append(zone(m,'supplyChain','Ma place dans la supply chain','Ex. fournisseur → réception → stockage → préparation → client'));
+      bilan.append(window.GATLSchemaChaine?GATLSchemaChaine.champ(m,'supplyChain',changer):zone(m,'supplyChain','Ma place dans la supply chain','Ex. fournisseur → réception → stockage → préparation → client'));
       bilan.append(zone(m,'difficultes','Difficultés rencontrées','Ex. écart de quantité sur le bon de livraison'));
       bilan.append(zone(m,'appuis','Mes points d’appui','Ex. procédure de contrôle et aide du responsable'));
       const apprentissage=zone(m,'bilan150','Mes découvertes et apprentissages (150 mots maximum)','Ce que cette situation m’a appris…');

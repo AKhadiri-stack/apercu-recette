@@ -1,0 +1,7 @@
+const {chromium}=require('/opt/node22/lib/node_modules/playwright');const http=require('http'),fs=require('fs'),path=require('path');
+exports.ouvrir=async(root,port=8124)=>{const srv=http.createServer((q,r)=>{const p=path.join(root,decodeURIComponent(q.url.split('?')[0]));if(!p.startsWith(root)||!fs.existsSync(p)||fs.statSync(p).isDirectory()){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':p.endsWith('.js')?'text/javascript;charset=utf-8':p.endsWith('.css')?'text/css':'text/html;charset=utf-8'});fs.createReadStream(p).pipe(r)}).listen(port);
+const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+const ctx=await b.newContext({viewport:{width:+(process.env.L||1000),height:+(process.env.H||600)}});
+await ctx.route(u=>/^https?:/.test(u.href)&&!u.href.startsWith('http://localhost:'+port),r=>r.request().url().includes('/rpc/gatl_student_hours')?r.fulfill({status:200,headers:{'access-control-allow-origin':'*','access-control-allow-headers':'*'},contentType:'application/json',body:JSON.stringify({open:true,server_time:new Date().toISOString(),next_change:new Date(Date.now()+36e5).toISOString()})}):r.abort());
+const page=async(url,init)=>{const p=await ctx.newPage();p.erreurs=[];p.on('pageerror',e=>p.erreurs.push(String(e).slice(0,300)));if(init)await p.addInitScript(init);await p.goto('http://localhost:'+port+'/recette-rc8/'+url,{timeout:90000});return p};
+return {b,ctx,page,fin:async()=>{await b.close();srv.close()}}};

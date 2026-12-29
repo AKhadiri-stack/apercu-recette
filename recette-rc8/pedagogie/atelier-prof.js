@@ -30,7 +30,7 @@
   const bouton = (txt, fn, style = 'sec') => {
     const b = el('button', txt); b.type = 'button';
     b.style.cssText = 'border:1px solid #0d628d;border-radius:9px;padding:7px 12px;cursor:pointer;font:600 13.5px system-ui,sans-serif;margin:0 6px 6px 0;' +
-      (style === 'ok' ? 'background:#0d628d;color:#fff' : style === 'or' ? 'background:#f07628;border-color:#f07628;color:#fff' : 'background:#fff;color:#0d628d');
+      (style === 'ok' ? 'background:#0d628d;color:#fff' : style === 'or' ? 'background:#b65200;border-color:#b65200;color:#fff' : 'background:#fff;color:#0d628d');
     b.onclick = fn; return b;
   };
   // Tableau à compléter, en lecture : chaque case à remplir montre la réponse attendue quand la clé la donne.

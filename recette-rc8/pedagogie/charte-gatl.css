@@ -294,6 +294,7 @@ html[data-g=fiche] .brand{color:var(--g-bleu2)}
 html[data-g=fiche] .note{background:var(--g-ciel2);border-left-color:var(--g-bleu)}
 html[data-g=fiche] .steps li{background:var(--g-ciel2)}
 html[data-g=fiche] button{background:var(--g-bleu)}
+html[data-g=fiche] :is(nav button:not([aria-pressed=true]),button.leger){background:#fff;color:var(--g-bleu2)} /* onglet non choisi : texte bleu sur blanc */
 html[data-g=fiche] a{color:var(--g-bleu2)}
 html[data-g=ressources] body{max-width:none;padding:0 0 40px}
 html[data-g=ressources] body>header:not(.hero){padding:20px max(18px,calc((100vw - 1120px)/2))!important}
