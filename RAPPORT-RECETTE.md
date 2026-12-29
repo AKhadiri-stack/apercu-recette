@@ -1,5 +1,8 @@
 # Rapport de recette GATL · mis à jour le 29/12/2026
 
+> **Publication de test, 29/12/2026.** À la demande d’Alix, la branche `recette/depuis-main` a été intégrée à `main` par la [PR n° 1](https://github.com/AKhadiri-stack/apercu-recette/pull/1). [La page d’accès aux essais](https://akhadiri-stack.github.io/apercu-recette/recette-rc8/essai-ameliorations.html) est publiée sur GitHub Pages. Les mentions « rien publié » ci-dessous décrivent l’état avant cette intégration. La base n’a pas été modifiée. Les essais sur un vrai Chromebook, l’impression papier et la connexion avec un code élève restent à faire ; le sens des fourches à vide sur la rampe n’est pas noté.
+
+
 Branche `recette/depuis-main`, créée depuis `main` (`b09444b`) à la demande d'Alix. Elle remplace `recette/lots-gatl`, conservée telle quelle. **Le brief n'est pas terminé** : les parties qui restent sont listées au point 10.
 
 ## Tableau de synthèse
