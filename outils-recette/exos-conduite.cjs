@@ -1,9 +1,9 @@
 /* Exercices notés de conduite 3D, joués de bout en bout : rampe, temps imparti, gerbeur (sol, pile, palettier).
-   node exos-conduite.cjs CEL|NOR rampe|chrono|gerbeur-sol|gerbeur-pile|gerbeur-rack bien|fautes [dossier] [port]
+   node exos-conduite.cjs CEL|NOR rampe|chrono|gerbeur-sol|gerbeur-pile|gerbeur-rack bien|fautes|autre-sens [dossier] [port]
    La conduite passe par les vraies commandes et le vrai moteur (collisions, prise, dépose) ; le temps est accéléré.
    « bien » : sans erreur, 20/20 attendu. « fautes » : erreurs volontaires, points perdus et reprise des erreurs vérifiés. */
 const { ouvrir } = require('./commun3d.cjs'), path = require('path');
-const [, , site = 'CEL', mode = 'rampe', essai = 'bien', dossier = require('os').tmpdir(), port = '8210'] = process.argv, bien = essai === 'bien';
+const [, , site = 'CEL', mode = 'rampe', essai = 'bien', dossier = require('os').tmpdir(), port = '8210'] = process.argv, autre = essai === 'autre-sens', bien = essai === 'bien' || autre; // autre-sens (rampe) : à vide dans l'autre sens, la note ne doit pas changer
 (async () => {
   const t = await ouvrir(path.resolve(__dirname, '..'), +port), p = await t.page('demo-chateau-3d/entrepot-v34-portail.html?demo=1#!monde3d.html?demo=1&q=bas', () => sessionStorage.setItem('cel:demo:teacher', '1'));
   const verif = (ok, quoi) => { if (!ok) throw Error('échec : ' + quoi); console.log('✔', quoi); };
@@ -33,12 +33,12 @@ const [, , site = 'CEL', mode = 'rampe', essai = 'bien', dossier = require('os')
 
   if (mode === 'rampe') {
     const passer = async (touche, suivante, vite) => { if (!vite) await ev('d.toggleSlow()'); const ok = await ev(`J.tenir(['${touche}'],()=>b.etape()==='${suivante}',60)`); if (!vite) await ev('d.toggleSlow()'); if (!ok) await attendu(suivante); };
-    await libre('pied de la rampe'); if (!bien) { await placer(0, 8.8, Math.PI); await passer('z', 'descendVide', true); verif((await ev('q.r.passes.monteVide')).faux, 'montée à vide en avant : mauvais sens relevé'); }
+    await libre('pied de la rampe'); if (!bien || autre) { await placer(0, 8.8, Math.PI); await passer('z', 'descendVide', !autre); verif(!(await ev('q.r.passes.monteVide')).faux, 'montée à vide en avant : aucune faute de sens'); }
     else { await passer('s', 'descendVide'); const h = await ev('b.hauteurs()'); verif(Math.abs(h.engin - 0.8) < 0.1, 'chariot vraiment en haut (' + h.engin.toFixed(2) + ' m)'); }
-    await photo('3-haut'); await passer(bien ? 'z' : 's', 'prise', !bien);
+    await photo('3-haut'); await passer(bien && !autre ? 'z' : 's', 'prise', !bien); verif(!(await ev('q.r.passes.descendVide')).faux, 'descente à vide : aucune faute de sens');
     await placer(4.6, 10, Math.PI / 2); await libre('face à la palette'); await prendre('monteCharge');
-    await placer(0, 8.6, Math.PI, 0.15); await libre('en charge au pied de la rampe'); await ev("(d.toggleSlow(),J.tenir(['z'],()=>b.pente()&&b.veh().z<q.base.z+3))"); if (!bien) await photo('4-pente'); /* la photo arrête le chariot en pente : seulement dans l'essai avec fautes */ await ev("(J.tenir(['z'],()=>b.etape()==='descendCharge',60),d.toggleSlow())"); await attendu('descendCharge');
-    await passer('s', 'depose'); const P = await ev('q.r.passes'); verif(!P.monteCharge.faux && !P.descendCharge.faux, 'en charge : palette vers le haut dans les deux sens');
+    const T = bien ? ['z', 's'] : ['s', 'z']; await placer(0, 8.6, bien ? Math.PI : 0, 0.15); await libre('en charge au pied de la rampe'); await ev(`(d.toggleSlow(),J.tenir(['${T[0]}'],()=>b.pente()&&b.veh().z<q.base.z+3))`); if (!bien) await photo('4-pente'); /* la photo arrête le chariot en pente : seulement dans l'essai avec fautes */ await ev(`(J.tenir(['${T[0]}'],()=>b.etape()==='descendCharge',60),d.toggleSlow())`); await attendu('descendCharge');
+    await passer(T[1], 'depose'); const P = await ev('q.r.passes'); verif(P.monteCharge.faux === !bien && P.descendCharge.faux === !bien, bien ? 'en charge : palette vers le haut dans les deux sens' : 'en charge, palette vers le bas : mauvais sens relevé deux fois');
     await placer(3.4, 12.6, Math.PI, 0.15); await libre('devant la zone'); await deposer('fin');
   } else if (mode === 'chrono') {
     for (const [n, dz, fin] of [[1, 4.6, 'prise2'], [2, 9.6, 'fin']]) {
@@ -75,6 +75,7 @@ const [, , site = 'CEL', mode = 'rampe', essai = 'bien', dossier = require('os')
   const R = await p.evaluate(() => ({ lignes: [...document.querySelectorAll('.result-items tr')].map(x => x.innerText.replace(/\s+/g, ' ')), titre: [...document.querySelectorAll('h3')].map(x => x.textContent).find(x => / \/ /.test(x)), texte: document.querySelector('#game').innerText }));
   console.log(R.titre); R.lignes.forEach(l => console.log('   ', l)); const note = +/— ([\d.]+) \/ 20/.exec(R.titre)[1]; await photo('9-bilan');
   verif(R.lignes.length === X.bareme.length && X.bareme.reduce((s, b) => s + b[1], 0) === 20, 'barème sur 20');
+  if (mode === 'rampe') { verif(/À vide : sens des fourches non noté/.test(R.texte), 'bilan : sens à vide annoncé comme non noté'); verif(!/(monte|monter|descends?|descendre) (à vide )?en (reculant|marche arrière|avant)/i.test(JSON.stringify([X.tache, X.regle, X.questions.q1, X.pieges[0].replace(/ avec une palette/, '') === X.pieges[0] ? X.pieges[0] : '', X.etapes[2], X.etapes[3]])), 'aucune consigne de sens à vide'); }
   if (bien && note !== 20) console.log('incidents', JSON.stringify(await p.evaluate(() => INC)), base); if (bien) verif(note === 20, 'sans erreur : 20/20'); else {
     verif(note < 20 && note > 4, 'points perdus : ' + note + '/20'); if (mode === 'chrono') verif(/pas de point de temps/.test(R.texte), 'faute de sécurité : aucun point de temps');
     await clic('#g-revoir'); let n = 0; for (; n < 20; n++) { if (!await p.evaluate(() => !!document.querySelector('[data-rep]'))) break; for (let k = 0; k < 3; k++) if (!await p.evaluate(k => { document.querySelector(`[data-rep="${k}"]`)?.click(); return !!document.querySelector('[data-rep]'); }, k)) break; await clic('#g-rep-suite'); }

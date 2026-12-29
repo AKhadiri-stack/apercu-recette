@@ -42,7 +42,7 @@ Demande d'Alix : développer les trois exercices sur la branche de test, essayer
 
 | Exercice | Contenu | Compétences (provisoires) |
 |---|---|---|
-| Rampe | 4 passages au chariot frontal : à vide puis en charge. Sens, allure, trajectoire, fourches | C4.2.3 |
+| Rampe | 4 passages au chariot frontal : à vide puis en charge. Allure, trajectoire, fourches ; sens noté **en charge seulement** | C4.2.3 |
 | Temps imparti | 2 palettes, arrêt au STOP. Temps affiché, 3 niveaux. Aucun point de temps en cas de faute de sécurité | C4.2.6, C4.2.2 |
 | Gerbeur au sol | Prise, passage entre les plots, dépose, stationnement fourches au sol | C4.3.1, C4.4.1 |
 | Gerbeur, pile | 3 charges au plus, gerbage puis dégerbage. La palette du dessous est refusée | C4.3.1 |
@@ -71,7 +71,8 @@ Chaque mission est notée sur 20, donne un bilan à imprimer au nom de l'entrepr
 
 - 5 km/h au plus sur la rampe ; temps de l'exercice chronométré : 8, 6 ou 4 min 30.
 - Plaque de charge fictive : 1 200, 1 000 et 600 kg.
-- Sens **en charge** : palette vers le haut, d'après [INRS ED 766](https://inrs.fr/dam/jcr:0747609d-ee27-4fce-87b4-36669b22f035/ed766.pdf). Sens **à vide** : fourches vers le bas, d'après le [CCHST](https://www.cchst.ca/oshanswers/safety_haz/forklift/control.pdf), organisme canadien. L'INRS lu ne donne pas de règle à vide : à confirmer avec le formateur CACES.
+- Sens **en charge** : palette vers le haut, d'après [INRS ED 766](https://inrs.fr/dam/jcr:0747609d-ee27-4fce-87b4-36669b22f035/ed766.pdf). Noté.
+- Sens **à vide** : **notation suspendue** à la demande d'Alix (29/12/2026), jusqu'à confirmation par un formateur CACES et par la notice de l'engin simulé. L'élève monte et descend dans le sens de son choix, sans perte de point ni erreur. La question, la consigne et la correction qui donnaient ce sens sont retirées ; le bilan annonce « sens non noté ». Les 6 points du critère portent sur les deux passages en charge. Essai : à vide dans un sens puis dans l'autre, 20/20 dans les deux entreprises. L'engin simulé n'a pas de modèle réel : il reste à choisir la notice de référence.
 - La grille officielle R489 catégorie 1B n'a pas été trouvée en ligne : ces missions n'en sont pas une copie.
 
 ## Améliorations 1 à 5, 9 et 10 (lot 19, 29/12/2026)

@@ -188,6 +188,7 @@ Demande d'Alix : développer sans attendre l'essai, sur cette branche. **Aucune 
 - Textes, questions, barème et temps : `@cel/js/exosconduite3d.js`. Moteur : `jeu3d.js`, partie `setupExo`. Gerbeur : `engins3d.js`.
 - Notes gardées sur l'ordinateur (`cel:3d:cas-quai`) ; temps du professeur dans `cel:3d:temps-conseilles`.
 - Au Château, ne pas placer d'exercice devant E-08 : un collègue s'y tient et arrête l'engin.
+- Rampe : sens des fourches **à vide** non noté (Alix, 29/12/2026) tant qu'un formateur CACES et la notice de l'engin ne l'ont pas confirmé. Ne pas le remettre sans son accord. Pour l'essai : `exos-conduite.cjs CEL|NOR rampe autre-sens`.
 - Reste : essai Chromebook, conduite complète par une personne, choix d'Alix (voir le rapport), catalogue du portail et base (accord séparé).
 
 ## 4. Prochaine action
