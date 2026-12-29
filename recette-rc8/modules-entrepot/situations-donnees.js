@@ -1,7 +1,33 @@
 'use strict';
+/* Mouvements de stock fictifs de l'exercice sur tableur. Les fichiers .xlsx de « fichiers/ » sont fabriqués à partir d'ici
+   (outils-recette/tableur.py), et les réponses de l'exercice sont calculées d'après les mêmes lignes. */
+window.GATL_MOUVEMENTS = site => {
+  const N = site === 'noroit';
+  // référence, désignation, stock initial, seuil d'alerte, entrées, sorties
+  const REF = N ? [
+    ['PN-1955', 'Pneu été 195/55 R16', 64, 40, [48, 32], [12, 20, 8, 24, 16, 18]],
+    ['PN-2055', 'Pneu hiver 205/55 R16', 120, 60, [60], [36, 24, 40, 28, 12]],
+    ['PN-2254', 'Pneu été 225/45 R17', 80, 30, [40, 24], [16, 12, 28, 20]],
+    ['PN-1756', 'Pneu quatre saisons 175/65 R14', 52, 25, [30], [14, 10, 22, 6, 8]],
+    ['PN-2356', 'Pneu utilitaire 235/65 R16', 36, 20, [24, 12], [10, 18, 14, 12]]
+  ] : [
+    ['PA-0500', 'Coquillettes 500 g (carton de 12)', 90, 50, [60, 40], [18, 24, 30, 16, 22, 26]],
+    ['PA-1000', 'Spaghettis 1 kg (carton de 10)', 140, 60, [50], [32, 28, 36, 24, 18]],
+    ['SA-0400', 'Sauce tomate 400 g (carton de 6)', 75, 40, [48, 30], [20, 26, 14, 32]],
+    ['RI-1000', 'Riz long 1 kg (carton de 10)', 66, 35, [36], [15, 21, 27, 9, 12]],
+    ['HU-0750', 'Huile 75 cl (carton de 6)', 42, 24, [30, 18], [12, 16, 10, 22]]
+  ];
+  const brut = REF.flatMap(([r, d, , , E, S]) => [...E.map(q => [r, d, 'Entrée', q]), ...S.map(q => [r, d, 'Sortie', q])]);
+  // Ordre et dates mélangés, toujours de la même façon : l'élève doit trier. Jours ouvrés de décembre 2026 ; les entrées arrivent plutôt au début, le stock ne passe jamais sous zéro.
+  const JOURS = [1, 2, 3, 4, 7, 8, 9, 10, 11, 14, 15, 16, 17, 18];
+  const n = brut.length, L = brut.map((_, i) => brut[(i * 11 + 4) % n]).map(([r, d, t, q], i) => { const j = JOURS[t === 'Entrée' ? (i * 3) % 6 : 3 + (i * 5) % 11]; return { date: `2026-12-${String(j).padStart(2, '0')}`, ref: r, nom: d, type: t, q, doc: (t === 'Entrée' ? 'BR-' : 'BL-') + (2600 + (i * 13) % n) }; });
+  const stock = REF.map(([ref, nom, initial, seuil, E, S]) => { const e = E.reduce((a, b) => a + b, 0), s = S.reduce((a, b) => a + b, 0); return { ref, nom, initial, seuil, entrees: e, sorties: s, final: initial + e - s, lignes: E.length + S.length }; });
+  return { lignes: L, stock, fichier: `mouvements-${N ? 'noroit' : 'chateau'}.xlsx` };
+};
 /* Situations professionnelles pour les compétences peu ou jamais travaillées ailleurs sur la plateforme.
    Chaque situation existe dans les deux entreprises pédagogiques : contexte, quantités et réponses calculées ci-dessous.
    q.t : choix | multi | nombre | ordre | texte (un texte n'est jamais noté par la machine : il est apprécié par le professeur).
+   docs : [titre, texte, plus] avec plus = { en, tableau: [colonnes, lignes], audio, mots, fichiers, csv } · en : contenu en anglais · provisoire : codes à confirmer.
    q.p : points · q.aide : indice, compté comme « avec aide » · q.pourquoi : correction · q.erreur : erreur fréquente. */
 window.GATL_SITUATIONS = site => {
   const N = site === 'noroit', e = N ? 'Noroît' : 'Château d’Épluches Log', v = (n, c) => N ? n : c;
@@ -11,6 +37,7 @@ window.GATL_SITUATIONS = site => {
   const cad = v(90, 60), stockLigne = v(135, 80), arret = v(3, 2), auto = Math.round(stockLigne / cad * 60), perdu = cad * arret - stockLigne;
   const dispo = v(140, 64), cmd = v(200, 100), res = v(20, 14), libre = dispo - res, manque = cmd - libre;
   const pas = v(400, 320), dist = v(12, 9), mieux = v(5, 4), gain = pas * (dist - mieux) / 1000;
+  const M = window.GATL_MOUVEMENTS(site), A = M.stock[0];                                              // tableur : lignes et résultats calculés
   return [
     { id: 'chaine', codes: ['C1.1'], titre: 'Suivre un produit dans la chaîne logistique', duree: 20, niveau: 'Découverte',
       contexte: `${e} reçoit des ${v('pneus', 'pâtes')} et les livre à des magasins. Une nouvelle collègue ne comprend pas qui fait quoi.`, role: 'Tu es agent logistique. Tu lui présentes le trajet du produit.', objectif: 'Situer les activités logistiques et distinguer les flux.',
@@ -94,6 +121,38 @@ window.GATL_SITUATIONS = site => {
         { t: 'choix', p: 5, l: 'Que fais-tu de l’anomalie ?', o: ['Je répare moi-même', 'Je le signale, je note et j’empêche l’utilisation', 'Je préviens demain'], b: 1, aide: 'Un collègue peut reprendre le chariot.', pourquoi: 'On protège les autres, puis on écrit et on prévient.', erreur: 'Prévenir à l’oral sans bloquer le chariot.' },
         { t: 'multi', p: 5, l: 'Quelles actions peux-tu faire si l’entreprise te les confie ?', o: ['Nettoyer le chariot', 'Contrôler visuellement les fourches', 'Démonter le mât', 'Vérifier les niveaux selon la notice'], b: [0, 1, 3], aide: 'Écarte ce qui demande un spécialiste.', pourquoi: 'Le premier niveau reste simple et suit la notice.' },
         { t: 'choix', p: 3, l: 'Où charge-t-on la batterie ?', o: ['Dans une allée', 'Dans la zone de charge aérée et signalée', 'Près d’un produit inflammable'], b: 1, aide: 'La charge peut libérer un gaz.', pourquoi: 'La zone est aérée, sans flamme et signalée.' },
-        { t: 'texte', l: 'Complète le carnet : anomalie, lieu, mesure prise.', criteres: ['Le défaut est décrit sans interprétation.', 'La mise à l’arrêt est écrite.', 'La personne prévenue est indiquée par sa fonction.'] }], remed: ['plaque-de-charge.html', 'Refaire l’ordre avec un collègue, puis « Plaque de charge ».'] }
+        { t: 'texte', l: 'Complète le carnet : anomalie, lieu, mesure prise.', criteres: ['Le défaut est décrit sans interprétation.', 'La mise à l’arrêt est écrite.', 'La personne prévenue est indiquée par sa fonction.'] }], remed: ['plaque-de-charge.html', 'Refaire l’ordre avec un collègue, puis « Plaque de charge ».'] },
+    /* Document de transport en anglais : arrêté du 8 janvier 2025, « document de transport en français ou anglais ». */
+    { id: 'anglais', codes: ['C1.3.2', 'C1.4.2'], provisoire: true, titre: 'Lire un document de transport en anglais', duree: 25, niveau: 'Intermédiaire',
+      contexte: `Un conducteur ${v('polonais', 'néerlandais')} arrive au quai ${v('de Noroît', 'du Château d’Épluches Log')}. Il parle anglais. Sa lettre de voiture est en anglais.`, role: 'Tu es agent de réception. Tu lis le document, tu réponds au conducteur, puis tu écris une réserve.', objectif: 'Lire une lettre de voiture en anglais, comprendre une demande simple et écrire une réserve précise.',
+      docs: [['Consignment note (CMR)', 'Document fictif. The goods are carried under this consignment note.', { en: 1, tableau: [['Box', 'Information'], [
+          ['Sender', v('Baltic Tyres (fictitious company), Gdansk, Poland', 'Polder Pasta (fictitious company), Rotterdam, Netherlands')], ['Consignee', `${e}, France`], ['Carrier', v('Vistula Road Freight (fictitious)', 'North Canal Trucking (fictitious)')],
+          ['Place of delivery', v('Dock 2', 'Dock 1')], ['Nature of the goods', v('Car tyres', 'Dry pasta in cartons')], ['Number of packages', v('22 pallets', '26 pallets')], ['Gross weight', v('9,460 kg', '15,080 kg')], ['Carrier’s instructions', v('Keep dry. Do not stack.', 'Keep dry. Handle with care.')], ['Consignee’s reservations', '………………………………']]] }],
+        ['Ce que tu constates au quai', N ? 'Palettes déchargées et comptées : 21\nAucune palette abîmée\nLe conducteur a compté avec toi.' : 'Palettes déchargées et comptées : 26\nDeux palettes ont des cartons mouillés\nLe conducteur a vu les cartons avec toi.'],
+        ['Le conducteur te parle', 'Écoute d’abord, puis ouvre le texte si tu en as besoin.', { audio: v('Good morning. I have a delivery for you. Where can I park my truck, please?', 'Good morning. I have a delivery for you. How long will it take to unload, please?') }],
+        ['Dix mots clés', 'Écoute chaque mot et répète-le.', { mots: [['sender', 'expéditeur'], ['consignee', 'destinataire'], ['carrier', 'transporteur'], ['goods', 'marchandises'], ['package', 'colis'], ['gross weight', 'poids brut'], ['delivery', 'livraison'], ['damaged', 'abîmé'], ['missing', 'manquant'], ['reservation', 'réserve']] }]],
+      q: [
+        { t: 'choix', p: 3, l: 'Sur ce document, qui est le « consignee » ?', o: ['L’entreprise qui envoie la marchandise', `${e}, qui reçoit la marchandise`, 'L’entreprise qui conduit le camion'], b: 1, aide: 'Cherche le mot dans « Dix mots clés ».', pourquoi: 'Le « consignee » est le destinataire : celui qui reçoit.', erreur: 'Confondre « consignee » (destinataire) et « sender » (expéditeur).' },
+        { t: 'nombre', p: 3, l: 'Combien de palettes sont annoncées sur la lettre de voiture ?', b: v(22, 26), u: 'palettes', aide: 'Lis la case « Number of packages ».', pourquoi: `La case « Number of packages » indique ${v(22, 26)} pallets.` },
+        { t: 'nombre', p: 3, l: 'Quel est le poids brut, en kilogrammes ?', b: v(9460, 15080), u: 'kg', aide: 'En anglais, la virgule sépare les milliers.', pourquoi: `« ${v('9,460', '15,080')} kg » en anglais s’écrit ${v('9 460', '15 080')} kg en français.`, erreur: `Lire « ${v('9,460', '15,080')} » comme un nombre à virgule : le camion pèserait moins qu’une palette.` },
+        { t: 'choix', p: 3, l: 'Que demande le conducteur ?', o: v(['Où il peut garer son camion', 'Combien de temps dure le déchargement', 'Où il peut manger'], ['Où il peut garer son camion', 'Combien de temps dure le déchargement', 'Qui signe le document']), b: v(0, 1), aide: v('« Park » ressemble à « parking ».', '« How long » demande une durée.'), pourquoi: v('« Where can I park my truck? » veut dire « Où puis-je garer mon camion ? ».', '« How long will it take to unload? » veut dire « Combien de temps faut-il pour décharger ? ».') },
+        { t: 'choix', p: 3, en: 1, l: 'Quelle réponse est claire et polie ?', o: v(['Go there.', 'Please park at dock 2 and wait behind the chain.', 'I do not know.'], ['Wait.', 'About forty minutes. Please wait behind the chain.', 'It is not my problem.']), b: 1, aide: 'Une bonne réponse répond à la question et donne la consigne de sécurité.', pourquoi: 'La phrase est polie, elle répond à la demande et elle rappelle la zone d’attente (« behind the chain » : derrière la chaîne).' },
+        { t: 'choix', p: 5, en: 1, l: 'Quelle réserve décrit exactement le problème ?', o: v(['Goods not checked.', 'Some pallets are missing.', '1 pallet missing: 21 pallets received out of 22.'], ['2 pallets with wet cartons out of 26 received.', 'Bad delivery.', 'Subject to unpacking.']), b: v(2, 0), aide: 'Une réserve utile donne un nombre et un fait.', pourquoi: 'La réserve donne la quantité et le défaut constaté. Une phrase vague ne prouve rien.', erreur: v('Écrire « some pallets » sans donner le nombre.', 'Écrire « subject to unpacking » (sous réserve de déballage) : ce n’est pas un constat.') },
+        { t: 'texte', en: 1, l: 'Écris ta réserve en anglais, comme sur le document. Deux phrases courtes suffisent.', criteres: ['Le nombre de palettes concernées est écrit.', 'Le problème est nommé : « missing », « damaged » ou « wet ».', 'La date et l’heure sont notées.'], modele: v('1 pallet missing: 21 pallets received out of 22. Checked with the driver on 7 December, 9.15 a.m.', '2 pallets with wet cartons out of 26. Checked with the driver on 7 December, 9.15 a.m.') }], remed: ['reception.html', 'Revoir les réserves en français, puis refaire cette lettre de voiture dans l’autre entreprise.'] },
+    /* Tableur : arrêté du 8 janvier 2025, savoirs associés « maniement d'un tableur professionnel ». */
+    { id: 'tableur', codes: ['C1.6.1'], provisoire: true, titre: 'Suivre un stock avec un tableur', duree: 35, niveau: 'Intermédiaire',
+      contexte: `${v('Noroît', 'Le Château d’Épluches Log')} a enregistré ${M.lignes.length} mouvements de stock en décembre. Les lignes sont dans le désordre. La responsable veut connaître le stock final et les alertes.`, role: 'Tu es gestionnaire de stock. Tu travailles dans un tableur, puis tu reportes tes résultats ici.', objectif: 'Trier un fichier, calculer un stock final et repérer une alerte.',
+      docs: [['Le fichier à télécharger', 'Ouvre-le avec Excel, LibreOffice ou Google Sheets. Garde une copie sous un autre nom avant de commencer.', { fichiers: [['fichiers/' + M.fichier, 'Télécharger le fichier Excel (.xlsx)']], csv: M }],
+        ['Ce que contient le fichier', 'Feuille « Mouvements » : date, référence, désignation, type (Entrée ou Sortie), quantité, document.\nFeuille « Stock » : stock initial et seuil d’alerte. Les colonnes Entrées, Sorties, Stock final et Alerte sont à remplir.'],
+        ['Stock au 1er décembre', 'Quantités en unités de stock.', { tableau: [['Référence', 'Désignation', 'Stock initial', 'Seuil d’alerte'], M.stock.map(x => [x.ref, x.nom, x.initial, x.seuil])] }],
+        ['Rappels', 'Stock final = stock initial + entrées − sorties\nIl y a alerte quand le stock final est inférieur ou égal au seuil.\nPour trier : clique dans le tableau, puis Données, Trier.']],
+      q: [
+        { t: 'nombre', p: 3, l: `Trie les mouvements par référence. Combien de lignes concernent ${A.ref} ?`, b: A.lignes, u: 'lignes', aide: 'Après le tri, les lignes d’une même référence se suivent.', pourquoi: `${A.lignes} lignes portent la référence ${A.ref}.` },
+        { t: 'nombre', p: 4, l: `Quel est le total des sorties de ${A.ref} ?`, b: A.sorties, u: 'unités', aide: 'Trie aussi par type : les sorties se regroupent.', pourquoi: `Les sorties de ${A.ref} font ${A.sorties} unités.`, erreur: `Additionner aussi les entrées (${A.entrees} unités).` },
+        { t: 'nombre', p: 4, l: `Quel est le stock final de ${A.ref} ?`, b: A.final, u: 'unités', aide: 'Pars du stock initial de la feuille « Stock ».', pourquoi: `${A.initial} + ${A.entrees} − ${A.sorties} = ${A.final} unités.`, erreur: 'Oublier le stock initial.' },
+        { t: 'multi', p: 4, l: 'Quelles références sont en alerte ?', o: M.stock.map(x => x.ref), b: M.stock.flatMap((x, i) => x.final <= x.seuil ? [i] : []), aide: 'Calcule le stock final des cinq références, puis compare chacun à son seuil.', pourquoi: M.stock.map(x => `${x.ref} : ${x.final} pour un seuil de ${x.seuil}`).join(' ; ') + '.', erreur: 'Comparer le stock initial au seuil.' },
+        { t: 'choix', p: 3, l: `Quelle formule donne directement le total des sorties de ${A.ref} ?`, o: ['=SOMME(E:E)', `=NB.SI(B:B;"${A.ref}")`, `=SOMME.SI.ENS(E:E;B:B;"${A.ref}";D:D;"Sortie")`], b: 2, aide: 'Il faut deux conditions : la référence et le type.', pourquoi: 'SOMME.SI.ENS additionne la colonne E seulement si les deux conditions sont vraies.', erreur: 'NB.SI compte des lignes : elle n’additionne pas les quantités.' },
+        { t: 'nombre', p: 2, l: 'Quelle est la plus grosse sortie du mois, toutes références confondues ?', b: Math.max(...M.lignes.filter(x => x.type === 'Sortie').map(x => x.q)), u: 'unités', aide: 'Trie par type, puis par quantité du plus grand au plus petit.', pourquoi: (x => `${x.q} unités de ${x.ref}, document ${x.doc}.`)(M.lignes.filter(x => x.type === 'Sortie').reduce((a, b) => b.q > a.q ? b : a)) },
+        { t: 'texte', l: 'Écris un message à la responsable : quelles références faut-il commander, et pourquoi ?', criteres: ['Chaque référence en alerte est citée.', 'Le stock final et le seuil sont donnés.', 'La demande est claire et polie.'] }], remed: ['gestion-stocks.html', 'Revoir le calcul du stock, puis reprendre le fichier de l’autre entreprise.'] }
   ];
 };

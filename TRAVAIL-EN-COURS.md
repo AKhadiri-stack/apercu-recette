@@ -157,6 +157,19 @@ Les scripts sont dans `outils-recette/`, à lancer depuis la racine. Playwright 
 | `quai-activation.cjs CEL`, puis `NOR` | Répétition : les quatre nouveaux cas ouverts depuis le portail et envoyés à un serveur simulé, comme si la base les acceptait |
 | `quai-exercices.cjs CEL`, puis `NOR` | Exercices courts venus de `main` : accès, gestes et départ |
 | `modules3d.py` | Extraire ou réinsérer un module du paquet 3D |
+| `contraste.cjs` | Lisibilité des textes sur toutes les pages, `PARTIE=0/4`, `FILTRE=nom` |
+| `barre-outils.cjs` | Barre du bas : aucun champ ni bouton caché, `PARTIE=0/3`. `chateau-epluches-3d` signalée sans barre : c'est une redirection |
+| `interface-3d.cjs CEL`, puis `NOR` | Fiche courte, une consigne, un compteur |
+| `carte-mission.cjs` | Carte « Ta mission » réduite après lecture, par entreprise |
+| `dossier-prevention.cjs` | Dossier E31, pages comparées au PDF, schéma à la souris, au doigt et au clavier |
+| `tableur.py`, puis `tableur.py verifier` | Fabrique ou vérifie les fichiers Excel de l'exercice (à relancer si les mouvements changent) |
+
+## Lot 19 · améliorations 1 à 5, 9 et 10 (29/12/2026)
+
+Demande d'Alix : ces sept améliorations seulement, sur cette branche. Le n° 6 attend l'essai sur Chromebook, les autres restent en attente. Détail et preuves dans `RAPPORT-RECETTE.md`.
+
+- N° 5 : `pedagogie/PFMP-Dossier-prevention.html`, `pfmp-prevention.js`, `prevention-exemples.js`, `schema-chaine.js` (aussi dans `portfolio.js` et `PFMP-Carnet.html`).
+- N° 9 et 10 : deux situations de plus dans `modules-entrepot/situations-donnees.js`, fichiers dans `modules-entrepot/fichiers/`. Leurs notes ne sont pas reçues par la base.
 
 ## 4. Prochaine action
 

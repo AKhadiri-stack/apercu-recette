@@ -1,6 +1,5 @@
 'use strict';
-/* Moteur des situations professionnelles. Brouillon et résultats gardés dans le navigateur.
-   Les résultats ne partent pas vers le serveur : ce module n'y est pas encore déclaré (gatl_module_submit refuse un module inconnu). */
+/* Moteur des situations professionnelles. Brouillon gardé dans le navigateur ; la note part par resultats-modules.js si l'élève est connecté. */
 (() => {
   const U = new URLSearchParams(location.search), app = document.getElementById('app'), F = window.GATLFeuille, lib = c => window.CPRO?.libelle(c) || '';
   const el = (t, x, c) => { const e = document.createElement(t); if (x != null) e.textContent = x; if (c) e.className = c; return e; }, mettre = (e, ...x) => { e.append(...x); return e; };
@@ -24,6 +23,22 @@
   const bonne = q => q.t === 'choix' ? q.o[q.b] : q.t === 'multi' ? q.b.map(i => q.o[i]).join(' ; ') : q.t === 'ordre' ? q.items.map((x, i) => `${i + 1}. ${x}`).join(' ; ') : `${String(q.b).replace('.', ',')} ${q.u}`;
   const texteTaille = () => mettre(el('div', null, 'barre'), bouton('Texte plus petit', () => { taille = Math.max(.9, Math.round((taille - .1) * 10) / 10); garder('gatl-situations-taille', taille); regler(); }, 'second'), bouton('Texte plus grand', () => { taille = Math.min(1.5, Math.round((taille + .1) * 10) / 10); garder('gatl-situations-taille', taille); regler(); }, 'second'));
   function lecture(texte) { if (!('speechSynthesis' in window)) return []; const b = bouton('Écouter', () => { if (speechSynthesis.speaking) return speechSynthesis.cancel(); const m = new SpeechSynthesisUtterance(texte()); m.lang = 'fr-FR'; m.rate = .9; speechSynthesis.speak(m); }, 'second'); return [b]; }
+  /* Voix anglaise : celle de l'ordinateur. Sans voix installée, on le dit et le texte reste lisible. */
+  function dire(texte, info) {
+    if (!('speechSynthesis' in window)) { info.textContent = 'La lecture à voix haute n’existe pas sur cet appareil. Lis le texte.'; return; }
+    speechSynthesis.cancel(); const m = new SpeechSynthesisUtterance(texte), voix = speechSynthesis.getVoices(), en = voix.find(x => /^en[-_]GB/i.test(x.lang)) || voix.find(x => /^en/i.test(x.lang));
+    m.lang = en?.lang || 'en-GB'; if (en) m.voice = en; m.rate = .85; info.textContent = voix.length && !en ? 'Aucune voix anglaise sur cet appareil : la prononciation peut être fausse.' : ''; speechSynthesis.speak(m);
+  }
+  const table = (cols, L, en) => { const t = el('table'), h = el('tr'), b = el('tbody'); for (const c of cols) { const x = el('th', c); x.scope = 'col'; h.append(x); } for (const l of L) b.append(mettre(el('tr'), ...l.map(c => c instanceof Node ? mettre(el('td'), c) : el('td', c)))); if (en) t.lang = 'en'; const z = mettre(el('div', null, 'tab'), mettre(t, mettre(el('thead'), h), b)); z.tabIndex = 0; z.setAttribute('role', 'region'); z.setAttribute('aria-label', 'Tableau : ' + cols.join(', ')); return z; };
+  function csv(M) { const L = [['Date', 'Référence', 'Désignation', 'Type', 'Quantité', 'Document'], ...M.lignes.map(x => [x.date.split('-').reverse().join('/'), x.ref, x.nom, x.type, x.q, x.doc])]; const u = URL.createObjectURL(new Blob(['\ufeff' + L.map(l => l.join(';')).join('\r\n')], { type: 'text/csv' })), a = el('a'); a.href = u; a.download = M.fichier.replace('.xlsx', '.csv'); a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000); }
+  function plus(x) {
+    if (!x) return []; const L = [], info = el('p', '', 'doux'); info.setAttribute('role', 'status');
+    if (x.tableau) L.push(table(...x.tableau, x.en));
+    if (x.audio) L.push(mettre(el('div', null, 'barre'), bouton('Écouter en anglais', () => dire(x.audio, info), 'second')), info, mettre(el('details'), el('summary', 'Lire ce qu’il dit'), Object.assign(el('p', x.audio), { lang: 'en' })));
+    if (x.mots) L.push(table(['Anglais', 'Français', 'Écouter'], x.mots.map(([a, f]) => { const b = bouton('▶', () => dire(a, info), 'second mot'); b.setAttribute('aria-label', 'Écouter : ' + a); return [Object.assign(el('span', a), { lang: 'en' }), f, b]; })), info);
+    if (x.fichiers) L.push(mettre(el('div', null, 'barre'), ...x.fichiers.map(([h, t]) => { const a = el('a', t, 'btn'); a.href = h; a.download = ''; return a; }), ...(x.csv ? [bouton('Télécharger en CSV', () => csv(x.csv), 'second')] : [])));
+    return L;
+  }
   const taire = () => { try { speechSynthesis.cancel(); } catch {} };
 
   function accueil() {
@@ -36,12 +51,12 @@
   function page(s, e) {
     taire(); const i = e.i = Math.min(e.i, s.q.length - 1), q = s.q[i], fini = i in e.fini, sauver = () => garder(cle(s), e);
     const prog = el('progress'); prog.max = s.q.length; prog.value = Object.keys(e.fini).length; prog.setAttribute('aria-label', 'Avancement');
-    const haut = mettre(el('section', null, 'carte'), el('h1', s.titre), el('p', s.contexte), el('p', s.role), mettre(el('p'), ...s.codes.map(c => el('span', `${c} · ${lib(c)}`, 'puce'))), prog, mettre(el('div', null, 'barre'), ...lecture(() => [s.contexte, s.role, q.l, ...(q.o || [])].join('. ')), bouton('Toutes les situations', accueil, 'second')));
-    const docs = mettre(el('section', null, 'carte docs'), el('h2', 'Documents'), ...s.docs.map(([t, x]) => { const d = mettre(el('details', null, 'workDoc'), el('summary', t), el('pre', x)); d.open = true; return d; }));
+    const haut = mettre(el('section', null, 'carte'), el('h1', s.titre), el('p', s.contexte), el('p', s.role), mettre(el('p'), ...s.codes.map(c => el('span', `${c} · ${lib(c)}${s.provisoire ? ' · à confirmer' : ''}`, 'puce'))), prog, mettre(el('div', null, 'barre'), ...lecture(() => [s.contexte, s.role, q.l, ...(q.o || [])].join('. ')), bouton('Toutes les situations', accueil, 'second')));
+    const docs = mettre(el('section', null, 'carte docs'), el('h2', 'Documents'), ...s.docs.map(([t, x, extra]) => { const d = mettre(el('details', null, 'workDoc'), el('summary', t), el('pre', x), ...plus(extra)); d.open = true; return d; }));
     const f = el('form', null, 'carte'), fs = el('fieldset'), retour = el('div'); retour.setAttribute('role', 'status'); fs.append(el('legend', `Question ${i + 1} sur ${s.q.length}. ${q.l}`)); let get;
-    if (q.t === 'choix' || q.t === 'multi') { const L = q.o.map((o, k) => { const n = el('input'); n.type = q.t === 'choix' ? 'radio' : 'checkbox'; n.name = 'r'; n.checked = [].concat(e.r[i] ?? []).includes(k); fs.append(mettre(el('label', null, 'opt'), n, el('span', o))); return n; }); if (q.t === 'multi') fs.firstChild.append(' (plusieurs réponses)'); get = () => { const r = L.map((n, k) => n.checked ? k : -1).filter(k => k >= 0); return r.length ? q.t === 'choix' ? r[0] : r : null; }; }
+    if (q.t === 'choix' || q.t === 'multi') { const L = q.o.map((o, k) => { const n = el('input'); n.type = q.t === 'choix' ? 'radio' : 'checkbox'; n.name = 'r'; n.checked = [].concat(e.r[i] ?? []).includes(k); fs.append(mettre(el('label', null, 'opt'), n, Object.assign(el('span', o), q.en ? { lang: 'en' } : {}))); return n; }); if (q.t === 'multi') fs.firstChild.append(' (plusieurs réponses)'); get = () => { const r = L.map((n, k) => n.checked ? k : -1).filter(k => k >= 0); return r.length ? q.t === 'choix' ? r[0] : r : null; }; }
     if (q.t === 'nombre') { const n = el('input'); n.type = 'text'; n.inputMode = 'decimal'; n.autocomplete = 'off'; n.value = e.r[i] ?? ''; n.setAttribute('aria-label', `${q.l} Réponse en ${q.u}`); fs.append(n, ' ' + q.u); get = () => nombre(n.value) == null ? null : n.value.trim(); }
-    if (q.t === 'texte') { const n = el('textarea'); n.rows = 6; n.value = e.r[i] ?? ''; n.setAttribute('aria-label', q.l); fs.append(el('p', 'Vérifie que ton texte contient :'), mettre(el('ul'), ...q.criteres.map(c => el('li', c))), n); get = () => n.value.trim() || null; }
+    if (q.t === 'texte') { const n = el('textarea'); n.rows = 6; n.value = e.r[i] ?? ''; if (q.en) n.lang = 'en'; n.setAttribute('aria-label', q.l); fs.append(el('p', 'Vérifie que ton texte contient :'), mettre(el('ul'), ...q.criteres.map(c => el('li', c))), n); get = () => n.value.trim() || null; }
     if (q.t === 'ordre') { const m = q.items.map((_, k) => k).sort((a, b) => q.items[a].localeCompare(q.items[b], 'fr')), L = m.map(k => { const n = el('select'); n.append(new Option('Rang', '')); q.items.forEach((_, r) => n.append(new Option(r + 1, r))); const p = (e.r[i] || []).indexOf(k); n.value = p < 0 ? '' : p; n.setAttribute('aria-label', 'Rang de : ' + q.items[k]); fs.append(mettre(el('div', null, 'ligne'), el('span', q.items[k]), n)); return n; }); get = () => { const r = []; L.forEach((n, j) => { if (n.value !== '') r[+n.value] = m[j]; }); return r.filter(x => x != null).length === q.items.length ? r : null; }; }
     fs.disabled = fini; f.append(fs, retour);
     // Classement pas encore complet : gardé à part, sans compter comme une réponse.
@@ -52,7 +67,7 @@
     if (!fini) { if (q.aide) nav.append(bouton('Un indice', () => { e.aide[i] = 1; sauver(); retour.replaceChildren(el('p', 'Indice : ' + q.aide, 'faux')); }, 'second')); const b = el('button', 'Valider'); b.type = 'submit'; nav.append(b); }
     else nav.append(bouton(i + 1 < s.q.length ? 'Suivant' : 'Voir mon bilan', () => { if (i + 1 < s.q.length) { e.i++; sauver(); page(s, e); } else bilan(s, e); }));
     f.onsubmit = x => { x.preventDefault(); const r = get(); if (r == null) return retour.replaceChildren(el('p', q.t === 'nombre' ? 'Écris un nombre.' : q.t === 'ordre' ? 'Donne un rang différent à chaque étape.' : 'Donne ta réponse avant de valider.', 'faux')); e.r[i] = r; e.fini[i] = 1; sauver(); page(s, e); };
-    if (fini) { const p = q.p ? part(q, e.r[i]) : null; retour.append(q.t === 'texte' ? el('p', 'Texte gardé. Ton professeur l’appréciera avec les critères ci-dessus.', 'juste') : mettre(el('div', null, p === 1 ? 'juste' : 'faux'), el('b', p === 1 ? 'Exact. ' : p > 0 ? 'En partie. ' : 'À revoir. '), q.pourquoi, ...(p < 1 ? [el('p', 'Réponse attendue : ' + bonne(q))] : []), ...(p < 1 && q.erreur ? [el('p', 'Erreur fréquente : ' + q.erreur)] : []))); }
+    if (fini) { const p = q.p ? part(q, e.r[i]) : null; retour.append(q.t === 'texte' ? mettre(el('div', 'Texte gardé. Ton professeur l’appréciera avec les critères ci-dessus.', 'juste'), ...(q.modele ? [el('p', 'Exemple possible, à comparer avec le tien :'), Object.assign(el('p', q.modele), { lang: q.en ? 'en' : 'fr' })] : [])) : mettre(el('div', null, p === 1 ? 'juste' : 'faux'), el('b', p === 1 ? 'Exact. ' : p > 0 ? 'En partie. ' : 'À revoir. '), q.pourquoi, ...(p < 1 ? [el('p', 'Réponse attendue : ' + bonne(q))] : []), ...(p < 1 && q.erreur ? [el('p', 'Erreur fréquente : ' + q.erreur)] : []))); }
     f.append(nav); app.replaceChildren(haut, docs, f); if (page.deja) { const l = f.querySelector('legend'); l.tabIndex = -1; l.focus({ preventScroll: true }); f.scrollIntoView({ block: 'nearest' }); } page.deja = true;
   }
   function bilan(s, e) {
@@ -66,7 +81,7 @@
   }
   function imprimer(s, e, n) {
     const q = s.q.map((x, i) => ({ q: { type: 'long', label: x.l }, points: x.p, reponse: reponse(x, e.r[i]) }));
-    F.ouvrir(F.page({ titre: s.titre, sousTitre: `${SITES[site]} · ${s.codes.map(c => c + ' ' + lib(c)).join(' ; ')}`, note: String(n).replace('.', ','), parties: [{ intro: [{ text: s.contexte + '\n' + s.role }], documents: s.docs.map(([title, text]) => ({ title, text })), questions: q }] }));
+    F.ouvrir(F.page({ titre: s.titre, sousTitre: `${SITES[site]} · ${s.codes.map(c => c + ' ' + lib(c)).join(' ; ')}`, note: String(n).replace('.', ','), parties: [{ intro: [{ text: s.contexte + '\n' + s.role }], documents: s.docs.map(([title, text, x]) => ({ title, text: x?.audio ? text + '\n« ' + x.audio + ' »' : text, ...(x?.tableau ? { columns: x.tableau[0], rows: x.tableau[1] } : x?.mots ? { columns: ['Anglais', 'Français'], rows: x.mots } : {}) })), questions: q }] }));
   }
   window.GATLSituations = { part, bonne };
   const d = window.GATL_SITUATIONS(site).find(s => s.id === U.get('situation')); d ? ouvrir(d) : accueil();

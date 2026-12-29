@@ -21,7 +21,7 @@
   .gc-table th{background:#16324f;color:#fff;font-weight:600} .gc-badge{display:inline-block;padding:.1em .5em;border-radius:99px;font-size:12px;font-weight:700}
   .gc-ferme{background:#e3e8ef;color:#334e68} .gc-ouvert{background:#d9f2e3;color:#14532d} .gc-date{background:#e0ecff;color:#1e3a8a} .gc-apres_remise{background:#fff1d6;color:#7a4b00}
   .gc-dst{background:#16324f;color:#fff;margin-left:.4em} .gc-wrap select,.gc-wrap input,.gc-wrap button{font:inherit;padding:.35em .5em;border-radius:6px;border:1px solid #9fb3c8}
-  .gc-wrap button{background:#ee7d1f;color:#fff;border:0;font-weight:700;cursor:pointer;min-height:36px} .gc-wrap button[disabled]{opacity:.5;cursor:default}
+  .gc-wrap button{background:#b65200;color:#fff;border:0;font-weight:700;cursor:pointer;min-height:36px} .gc-wrap button[disabled]{opacity:.5;cursor:default}
   .gc-q{border:1px solid #d9e2ec;border-radius:10px;padding:.7em .9em;margin:.6em 0;background:#fff} .gc-q h4{margin:0 0 .3em;font-size:15px}
   .gc-row{display:grid;grid-template-columns:160px 1fr;gap:.2em .8em;font-size:14px} .gc-row b{color:#486581;font-weight:600}
   .gc-pts{float:right;font-weight:800} .gc-ok{color:#15803d} .gc-ko{color:#b42318} .gc-mi{color:#b45309}

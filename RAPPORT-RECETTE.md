@@ -16,7 +16,7 @@ Branche `recette/depuis-main`, créée depuis `main` (`b09444b`) à la demande d
 | Missions en rayonnage (ENGIN-1 à 4) | Oui | Corrigé | 48 démarrages sur 48 par site | Aucune | Fait |
 | Quai arrière : charger, décharger | Oui | Oui | Chargement et déchargement joués jusqu'au bilan (20/20) | Aucune | Fait |
 | Vues 3D (5 vues) | Vue « Suivi » corrigée | Inchangé | Contrôle visuel | Aucune | Fait |
-| Neuf situations professionnelles | Oui | Oui | 20/20, 0/20, reprise, PDF ; note envoyée une seule fois | Réelle et simulée | Fait ; 1 situation sur 9 envoyée à la vraie base |
+| Onze situations professionnelles, dont anglais et tableur | Oui | Oui | 20/20, 0/20, reprise, PDF ; note envoyée une seule fois | Réelle et simulée | Fait ; 1 situation envoyée à la vraie base ; les deux nouvelles restent sur l’ordinateur |
 | Carnet PFMP | Exemple fictif | Exemple fictif | Saisie, alertes, sauvegarde, PDF, smartphone | Aucune | Fait |
 | Suivi de classe | Classe fictive | Classe fictive | Tous les onglets, ordinateur et smartphone | Simulée | Fait, vraie base non testée |
 | Planning, trois modes | Oui | Oui | Rien ne s'ouvre sans clic | Simulée | Fait, vraie base non testée |
@@ -34,6 +34,38 @@ Branche `recette/depuis-main`, créée depuis `main` (`b09444b`) à la demande d
 | Bilan PDF d'un exercice 3D | Oui | Oui | Mission latérale, 1 page | Aucune | Fait |
 
 « Base utilisée » : **réelle** = `gatl-dev` a répondu ; **simulée** = le script d'essai répond à la place du serveur ; **aucune** = la fonction n'envoie rien, ou l'envoi n'a pas été essayé.
+
+## Améliorations 1 à 5, 9 et 10 (lot 19, 29/12/2026)
+
+Choisies par Alix parmi 13 propositions. Le n° 6 (conduite 3D) n'est pas développé : il attend l'essai sur un vrai Chromebook. Aucune modification de base, aucune publication, données fictives seulement.
+
+| N° | Ce qui change | Essai fait | Noroît | Château d'Épluches |
+|---|---|---|---|---|
+| 1 | Textes et boutons peu lisibles assombris (seuil RGAA : 4,5, ou 3 pour un grand texte) | `contraste.cjs`, 145 pages | Commun | Commun |
+| 2 | Une seule barre d'outils, en bas de page, avec sa place réservée | `barre-outils.cjs`, 127 pages en ordinateur et téléphone : aucun champ caché | Commun | Commun |
+| 3 | Entrepôt 3D : une consigne à la fois, un seul compteur, fiche courte, détail sur demande, repère au sol à l'endroit à atteindre | `interface-3d.cjs`, `cas-quai.cjs`, `telephone-3d.cjs` | 5 cas sur 5 | 5 cas sur 5 |
+| 4 | « Ta mission » réduite à une ligne après la première lecture, propre à chaque entreprise, entière à l'impression ; texte sur l'envoi des notes corrigé | `carte-mission.cjs`, `scenarisation.cjs` | Oui | Oui |
+| 5 | Dossier de prévention E31 : reprise du carnet, guide, compteurs, PDF ; schéma de la supply chain à déplacer dans le carnet et le portfolio | `dossier-prevention.cjs` | Exemple complet | Exemple complet |
+| 9 | Situation « Lire un document de transport en anglais » | `situations.cjs` : 20/20 et 0/20, reprise, PDF | Oui (palette manquante) | Oui (cartons mouillés) |
+| 10 | Situation « Suivre un stock avec un tableur », fichiers `.xlsx` et CSV | `tableur.py` relit les fichiers et recalcule les réponses ; `situations.cjs` | Oui | Oui |
+
+**Dossier de prévention.** La reprise remplace le nom de l'entreprise par « Entreprise A », « Entreprise B ». Un nom présent dans le carnet, ou « M. » et « Mme » suivis d'un nom, est signalé avant l'impression. Un nom écrit autrement peut passer : la relecture reste nécessaire. Nombre de pages annoncé et nombre de pages du PDF identiques sur trois essais (2, 2 et 16 pages). Le tableau des PFMP n'est pas le modèle national visé par l'établissement : l'élève doit le recopier dessus.
+
+**Schéma.** Souris, doigt ou clavier. Il est rangé dans le même champ qu'avant : un ancien texte est conservé et devient la phrase d'explication.
+
+**Corrigé au passage.** Sur téléphone, 13 modules gardaient deux colonnes trop étroites. Ils passent maintenant sur une colonne.
+
+**Limites.**
+
+- La base ne connaît pas encore `situation-anglais` et `situation-tableur` : leurs notes restent sur l'ordinateur et le bilan s'imprime. Les recevoir demande un accord séparé d'Alix.
+- Compétences **provisoires**, affichées « à confirmer » : C1.3.2 et C1.4.2 pour l'anglais, C1.6.1 pour le tableur.
+- La réserve en anglais et le message à la responsable ne sont pas notés par la machine : le professeur les apprécie.
+- La voix anglaise est celle de l'ordinateur. Non écoutée pendant les essais ; sans voix anglaise, la page le dit et le texte reste lisible.
+- Les fichiers `.xlsx` ont été relus par un programme, pas ouverts dans Excel ni Google Sheets.
+- Contraste : trois signalements restants, sur des pages archivées (`test-inventaire-20261211`, non modifiées) et sur le « 27 » du bus, posé en réalité sur une vitre foncée.
+- Essais simulés seulement : ni vrai Chromebook, ni vrai téléphone, ni impression papier.
+
+Contrôles généraux rejoués : 145 pages en trois formats sans erreur, lien absent ni débordement ; 73 dossiers et 18 modules ; 125 fiches professeur complètes ; carnet PFMP, suivi de classe, documents, confort de lecture, épreuves.
 
 ## 0. Report depuis `main` (lot 18)
 

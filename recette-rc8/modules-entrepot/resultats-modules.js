@@ -15,7 +15,7 @@
   function signal(t, ok = true) {
     if (!document.body) return addEventListener('DOMContentLoaded', () => signal(t, ok), { once: true });
     bandeau ||= Object.assign(document.createElement('div'), { role: 'status' });
-    bandeau.style.cssText = `position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147483600;max-width:min(560px,92vw);padding:10px 16px;border-radius:12px;font:600 14px/1.35 system-ui,sans-serif;box-shadow:0 6px 20px #0003;color:#fff;background:${ok ? '#1f8a52' : '#a35b00'}`;
+    bandeau.style.cssText = `position:fixed;left:50%;bottom:62px;transform:translateX(-50%);z-index:2147483600;max-width:min(560px,92vw);padding:10px 16px;border-radius:12px;font:600 14px/1.35 system-ui,sans-serif;box-shadow:0 6px 20px #0003;color:#fff;background:${ok ? '#1f8a52' : '#a35b00'}`;
     bandeau.textContent = t; document.body.append(bandeau); clearTimeout(bandeau.t); bandeau.t = setTimeout(() => bandeau.remove(), 6000);
   }
   // RC9 lot 4 · File d'attente : chaque résultat reçoit un identifiant unique, attend dans le navigateur jusqu'à l'accusé de

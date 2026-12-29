@@ -5,14 +5,13 @@
    - aucune page plus large que l'écran : tableaux et documents défilent dans leur cadre ;
    - boutons et champs d'au moins 44 px, champs en 16 px (pas de zoom automatique sur iPhone) ;
    - marges imbriquées réduites pour garder une colonne de lecture lisible ;
-   - barre d'outils « Documents / Détacher / Plein écran » repliée derrière un seul bouton ;
+   - barre d'outils du bas réduite aux icônes ;
    - fenêtre « Ouvrir à côté » affichée en panneau du bas, la page reste lisible au-dessus.
    Aucun envoi réseau, aucune donnée enregistrée : uniquement l'affichage. */
 (() => {
   if (window.__gatlMobile) return; window.__gatlMobile = true;
   const MQ = '(max-width: 760px)';
   const css = `
-  .gdf-dock .gm-outils{display:none}
   @media ${MQ} {
     html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     body{overflow-wrap:break-word}
@@ -41,12 +40,11 @@
     details.workDoc{padding-inline:6px}
     .proPaper{padding-inline:8px}
     .gm-decolle{position:relative!important;top:auto!important}
-    /* barre d'outils flottante : un seul bouton, déplié à la demande */
-    .gdf-dock{right:8px;bottom:calc(10px + env(safe-area-inset-bottom,0px));gap:6px}
-    .gdf-dock:not(.gm-ouvert)>:not(.gm-outils){display:none!important}
-    .gdf-dock .gdf-btn{min-height:44px;padding:10px 16px}
-    .gdf-dock .gm-outils{display:block;width:48px;height:48px;padding:0;border-radius:50%;font-size:20px;line-height:1}
-    .gdf-dock.gm-ouvert .gm-outils{background:#f07628}
+    /* barre d'outils du bas : icônes seules */
+    .gdf-dock{padding:0 8px calc(env(safe-area-inset-bottom,0px));height:calc(50px + env(safe-area-inset-bottom,0px));justify-content:space-around}
+    html.gdf-barre{--gdf-h:calc(50px + env(safe-area-inset-bottom,0px))}
+    .gdf-dock .gdf-btn{min-height:44px;min-width:56px;flex:1;max-width:110px}
+    .gdf-dock .gdf-txt{display:none}
     .gdf-list{max-width:calc(100vw - 24px)}
     .gdf-list button{min-height:44px}
     /* fenêtre « Ouvrir à côté » : panneau du bas, la page défile au-dessus */
@@ -58,7 +56,6 @@
     .gdf-body{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
     .gdf-body table{display:block;max-width:100%;overflow-x:auto}
     body.gm-panneau{padding-bottom:54vh!important}
-    .bar,.saveStrip{padding-right:62px!important}
     body.gm-panneau .gdf-dock{display:none}
   }`;
   const style = document.createElement('style'); style.id = 'gatl-mobile-css'; style.textContent = css; document.head.append(style);
@@ -93,16 +90,6 @@
       if ((cs.position === 'sticky' || cs.position === 'fixed') && e.getBoundingClientRect().height > innerHeight * 0.12 && !e.closest('.gdf-win')) e.classList.add('gm-decolle');
     }
   }
-  // barre d'outils de fenetres-docs.js repliée derrière un bouton
-  function outils() {
-    const dock = document.querySelector('.gdf-dock'); if (!dock || dock.querySelector('.gm-outils')) return;
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'gdf-btn gm-outils';
-    b.textContent = '🧰'; b.setAttribute('aria-label', 'Outils d’affichage : documents, détacher une zone, plein écran'); b.setAttribute('aria-expanded', 'false');
-    b.onclick = e => { e.stopPropagation(); const o = dock.classList.toggle('gm-ouvert'); b.setAttribute('aria-expanded', String(o)); b.textContent = o ? '✕' : '🧰'; };
-    dock.append(b);
-    // un choix dans la barre la replie
-    dock.addEventListener('click', e => { const t = e.target.closest('.gdf-btn'); if (t && t !== b && !/Documents/.test(t.textContent)) setTimeout(() => { dock.classList.remove('gm-ouvert'); b.textContent = '🧰'; b.setAttribute('aria-expanded', 'false'); }, 0); });
-  }
   // fenêtres « Ouvrir à côté » : bouton agrandir/réduire le panneau, et espace laissé en bas de page
   function fenetres() {
     const wins = [...document.querySelectorAll('.gdf-win')];
@@ -117,7 +104,7 @@
     for (const b of document.querySelectorAll('.gdf-win .gm-taille')) b.hidden = !mq.matches;
   }
   let t = 0;
-  const tout = () => { clearTimeout(t); t = setTimeout(() => { try { outils(); fenetres(); cadrer(); decoller(); } catch (e) { console.warn('Couche mobile', e); } }, 200); };
+  const tout = () => { clearTimeout(t); t = setTimeout(() => { try { fenetres(); cadrer(); decoller(); } catch (e) { console.warn('Couche mobile', e); } }, 200); };
   const start = () => {
     tout();
     new MutationObserver(tout).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'open', 'hidden'] });

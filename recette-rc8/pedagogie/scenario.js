@@ -10,7 +10,7 @@ window.GATLScenario = (() => {
   const SITES = { chateau: 'Château d’Épluches Log', noroit: 'Noroît' }, CLE = 'gatl-situations-site';
   const NIVEAUX = ['', 'Découverte', 'Application', 'Approfondissement'];
 
-  let courant = 'chateau';
+  let courant = 'chateau', cle = '';
   const site = () => courant;
   function situations() { for (const z of document.querySelectorAll('[data-situation]')) { z.dataset.origine ??= z.innerHTML; z.innerHTML = courant !== 'noroit' ? z.dataset.origine : z.dataset.origine.replace(/([Ll])e Château d[’']Épluches(?: Log)?/g, 'Noroît').replace(/([Aa])u Château d[’']Épluches(?: Log)?/g, (_, a) => (a === 'A' ? 'À' : 'à') + ' Noroît').replace(/([Dd])u Château d[’']Épluches(?: Log)?/g, '$1e Noroît').replace(/Château d[’']Épluches(?: Log)?/g, 'Noroît'); } }
   addEventListener('DOMContentLoaded', situations);
@@ -201,7 +201,8 @@ window.GATLScenario = (() => {
     s.textContent = `.scn{margin:12px 0;padding:12px 16px;border:1px solid #c9d6e4;border-left:6px solid #14324f;border-radius:12px;background:#fff;color:#14263c;font-size:1rem;line-height:1.5;text-align:left}
       .scn[data-site=noroit]{border-left-color:#0b7285}.scn h2{margin:0 0 6px;font-size:1.15rem;color:#14324f}.scn p{margin:4px 0;color:#14263c}.scn ul{margin:4px 0 6px;padding-left:22px}.scn .scnInfos{display:flex;flex-wrap:wrap;gap:4px 18px;margin:6px 0}
       .scn details{margin:6px 0 0;border:0;padding:0;background:none}.scn summary{cursor:pointer;font-weight:700;min-height:32px;padding:4px 0;color:#14324f}.scn select{display:inline-block;width:auto;font:inherit;min-height:40px;padding:4px 8px;margin-left:6px;border:1px solid #7a8da1;border-radius:8px;background:#fff;color:#14263c;max-width:100%}
-      .scn a{color:#0b4f8a;font-weight:700}@media print{.scn select,.scn .scnEcran{display:none}.scn{break-inside:avoid}}`;
+      .scn button{font:inherit;font-weight:700;min-height:42px;padding:6px 14px;margin:8px 0 0;border:1px solid #14324f;border-radius:9px;background:#14324f;color:#fff;cursor:pointer}.scn .scnLigne{display:none;align-items:center;gap:6px 14px}.scn .scnLigne p{flex:1 1 320px;margin:0}.scn .scnLigne button{margin:0;background:#fff;color:#14324f}
+      @media screen{.scn.scnReplie>*{display:none}.scn.scnReplie{padding:7px 14px}.scn.scnReplie>.scnLigne{display:flex;flex-wrap:wrap}}@media print{.scn .scnLigne,.scn .scnLu{display:none}}.scn a{color:#0b4f8a;font-weight:700}@media print{.scn select,.scn .scnEcran{display:none}.scn{break-inside:avoid}}`;
     document.head.append(s);
   }
   const liste = L => { const u = el('ul'); L.forEach(x => u.append(el('li', x))); return u; };
@@ -224,7 +225,14 @@ window.GATLScenario = (() => {
     if (d.criteres?.length) c.append(replie('Pour réussir', liste(d.criteres)));
     if (d.pieges?.length) c.append(replie('Pièges fréquents', liste(d.pieges)));
     if (d.reprise) { const a = el('a', d.reprise.titre); a.href = d.reprise.url; a.target = '_blank'; a.rel = 'noopener'; const p = el('p', 'Entraîne-toi avec : '); p.append(a); c.append(replie('Pour reprendre si c’est difficile', p)); }
-    peindre(); return c;
+    // Après la première lecture, la carte se réduit à une ligne : rôle et objectif. « Relire » la rouvre. L'impression la montre en entier.
+    const cleLue = () => 'gatl-mission-lue:' + (d.id || cle) + ':' + site(), lue = () => { try { return !!localStorage.getItem(cleLue()); } catch { return false; } }, noter = () => { try { localStorage.setItem(cleLue(), '1'); } catch {} };
+    const compris = el('button', 'J’ai compris, je commence', 'scnLu'), relire = el('button', 'Relire ma mission'), ligne = el('div', null, 'scnLigne'), resume = el('p'); compris.type = relire.type = 'button';
+    const plier = o => { c.classList.toggle('scnReplie', o); relire.setAttribute('aria-expanded', String(!o)); };
+    resume.append(el('strong', 'Ta mission : '), document.createTextNode(d.role.charAt(0).toUpperCase() + d.role.slice(1) + (d.objectif ? '. ' + d.objectif : ''))); ligne.append(resume, relire); c.prepend(ligne); c.append(compris);
+    compris.onclick = () => { noter(); plier(true); relire.focus({ preventScroll: true }); }; relire.onclick = () => { plier(false); compris.focus({ preventScroll: true }); };
+    document.addEventListener('input', e => { if (!c.contains(e.target)) noter(); }, { once: true, capture: true });   // déjà commencé : la carte sera réduite à la prochaine ouverture
+    plier(lue()); peindre(); return c;
   }
   function carteMission(m, auChangement) {
     const f = fiche(m);
@@ -234,7 +242,8 @@ window.GATLScenario = (() => {
   const nomPour = m => m && auChoix(m) ? SITES[site()] : SITES.chateau;
 
   /* Module d'entraînement : la carte se place sous l'en-tête. */
-  const cle = location.pathname.split('/').pop().replace(/\.html$/, ''), module = MODULES[cle], NOMMENT = ['reception', 'lettre-de-voiture', 'plan-tournees'];
+  cle = location.pathname.split('/').pop().replace(/\.html$/, '');
+  const module = MODULES[cle], NOMMENT = ['reception', 'lettre-de-voiture', 'plan-tournees'];
   if (module && /\/modules-(entrepot|capr)\//.test(location.pathname)) {
     const poser = () => { const h = document.querySelector('main > header, header'); if (!h || document.querySelector('.scn')) return;
       let touche = false; document.addEventListener('input', e => { if (!e.target.closest('.scn')) touche = true; }, true);

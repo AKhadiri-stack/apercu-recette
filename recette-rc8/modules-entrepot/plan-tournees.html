@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GATL · Plan de tournée chauffeur · Château d'Épluches Log</title>
 <style>
-:root{--navy:#102b48;--navy2:#173b60;--orange:#f07628;--orange2:#f4ad37;--blue:#0d628d;--green:#1f8a52;--red:#c0392b;--ink:#14263c;--muted:#53677b;--line:#dbe3eb;--bg:#f3f6fa;--sea:#dcecf7;--land:#e4efe6}
+:root{--navy:#102b48;--navy2:#173b60;--orange:#f07628;--orange2:#f4ad37;--blue:#0d628d;--green:#1a7a47;--red:#c0392b;--ink:#14263c;--muted:#53677b;--line:#dbe3eb;--bg:#f3f6fa;--sea:#dcecf7;--land:#e4efe6}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
 button,input,select,textarea{font:inherit}
@@ -69,7 +69,7 @@ ol.steps{list-style:none;padding:0;margin:0}
 .ib{background:#e8edf2;color:#1b3347;border:0;border-radius:7px;width:30px;height:30px;cursor:pointer;flex:none}
 .ib:disabled{opacity:.35;cursor:not-allowed}
 .btn{background:var(--blue);color:#fff;border:0;border-radius:9px;padding:9px 13px;cursor:pointer;font-weight:650}
-.btn.sec{background:#e8edf2;color:#1b3347}.btn.ok{background:var(--green)}.btn.or{background:var(--orange)}
+.btn.sec{background:#e8edf2;color:#1b3347}.btn.ok{background:var(--green)}.btn.or{background:#b65200}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 table{border-collapse:collapse;width:100%;font-size:13px}
@@ -83,13 +83,13 @@ textarea{width:100%;min-height:86px;border:1px solid #aebdcb;border-radius:8px;p
 .crit td:last-child{white-space:nowrap;text-align:right;font-weight:700}
 .load{display:flex;gap:4px;flex-wrap:wrap;align-items:flex-end;border:2px solid var(--navy);border-left-width:10px;border-radius:6px;padding:6px;min-height:60px;background:#f8fafc}
 .pal{width:30px;height:30px;border-radius:4px;color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center}
-.pal.empty{background:#e1e7ee;color:#8aa}
+.pal.empty{background:#e1e7ee;color:#53677b}
 .feedback{margin-top:8px}
 .hint{background:#eaf7ef;border-left:4px solid var(--green);padding:8px 10px;border-radius:6px;margin-top:8px}
 .panel{max-height:calc(100vh - 150px);overflow:auto}
 .clock{position:absolute;left:10px;top:10px;background:#102b48e6;color:#fff;border-radius:9px;padding:5px 10px;font-weight:700;font-size:14px;display:none}
 .sr{position:absolute;left:-9999px}
-@media(max-width:900px){.layout{grid-template-columns:1fr}.panel{max-height:none}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.panel{max-height:none}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{header .who input{border:1px solid #999}.missions,.actions,.tabs,.mapwrap .clock,#hintBox,.ib,.noprint{display:none!important}.layout{display:block}.panel{max-height:none;overflow:visible}.pane[hidden]{display:block!important}.card{break-inside:avoid;border:0}body{background:#fff}}
 </style>
 <script src="../pedagogie/fenetres-docs.js" defer></script></head>

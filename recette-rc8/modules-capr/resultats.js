@@ -81,7 +81,7 @@
 
   function signal(texte, souci) {
     let z = document.getElementById('capr-sync');
-    if (!z) { z = document.createElement('div'); z.id = 'capr-sync'; z.style.cssText = 'position:fixed;left:14px;bottom:14px;z-index:2147483100;background:#102b48;color:#fff;border-radius:10px;padding:8px 12px;font:600 13px system-ui,sans-serif;box-shadow:0 4px 14px #0004;max-width:min(420px,88vw)'; document.body.append(z); }
+    if (!z) { z = document.createElement('div'); z.id = 'capr-sync'; z.style.cssText = 'position:fixed;left:14px;bottom:60px;z-index:2147483100;background:#102b48;color:#fff;border-radius:10px;padding:8px 12px;font:600 13px system-ui,sans-serif;box-shadow:0 4px 14px #0004;max-width:min(420px,88vw)'; document.body.append(z); }
     z.style.background = souci ? '#8a3b2f' : '#102b48'; z.textContent = texte; clearTimeout(z._t); z._t = setTimeout(() => z.remove(), souci ? 9000 : 5000);
   }
 

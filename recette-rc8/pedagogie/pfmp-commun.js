@@ -1,5 +1,5 @@
 'use strict';
-/* Dossier PFMP : ce qui est commun aux quatre pages (recherche, CV et lettre, entretien, carnet).
+/* Dossier PFMP : ce qui est commun aux pages (recherche, CV et lettre, entretien, carnet, dossier de prévention).
    Tout reste dans le navigateur (localStorage, clés « gatl-pfmp-… ») : aucun envoi réseau, ni Pronote ni CPro.
    La clé historique « gatl-pfmp-2027-v1 » de la page de recherche garde son format. */
 (() => {
@@ -7,7 +7,7 @@
   const PREFIXE = 'gatl-pfmp-';
   const duDossier = k => k.startsWith(PREFIXE) || k === 'gatl-carnet-pfmp-v1'; // le carnet d'échéances fait partie du dossier : téléchargé, repris et effacé avec lui
   const PAGES = [['PFMP-Trouver-un-stage-2027.html', 'Ma recherche'], ['PFMP-CV-Lettre-Fiche-guidee.html', 'CV et lettre'],
-    ['PFMP-Entretien-blanc-Grille.html', 'Entretien blanc'], ['PFMP-Carnet.html', 'Mon carnet'], ['PFMP-Carnet-de-suivi.html', 'Échéances et remise']];
+    ['PFMP-Entretien-blanc-Grille.html', 'Entretien blanc'], ['PFMP-Carnet.html', 'Mon carnet'], ['PFMP-Dossier-prevention.html', 'Dossier prévention'], ['PFMP-Carnet-de-suivi.html', 'Échéances et remise']];
   const el = (t, x, c) => { const e = document.createElement(t); if (x != null) e.textContent = x; if (c) e.className = c; return e; };
   const bouton = (t, f) => { const b = el('button', t); b.type = 'button'; b.onclick = f; return b; };
   const lire = (cle, defaut = {}) => { try { const v = JSON.parse(localStorage.getItem(PREFIXE + cle)); return v && typeof v === 'object' ? v : defaut; } catch { return defaut; } };
@@ -78,7 +78,7 @@
     const outils = el('div', null, 'pfmp-outils'), f = el('input'); f.type = 'file'; f.accept = '.json,application/json'; f.hidden = true; f.setAttribute('aria-label', 'Fichier de mon dossier PFMP');
     f.onchange = () => { if (f.files[0]) importer(f.files[0]); f.value = ''; };
     outils.append(bouton('Télécharger mon dossier', exporter), bouton('Reprendre mon dossier', () => f.click()),
-      bouton('Effacer mon dossier de cet ordinateur', () => { if (!confirm('Effacer ta recherche, ton CV, ta lettre, ton entretien et ton carnet de cet ordinateur ? Télécharge d’abord ton dossier si tu veux le garder.')) return; quitter = true; cles().forEach(k => localStorage.removeItem(k)); location.reload(); }), f);
+      bouton('Effacer mon dossier de cet ordinateur', () => { if (!confirm('Effacer ta recherche, ton CV, ta lettre, ton entretien, ton carnet et ton dossier de prévention de cet ordinateur ? Télécharge d’abord ton dossier si tu veux le garder.')) return; quitter = true; cles().forEach(k => localStorage.removeItem(k)); location.reload(); }), f);
     outils.querySelectorAll('button').forEach(b => b.classList.add('leger'));
     alerte = el('p', '', 'pfmp-alerte'); alerte.setAttribute('role', 'alert');
     main.prepend(nav);

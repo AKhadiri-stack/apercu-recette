@@ -12,7 +12,7 @@ textarea{resize:vertical;min-height:70px}.tick{font-weight:500;display:flex;gap:
 button{font:inherit;font-weight:700;color:#fff;background:#145c9e;border:0;border-radius:7px;padding:9px 14px;cursor:pointer}
 .periode{max-width:280px}
 @media(max-width:560px){main{padding:14px 10px 90px}header,.panel{padding:14px}}
-</style><link rel="stylesheet" href="charte-gatl.css"><script>window.CPRO_NO_AUTO=true</script><script src="../cpro-v4.js"></script><script src="pfmp-commun.js"></script></head>
+</style><link rel="stylesheet" href="charte-gatl.css"><script>window.CPRO_NO_AUTO=true</script><script src="../cpro-v4.js"></script><script src="pfmp-commun.js"></script><script src="schema-chaine.js"></script></head>
 <body><main>
 <header><h1>Mon carnet de PFMP</h1>
 <p>Remplis quelques lignes chaque jour. À la fin, tu auras la preuve de ce que tu as fait et la matière de ton bilan.</p>
@@ -46,7 +46,7 @@ button{font:inherit;font-weight:700;color:#fff;background:#145c9e;border:0;borde
   function ouvrir() {
     C = (D.periodes[D.courante] ||= {}); C.fiche ||= {}; C.avant ||= {}; C.bilan ||= {}; for (const k of ['journal', 'competences', 'points']) if (!Array.isArray(C[k])) C[k] = [];
     by('periode').value = D.courante;
-    by('fiche').replaceChildren(...FICHE.map(x => champ(C.fiche, x))); by('bilan').replaceChildren(...BILAN.map(x => champ(C.bilan, x, true)));
+    by('fiche').replaceChildren(...FICHE.map(x => champ(C.fiche, x))); by('bilan').replaceChildren(...BILAN.map(x => x[0] === 'supplyChain' ? Object.assign(GATLSchemaChaine.champ(C.bilan, 'supplyChain', sauver, { titre: x[1] }), { style: 'grid-column:1/-1' }) : champ(C.bilan, x, true)));
     by('avant').replaceChildren(...AVANT.map(([k, t]) => { const l = el('label', null, 'tick'), c = el('input'); c.type = 'checkbox'; c.checked = C.avant[k] === true; c.onchange = () => { C.avant[k] = c.checked; sauver(); }; l.append(c, el('span', t)); return l; }));
     P.fiches(by('journal'), C.journal, JOURNAL, { ajouter: 'Ajouter une journée', titre: x => P.jour(x.date) || 'Journée', neuf: { autonomie: 'J’ai observé' }, change: sauver });
     P.fiches(by('competences'), C.competences, COMP, { ajouter: 'Ajouter une compétence', titre: (x, i) => 'Compétence ' + (i + 1), neuf: { code: '', niveau: 'J’ai observé' }, change: sauver });

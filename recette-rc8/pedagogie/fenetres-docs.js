@@ -3,29 +3,34 @@
    - Chaque document d'un exercice (#sheet .docs > details, details.workDoc) reçoit un bouton « Ouvrir à côté » :
      le document s'ouvre dans une fenêtre flottante, déplaçable et redimensionnable, au-dessus des questions.
      L'élève lit le document ET répond sans remonter la page.
-   - Un bouton « Documents » en bas à droite liste tous les documents de la page.
+   - Une seule barre d'outils, en bas de l'écran sur toutes les pages : Documents, Détacher une zone, Plein écran, Confort.
+     La page garde la place de la barre : elle ne recouvre ni consigne ni champ une fois la page descendue jusqu'en bas.
    - Chaque fenêtre a un bouton plein écran ; un bouton « Plein écran » vaut pour toute la page.
    Aucun envoi réseau, aucune donnée enregistrée en base : uniquement l'affichage. */
 (() => {
   if (window.__gatlDocsFlottants) return; window.__gatlDocsFlottants = true;
   const css = `
-  .gdf-dock{position:fixed;right:14px;bottom:58px;z-index:2147483000;display:flex;flex-direction:column;align-items:flex-end;gap:8px;font:600 14px/1.3 system-ui,"Segoe UI",sans-serif}
-  .gdf-btn{border:0;border-radius:24px;padding:9px 14px;background:#102b48;color:#fff;box-shadow:0 4px 14px #0004;cursor:pointer;font:inherit}
-  .gdf-btn:hover,.gdf-btn:focus-visible{background:#f07628;outline:none}
-  .gdf-list{background:#fff;color:#14263c;border:1px solid #cfd9e3;border-radius:12px;box-shadow:0 8px 26px #0003;padding:6px;max-height:50vh;overflow:auto;min-width:240px;max-width:min(380px,90vw)}
+  html.gdf-barre{--gdf-h:46px;scroll-padding-bottom:calc(var(--gdf-h) + 12px)}
+  html.gdf-barre body{padding-bottom:calc(var(--gdf-h) + 18px)!important}
+  html.gdf-barre :is(#sheet,.work,.portal,form,main) :is(.bar,.saveStrip,.status){bottom:var(--gdf-h)}
+  html.gdf-barre :is(.gf-dock,.cpro-flottant){bottom:calc(var(--gdf-h) + 8px)!important}
+  .gdf-dock{position:fixed;left:0;right:0;bottom:0;height:46px;box-sizing:border-box;z-index:2147483000;display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:3px 12px;background:#102b48;border-top:2px solid #f07628;font:600 14px/1.3 system-ui,"Segoe UI",sans-serif}
+  .gdf-dock .gdf-btn{border:1px solid #6f8bab!important;border-radius:9px!important;min-height:38px;margin:0;padding:6px 13px!important;background:#1d446b!important;color:#fff!important;box-shadow:none!important;cursor:pointer;font:inherit!important;width:auto;white-space:nowrap}
+  .gdf-dock .gdf-btn:hover,.gdf-dock .gdf-btn[aria-expanded=true]{background:#b65200!important}.gdf-dock .gdf-btn:focus-visible{outline:3px solid #ffc928!important;outline-offset:1px}
+  .gdf-list{position:absolute;right:12px;bottom:calc(100% + 8px);background:#fff;color:#14263c;border:1px solid #cfd9e3;border-radius:12px;box-shadow:0 8px 26px #0003;padding:6px;max-height:50vh;overflow:auto;min-width:240px;max-width:min(380px,90vw)}
   .gdf-list button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:8px;cursor:pointer;font:500 14px/1.3 system-ui,sans-serif;color:#14263c}
   .gdf-list button:hover{background:#fff3e6}
   .gdf-open{margin-left:8px;border:1px solid #9fb3c6;border-radius:14px;background:#fff;color:#0d628d;padding:2px 9px;font:600 12.5px/1.4 system-ui,sans-serif;cursor:pointer;vertical-align:middle}
-  .gdf-open:hover{border-color:#f07628;color:#f07628}
+  .gdf-open:hover{border-color:#b65200;color:#b65200}
   .gdf-win{position:fixed;z-index:2147482000;background:#fff;color:#14263c;border:1px solid #9fb3c6;border-radius:12px;box-shadow:0 14px 40px #0005;display:flex;flex-direction:column;resize:both;overflow:hidden;min-width:280px;min-height:160px;max-width:98vw;max-height:96vh}
   .gdf-win:fullscreen{border-radius:0;max-width:none;max-height:none;width:100vw!important;height:100vh!important;resize:none}
   .gdf-head{display:flex;align-items:center;gap:6px;background:#102b48;color:#fff;padding:7px 8px 7px 12px;cursor:move;user-select:none;touch-action:none;font:700 14px/1.3 system-ui,sans-serif}
   .gdf-head span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .gdf-head button{border:0;border-radius:7px;background:#ffffff22;color:#fff;min-width:30px;height:28px;cursor:pointer;font:700 14px system-ui,sans-serif}
-  .gdf-head button:hover{background:#f07628}
+  .gdf-head button:hover{background:#b65200}
   .gdf-body{overflow:auto;padding:10px 12px;flex:1}
   .gdf-win.gdf-cote{top:0!important;right:0!important;left:auto!important;bottom:0!important;width:min(44vw,620px)!important;height:100vh!important;max-height:100vh;border-radius:0;resize:none}
-  @media (min-width:701px){html.gdf-avec-cote body{margin-right:min(44vw,620px)!important}html.gdf-avec-cote .gdf-dock{right:calc(min(44vw,620px) + 14px)}}
+  @media (min-width:701px){html.gdf-avec-cote body{margin-right:min(44vw,620px)!important}html.gdf-avec-cote .gdf-dock{right:min(44vw,620px)}html.gdf-avec-cote .gdf-dock .gdf-txt{display:none}}
   .gdf-win.gdf-min .gdf-body{display:none}.gdf-win.gdf-min{height:auto!important;min-height:0;resize:none}
   .gdf-place{border:2px dashed #9fb3c6;border-radius:10px;padding:8px 10px;color:#53677b;font:500 13.5px system-ui,sans-serif;margin:6px 0}
   .gdf-place button{border:0;background:none;color:#0d628d;font-weight:700;cursor:pointer;text-decoration:underline}
@@ -108,21 +113,25 @@
   // bouton « Ouvrir à côté » dans chaque document, et liste des documents
   const dock = document.createElement('div'); dock.className = 'gdf-dock'; dock.dataset.gfIgnore = '';
   const list = document.createElement('div'); list.className = 'gdf-list'; list.hidden = true;
-  const docsBtn = document.createElement('button'); docsBtn.type = 'button'; docsBtn.className = 'gdf-btn'; docsBtn.hidden = true;
+  const docsBtn = document.createElement('button'); docsBtn.type = 'button'; docsBtn.className = 'gdf-btn'; docsBtn.hidden = true; docsBtn.setAttribute('aria-expanded', 'false');
+  // Icône toujours visible ; texte caché sur petit écran, mais toujours lu par la synthèse vocale.
+  const nommer = (b, ico, txt) => { if (b.dataset.nom === ico + txt) return; b.dataset.nom = ico + txt; const i = document.createElement('span'), t = document.createElement('span'); i.setAttribute('aria-hidden', 'true'); i.textContent = ico; t.className = 'gdf-txt'; t.textContent = ' ' + txt; b.replaceChildren(i, t); b.setAttribute('aria-label', txt); };
+  const lister = o => { list.hidden = !o; docsBtn.setAttribute('aria-expanded', String(o)); if (o) renderList(); };
   const fsBtn = document.createElement('button'); fsBtn.type = 'button'; fsBtn.className = 'gdf-btn'; fsBtn.title = 'Afficher la page en plein écran (Échap pour sortir)';
-  const fsLabel = () => { const t = fsEl() === document.documentElement ? '🗗 Quitter le plein écran' : '⛶ Plein écran'; if (fsBtn.textContent !== t) fsBtn.textContent = t; };
+  const fsLabel = () => { fsEl() === document.documentElement ? nommer(fsBtn, '🗗', 'Quitter le plein écran') : nommer(fsBtn, '⛶', 'Plein écran'); };
   fsBtn.onclick = () => fsToggle(document.documentElement); document.addEventListener('fullscreenchange', fsLabel); fsLabel();
-  docsBtn.onclick = () => { list.hidden = !list.hidden; if (!list.hidden) renderList(); };
-  const pinBtn = document.createElement('button'); pinBtn.type = 'button'; pinBtn.className = 'gdf-btn'; pinBtn.textContent = '📌 Détacher une zone'; pinBtn.title = 'Clique ensuite sur n’importe quel cadre de la page (plan, tableau, consigne…) pour l’ouvrir dans une fenêtre flottante';
+  docsBtn.onclick = () => lister(list.hidden); document.addEventListener('keydown', e => { if (e.key === 'Escape' && !list.hidden) { lister(false); docsBtn.focus(); } });
+  const pinBtn = document.createElement('button'); pinBtn.type = 'button'; pinBtn.className = 'gdf-btn'; nommer(pinBtn, '📌', 'Détacher une zone'); pinBtn.title = 'Clique ensuite sur n’importe quel cadre de la page (plan, tableau, consigne…) pour l’ouvrir dans une fenêtre flottante';
   let pinMode = false, hov = null;
-  const pinOff = () => { pinMode = false; hov?.classList.remove('gdf-hover'); hov = null; document.documentElement.classList.remove('gdf-pin'); pinBtn.textContent = '📌 Détacher une zone'; };
+  const pinOff = () => { pinMode = false; hov?.classList.remove('gdf-hover'); hov = null; document.documentElement.classList.remove('gdf-pin'); nommer(pinBtn, '📌', 'Détacher une zone'); };
   const pickable = t => { const b = t?.closest?.(ZONE); if (!b || b.closest('.gdf-win, .gdf-dock, header, nav, #catalog') || b.matches('main, body, html, #sheet')) return null; return b; };
-  pinBtn.onclick = e => { e.stopPropagation(); if (pinMode) return pinOff(); pinMode = true; document.documentElement.classList.add('gdf-pin'); pinBtn.textContent = '✕ Annuler (clique un cadre)'; };
+  pinBtn.onclick = e => { e.stopPropagation(); if (pinMode) return pinOff(); pinMode = true; document.documentElement.classList.add('gdf-pin'); nommer(pinBtn, '✕', 'Annuler (clique un cadre)'); };
   document.addEventListener('mouseover', e => { if (!pinMode) return; const b = pickable(e.target); if (b === hov) return; hov?.classList.remove('gdf-hover'); hov = b; b?.classList.add('gdf-hover'); }, true);
   document.addEventListener('click', e => { if (!pinMode || e.target.closest('.gdf-dock')) return; e.preventDefault(); e.stopPropagation(); const b = pickable(e.target); pinOff(); if (b) openWin(b); }, true);
   document.addEventListener('keydown', e => { if (pinMode && e.key === 'Escape') pinOff(); });
   dock.append(list, docsBtn, pinBtn, fsBtn);
-  const attach = () => { if (!dock.isConnected) document.body.append(dock); };
+  dock.setAttribute('role', 'toolbar'); dock.setAttribute('aria-label', 'Outils de la page');
+  const attach = () => { if (!dock.isConnected) document.body.append(dock); document.documentElement.classList.add('gdf-barre'); const c = document.getElementById('cfBouton'); if (c && c.parentElement !== dock) { c.classList.add('gdf-btn'); dock.append(c); } };
 
   const ZONE = 'section, article, figure, fieldset, details, table, .card, .panel, .doc, [class*="doc"], [class*="card"], [class*="panel"], div[class]';
   function blocFromHead(h) {
@@ -144,7 +153,7 @@
   function renderList() {
     list.replaceChildren(); const all = docs();
     const h = document.createElement('div'); h.style.cssText = 'padding:6px 10px;font:700 12.5px system-ui;color:#53677b'; h.textContent = 'Ouvrir un document à côté des questions'; list.append(h);
-    for (const d of all) { const b = document.createElement('button'); b.type = 'button'; b.textContent = '📄 ' + titleOf(d); b.onclick = () => { list.hidden = true; openWin(d); }; list.append(b); }
+    for (const d of all) { const b = document.createElement('button'); b.type = 'button'; b.textContent = '📄 ' + titleOf(d); b.onclick = () => { lister(false); openWin(d); }; list.append(b); }
   }
   // « Utilise DR1 et DR2 » : chaque document cité dans une consigne ou une question s'ouvre d'un clic, juste à côté du texte.
   function lier() {
@@ -171,8 +180,8 @@
       }
     }
     lier();
-    docsBtn.hidden = !all.length; const lab = `📄 Documents (${all.length})`; if (docsBtn.textContent !== lab) docsBtn.textContent = lab;
-    if (!all.length) list.hidden = true;
+    docsBtn.hidden = !all.length; nommer(docsBtn, '📄', `Documents (${all.length})`);
+    if (!all.length) lister(false);
   }
   let timer = 0; const later = () => { clearTimeout(timer); timer = setTimeout(scan, 150); };
   const start = () => { scan(); new MutationObserver(later).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'open'] }); }; // RC9 : rescan aussi quand une section cachée devient visible (après connexion)

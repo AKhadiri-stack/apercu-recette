@@ -20,6 +20,7 @@
       .cfLu{outline:3px solid #b55d0a!important;outline-offset:3px}}
     #cfBouton,#cfPanneau button,#cfPanneau select{font:700 15px/1.3 system-ui,sans-serif;min-height:42px;border-radius:10px;cursor:pointer}
     #cfBouton{position:fixed;left:12px;bottom:12px;z-index:2147483100;padding:8px 13px;border:2px solid #fff;background:#14324f;color:#fff;box-shadow:0 3px 12px #0004}
+    #cfBouton.gdf-btn{position:static}html.gdf-barre #cfPanneau{left:auto;right:12px;bottom:56px}
     #cfPanneau{position:fixed;left:12px;bottom:64px;z-index:2147483100;width:min(330px,calc(100vw - 24px));max-height:calc(100vh - 90px);overflow:auto;padding:14px 16px;border-radius:14px;border:1px solid #b9c7d6;background:#fff;color:#14263c;box-shadow:0 10px 34px #0004;font:15px/1.45 system-ui,sans-serif}
     #cfPanneau h2{margin:0 0 8px;font-size:18px;color:#14324f}#cfPanneau label{display:flex;align-items:center;gap:10px;min-height:42px;font-weight:600;color:#14263c}#cfPanneau input{width:22px;height:22px;flex:none;margin:0;display:inline-block}
     #cfPanneau select{width:auto;flex:1;display:inline-block;padding:6px;border:1px solid #7a8da1;background:#fff;color:#14263c}#cfPanneau .cfB{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}#cfPanneau button{border:0;padding:8px 12px;background:#14324f;color:#fff}#cfPanneau button.cfS{background:#e5eef6;color:#14263c}#cfPanneau p{margin:8px 0 0;color:#40566c}
@@ -41,7 +42,7 @@
   }
   function monter() {
     panneau.id = 'cfPanneau'; panneau.hidden = true; panneau.setAttribute('role', 'dialog'); panneau.setAttribute('aria-label', 'Confort de lecture'); regle.id = 'cfRegle'; regle.setAttribute('aria-hidden', 'true');
-    bouton.id = 'cfBouton'; bouton.type = 'button'; bouton.setAttribute('aria-expanded', 'false'); bouton.setAttribute('aria-controls', 'cfPanneau');
+    bouton.id = 'cfBouton'; bouton.replaceChildren(el('span', 'Aa'), el('span', ' Confort', 'gdf-txt')); bouton.setAttribute('aria-label', 'Aa Confort'); bouton.type = 'button'; bouton.setAttribute('aria-expanded', 'false'); bouton.setAttribute('aria-controls', 'cfPanneau');
     const taille = el('select'), lt = el('label', 'Taille du texte'); TAILLES.forEach(([v, t]) => taille.append(new Option(t, v))); taille.value = r.taille; taille.onchange = () => { r.taille = +taille.value; appliquer(); }; lt.append(taille);
     const cases = [['espace', 'Lettres et lignes plus espacées'], ['police', 'Police simple'], ['creme', 'Fond crème'], ['regle', 'Règle de lecture']].map(([k, t]) => { const l = el('label'), c = el('input'); c.type = 'checkbox'; c.checked = r[k]; c.onchange = () => { r[k] = c.checked; appliquer(); }; l.append(c, t); return l; });
     const b = el('div', null, 'cfB'), voix = 'speechSynthesis' in window;
@@ -59,6 +60,7 @@
       e.preventDefault(); e.stopPropagation(); lecture = false; message.textContent = ''; dire(bloc.innerText, bloc);
     }, true);
     document.head.append(style); document.body.append(regle, panneau, bouton); appliquer();
+    const barre = document.querySelector('.gdf-dock'); if (barre) { bouton.classList.add('gdf-btn'); barre.append(bouton); }   // barre commune de fenetres-docs.js
   }
   document.readyState === 'loading' ? addEventListener('DOMContentLoaded', monter) : monter();
   window.GATLConfort = { reglages: () => ({ ...r }) };
