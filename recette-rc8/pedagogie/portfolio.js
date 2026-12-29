@@ -28,13 +28,14 @@ const GATLPortfolio=(()=>{
   const lib=c=>window.CPRO?.libelle(c)||'';
 
   // ---------- impression
-  function html(d,{nom='',classe='',positions=new Map()}={}){
+  function html(d,{nom='',classe='',positions=new Map(),activites=[]}={}){
     const h=GATLFeuille.h,p=GATLFeuille.para;d=normal(d);
     const bloc=(t,v)=>v?.trim()?'<h4>'+h(t)+'</h4>'+p(v):'';
     const comps=Object.keys(d.competences).sort(CPRO.ordre);
     let x='<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>'+h('Portfolio - '+nom)+'</title><style>'+GATLFeuille.CSS+'.couv{min-height:235mm;display:flex;flex-direction:column;justify-content:center;border:2px solid #5aa9e6;border-radius:6mm;padding:15mm;break-after:page}.couv h1{font-size:30pt}.couv p{font-size:15pt}.fiche{border:1px solid #b9dcf6;border-radius:3mm;padding:4mm 5mm;margin:5mm 0}.fiche h3{margin-top:0}</style></head><body>';
     x+='<div class="outils"><button type="button" id="imp">Imprimer / Enregistrer en PDF</button><span>Dans « Destination », choisis « Enregistrer au format PDF ».</span></div>';
     x+='<section class="couv"><p>Portfolio de compétences</p><h1>'+h(nom||'Nom et prénom')+'</h1><p>'+h(classe)+'</p><p>Lycée Château d’Épluches · Saint-Ouen-l’Aumône</p></section>';
+    x+='<h2>Activités enregistrées sur la plateforme</h2>'+(activites.length?'<table><thead><tr><th>Activité</th><th>État</th><th>Compétences travaillées</th></tr></thead><tbody>'+activites.map(a=>'<tr><td>'+h(a.titre)+'</td><td>'+h(a.etat)+'</td><td>'+h(a.codes.join(', ')||'—')+'</td></tr>').join('')+'</tbody></table>':'<p>Aucune activité enregistrée pour le moment.</p>');
     x+='<h2>Mon profil</h2>'+(PROFIL.map(([k,t])=>bloc(t,d.profil[k])).join('')||'<p>À compléter.</p>');
     x+='<h2>Mes compétences</h2>'+(comps.length?'<table><thead><tr><th>Compétence</th><th>Mon avis</th><th>Ma preuve</th>'+(positions.size?'<th>Avis du professeur</th>':'')+'</tr></thead><tbody>'+comps.map(c=>'<tr><td><b>'+h(c)+'</b> '+h(lib(c))+'</td><td>'+h(AUTO[d.competences[c].niveau-1]||'—')+'</td><td>'+h(d.competences[c].preuve||'')+'</td>'+(positions.size?'<td>'+h(positions.has(c)?CPRO.niv(positions.get(c))?.label||'':'')+'</td>':'')+'</tr>').join('')+'</tbody></table>':'<p>À compléter.</p>');
     x+='<h2>Mes missions</h2>'+(d.missions.map(m=>'<section class="fiche"><h3>'+h(m.titre||'Mission')+(m.date?' · '+h(m.date):'')+'</h3>'+(m.resultat?'<p class="note"><b>'+h(m.resultat.nature)+'</b>'+(m.resultat.detail?' · '+h(m.resultat.detail):'')+(m.resultat.competences?'<br>Compétences validées par le professeur : '+h(m.resultat.competences):'')+(m.resultat.propositions?'<br>Niveaux proposés, à confirmer par le professeur : '+h(m.resultat.propositions):'')+'</p>':'')+((m.codes||[]).length?'<p class="note">Compétences : '+h(m.codes.join(', '))+'</p>':'')+MISSION.map(([k,t])=>bloc(t,m[k])).join('')+(m.supplyChain||m.difficultes||m.appuis||m.bilan150?'<h4>Bilan professionnel · E31</h4>'+bloc('Ma place dans la supply chain',m.supplyChain)+bloc('Difficultés rencontrées',m.difficultes)+bloc('Mes points d’appui',m.appuis)+bloc('Découvertes et apprentissages',m.bilan150):'')+'</section>').join('')||'<p>À compléter.</p>');
@@ -68,6 +69,38 @@ const GATLPortfolio=(()=>{
   // compétences validées par le professeur. Une note automatique ou un quiz d'entraînement n'est jamais présenté comme une évaluation.
   const niveaux=l=>l.map(c=>c.competence+' : niveau '+c.level+'/4').join(' · ');
   const derniere=id=>(ctx.attempts||[]).filter(x=>x.mission_id===id).sort((x,y)=>String(y.updated_at||'').localeCompare(String(x.updated_at||'')))[0];
+  // Les traces sont lues dans le suivi existant. Leur présence montre un travail, pas une compétence validée.
+  function activitesEnregistrees(c){
+    if(!c)return [];
+    const parId=new Map(),missions=new Map((c.missions||[]).map(m=>[m.id,m]));
+    for(const a of c.attempts||[]){
+      if(!a?.mission_id||a.mission_id===ID)continue;
+      const ancien=parId.get(a.mission_id);
+      if(ancien&&String(ancien.updated_at||'')>String(a.updated_at||''))continue;
+      parId.set(a.mission_id,a);
+    }
+    const traces=[];
+    for(const [id,a] of parId){
+      const m=missions.get(id),titre=m?.title||c.assignations?.find(x=>x.mission_id===id)?.title||window.CPRO?.IDS?.[id]?.t||id;
+      const codes=[...new Set([...(window.CPRO?.IDS?.[id]?.c||[]),...(a.competences||[]).map(x=>x.competence)].filter(x=>window.CPRO?.estCode(x)))].sort(window.CPRO?.ordre);
+      const note=a.grade&&Number(a.grade.max)>0?' · note publiée : '+new Intl.NumberFormat('fr-FR').format(Number(a.grade.score))+'/'+new Intl.NumberFormat('fr-FR').format(Number(a.grade.max)):'';
+      traces.push({id,titre,etat:(a.status==='submitted'?'Copie rendue':'Travail commencé')+note,codes,date:a.submitted_at||a.updated_at||''});
+    }
+    for(const [id,g] of c.jeux||[]){
+      if(!g?.best||parId.has(id))continue;
+      const titre=missions.get(id)?.title||window.CPRO?.IDS?.[id]?.t||id;
+      traces.push({id,titre,etat:'Entraînement 3D enregistré',codes:(window.CPRO?.IDS?.[id]?.c||[]).filter(x=>window.CPRO?.estCode(x)),date:g.best.updated_at||g.best.at||''});
+    }
+    const vus=new Set(traces.map(x=>x.id));
+    for(const a of c.historique||[]){
+      if(a?.source==='visite'||!a?.titre)continue;
+      const id='H:'+a.source+':'+a.titre;
+      if(vus.has(id)||vus.has(a.titre))continue;
+      vus.add(id);
+      traces.push({id,titre:window.CPRO?.IDS?.[a.titre]?.t||a.titre,etat:'Trace antérieure · '+(a.statut||'activité enregistrée'),codes:(window.CPRO?.IDS?.[a.titre]?.c||[]).filter(x=>window.CPRO?.estCode(x)),date:a.date||''});
+    }
+    return traces.sort((a,b)=>String(b.date).localeCompare(String(a.date))||a.titre.localeCompare(b.titre,'fr'));
+  }
   function preuve(m){
     if(!m?.source||!ctx)return m?.resultat||null;
     if(/^H:/.test(m.source))return {nature:'Trace enregistrée sur la plateforme',detail:m.trace||''};
@@ -84,7 +117,8 @@ const GATLPortfolio=(()=>{
   const codesDe=id=>(window.CPRO?.IDS[id]?.c||[]).filter(CPRO.estCode);
   function dessiner(){
     hote.replaceChildren();
-    const tete=el('div',null,'pf-tete');tete.append(el('h1','Mon portfolio de compétences'),bouton('Imprimer / PDF',()=>{if(!GATLFeuille.ouvrir(html(d,{nom:ctx.user.student.display_name,classe:ctx.user.class?.label||ctx.user.class?.code||'',positions:ctx.positions})))dire('Autorise l’ouverture de fenêtres pour imprimer.');},''));
+    const activites=activitesEnregistrees(ctx);
+    const tete=el('div',null,'pf-tete');tete.append(el('h1','Mon portfolio de compétences'),bouton('Imprimer / PDF',()=>{if(!GATLFeuille.ouvrir(html(d,{nom:ctx.user.student.display_name,classe:ctx.user.class?.label||ctx.user.class?.code||'',positions:ctx.positions,activites})))dire('Autorise l’ouverture de fenêtres pour imprimer.');},''));
     etat=el('p',meta.actif?'Ton portfolio s’enregistre tout seul.':'Ton professeur n’a pas encore activé le portfolio. Tu peux le préparer et l’enregistrer en PDF.','status');etat.setAttribute('role','status');
     hote.append(tete,el('p','Garde une trace de tes compétences et de tes missions. Il te servira pour tes stages, tes oraux et tes entretiens.'),etat);
     const exemples=el('p',null,'pf-preuve');
@@ -93,10 +127,18 @@ const GATLPortfolio=(()=>{
     exemples.append(lien,el('span',' · Ces exemples montrent comment choisir une trace et expliquer un progrès. Ils ne seront pas ajoutés à ton dossier.'));
     hote.append(exemples);
     const sec=(t,aide,ouvert)=>{const s=el('details',null,'pf-sec');s.open=ouvert;s.append(el('summary',t));if(aide)s.append(el('p',aide));hote.append(s);return s;};
+    const auto=sec('Activités enregistrées et compétences travaillées','Ces traces arrivent du suivi de la plateforme. Une activité terminée ne valide pas automatiquement une compétence : ton professeur la positionne.',true);
+    if(ctx.suiviIndisponible)auto.append(el('p','Le suivi des activités est momentanément indisponible. Réessaie plus tard pour voir toutes tes traces.','status'));
+    if(!activites.length)auto.append(el('p',ctx.suiviIndisponible?'Aucune trace affichable tant que le suivi ne répond pas.':'Aucune activité enregistrée pour le moment. Termine une mission puis rouvre ce portfolio.','muted'));
+    else {
+      const codes=[...new Set(activites.flatMap(a=>a.codes).concat([...ctx.positions.keys()]))].sort(CPRO.ordre);
+      if(codes.length)auto.append(el('p','Compétences travaillées : '+codes.map(c=>c+(ctx.positions.has(c)?' (avis du professeur : '+(CPRO.niv(ctx.positions.get(c))?.label||'—')+')':'')).join(' · ')));
+      const liste=el('ul');for(const a of activites){const ligne=el('li');ligne.append(el('strong',a.titre),document.createTextNode(' · '+a.etat+(a.codes.length?' · '+a.codes.join(', '):'')));liste.append(ligne);}auto.append(liste);
+    }
     const s1=sec('1. Mon profil','',true);for(const [k,t,a] of PROFIL)s1.append(zone(d.profil,k,t,a));
     // compétences
     const s2=sec('2. Mes compétences','Choisis ton niveau, puis donne une preuve : un exercice, un geste, un document.',true);
-    const proposees=[...new Set(faites().flatMap(m=>codesDe(m.id)).concat([...ctx.positions.keys()]))].filter(c=>!d.competences[c]).sort(CPRO.ordre);
+    const proposees=[...new Set(activites.flatMap(a=>a.codes).concat([...ctx.positions.keys()]))].filter(c=>!d.competences[c]).sort(CPRO.ordre);
     for(const c of Object.keys(d.competences).sort(CPRO.ordre)){
       const o=d.competences[c],f=el('div',null,'pf-comp');f.append(el('b',c+' · '+lib(c)));{const r=window.GATLReperes?.code(c);if(r)f.append(r);}
       if(ctx.positions.has(c))f.append(el('small','Avis du professeur : '+(CPRO.niv(ctx.positions.get(c))?.label||'—')));
@@ -172,6 +214,6 @@ const GATLPortfolio=(()=>{
   }
   async function fermer(){const ok=await sauver();if(ok===false&&!confirm('Ton portfolio n’est pas encore enregistré. Te déconnecter quand même ?'))return false;clearTimeout(timer);ctx=d=meta=null;modifie=false;const n=document.getElementById('eleveOnglets');if(n){n.hidden=true;vue('exercices');}for(const x of ['portfolio','memosEleve','documentsEleve'])document.getElementById(x)?.replaceChildren();return true;}
   document.addEventListener('visibilitychange',()=>{if(document.hidden)sauver();});
-  return {ID,CONTENU,AUTO,html,resume,donnees,fermer,vide};
+  return {ID,CONTENU,AUTO,html,resume,donnees,fermer,vide,activitesEnregistrees};
 })();
 window.GATLPortfolio=GATLPortfolio;
