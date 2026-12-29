@@ -25,7 +25,7 @@
   .pfmp-retard{border-left:5px solid #b65200}
   .pfmp-feuille{display:none}
   @media print{
-    @page{margin:14mm}
+    @page{size:A4;margin:14mm}
     .pfmp-nav,.pfmp-outils,.pfmp-alerte{display:none!important}
     body.pfmp-impression{background:#fff!important;padding:0!important}
     body.pfmp-impression>*:not(.pfmp-feuille){display:none!important}

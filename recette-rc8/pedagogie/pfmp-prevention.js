@@ -36,14 +36,28 @@
       h('3. Description d’une situation à risque'), ...(total(D.description, DESCRIPTION) ? texte(D.description, DESCRIPTION) : rien('À compléter.')),
       h('4. Écrit réflexif sur les protocoles'), ...(total(D.reflexion, REFLEXION) ? texte(D.reflexion, REFLEXION) : rien('À compléter.'))];
   }
-  /* Nombre de pages : la feuille est mesurée hors écran à la largeur utile d'une page A4 (182 mm), avec 8 % de marge : comparé au vrai PDF, il en faut 6 à 7. */
+  /* Nombre de pages : la feuille est posée hors écran avec les mesures de l'impression, puis coupée en pages A4 comme le fait le navigateur :
+     un paragraphe garde au moins trois lignes de chaque côté, un titre reste avec la suite, une ligne de tableau n'est pas coupée. */
   function mesure() {
     const f = el('div', null, 'pfmp-feuille'); f.style.cssText = 'display:block;position:absolute;left:-9999px;top:0;width:182mm;font:11pt/1.45 "Segoe UI",Arial,sans-serif;visibility:hidden'; f.setAttribute('aria-hidden', 'true');
     for (const b of blocs()) f.append(b instanceof Node ? b : el(...b));
-    f.querySelectorAll('p').forEach(x => x.style.cssText = 'margin:0 0 2mm;white-space:pre-wrap;overflow-wrap:anywhere'); f.querySelectorAll('h1').forEach(x => x.style.cssText = 'font-size:19pt;margin:0 0 2mm'); f.querySelectorAll('h2').forEach(x => x.style.cssText = 'font-size:12.5pt;margin:5mm 0 1.5mm;padding-bottom:1mm');
+    f.querySelectorAll('p').forEach(x => x.style.cssText = 'margin:0 0 2mm;white-space:pre-wrap;overflow-wrap:anywhere'); f.querySelectorAll('h1').forEach(x => x.style.cssText = 'font-size:19pt;margin:0 0 2mm;letter-spacing:normal'); f.querySelectorAll('h2').forEach(x => x.style.cssText = 'font-size:12.5pt;margin:5mm 0 1.5mm;padding-bottom:1mm;border-bottom:1.5px solid;letter-spacing:normal');
     f.querySelectorAll('table').forEach(x => x.style.cssText = 'width:100%;table-layout:fixed;border-collapse:collapse;font-size:9.5pt;margin:0 0 3mm'); f.querySelectorAll('td,th').forEach(x => x.style.cssText = 'border:1px solid;padding:1.5mm 2mm;white-space:pre-wrap;overflow-wrap:break-word');
-    document.body.append(f); const mm = f.getBoundingClientRect().width / 182, haut = f.getBoundingClientRect().height * 1.08 / mm / 269; let part = 0; const parts = [0, 0, 0, 0, 0]; for (const x of f.children) { if (x.tagName === 'H2') part++; parts[part] += x.getBoundingClientRect().height * 1.08 / mm / 269; }
-    f.remove(); const texte = Math.max(1, Math.ceil(haut)), ajout = (national() ? D.rendu.modele : 0) + D.rendu.annexes; return { texte, ajout, total: texte + ajout, haut, parts };
+    document.body.append(f); const boite = x => x.getBoundingClientRect(), H = boite(f).width / 182 * 269, L = [...f.children], parts = [0, 0, 0, 0, 0]; let page = 1, y = 0, part = 0, bas = boite(f).top;
+    const ligne = x => parseFloat(getComputedStyle(x).lineHeight), nb3 = x => { const n = Math.round(boite(x).height / ligne(x)); return n < 6 ? n : 3; };       // moins de six lignes : jamais coupé
+    const debut = x => !x ? 0 : x.tagName === 'TABLE' ? boite(x.rows[0]).height + (x.rows[1] ? boite(x.rows[1]).height : 0) : x.tagName === 'P' ? nb3(x) * ligne(x) : boite(x).height;
+    const suivante = () => { page++; y = 0; };
+    L.forEach((x, i) => {
+      const b = boite(x), saut = Math.max(0, b.top - bas); bas = b.bottom; if (x.tagName === 'H2') part++; parts[part] += b.height / H; let ecart = y ? saut : 0;
+      if (x.tagName === 'P') {
+        const l = ligne(x); let n = Math.round(b.height / l);
+        for (;;) { let k = Math.floor((H - y - ecart) / l + .01); if (k >= n) { y += ecart + n * l; break; } if (n - k < 3) k = n - 3; if (k < 3) k = 0; if (!k && !y) { y = n * l; break; } n -= k; suivante(); ecart = 0; }
+      } else if (x.tagName === 'TABLE') {
+        const [tete, ...R] = [...x.rows].map(r => boite(r).height); y += ecart; if (y + debut(x) > H && y) suivante(); y += tete;
+        for (const h of R) { if (y + h > H + .5 && y > tete) { suivante(); y = tete; } y += h; while (y > H + .5) { page++; y -= H; } }
+      } else { const s = L[i + 1], apres = x.tagName === 'H2' && s ? boite(s).top - b.bottom + debut(s) : 0; if (y && y + ecart + b.height + apres > H + .5) { suivante(); ecart = 0; } y += ecart + b.height; }
+    });
+    f.remove(); const ajout = (national() ? D.rendu.modele : 0) + D.rendu.annexes; return { texte: page, ajout, total: page + ajout, haut: page - 1 + y / H, parts };
   }
   const pages = () => mesure().total;
   /* Trop long : combien de mots retirer, et où. On ne propose jamais de descendre sous 300 mots. */

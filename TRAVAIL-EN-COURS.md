@@ -162,6 +162,7 @@ Les scripts sont dans `outils-recette/`, à lancer depuis la racine. Playwright 
 | `interface-3d.cjs CEL`, puis `NOR` | Fiche courte, une consigne, un compteur |
 | `carte-mission.cjs` | Carte « Ta mission » réduite après lecture, par entreprise |
 | `dossier-prevention.cjs` | Dossier E31, pages comparées au PDF, schéma à la souris, au doigt et au clavier |
+| `pages-prevention.cjs` | Pages annoncées comparées au PDF A4, 102 dossiers fictifs |
 | `tableur.py`, puis `tableur.py verifier` | Fabrique ou vérifie les fichiers Excel de l'exercice (à relancer si les mouvements changent) |
 
 ## Lot 19 · améliorations 1 à 5, 9 et 10 (29/12/2026)
@@ -172,6 +173,8 @@ Demande d'Alix : ces sept améliorations seulement, sur cette branche. Le n° 6 
 - N° 9 et 10 : deux situations de plus dans `modules-entrepot/situations-donnees.js`, fichiers dans `modules-entrepot/fichiers/`. Leurs notes ne sont pas reçues par la base.
 
 - Dossier E31 : tableaux présentés comme brouillons, validé par Alix le 29/12/2026 pour l'exemple Noroît seulement. **Ne pas utiliser pour l'épreuve avant d'avoir le modèle national** (circulaire et annexes demandées par Alix) ; ajuster alors l'export.
+
+- Reste à essayer sur un vrai poste : classeurs dans Excel, voix anglaise.
 
 ## 4. Prochaine action
 
