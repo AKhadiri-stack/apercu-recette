@@ -49,7 +49,13 @@ Choisies par Alix parmi 13 propositions. Le n° 6 (conduite 3D) n'est pas dével
 | 9 | Situation « Lire un document de transport en anglais » | `situations.cjs` : 20/20 et 0/20, reprise, PDF | Oui (palette manquante) | Oui (cartons mouillés) |
 | 10 | Situation « Suivre un stock avec un tableur », fichiers `.xlsx` et CSV | `tableur.py` relit les fichiers et recalcule les réponses ; `situations.cjs` | Oui | Oui |
 
-**Dossier de prévention.** La reprise remplace le nom de l'entreprise par « Entreprise A », « Entreprise B ». Un nom présent dans le carnet, ou « M. » et « Mme » suivis d'un nom, est signalé avant l'impression. Un nom écrit autrement peut passer : la relecture reste nécessaire. Nombre de pages annoncé et nombre de pages du PDF identiques sur trois essais (2, 2 et 16 pages). Le tableau des PFMP n'est pas le modèle national visé par l'établissement : l'élève doit le recopier dessus.
+**Dossier de prévention.** La reprise remplace le nom de l'entreprise par « Entreprise A », « Entreprise B ». Un nom présent dans le carnet, ou « M. » et « Mme » suivis d'un nom, est signalé avant l'impression. Un nom écrit autrement peut passer : la relecture reste nécessaire. Pages annoncées comparées au vrai PDF sur 15 longueurs, de 2 à 11 pages : jamais moins que le PDF, parfois une de plus près d'un changement de page.
+
+**Après relecture d'Alix (29/12/2026).**
+
+- *Plus de 10 pages* : la page dit combien de mots retirer, dans quelle partie et par quelle réponse commencer, sans descendre sous 300 mots. Essai : conseil suivi, le PDF passe à 10 pages. Les annexes et le modèle national joints sont comptés. L'impression reste possible pour relire.
+- *Modèle national* : l'arrêté l'impose pour **les deux tableaux** (PFMP et situations observées), sans en donner les colonnes. Il est absent des parties lues du guide d'accompagnement de mars 2025 et de la page du CERPEG ; la circulaire 2025 concerne l'ancien diplôme. **À fournir par le lycée ou l'inspection.** En attendant : cases vides signalées, tableaux à copier vers Word ou Google Docs, et choix « Je joins le modèle national rempli », qui retire les tableaux d'essai du PDF.
+- *Corrigé du tableur, Noroît* : PN-1756 (22 pour un seuil de 25), PN-2055 (40 pour 60) et PN-2356 (18 pour 20), comme trouvé par Alix. Ouverture dans Excel non essayée.
 
 **Schéma.** Souris, doigt ou clavier. Il est rangé dans le même champ qu'avant : un ancien texte est conservé et devient la phrase d'explication.
 

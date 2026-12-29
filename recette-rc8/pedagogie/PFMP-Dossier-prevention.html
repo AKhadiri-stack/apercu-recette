@@ -11,6 +11,7 @@ label{display:block;font-weight:650}label small{display:block;font-weight:400;co
 textarea{resize:vertical;min-height:96px}.guide label{margin:12px 0}.compte{font-weight:700;margin:6px 0}.compte.ok{color:#1f6b3b}.compte.non{color:#8a3d00}
 button{font:inherit;font-weight:700;color:#fff;background:#145c9e;border:0;border-radius:7px;padding:9px 14px;min-height:44px;cursor:pointer}
 .controle{list-style:none;padding:0;margin:8px 0}.controle li{padding:8px 12px;margin:6px 0;border-left:5px solid #b65200;background:#fff6e8;border-radius:8px}.controle li.ok{border-color:#25753f;background:#edf8f1}
+.controle .conseil{border:0;background:none;padding:2px 0;margin:2px 0;list-style:disc}.controle ul{margin:4px 0 0 22px;padding:0}.rendu{border:1px solid #c9dada;border-radius:10px;padding:10px 14px;margin:12px 0;min-width:0}.rendu legend{font-weight:700;padding:0 6px}
 .exemple{position:sticky;top:0;z-index:5;background:#fff6e8;border:2px solid #b65200;border-radius:10px;padding:10px 12px;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}.exemple p{margin:0}
 @media(max-width:560px){main{padding:14px 10px 90px}header,.panel{padding:14px}.exemple{position:static}}
 </style><link rel="stylesheet" href="charte-gatl.css"><script src="pfmp-commun.js"></script><script src="prevention-exemples.js"></script></head>
@@ -20,12 +21,17 @@ button{font:inherit;font-weight:700;color:#fff;background:#145c9e;border:0;borde
 <p>Tu prépares ici le dossier de l’épreuve E31 du bac pro Métiers de la logistique : 10 pages au maximum. Avance partie par partie, tout est gardé.</p>
 <p class="attention"><strong>Aucun vrai nom</strong> · N’écris ni nom d’entreprise, ni nom de personne, ni nom de client. Écris « l’entreprise A », « mon tuteur », « un cariste ». Pour l’instant, entraîne-toi avec des informations inventées.</p>
 <div class="pfmp-outils" id="exemples"></div></header>
-<section class="panel"><h2>1. Le tableau de mes PFMP</h2><p>Une ligne par période, de la seconde à la terminale. Ton lycée te donnera le modèle national à faire viser : recopie alors ce tableau dessus.</p>
+<section class="panel"><h2>1. Le tableau de mes PFMP</h2><p>Une ligne par période, de la seconde à la terminale.</p>
 <div class="pfmp-outils" id="zoneReprise"><button type="button" id="reprise">Reprendre mon carnet PFMP</button></div><p id="info" role="status" class="muted"></p><div id="pfmp"></div></section>
 <section class="panel"><h2>2. Les situations que j’ai observées</h2><p>Pour chaque PFMP, note un thème ou une situation de prévention : circulation, chute, port de charge, produit dangereux, EPI…</p><div id="situations"></div></section>
 <section class="panel guide"><h2>3. Une situation à risque</h2><p>Choisis une seule situation, vécue ou observée. Réponds aux cinq questions avec des phrases complètes. Il faut 300 mots au minimum pour toute la partie.</p><div id="description"></div><p class="compte" id="mots-description" role="status"></p></section>
 <section class="panel guide"><h2>4. Les protocoles : ce que j’en pense</h2><p>Explique une règle de sécurité appliquée, ou une règle à améliorer. Il faut 300 mots au minimum.</p><div id="reflexion"></div><p class="compte" id="mots-reflexion" role="status"></p></section>
 <section class="panel"><h2>5. Vérifier et rendre</h2><ul class="controle" id="controle"></ul>
+<fieldset class="rendu"><legend>Mes deux tableaux et mes annexes</legend><p>Pour l’épreuve, le tableau des PFMP et celui des situations se rendent sur le modèle national. Ton lycée te le donne et vise celui des PFMP. Les tableaux de cette page servent à les préparer.</p>
+<div class="pfmp-outils"><button type="button" class="leger" id="copier1">Copier le tableau des PFMP</button><button type="button" class="leger" id="copier2">Copier le tableau des situations</button></div><p id="copie" role="status" class="muted"></p>
+<div class="fields"><label>Dans mon PDF<select id="mode"><option value="gatl">Je garde les tableaux de cette page (entraînement)</option><option value="national">Je joins le modèle national rempli</option></select></label>
+<label id="zoneModele">Pages du modèle national<input type="number" id="modele" min="0" max="20" inputmode="numeric"></label><label>Pages d’annexes que j’ajoute<input type="number" id="annexes" min="0" max="20" inputmode="numeric"></label></div></fieldset>
+<p class="attention" id="trop" role="status" hidden></p>
 <div class="pfmp-outils"><button type="button" id="pdf">Imprimer / Enregistrer en PDF</button></div>
 <p class="muted">Ces repères comptent les mots et les pages. Ils ne jugent pas ton texte : ton professeur le relit et l’évalue. Écris ton nom à la main sur la version imprimée.</p>
 <details><summary>Ce que demande l’épreuve</summary><p>Situation 2 de l’épreuve E31 : elle compte pour 30 % de la note de E31. Le dossier contient le tableau des PFMP, le tableau des situations observées, la description d’une situation à risque (300 mots au moins) et un écrit réflexif sur les protocoles (300 mots au moins). Les annexes comptent dans les 10 pages. Source : arrêté du 8 janvier 2025.</p>
