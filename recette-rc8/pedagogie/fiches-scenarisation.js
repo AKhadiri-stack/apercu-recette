@@ -20,6 +20,9 @@
     // Cas du quai : la fiche vient du module que joue l'élève, pas d'une copie.
     const u = URL.createObjectURL(new Blob([P.modules['@cel/js/casquai3d.js']], { type: 'text/javascript' })), Q = await import(u); URL.revokeObjectURL(u);
     for (const id of Object.keys(Q.CAS_QUAI)) L.push(deFiche('Simulations 3D au quai', { ...Q.ficheCas(id), entreprise: DEUX + ', au choix' }));
+    // Exercices notés de conduite : rampe, temps imparti, gerbeur. Même principe, même source que l'élève.
+    const v = URL.createObjectURL(new Blob([P.modules['@cel/js/exosconduite3d.js']], { type: 'text/javascript' })), X = await import(v); URL.revokeObjectURL(v);
+    for (const id of Object.keys(X.EXOS)) L.push(deFiche('Conduite 3D · rampe, temps et gerbeur', { ...X.ficheExo(id), entreprise: DEUX + ', au choix' }));
   } catch { manques.push('missions 3D'); }
   for (const [id, m] of Object.entries(S.MODULES)) L.push(deFiche(m.entreprise ? 'CAP R · relation client' : 'Modules d’entraînement', { ...m, id, titre: S.titreModule(id),
     contexte: m.contexte.replace('@', DEUX), consignes: 1, documents: ['Données affichées à l’écran, renouvelées à chaque série'], etapes: ['Lire la situation', 'Répondre', 'Vérifier et corriger'], bareme: 'Note sur 20 calculée par le module', corrige: 'Affiché après vérification',

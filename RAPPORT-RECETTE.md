@@ -14,6 +14,7 @@ Branche `recette/depuis-main`, créée depuis `main` (`b09444b`) à la demande d
 | Arrivée du camion en marche arrière | Oui | Oui | Images et contrôle des obstacles fixes | Aucune | Fait |
 | Déchargement latéral ouvert depuis le portail | Oui | Oui | Mission complète avec un élève fictif, note envoyée une fois | Réelle et simulée | Fait, note reçue par `gatl-dev` |
 | Missions en rayonnage (ENGIN-1 à 4) | Oui | Corrigé | 48 démarrages sur 48 par site | Aucune | Fait |
+| Conduite 3D notée : rampe, temps imparti, gerbeur (n° 6) | Oui | Oui | 5 missions, sans faute et avec fautes, 20 parcours sur 20 | Aucune | Fait sur PC, **essai sur Chromebook obligatoire avant toute mise en ligne** ; notes gardées sur l'ordinateur |
 | Quai arrière : charger, décharger | Oui | Oui | Chargement et déchargement joués jusqu'au bilan (20/20) | Aucune | Fait |
 | Vues 3D (5 vues) | Vue « Suivi » corrigée | Inchangé | Contrôle visuel | Aucune | Fait |
 | Onze situations professionnelles, dont anglais et tableur | Oui | Oui | 20/20, 0/20, reprise, PDF ; note envoyée une seule fois | Réelle et simulée | Fait ; 1 situation envoyée à la vraie base ; les deux nouvelles restent sur l’ordinateur |
@@ -34,6 +35,44 @@ Branche `recette/depuis-main`, créée depuis `main` (`b09444b`) à la demande d
 | Bilan PDF d'un exercice 3D | Oui | Oui | Mission latérale, 1 page | Aucune | Fait |
 
 « Base utilisée » : **réelle** = `gatl-dev` a répondu ; **simulée** = le script d'essai répond à la place du serveur ; **aucune** = la fonction n'envoie rien, ou l'envoi n'a pas été essayé.
+
+## Conduite 3D notée (n° 6, lot 20, 29/12/2026)
+
+Demande d'Alix : développer les trois exercices sur la branche de test, essayer sur PC, vérifier la fluidité sur Chromebook **avant toute mise en ligne**. Rien n'est publié, aucune base touchée.
+
+| Exercice | Contenu | Compétences (provisoires) |
+|---|---|---|
+| Rampe | 4 passages au chariot frontal : à vide puis en charge. Sens, allure, trajectoire, fourches | C4.2.3 |
+| Temps imparti | 2 palettes, arrêt au STOP. Temps affiché, 3 niveaux. Aucun point de temps en cas de faute de sécurité | C4.2.6, C4.2.2 |
+| Gerbeur au sol | Prise, passage entre les plots, dépose, stationnement fourches au sol | C4.3.1, C4.4.1 |
+| Gerbeur, pile | 3 charges au plus, gerbage puis dégerbage. La palette du dessous est refusée | C4.3.1 |
+| Gerbeur, palettier | 3 palettes, 3 niveaux, plaque de charge à lire | C4.3.1 |
+
+Chaque mission est notée sur 20, donne un bilan à imprimer au nom de l'entreprise et reprend les erreurs une par une. Entrée : menu J, « Exercices notés de conduite ». Le professeur y règle aussi le temps conseillé de 21 missions, **sur son ordinateur seulement**.
+
+### Essais (PC sans carte graphique, temps accéléré, serveur absent ou simulé)
+
+- `exos-conduite.cjs` : 5 missions × 2 entreprises × 2 parcours. Sans faute : 20/20 partout. Avec fautes volontaires : points perdus et erreurs revues partout.
+- `exos-portail.cjs`, deux entreprises : élève fictif, bonne entreprise, cinq notes gardées sans aucun envoi, exercice fermé par le professeur non lancé, réglage du temps.
+- Missions existantes rejouées après l'ajout : quai arrière, quatre cas du quai (un essai chacun, deux par entreprise), déchargement latéral (Château), exercices courts du quai, démarrage des missions en rayonnage (48 sur 48 par site), interface, téléphone, obstacles, personnages. Aucun échec.
+- Défaut trouvé et corrigé : au Château, un collègue se tenait devant l'emplacement choisi et bloquait le gerbeur. La mission se joue maintenant en E-06.
+
+### Coût d'affichage
+
+`exos-cout.cjs`, mêmes caméras pour toutes les missions : au plus 7 % de triangles et 12 % d'appels de dessin en plus que la mission « charger un camion ». Le gerbeur et son conducteur comptent 50 objets, contre 71 pour le chariot frontal. Cela ne prédit pas la fluidité d'un Chromebook.
+
+### Limites
+
+- Les fiches et la manœuvre assistée ont été jouées par un programme. Entre deux manœuvres, l'engin est replacé. Seuls les passages de la rampe, le premier gerbage, les plots, le STOP et le stationnement sont conduits aux touches. Un trajet complet par une personne reste à faire.
+- Le professeur ne peut pas encore ouvrir ou fermer ces exercices depuis le portail : ils ne sont pas dans son catalogue. Les notes en base demandent un accord séparé.
+- Le temps réglé par le professeur ne suit pas sur les ordinateurs des élèves.
+
+### Choix à valider par Alix
+
+- 5 km/h au plus sur la rampe ; temps de l'exercice chronométré : 8, 6 ou 4 min 30.
+- Plaque de charge fictive : 1 200, 1 000 et 600 kg.
+- Sens **en charge** : palette vers le haut, d'après [INRS ED 766](https://inrs.fr/dam/jcr:0747609d-ee27-4fce-87b4-36669b22f035/ed766.pdf). Sens **à vide** : fourches vers le bas, d'après le [CCHST](https://www.cchst.ca/oshanswers/safety_haz/forklift/control.pdf), organisme canadien. L'INRS lu ne donne pas de règle à vide : à confirmer avec le formateur CACES.
+- La grille officielle R489 catégorie 1B n'a pas été trouvée en ligne : ces missions n'en sont pas une copie.
 
 ## Améliorations 1 à 5, 9 et 10 (lot 19, 29/12/2026)
 
@@ -245,7 +284,7 @@ Texte, grand tableau, schéma, exercice long, copie remplie, corrigé séparé, 
 
 ## 7. Exercices scénarisés
 
-Les neuf nouvelles situations, 73 dossiers et 18 modules. Une fiche professeur couvre chacune des 118 activités retenues. Neuf dossiers restent liés au Château par leur énoncé.
+Les neuf nouvelles situations, 73 dossiers et 18 modules. Une fiche professeur couvre chacune des 130 activités retenues. Neuf dossiers restent liés au Château par leur énoncé.
 
 Les 5 modules CAP-R ont aussi leur carte de mission. Le plateau technique 3D garde sa propre présentation des missions.
 

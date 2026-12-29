@@ -163,12 +163,16 @@ Les scripts sont dans `outils-recette/`, à lancer depuis la racine. Playwright 
 | `carte-mission.cjs` | Carte « Ta mission » réduite après lecture, par entreprise |
 | `dossier-prevention.cjs` | Dossier E31, pages comparées au PDF, schéma à la souris, au doigt et au clavier |
 | `pages-prevention.cjs` | Pages annoncées comparées au PDF A4, 102 dossiers fictifs |
+| `exos-conduite.cjs CEL\|NOR MISSION bien\|fautes` | Exercices notés de conduite, joués jusqu'au bilan (rampe, chrono, gerbeur-sol, gerbeur-pile, gerbeur-rack) |
+| `exos-portail.cjs CEL\|NOR` | Les mêmes par un élève fictif : aucun envoi, fermeture, réglage du temps |
+| `exos-cout.cjs` | Coût d'affichage des exercices, à caméra égale |
+| `essai-chromebook.py SORTIE.html` | Refait le fichier d'essai de fluidité (hors dépôt) |
 | `essai-anglais.py SORTIE.html` | Exercice d'anglais en un seul fichier, à ouvrir en local pour écouter la voix |
 | `tableur.py`, puis `tableur.py verifier` | Fabrique ou vérifie les fichiers Excel de l'exercice (à relancer si les mouvements changent) |
 
 ## Lot 19 · améliorations 1 à 5, 9 et 10 (29/12/2026)
 
-Demande d'Alix : ces sept améliorations seulement, sur cette branche. Le n° 6 attend l'essai sur Chromebook, les autres restent en attente. Détail et preuves dans `RAPPORT-RECETTE.md`.
+Demande d'Alix : ces sept améliorations seulement, sur cette branche. Le n° 6 a été fait ensuite (lot 20), les autres restent en attente. Détail et preuves dans `RAPPORT-RECETTE.md`.
 
 - N° 5 : `pedagogie/PFMP-Dossier-prevention.html`, `pfmp-prevention.js`, `prevention-exemples.js`, `schema-chaine.js` (aussi dans `portfolio.js` et `PFMP-Carnet.html`).
 - N° 9 et 10 : deux situations de plus dans `modules-entrepot/situations-donnees.js`, fichiers dans `modules-entrepot/fichiers/`. Leurs notes ne sont pas reçues par la base.
@@ -176,6 +180,15 @@ Demande d'Alix : ces sept améliorations seulement, sur cette branche. Le n° 6 
 - Dossier E31 : tableaux présentés comme brouillons, validé par Alix le 29/12/2026 pour l'exemple Noroît seulement. **Ne pas utiliser pour l'épreuve avant d'avoir le modèle national** (circulaire et annexes demandées par Alix) ; ajuster alors l'export.
 
 - Classeurs ouverts dans Excel par Alix le 29/12/2026 : tout est bon. Voix anglaise : une phrase entendue par Alix, bien prononcée (entreprise non précisée, mots clés non confirmés).
+
+## Lot 20 · conduite 3D notée, n° 6 (29/12/2026)
+
+Demande d'Alix : développer sans attendre l'essai, sur cette branche. **Aucune mise en ligne avant l'essai de fluidité sur Chromebook** (semaine du 04/01/2027).
+
+- Textes, questions, barème et temps : `@cel/js/exosconduite3d.js`. Moteur : `jeu3d.js`, partie `setupExo`. Gerbeur : `engins3d.js`.
+- Notes gardées sur l'ordinateur (`cel:3d:cas-quai`) ; temps du professeur dans `cel:3d:temps-conseilles`.
+- Au Château, ne pas placer d'exercice devant E-08 : un collègue s'y tient et arrête l'engin.
+- Reste : essai Chromebook, conduite complète par une personne, choix d'Alix (voir le rapport), catalogue du portail et base (accord séparé).
 
 ## 4. Prochaine action
 
