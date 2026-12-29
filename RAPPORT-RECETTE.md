@@ -57,7 +57,7 @@ Choisies par Alix parmi 13 propositions. Le n° 6 (conduite 3D) n'est pas dével
 - *Modèle national* : l'arrêté l'impose pour **les deux tableaux** (PFMP et situations observées), sans en donner les colonnes. Il est absent des parties lues du guide d'accompagnement de mars 2025 et de la page du CERPEG ; la circulaire 2025 concerne l'ancien diplôme. **Alix demande la circulaire nationale et ses annexes au lycée ou à l'inspection ; l'export sera ajusté ensuite.** En attendant, les deux tableaux portent la mention « brouillon de préparation » à l'écran et dans le PDF : cases vides signalées, tableaux à copier vers Word ou Google Docs, et choix « Je joins le modèle national rempli », qui retire les tableaux d'essai du PDF.
 - *Validation d'Alix (29/12/2026)* : la mention « brouillon » est validée **pour l'exemple Noroît seulement**. L'exemple du Château d'Épluches n'a pas encore été relu par Alix. **Le modèle national reste à obtenir avant tout usage pour l'épreuve.**
 - **Essai réel fait par Alix (29/12/2026)** : les classeurs de Noroît et du Château d'Épluches s'ouvrent dans Excel ; tri des mouvements, dates et accents corrects.
-- *Reste à essayer sur un vrai poste* : la voix anglaise, avec le fichier autonome fabriqué par `essai-anglais.py` (ni base, ni réseau).
+- **Essai réel fait par Alix (29/12/2026)** : fichier autonome (`essai-anglais.py`, ni base, ni réseau) ouvert dans un navigateur ; une phrase anglaise entendue, correctement prononcée. Entreprise non précisée ; l'autre phrase et les mots clés ne sont pas notés comme écoutés. Chromebook non essayé.
 - *Corrigé du tableur, Noroît* : PN-1756 (22 pour un seuil de 25), PN-2055 (40 pour 60) et PN-2356 (18 pour 20), comme trouvé par Alix.
 
 **Schéma.** Souris, doigt ou clavier. Il est rangé dans le même champ qu'avant : un ancien texte est conservé et devient la phrase d'explication.
@@ -69,7 +69,7 @@ Choisies par Alix parmi 13 propositions. Le n° 6 (conduite 3D) n'est pas dével
 - La base ne connaît pas encore `situation-anglais` et `situation-tableur` : leurs notes restent sur l'ordinateur et le bilan s'imprime. Les recevoir demande un accord séparé d'Alix.
 - Compétences **provisoires**, affichées « à confirmer » : C1.3.2 et C1.4.2 pour l'anglais, C1.6.1 pour le tableur.
 - La réserve en anglais et le message à la responsable ne sont pas notés par la machine : le professeur les apprécie.
-- La voix anglaise est celle de l'ordinateur. Non écoutée pendant les essais ; sans voix anglaise, la page le dit et le texte reste lisible.
+- La voix anglaise est celle de l'ordinateur. Une phrase écoutée par Alix sur un vrai ordinateur ; sans voix anglaise, la page le dit et le texte reste lisible.
 - Les fichiers `.xlsx` ont été ouverts dans Excel par Alix, pas dans Google Sheets.
 - Contraste : trois signalements restants, sur des pages archivées (`test-inventaire-20261211`, non modifiées) et sur le « 27 » du bus, posé en réalité sur une vitre foncée.
 - Essais simulés seulement : ni vrai Chromebook, ni vrai téléphone, ni impression papier.

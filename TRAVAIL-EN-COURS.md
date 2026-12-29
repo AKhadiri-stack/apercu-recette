@@ -175,7 +175,7 @@ Demande d'Alix : ces sept améliorations seulement, sur cette branche. Le n° 6 
 
 - Dossier E31 : tableaux présentés comme brouillons, validé par Alix le 29/12/2026 pour l'exemple Noroît seulement. **Ne pas utiliser pour l'épreuve avant d'avoir le modèle national** (circulaire et annexes demandées par Alix) ; ajuster alors l'export.
 
-- Classeurs ouverts dans Excel par Alix le 29/12/2026 : tout est bon. Reste à essayer : la voix anglaise.
+- Classeurs ouverts dans Excel par Alix le 29/12/2026 : tout est bon. Voix anglaise : une phrase entendue par Alix, bien prononcée (entreprise non précisée, mots clés non confirmés).
 
 ## 4. Prochaine action
 
