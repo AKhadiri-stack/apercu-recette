@@ -29,10 +29,10 @@
   const lignesPfmp = () => D.pfmp.map((x, i) => [`PFMP ${i + 1}${x.annee ? '\n' + x.annee : ''}`, x.debut || x.fin ? `du ${P.jour(x.debut)}\nau ${P.jour(x.fin)}` : '', [x.organisation, x.service].filter(Boolean).join('\n'), x.activites]);
   const T1 = ['PFMP', 'Dates', 'Entreprise et service', 'Activités'], T2 = ['PFMP', 'Thème', 'Situation observée'], lignesSitu = () => D.situations.map(x => [x.pfmp, x.theme, x.situation]);
   function blocs() {
-    const T = P.tableau, texte = (o, Q) => Q.filter(([k]) => (o[k] || '').trim()).map(([k]) => ['p', o[k].trim()]), rien = t => [['p', t]], JOINT = 'Voir le modèle national visé par l’établissement, joint au dossier.', h = t => ['h2', t];
+    const T = P.tableau, texte = (o, Q) => Q.filter(([k]) => (o[k] || '').trim()).map(([k]) => ['p', o[k].trim()]), rien = t => [['p', t]], JOINT = 'Voir le modèle national visé par l’établissement, joint au dossier.', BROUILLON = 'Brouillon de préparation : ce tableau n’est pas le modèle national.', h = t => ['h2', t];
     return [['h1', 'Dossier de prévention des risques et des dangers'], ['p', exemple ? 'Exemple fictif · ' + exemple : 'Nom et prénom : ........................................   Classe : ....................'], ['p', 'Baccalauréat professionnel Métiers de la logistique · Épreuve E31, situation 2'],
-      h('1. Tableau récapitulatif des PFMP'), ...(national() ? rien(JOINT) : D.pfmp.length ? [T(T1, lignesPfmp())] : rien('À compléter.')),
-      h('2. Situations observées'), ...(national() ? rien(JOINT) : D.situations.length ? [T(T2, lignesSitu())] : rien('À compléter.')),
+      h('1. Tableau récapitulatif des PFMP'), ...(national() ? rien(JOINT) : D.pfmp.length ? [['p', BROUILLON], T(T1, lignesPfmp())] : rien('À compléter.')),
+      h('2. Situations observées'), ...(national() ? rien(JOINT) : D.situations.length ? [['p', BROUILLON], T(T2, lignesSitu())] : rien('À compléter.')),
       h('3. Description d’une situation à risque'), ...(total(D.description, DESCRIPTION) ? texte(D.description, DESCRIPTION) : rien('À compléter.')),
       h('4. Écrit réflexif sur les protocoles'), ...(total(D.reflexion, REFLEXION) ? texte(D.reflexion, REFLEXION) : rien('À compléter.'))];
   }
@@ -93,7 +93,7 @@
   async function copier(nom, cols, L) {
     if (!L.length) { by('copie').textContent = 'Ce tableau est encore vide.'; return; }
     const net = x => String(x || '').replace(/\s*\n\s*/g, ' · ').replace(/\t/g, ' '), t = [cols, ...L].map(l => l.map(net).join('\t')).join('\n'), html = P.tableau(cols, L); html.border = '1'; html.querySelectorAll('td,th').forEach(c => { c.innerHTML = c.innerHTML.replace(/\n/g, '<br>'); });
-    try { await navigator.clipboard.write([new ClipboardItem({ 'text/plain': new Blob([t], { type: 'text/plain' }), 'text/html': new Blob([html.outerHTML], { type: 'text/html' }) })]); by('copie').textContent = `${nom} copié. Ouvre le modèle du lycée, colle-le à côté, puis reporte chaque case.`; }
+    try { await navigator.clipboard.write([new ClipboardItem({ 'text/plain': new Blob([t], { type: 'text/plain' }), 'text/html': new Blob([html.outerHTML], { type: 'text/html' }) })]); by('copie').textContent = `${nom} copié (brouillon). Ouvre le modèle du lycée, colle-le à côté, puis reporte chaque case.`; }
     catch { by('copie').textContent = 'Copie impossible sur cet appareil. Imprime le dossier et recopie le tableau.'; }
   }
   by('copier1').onclick = () => copier('Tableau des PFMP', T1, lignesPfmp()); by('copier2').onclick = () => copier('Tableau des situations', T2, lignesSitu());
