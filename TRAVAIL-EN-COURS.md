@@ -171,6 +171,8 @@ Demande d'Alix : ces sept améliorations seulement, sur cette branche. Le n° 6 
 - N° 5 : `pedagogie/PFMP-Dossier-prevention.html`, `pfmp-prevention.js`, `prevention-exemples.js`, `schema-chaine.js` (aussi dans `portfolio.js` et `PFMP-Carnet.html`).
 - N° 9 et 10 : deux situations de plus dans `modules-entrepot/situations-donnees.js`, fichiers dans `modules-entrepot/fichiers/`. Leurs notes ne sont pas reçues par la base.
 
+- Dossier E31 : tableaux présentés comme brouillons, validé par Alix le 29/12/2026 pour l'exemple Noroît seulement. **Ne pas utiliser pour l'épreuve avant d'avoir le modèle national** (circulaire et annexes demandées par Alix) ; ajuster alors l'export.
+
 ## 4. Prochaine action
 
 **Consigne d'Alix du 25/12/2026** : aucune autre opération de base, aucune nouvelle demande d'accès réseau. Tests non destructifs seulement ; ne pas lancer `envoi-reel.cjs`.
