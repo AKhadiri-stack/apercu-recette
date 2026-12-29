@@ -178,10 +178,12 @@
       if (host.querySelector('iframe')) return;
       const link = el('a', 'Ouvrir la fiche en plein écran ou l’imprimer');
       link.href = 'pedagogie/conduite-seance.html'; link.target = '_blank'; link.rel = 'noopener';
+      const guide = el('a', 'Guide rapide : choisir un exercice, retrouver les scénarios CPro et montrer le portfolio');
+      guide.href = 'pedagogie/tutoriel-inspection.html'; guide.target = '_blank'; guide.rel = 'noopener';
       const frame = el('iframe');
       frame.src = link.href; frame.title = 'Conduite de séance et exemples fictifs de portfolio';
       frame.style.cssText = 'width:100%;height:min(78vh,900px);min-height:540px;border:1px solid #cfe3f3;border-radius:14px;background:white';
-      host.replaceChildren(el('h2', 'Conduite de séance · inspection'), el('p', 'Déroulé, paroles de briefing, points d’observation et trois portfolios fictifs. La fiche est imprimable.'), link, frame);
+      host.replaceChildren(el('h2', 'Conduite de séance · inspection'), el('p', 'Déroulé, paroles de briefing, points d’observation et trois portfolios fictifs. La fiche est imprimable.'), guide, el('br'), link, frame);
     },
     caprCatalog(cls) {
       if (!isCapr(cls)) return false;
@@ -469,7 +471,8 @@
           const t = el('table'); t.style.cssText = 'width:100%;border-collapse:collapse;font-size:1.05rem';
           const th = el('tr'); for (const h of ['Rang', 'Élève', 'Jetons', 'Moyenne /20', 'Exercices rendus']) { const c = el('th', h); c.style.cssText = 'text-align:left;padding:6px;border-bottom:2px solid #d6e0ea'; th.append(c); }
           t.append(th);
-          for (const x of d.liste || []) { const tr = el('tr'); for (const v of [['🥇', '🥈', '🥉'][x.rang - 1] || x.rang, x.nom, '🪙 ' + x.jetons, String(x.moyenne).replace('.', ','), x.rendus]) { const c = el('td', String(v)); c.style.cssText = 'padding:6px;border-bottom:1px solid #eef2f6'; tr.append(c); } t.append(tr); }
+          const ordre = [...(d.liste || [])].sort((a, b) => (Number(a.rang) || Infinity) - (Number(b.rang) || Infinity));
+          for (const x of ordre) { const tr = el('tr'); for (const v of [['🥇', '🥈', '🥉'][x.rang - 1] || x.rang, x.nom, '🪙 ' + x.jetons, String(x.moyenne).replace('.', ','), x.rendus]) { const c = el('td', String(v)); c.style.cssText = 'padding:6px;border-bottom:1px solid #eef2f6'; tr.append(c); } t.append(tr); }
           zone.replaceChildren(el('h3', '🏆 ' + select.selectedOptions[0].text + ' · ' + per.selectedOptions[0].text), (d.liste || []).length ? t : el('p', 'Aucun exercice rendu sur cette période.'));
           info.textContent = 'Mis à jour à ' + new Date(d.mis_a_jour).toLocaleTimeString('fr-FR') + ' · actualisation automatique toutes les 20 s.';
         } catch (error) { info.textContent = 'Classement indisponible : ' + (error?.message || 'réessaie.'); }

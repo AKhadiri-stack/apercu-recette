@@ -367,7 +367,7 @@ async function catalog({background = false} = {}) {
     const snapshot = JSON.stringify(listing);
     if (background && catalogSnapshot === snapshot) return;
     const [dashboard, scores3d, progressionPub] = await Promise.all([
-      rpc('cel_student_dashboard',{p_token:token}).catch(error=>{console.warn('Suivi facultatif indisponible',error);return {attempts:[]};}),
+      rpc('cel_student_dashboard',{p_token:token}).catch(error=>{console.warn('Suivi facultatif indisponible',error);return {attempts:[],suiviIndisponible:true};}),
       listing.missions.some(item => isWms(item.id))
         ? rpc('cel_game_progress',{p_token:token}).catch(()=>null) : null,
       rpc('cel_get_mission',{p_id:'MEMOS-ELEVES',p_token:token}).catch(()=>null)
@@ -507,7 +507,7 @@ async function catalog({background = false} = {}) {
     $('cards').replaceChildren(cards);
     try { window.GATLParcours?.afficher({missions:listing.missions, attempts, gameStatus, boutons:boutonsParId, isWms, avant:$('courseFilter')}); } catch (e) { console.warn('Parcours guidé indisponible', e); }
     progressBox(listing.missions, attempts, gameStatus, extra?.items || [], progressionPub);
-    window.GATLPortfolio?.donnees({token, user, rpc, missions:listing.missions, attempts, jeux:gameStatus, assignations:dashboard.assignments || []});
+    window.GATLPortfolio?.donnees({token, user, rpc, missions:listing.missions, attempts, jeux:gameStatus, assignations:dashboard.assignments || [], suiviIndisponible:dashboard.suiviIndisponible || false});
     window.GATLProgression?.donnees({token, user, missions:listing.missions, attempts, jeux:gameStatus, extra:extra?.items || [], isWms, verrou:m => verrous.get(m.id), ouvrir:(m, b) => openMission(m, null, b)});
     cproBox(token, listing.missions, attempts, gameStatus, extra?.items || []).catch(() => { $('cproBox').hidden = true; });
     $('courseFilter').hidden = !total;

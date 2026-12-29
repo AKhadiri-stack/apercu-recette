@@ -39,7 +39,7 @@
     for (const [v, t] of [['jour', 'Aujourd’hui'], ['semaine', 'Cette semaine'], ['tout', 'Depuis le début']]) { const b = el('button', t); b.type = 'button'; b.setAttribute('aria-pressed', String(v === periode)); b.onclick = () => { periode = v; dessiner(); }; per.append(b); }
     const list = el('ol', null, 'cl-list');
     if (!d.top?.length) list.append(el('li', 'Personne n’a encore rendu d’exercice sur cette période. Lance-toi : la première place est libre !'));
-    for (const x of d.top || []) {
+    for (const x of [...(d.top || [])].sort((a, b) => (Number(a.rang) || Infinity) - (Number(b.rang) || Infinity))) {
       const li = el('li', null, x.moi ? 'moi' : ''); li.append(el('span', ['🥇', '🥈', '🥉'][x.rang - 1] || String(x.rang), 'r'), el('span', x.nom + (x.moi ? ' (toi)' : '')), el('span', `🪙 ${x.jetons}`, 'j'), el('span', `moy. ${fr(x.moyenne)}/20 · ${x.rendus} rendu${x.rendus > 1 ? 's' : ''}`, 'm'));
       list.append(li);
     }
