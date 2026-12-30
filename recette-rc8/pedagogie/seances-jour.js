@@ -216,11 +216,19 @@ window.GATLSeances = (() => {
   function sortir(x, f) { if (nomTrouve(x)) return dire('Un nom d’élève figure dans le texte de la séance. Retire-le avant d’imprimer, d’exporter ou de projeter.', true); if (f(fiche(x)) === false) dire('Autorise l’ouverture de fenêtres dans ton navigateur, puis recommence.', true); }
   async function enonces(x, ids) {
     const ok = [], non = []; for (const id of ids) { try { ok.push((await gatlDossier(id)).content); } catch { non.push(infos(id).titre); } }
-    if (!ok.length) return dire('Pas d’énoncé à imprimer : ' + non.join(' ; ') + '. Ces exercices se font sur ordinateur.', true);
+    if (!ok.length) return dire('Pas d’énoncé à imprimer : ' + non.join(' ; ') + '. Utilise « Énoncé en PDF » pour avoir la fiche de l’activité.', true);
     const pages = ok.map(c => GATLFeuille.exercice(c, { classe: x.s.classe, date: enClair(x.date) })), doc = pages.map(h => new DOMParser().parseFromString(h, 'text/html')); const tete = doc[0];
     doc.slice(1).forEach(d => { d.querySelector('.outils')?.remove(); const s = tete.createElement('div'); s.style.breakBefore = 'page'; s.innerHTML = d.body.innerHTML; tete.body.append(s); }); if (ok.length > 1) tete.title = 'Énoncés ' + x.s.classe + ' ' + x.date;
     if (!GATLFeuille.ouvrir('<!doctype html>' + tete.documentElement.outerHTML)) return dire('Autorise l’ouverture de fenêtres dans ton navigateur, puis recommence.', true);
     dire(non.length ? 'Énoncés prêts. Sur ordinateur seulement : ' + non.join(' ; ') + '.' : 'Énoncés prêts à imprimer.');
+  }
+
+  /* PDF direct : la fiche si demandée, puis chaque énoncé complet ; sans énoncé imprimable, une fiche d'activité. */
+  async function enPdf(x, ids, avecFiche) {
+    if (nomTrouve(x)) return dire('Un nom d’élève figure dans le texte de la séance. Retire-le avant d’imprimer, d’exporter ou de projeter.', true);
+    dire('Préparation du PDF…'); const f = fiche(x), parts = avecFiche ? [{ fiche: f }] : [], sans = [];
+    for (const id of ids) { let c = null; try { c = (await gatlDossier(id)).content; } catch { /* activité sur ordinateur */ } if (c) parts.push({ feuille: GATLFeuille.exercice(c, { classe: f.classe, date: f.date }) }); else { const e = f.exos.find(y => y.id === id); sans.push(e.titre); parts.push({ fiche: f, activite: { ...e, competences: E.cat.get(id)?.cpro_libelles || [] } }); } }
+    try { const nom = F().donner(await F().dossier(parts, F().nomFichier(f)), avecFiche ? F().nomFichier(f) + ' complet' : f.exos.find(y => y.id === ids[0]).titre + ' ' + f.classe + ' ' + f.iso); dire('PDF téléchargé : ' + nom + '.' + (sans.length ? ' Activité sur ordinateur, fiche seulement : ' + sans.join(' ; ') + '.' : '')); } catch (e) { dire('Le PDF n’a pas pu être créé : ' + e.message, true); }
   }
 
   // ---------- écran ----------
@@ -248,18 +256,18 @@ window.GATLSeances = (() => {
     if (!c) { const l = el('label', 'Cette classe n’est pas reliée à la plateforme. Choisis la classe des élèves : '), q = el('select'); q.append(new Option('Aucune', ''), ...E.classes.map(k => new Option(k.label, k.id))); q.onchange = async () => { reglages().classes[s.classe] = q.value; await garder('_reglages'); rafraichir(); }; l.append(q); a.append(l); }
     const ol = el('ol', null, 'sj-exos'), prevusIds = new Set(x.P.exos);
     x.exos.forEach((e, i) => {
-      const n = infos(e.id), r = regle(c, e.id), li = el('li', null, 'sj-exo'), h4 = el('h4', `${i + 1}. ${n.titre} `), [nom, cl] = NOMS[r.etat], z = el('div', null, 'sj-actions'); li.dataset.exo = e.id;
+      const n = infos(e.id), r = regle(c, e.id), li = el('li', null, 'sj-exo'), h4 = el('h4', `${i + 1}. ${n.titre} `), [nom, cl] = n.sorte === 'absent' ? ['Énoncé manquant', 'ferme'] : NOMS[r.etat], z = el('div', null, 'sj-actions'); li.dataset.exo = e.id;
       h4.append(puce(nom, cl)); if (!prevusIds.has(e.id) || E.docs[s.key]?.exos?.some(d => d.id === e.id && ('duree' in d || d.consigne))) h4.append(' ', puce('Modifié', 'modifie'));
-      li.append(h4, el('p', [e.duree ? e.duree + ' min' : '', n.type, n.sorte === 'absent' ? 'Énoncé absent de la base : ouverture impossible' : c ? decrire(r) : '', r.partiel ? 'réglage particulier pour certains élèves' : ''].filter(Boolean).join(' · '), 'subtle')); if (e.consigne) li.append(el('p', 'Consigne : ' + e.consigne));
+      li.append(h4, el('p', [e.duree ? e.duree + ' min' : '', n.type, n.sorte === 'absent' ? 'Énoncé absent de la base : les élèves ne peuvent pas l’ouvrir' : c ? decrire(r) : '', r.partiel ? 'réglage particulier pour certains élèves' : ''].filter(Boolean).join(' · '), 'subtle')); if (e.consigne) li.append(el('p', 'Consigne : ' + e.consigne));
       const bouge = d => { const L = exosDe(x), [m] = L.splice(i, 1); L.splice(i + d, 0, m); apres(x, { exos: L }); }, haut = btn('↑', () => bouge(-1)), bas = btn('↓', () => bouge(1)); haut.disabled = !i; bas.disabled = i === x.exos.length - 1; haut.setAttribute('aria-label', 'Monter ' + n.titre); bas.setAttribute('aria-label', 'Descendre ' + n.titre);
       if (c && n.sorte !== 'absent') z.append(r.etat === 'ouvert' || r.etat === 'prevu' ? btn('Fermer', () => basculer(x, e.id, false)) : btn('Ouvrir maintenant', () => basculer(x, e.id, true)));
-      z.append(btn('Imprimer l’énoncé', () => enonces(x, [e.id])), btn('Remplacer', () => choisir(x, i)), btn('Retirer', () => apres(x, { exos: exosDe(x).filter((_, j) => j !== i) })), haut, bas); li.append(z);
+      z.append(btn('Imprimer l’énoncé', () => enonces(x, [e.id])), btn('Énoncé en PDF', () => enPdf(x, [e.id], false)), btn('Remplacer', () => choisir(x, i)), btn('Retirer', () => apres(x, { exos: exosDe(x).filter((_, j) => j !== i) })), haut, bas); li.append(z);
       const d = el('details'), g = el('div', null, 'sj-champs'); d.append(el('summary', 'Durée et consigne'), g); d.open = E.ouvertes.has(s.key + '#' + e.id); d.ontoggle = () => E.ouvertes[d.open ? 'add' : 'delete'](s.key + '#' + e.id);
       const maj = ch => { const L = exosDe(x); Object.assign(L[i], ch); apres(x, { exos: L }); }, du = champ('Durée (minutes)', 'number', e.duree || '', v => maj({ duree: Math.max(0, Math.min(600, Number(v) || 0)) })); du.querySelector('input').min = 0; g.append(du); d.append(zone('Consigne pour cet exercice', e.consigne || '', v => maj({ consigne: v }))); li.append(d); ol.append(li);
     });
     if (!x.exos.length) ol.append(el('li', x.P.seul ? 'Aucun exercice prévu dans « Ma semaine » pour cette séance. Ajoute ceux que tu veux.' : 'Aucun exercice dans cette séance.', 'sj-vide')); a.append(ol);
     const z1 = el('div', null, 'sj-actions'); if (c && x.exos.length) z1.append(btn('Ouvrir les activités de la séance', () => ouvrirSeance(x).catch(e => dire('Action impossible : ' + e.message, true)), '')); z1.append(btn('Ajouter un exercice', () => choisir(x))); a.append(z1);
-    const z2 = el('div', null, 'sj-actions'); z2.append(btn('Imprimer la séance', () => sortir(x, f => F().ouvrir(f, { imprimer: true }))), btn('Exporter en PDF', () => sortir(x, f => { dire('PDF téléchargé : ' + F().telecharger(f)); })), btn('Projeter', () => sortir(x, f => F().ouvrir(f, { projo: true })))); if (x.exos.length) z2.append(btn('Imprimer tous les énoncés', () => enonces(x, x.exos.map(e => e.id)))); a.append(z2);
+    const z2 = el('div', null, 'sj-actions'); z2.append(btn('Imprimer la séance', () => sortir(x, f => F().ouvrir(f, { imprimer: true }))), btn('Exporter en PDF', () => sortir(x, f => { dire('PDF téléchargé : ' + F().telecharger(f)); })), btn('Projeter', () => sortir(x, f => F().ouvrir(f, { projo: true })))); if (x.exos.length) z2.append(btn('Imprimer tous les énoncés', () => enonces(x, x.exos.map(e => e.id))), btn('Tout en PDF, avec les énoncés', () => enPdf(x, x.exos.map(e => e.id), true))); a.append(z2);
     const d = el('details'), g = el('div', null, 'sj-champs'), m = minutes(x.fin) - minutes(x.debut); d.append(el('summary', 'Modifier la date, l’heure, les objectifs ou les consignes'), g); d.open = E.ouvertes.has(s.key); d.ontoggle = () => E.ouvertes[d.open ? 'add' : 'delete'](s.key);
     const horaire = ch => { const y = { date: x.date, debut: x.debut, fin: x.fin, ...ch }; if (!y.date || !y.debut || !y.fin || y.fin <= y.debut) { dessiner(); return dire('L’heure de fin doit venir après l’heure de début.', true); } const hors = y.debut < '08:30' || y.fin > '18:00' || [0, 6].includes(new Date(y.date + 'T12:00:00Z').getUTCDay()); if (y.date !== x.date) E.jour = y.date; apres(x, y).then(() => hors && dire('Séance enregistrée. Attention : l’accès des élèves est fermé hors du lundi au vendredi, de 8 h 30 à 18 h.', true)); };
     g.append(champ('Date', 'date', x.date, v => horaire({ date: v })), champ('Début', 'time', x.debut, v => horaire({ debut: v, fin: v ? heure(Math.min(1439, minutes(v) + m)) : x.fin })), champ('Fin', 'time', x.fin, v => horaire({ fin: v })), champ('Durée (minutes)', 'number', m, v => horaire({ fin: heure(Math.min(1439, minutes(x.debut) + (Number(v) || 0))) })));
@@ -290,5 +298,5 @@ window.GATLSeances = (() => {
   }
   // À l'ouverture du tableau de bord : prépare les ouvertures automatiques, seulement si une classe les a activées.
   const veille = setInterval(() => { if (!document.querySelector('#tabs [data-pane=gatlSeances]') || typeof rpc !== 'function') return; clearInterval(veille); demarrer().catch(() => { /* réessayé à l'ouverture de l'onglet */ }); }, 1500);
-  return { ouvrir, annee, prevus, examiner, _etat: E, _seance: seance, _fiche: fiche, _automatique: automatique, _instant: instant };
+  return { preparer: demarrer, fiche, nomTrouve, ouvrir, annee, prevus, examiner, _etat: E, _seance: seance, _fiche: fiche, _automatique: automatique, _instant: instant };
 })();

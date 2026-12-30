@@ -65,16 +65,13 @@
   const TYPES = [['implication', 'Implication, entraide', '+'], ['securite+', 'Consignes de sécurité respectées', '+'], ['progres', 'Progrès constaté', '+'], ['securite-', 'Consigne de sécurité non respectée', '−'], ['tenue', 'Tenue ou EPI manquant', '−'], ['materiel', 'Matériel oublié', '−'], ['retard', 'Retard', '−'], ['travail', 'Travail non fait ou arrêté', '−'], ['autre', 'Autre fait', '·']];
   const type = k => TYPES.find(t => t[0] === k) || TYPES.at(-1);
   /** Brouillon de bulletin : uniquement des faits comptés ; rien n'est inventé quand les preuves manquent. */
-  function bulletin({ bilanPeriode, modules, comportement }) {
+  function bulletin({ bilanPeriode, modules }) {   // le comportement n'entre jamais dans un bilan pédagogique
     const r = repartir(bilanPeriode, []), P = [];
     const nommer = L => L.slice(0, 3).map(c => (lib(c) || c).replace(/\s*\(.*\)$/, '').replace(/^./, x => x.toLowerCase())).join(' ; ');
     if (!r.acquises.length && !r.enCours.length) P.push('Pas encore assez de travaux évalués sur la période pour établir un bilan.');
     if (r.acquises.length) P.push(`${r.acquises.length} compétence(s) au niveau attendu, notamment : ${nommer(r.acquises)}.`);
     if (r.enCours.length) P.push(`À consolider : ${nommer(r.enCours)}.`);
     const att = modules.filter(m => m.attente).length; if (att) P.push(att > 1 ? `${att} travaux rendus restent à corriger.` : "Un travail rendu reste à corriger.");
-    const plusN = comportement.filter(x => type(x.type)[2] === '+').length, moins = comportement.filter(x => type(x.type)[2] === '−');
-    if (plusN) P.push(`${plusN} fait(s) positif(s) relevé(s) en séance.`);
-    if (moins.length) P.push('Points de vigilance relevés : ' + [...new Set(moins.map(x => type(x.type)[1].toLowerCase()))].join(', ') + '.');
     return { ...r, texte: P.join(' ') };
   }
 
@@ -117,7 +114,7 @@
     const barre = el('div', null, 'barre');
     barre.append(label('Classe', sel), label('Preuves depuis le', depuis), bt('Actualiser', () => charger()), bt('Tout déplier', () => tous(true)), bt('Tout replier', () => tous(false)),
       bt('Exporter mon suivi', () => { const u = URL.createObjectURL(new Blob([JSON.stringify({ format: 'gatl-suivi-prof', version: 1, date: iso(new Date()), donnees: S }, null, 1)], { type: 'application/json' })), a = el('a'); a.href = u; a.download = 'Suivi-professeur.json'; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000); }), bt('Reprendre un suivi', () => fichier.click()), fichier);
-    host.replaceChildren(el('h2', '🧭 Suivi de classe'), el('p', 'Les compétences viennent des preuves déjà enregistrées. Le comportement, le planning et les bulletins préparés ici restent dans ce navigateur : exporte-les pour changer d’ordinateur.', 'subtle'), barre, etat,
+    host.replaceChildren(el('h2', '🧭 Suivi de classe'), el('p', 'Les compétences viennent des preuves déjà enregistrées. Le planning et les bulletins préparés ici restent dans ce navigateur : exporte-les pour changer d’ordinateur.', 'subtle'), barre, etat,
       bloc('classe', 'Progression de la classe'), bloc('prof', 'Ma progression de l’année'), bloc('comp', 'Compétences acquises et restantes'), bloc('bulletin', 'Bulletins'), bloc('comportement', 'Comportement en séance'), bloc('planning', 'Planning de la semaine'));
 
     function vueClasse() {
@@ -153,8 +150,8 @@
     const periodes = () => { const x = lireJson('gatl-trimestres-2026-2027'); return Array.isArray(x) && x.length === 3 && x.every(t => Array.isArray(t) && t[1] && t[2]) ? x : [['T1', '2026-09-01', '2026-12-19'], ['T2', '2027-01-04', '2027-03-20'], ['T3', '2027-03-22', '2027-07-04']]; };
     function donneesBulletin(id, t) {
       const L = (D?.preuves || []).filter(x => x.e === id && iso(new Date(x.d)) >= t[1] && iso(new Date(x.d)) <= t[2]);
-      const comportement = S.comportement.filter(x => x.eleve === id && x.date >= t[1] && x.date <= t[2]), modules = modulesDe(L, id), bilanPeriode = window.GATLCproBilan?.bilan({ preuves: L })?.[id] || {};
-      return { bilanPeriode, modules, comportement, ...bulletin({ bilanPeriode, modules, comportement }) };
+      const modules = modulesDe(L, id), bilanPeriode = window.GATLCproBilan?.bilan({ preuves: L })?.[id] || {};
+      return { bilanPeriode, modules, ...bulletin({ bilanPeriode, modules }) };
     }
     function feuille(id, t) {
       const x = donneesBulletin(id, t), k = id + '|' + t[0], p = el('section', null, 'page'), e = eleves().find(y => y.id === id);
@@ -171,17 +168,13 @@
       const maj = () => { const k = s.value + '|' + t.value, x = donneesBulletin(s.value, per()), a = el('textarea'), relu = el('input'), l = el('label'); a.setAttribute('aria-label', 'Appréciation'); a.value = S.bulletins[k]?.texte ?? x.texte; relu.type = 'checkbox'; relu.checked = !!S.bulletins[k]?.relu; l.append(relu, ' J’ai relu cette appréciation');
         a.oninput = () => { S.bulletins[k] = { texte: a.value, relu: false }; relu.checked = false; sauver(); }; relu.onchange = () => { S.bulletins[k] = { texte: a.value, relu: relu.checked }; sauver(); };
         const o = el('div', null, 'barre'); o.append(bt('Reprendre la proposition', () => { if (S.bulletins[k] && !confirm('Remplacer ton texte par la proposition calculée ?')) return; delete S.bulletins[k]; sauver(); maj(); }), bt('Imprimer ce bulletin', () => imprimer([feuille(s.value, per())], 'Bulletin-' + t.value), ''), bt('Imprimer toute la classe', () => imprimer(eleves().map(e => feuille(e.id, per())), 'Bulletins-' + (classe()?.code || '') + '-' + t.value)));
-        corps.replaceChildren(el('p', `${x.acquises.length} acquise(s) · ${x.enCours.length} en cours · ${x.modules.length} module(s) · ${x.comportement.length} fait(s) de comportement`), a, l, o); };
-      s.onchange = t.onchange = maj; const b = el('div', null, 'barre'); b.append(label('Élève', s), label('Période', t)); z.replaceChildren(b, corps, el('p', 'Le texte est une proposition calculée à partir des preuves et de tes relevés. Relis-le avant de l’utiliser. Aucune note n’est calculée ni modifiée.', 'subtle')); maj();
+        corps.replaceChildren(el('p', `${x.acquises.length} acquise(s) · ${x.enCours.length} en cours · ${x.modules.length} module(s)`), a, l, o); };
+      s.onchange = t.onchange = maj; const b = el('div', null, 'barre'); b.append(label('Élève', s), label('Période', t)); z.replaceChildren(b, corps, el('p', 'Le texte est une proposition calculée à partir des preuves. Le comportement n’y figure pas. Relis-le avant de l’utiliser. Aucune note n’est calculée ni modifiée.', 'subtle')); maj();
     }
     function vueComportement() {
-      const z = blocs.comportement.z; if (!eleves().length) { z.replaceChildren(el('p', 'Aucun élève à afficher pour cette classe.')); return; }
-      const s = choixEleve(z.querySelector('select')?.value), t = el('select'), d = el('input'), n = el('input'); for (const x of TYPES) t.append(new Option(x[2] + ' ' + x[1], x[0])); d.type = 'date'; d.value = iso(new Date()); n.maxLength = 200; n.placeholder = 'Le fait, sans jugement';
-      const ids = new Set(eleves().map(e => e.id)), nom = id => eleves().find(e => e.id === id)?.nom || '', L = S.comportement.filter(x => ids.has(x.eleve)).sort((a, b) => b.date.localeCompare(a.date));
-      const b = el('div', null, 'barre'); b.append(label('Élève', s), label('Date', d), label('Fait observé', t), label('Précision (facultative)', n), bt('Ajouter', () => { if (!d.value) return; S.comportement.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), eleve: s.value, date: d.value, type: t.value, note: n.value.trim() }); sauver(); vueComportement(); vueBulletin(); }, ''));
-      const R = eleves().map(e => { const X = L.filter(x => x.eleve === e.id); return [e.nom, String(X.filter(x => type(x.type)[2] === '+').length), String(X.filter(x => type(x.type)[2] === '−').length), X[0] ? fr(X[0].date) + ' · ' + type(X[0].type)[1] : 'Aucun relevé']; });
-      const h = el('details'), dv = el('div', null, 'defile'), d2 = el('div', null, 'defile'); dv.append(table(['Date', 'Élève', 'Fait', 'Précision', ''], L.map(x => [fr(x.date), nom(x.eleve), type(x.type)[2] + ' ' + type(x.type)[1], x.note, bt('Supprimer', () => { if (!confirm('Supprimer ce relevé ?')) return; S.comportement = S.comportement.filter(y => y.id !== x.id); sauver(); vueComportement(); vueBulletin(); })]))); h.append(el('summary', `Tous les relevés (${L.length})`), dv);
-      d2.append(table(['Élève', 'Faits positifs', 'Points de vigilance', 'Dernier relevé'], R)); z.replaceChildren(b, d2, h, el('p', 'Note des faits datés, pas des jugements ni des informations de santé. Ces relevés n’enlèvent aucun point et ne déclenchent aucune sanction.', 'subtle'));
+      const { d, z } = blocs.comportement; d.classList.add('no-print'); const noms = new Map(eleves().map(e => [e.id, e.nom])), L = S.comportement.filter(x => noms.has(x.eleve)).sort((a, b) => b.date.localeCompare(a.date)), dv = el('div', null, 'defile');
+      z.replaceChildren(el('p', 'Le comportement se note maintenant dans son propre onglet, séparé des compétences et des bulletins.'), bt('Ouvrir le suivi du comportement', () => document.querySelector('#tabs [data-pane=gatlSavoirEtre]')?.click(), ''));
+      if (L.length) { dv.append(table(['Date', 'Élève', 'Fait', 'Précision'], L.map(x => [fr(x.date), noms.get(x.eleve), type(x.type)[2] + ' ' + type(x.type)[1], x.note]))); z.append(el('p', 'Tes relevés déjà saisis sont conservés. Tu les retrouves aussi sur la fiche de chaque élève, dans le nouvel onglet.', 'subtle'), dv); }
     }
     const JOURS = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi'];
     let semaine = lundi(iso(new Date()));
