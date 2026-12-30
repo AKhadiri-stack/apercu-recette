@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Sécurité du compte · Espace professeur</title>
+<script src="pedagogie/double-code.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef4f8;color:#12304a;font:1rem/1.55 system-ui,sans-serif}main{width:min(44rem,calc(100% - 2rem));margin:1.5rem auto 3rem}h1{font-size:1.8rem;line-height:1.2;margin:.6rem 0 1rem}h2{font-size:1.2rem;margin:0 0 .6rem}
+section{background:#fff;border:1px solid #cfdce8;border-radius:14px;padding:1.2rem;margin:0 0 1rem}button{font:600 1rem system-ui;padding:.6rem 1.1rem;border-radius:9px;border:1px solid #17438a;background:#17438a;color:#fff;cursor:pointer}button.sec{background:#fff;color:#17438a}button:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:3px solid #d9771a;outline-offset:2px}label{display:block;font-weight:600;margin:.8rem 0 .3rem}input{font:inherit;padding:.6rem;border:1px solid #6d8299;border-radius:8px;width:100%;max-width:20rem;color:inherit}input.code{font:600 1.4rem/1.2 ui-monospace,monospace;letter-spacing:.2em;max-width:12rem}
+.qr{display:block;width:14rem;height:14rem;background:#fff;padding:.5rem;border:1px solid #cfdce8;border-radius:10px;margin:.6rem 0}code{overflow-wrap:anywhere;font-size:1rem}.etat{font-weight:700}.ok{color:#17603f}.ko{color:#9b1c31;min-height:1.5em}.actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}.appareil{display:flex;gap:1rem;justify-content:space-between;align-items:center;flex-wrap:wrap;border-top:1px solid #e0e8ef;padding:.7rem 0}a{color:#17438a}
+</style></head>
+<body><main><a href="plateforme-professeur.html">Retour au tableau de bord</a><h1>Sécurité du compte</h1><div id="vue"><section><p>Chargement…</p></section></div></main>
+<script>
+'use strict';
+(() => {
+  const CLE = 'rc79-live-gatl-session-professeur', D = window.GATLDoubleCode, vue = document.getElementById('vue');
+  const el = (t, x, c) => { const e = document.createElement(t); if (x != null) e.textContent = x; if (c) e.className = c; return e; };
+  const bouton = (t, f, c) => { const b = el('button', t, c); b.type = 'button'; b.onclick = f; return b; };
+  const bloc = (titre, ...x) => { const s = el('section'); if (titre) s.append(el('h2', titre)); s.append(...x); return s; };
+  const liste = l => { const o = el('ol'); for (const x of l) o.append(el('li', x)); return o; };
+  const lire = () => { try { return JSON.parse(sessionStorage.getItem(CLE) || 'null'); } catch { return null; } };
+  const jeton = () => lire()?.access_token;
+  // Garde la session complète pour cet onglet, comme le fait la page de connexion.
+  function garder(n) {
+    const s = { ...n, expires: Date.now() + (n.expires_in || 3600) * 1000 }; sessionStorage.setItem(CLE, JSON.stringify(s));
+    try { if (localStorage.getItem('gatl-mode-test-prof')) localStorage.setItem('gatl-mode-test-prof', JSON.stringify({ token: s.access_token, exp: Date.now() + 2 * 3600e3 })); } catch {}
+  }
+  const niveau = () => { try { return JSON.parse(atob(jeton().split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).aal || 'aal1'; } catch { return 'aal1'; } };
+  const connexion = t => { const a = el('a', 'Ouvrir la page de connexion'); a.href = 'plateforme-professeur.html'; vue.replaceChildren(bloc('Connexion nécessaire', el('p', t), a)); };
+
+  async function accueil(info) {
+    const s = lire(); if (!s?.access_token || (s.expires && s.expires < Date.now())) return connexion('Connecte-toi à ton tableau de bord, puis reviens ici par « Sécurité du compte ».');
+    let u; try { u = await D.appel('user', 'GET', s.access_token); }
+    catch (e) { if (e.statut === 401 || e.statut === 403) return connexion('Ta session est terminée. Reconnecte-toi, puis reviens ici.'); vue.replaceChildren(bloc('Lecture impossible', el('p', 'Vérifie ta connexion internet.'), bouton('Réessayer', () => accueil()))); return; }
+    const mes = D.appareils(u), z = [];
+    if (mes.length && niveau() !== 'aal2') {
+      vue.replaceChildren(bloc('Second code nécessaire', el('p', 'Ton compte est protégé. Valide un code pour gérer tes appareils.'), bouton('Saisir le code', async () => { const n = await D.demander(jeton(), mes); if (n) { garder(n); accueil(); } })));
+      return;
+    }
+    if (info) { const p = el('p', info, 'etat ok'); p.setAttribute('role', 'status'); z.push(bloc(null, p)); }
+    if (!mes.length) z.push(bloc('Le second code est désactivé', el('p', 'Aujourd’hui, ton mot de passe suffit pour ouvrir ton espace. Avec le second code, il faudra aussi un code à six chiffres affiché par ton téléphone.'), el('h2', 'Avant de commencer'),
+      liste(['Installe une application d’authentification sur ton téléphone, par exemple Google Authenticator.', 'Enregistre ton travail et ferme tes autres onglets professeur : ils seront déconnectés.', 'Prévois si possible un second appareil, en cas de perte du téléphone.']),
+      bouton('Activer le second code', () => ajouter('Mon téléphone'))));
+    else {
+      const l = el('div');
+      for (const a of mes) { const r = el('div', null, 'appareil'), t = el('span', (a.friendly_name || 'Appareil') + ' · ajouté le ' + new Date(a.created_at).toLocaleDateString('fr-FR')); r.append(t, bouton('Retirer', () => retirer(a, mes), 'sec')); l.append(r); }
+      z.push(bloc('Le second code est activé', el('p', 'Il est demandé à chaque connexion professeur.'), l));
+      z.push(bloc(mes.length < 2 ? 'Ajoute un second appareil' : 'Ajouter un autre appareil', el('p', mes.length < 2 ? 'Avec un seul appareil, une perte de téléphone t’empêche d’entrer. Il faudrait alors retirer l’appareil depuis ton compte Supabase.' : 'Tu peux enregistrer un appareil de plus.'), bouton('Ajouter un appareil', () => ajouter('Mon second appareil'))));
+    }
+    vue.replaceChildren(...z);
+  }
+
+  function ajouter(nom) {
+    const i = el('input'), l = el('label', 'Nom de l’appareil'), m = el('p', '', 'ko'); i.id = 'nom'; l.htmlFor = 'nom'; i.maxLength = 40; i.value = nom; m.setAttribute('role', 'alert');
+    const b = bouton('Continuer', async () => {
+      const v = i.value.trim(); if (!v) { m.textContent = 'Donne un nom à l’appareil.'; return; } b.disabled = true; m.textContent = '';
+      try {
+        // Un essai interrompu laisse un appareil non validé, sans effet : il est retiré avant de recommencer.
+        const u = await D.appel('user', 'GET', jeton());
+        if (D.appareils(u).some(f => f.friendly_name === v)) { m.textContent = 'Ce nom est déjà utilisé.'; b.disabled = false; return; }
+        for (const f of (u.factors || []).filter(f => f.status !== 'verified')) await D.appel('factors/' + encodeURIComponent(f.id), 'DELETE', jeton());
+        const n = await D.appel('factors', 'POST', jeton(), { factor_type: 'totp', friendly_name: v, issuer: 'GATL recette' });
+        if (!n?.id || !n.totp?.secret) throw Error('réponse inattendue'); scanner(n);
+      } catch (e) { b.disabled = false; m.textContent = e.statut === 401 ? 'Ta session est terminée. Reconnecte-toi.' : 'L’activation n’a pas commencé. Rien n’a changé. Réessaie.'; }
+    });
+    const s = bloc('Ton appareil', l, i, m), a = el('div', null, 'actions'); a.append(b, bouton('Annuler', () => accueil(), 'sec')); s.append(a); vue.replaceChildren(s); i.focus();
+  }
+
+  function scanner(n) {
+    const q = String(n.totp.qr_code || ''), img = el('img', null, 'qr'); img.alt = 'Code à scanner avec l’application d’authentification'; img.src = q.startsWith('data:') ? q : 'data:image/svg+xml;utf-8,' + encodeURIComponent(q);
+    const d = el('details'), c = el('code', n.totp.secret.replace(/(.{4})/g, '$1 ').trim()); d.append(el('summary', 'Je ne peux pas scanner'), el('p', 'Saisis cette clé dans l’application. Ne l’envoie à personne.'), c);
+    const f = el('form'), l = el('label', 'Code à six chiffres affiché par l’application'), i = el('input', null, 'code'), m = el('p', '', 'ko'), ok = el('button', 'Valider et activer'), a = el('div', null, 'actions'), non = bouton('Annuler', async () => { try { await D.appel('factors/' + encodeURIComponent(n.id), 'DELETE', jeton()); } catch {} accueil('Activation annulée. Rien n’a changé.'); }, 'sec');
+    i.id = 'code'; l.htmlFor = 'code'; i.inputMode = 'numeric'; i.autocomplete = 'one-time-code'; i.maxLength = 7; m.setAttribute('role', 'alert'); a.append(ok, non); f.append(l, i, m, a);
+    f.onsubmit = async e => {
+      e.preventDefault(); const code = i.value.replace(/\s/g, ''); if (!/^\d{6}$/.test(code)) { m.textContent = 'Saisis les six chiffres.'; return; } ok.disabled = non.disabled = true; m.textContent = '';
+      try { const s = await D.valider(jeton(), n.id, code); if (!s?.access_token) throw Error('réponse inattendue'); garder(s); accueil('Appareil enregistré. Le second code est activé.'); }
+      catch (x) { ok.disabled = non.disabled = false; m.textContent = D.expliquer(x); i.value = ''; i.focus(); }
+    };
+    vue.replaceChildren(bloc('Scanne ce code', el('p', 'Ouvre ton application, ajoute un compte et scanne l’image. Ne la photographie pas et ne la partage pas.'), img, d, f)); i.focus();
+  }
+
+  function retirer(a, mes) {
+    const dernier = mes.length === 1, m = el('p', '', 'ko'); m.setAttribute('role', 'alert');
+    const b = bouton(dernier ? 'Désactiver le second code' : 'Retirer cet appareil', async () => {
+      const n = await D.demander(jeton(), mes, 'Confirme avec un code'); if (!n) return; garder(n); b.disabled = true;
+      try { await D.appel('factors/' + encodeURIComponent(a.id), 'DELETE', jeton()); accueil(dernier ? 'Second code désactivé. Ton mot de passe suffit de nouveau.' : 'Appareil retiré.'); }
+      catch { b.disabled = false; m.textContent = 'L’appareil n’a pas été retiré. Réessaie.'; }
+    });
+    const d = el('div', null, 'actions'); d.append(b, bouton('Garder', () => accueil(), 'sec'));
+    vue.replaceChildren(bloc(`Retirer « ${a.friendly_name || 'Appareil'} » ?`, el('p', dernier ? 'C’est ton seul appareil : le second code sera désactivé.' : 'Tes autres appareils continueront de fonctionner.'), m, d));
+  }
+  accueil();
+})();
+</script></body></html>

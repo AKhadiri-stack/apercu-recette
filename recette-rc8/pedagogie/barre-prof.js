@@ -4,7 +4,7 @@
 (() => {
   'use strict';
   const CLE = 'gatl-barre-prof-fermees';
-  const LIENS = { 'professeur.html': 'atelierHistorique', '3d': 'prof3d' };
+  const LIENS = { 'professeur.html': 'atelierHistorique', '3d': 'prof3d', 'securite-compte.html': 'securite' };
   const picto = nom => window.GATLPictosProf.svg(LIENS[nom] || nom);
   // « 🧭 Suivi de classe » : le dessin remplace l'émoji, le nom de la rubrique ne change pas.
   const sansEmoji = b => { const n = [...b.childNodes].find(x => x.nodeType === 3 && x.data.trim()); if (n) { const v = n.data.replace(/^[\s\p{Extended_Pictographic}\uFE0F\u200D]+/u, ''); if (v !== n.data) n.data = v; } };
@@ -89,6 +89,7 @@ html[data-g=portail-prof] #g-side .g-outils .g-section{margin-top:0}
     const outils = document.querySelector('#g-side .g-outils');
     if (outils) {
       let t = outils.querySelector('.g-section'); if (!t) { t = entete('Outils'); const b = outils.querySelector(':scope>b'); b ? b.replaceWith(t) : outils.prepend(t); }
+      if (!outils.querySelector('a[href="securite-compte.html"]')) { const a = document.createElement('a'); a.href = 'securite-compte.html'; a.textContent = 'Sécurité du compte'; outils.append(a); }
       const liens = [...outils.querySelectorAll('a')];
       for (const a of liens) habiller(a, LIENS[/3d/i.test(a.getAttribute('href')) ? '3d' : a.getAttribute('href')] || 'autre');
       regler(t, liens);

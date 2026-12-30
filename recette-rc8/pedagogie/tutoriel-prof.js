@@ -71,7 +71,8 @@ window.GATLTutorielProf = (() => {
     ['Un élève dit « c’est fermé ».', 'Regarde d’abord les horaires, puis l’ouverture de l’exercice pour sa classe.', 'horaires'],
     ['Un élève demande sa correction.', 'Elle reste cachée tant que tu ne l’as pas ouverte, même si sa copie est corrigée.', 'rc9Corrections'],
     ['Une note s’affiche déjà.', 'C’est une proposition calculée. Elle ne compte pas tant que tu ne l’as pas enregistrée.', 'bilanNotes'],
-    ['Tu changes d’ordinateur.', 'Les séances renseignées, le suivi de classe, le barème des alertes et tes présentations modifiées restent sur l’ancien. Exporte ton suivi avant.', 'rc9Suivi']
+    ['Tu changes d’ordinateur.', 'Les séances renseignées, le suivi de classe, le barème des alertes et tes présentations modifiées restent sur l’ancien. Exporte ton suivi avant.', 'rc9Suivi'],
+    ['Tu veux mieux protéger ton compte.', 'Dans la barre de gauche, sous « Outils », ouvre « Sécurité du compte ». Le second code sur téléphone est facultatif.', '']
   ];
 
   const CSS = `
