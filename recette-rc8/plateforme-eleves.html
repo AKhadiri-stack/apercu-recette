@@ -426,6 +426,7 @@ async function catalog({background = false} = {}) {
             grade.textContent = game?.best ? 'Meilleur résultat · '+nombreFr(game.best.score)+'/'+nombreFr(game.best.max) : '';
             return;
           }
+          if (item.id === 'PORTFOLIO') { button.disabled = false; button.textContent = 'Ouvrir mon portfolio'; return; }
           const work = attempts.find(a => a.mission_id === item.id && a.mission_version === item.version && (a.team_id || '') === team.value);
           const lock = verrous.get(item.id);
           // Un exercice affecté et visible reste ouvrable, indépendamment des autres copies.
@@ -819,6 +820,8 @@ function question(q, position) {
 }
 async function openMission(item, team, button) {
   if (openingMission) return;
+  // Le portfolio n'a pas d'étapes : on ouvre l'onglet « Mon portfolio », jamais une fiche d'exercice.
+  if (item.id === 'PORTFOLIO') { const onglet = document.querySelector('#eleveOnglets [data-vue=portfolio]'); if (onglet) { onglet.click(); return; } }
   if (verrous.get(item.id) && item.id !== 'ECO-CONTRAT-01' && !user?.demo) { $('catalogStatus').textContent = 'Exercice verrouillé : remets d’abord « ' + verrous.get(item.id) + ' ».'; return; }
   openingMission = true;
   button.disabled = true;
