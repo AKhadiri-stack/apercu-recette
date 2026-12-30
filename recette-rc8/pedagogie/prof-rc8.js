@@ -276,6 +276,18 @@
         select.onchange = render; await render();
       } catch (error) { s.lastChild.textContent = 'Chargement impossible : ' + (error?.message || 'réessaie.'); }
     },
+    // Mode test professeur : catalogue complet de chaque entreprise, essais isolés (voir tester-plateforme.html et mode-test.js).
+    tester() {
+      const s = document.getElementById('gatlTester'); if (!s || s.dataset.pret) return; s.dataset.pret = '1';
+      s.append(el('h2', 'Tester la plateforme'), el('p', 'Choisis une entreprise : tu ouvres son catalogue complet et tu essaies chaque activité comme un élève, à toute heure. Aucune copie, aucune note et aucune donnée d’élève n’est modifiée.', 'subtle'));
+      const z = el('div'); z.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0';
+      for (const [site, nom, role, fond] of [['chateau', 'Château d’Épluches', 'Fournisseur : prépare et expédie', '#a34900'], ['noroit', 'Noroît Distribution', 'Client : réceptionne et stocke', '#1f56ad']]) {
+        const a = el('a'); a.href = 'tester-plateforme.html?site=' + site; a.target = '_blank'; a.rel = 'noopener'; a.style.cssText = 'display:block;padding:18px 20px;border-radius:14px;color:#fff;text-decoration:none;background:' + fond;
+        const t = el('strong', 'Tester ' + nom); t.style.cssText = 'display:block;font-size:1.2rem;color:#fff'; const d = el('span', role); d.style.color = '#fff'; a.append(t, d);
+        for (const type of ['click', 'auxclick']) a.addEventListener(type, autoriserApercu); z.append(a);
+      }
+      s.append(z, el('p', 'Le catalogue s’ouvre dans un nouvel onglet. Garde ce tableau de bord ouvert : il prolonge ton autorisation.', 'subtle'));
+    },
     entrepot() {
       const s = document.getElementById('rc8Entrepot'); if (!s || s.dataset.pret) return; s.dataset.pret = '1';
       s.append(el('h2', 'Entrepôt 3D'),

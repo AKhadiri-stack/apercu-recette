@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Tester la plateforme · Espace professeur GATL</title>
+<style>
+:root{--nuit:#102b48;--ligne:#c9d8e6;--site:#a34900;--fond:#f3f7fb;font:16px/1.45 system-ui,"Segoe UI",sans-serif;color:#14263c}
+html[data-site=noroit]{--site:#1f56ad}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--fond);min-height:100vh;display:flex;flex-direction:column}
+#barre{position:sticky;top:0;z-index:5;background:var(--nuit);color:#fff;border-bottom:5px solid var(--site);padding:8px 14px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+#barre .site{background:var(--site);border-radius:999px;padding:4px 14px;font-weight:800}#barre .quoi{flex:1 1 220px;min-width:0;font-weight:700;overflow-wrap:anywhere}#barre small{opacity:.9;font-weight:400}
+button,.b{font:inherit;font-weight:700;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--nuit);background:#fff;color:var(--nuit);cursor:pointer}
+button.p{background:var(--site);border-color:var(--site);color:#fff}button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #f1a648;outline-offset:2px}
+main{width:min(1180px,100%);margin:0 auto;padding:16px 14px 60px}h1{font-size:1.55rem;margin:4px 0 6px}h2{font-size:1.15rem;margin:22px 0 8px}p{margin:4px 0 10px}.doux{color:#4a6076}
+.sites{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:12px 0}
+.sites button{text-align:left;padding:14px 18px;border-width:3px;border-color:var(--ligne);border-radius:14px}.sites button b{display:block;font-size:1.15rem}.sites span{font-weight:400}
+.sites button[aria-pressed=true]{border-color:var(--c);background:var(--c);color:#fff}.sites [data-s=chateau]{--c:#a34900}.sites [data-s=noroit]{--c:#1f56ad}
+.outils{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:12px 0}.outils label{display:grid;gap:3px;font-weight:700}.outils label:first-child{flex:1 1 280px}
+input,select{font:inherit;min-height:44px;padding:8px 10px;border:1px solid #8ca3b8;border-radius:10px;background:#fff;max-width:100%;color:inherit}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:12px}
+.carte{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.carte h3{font-size:1rem;margin:0;overflow-wrap:anywhere}.carte code{font:600 .82rem ui-monospace,Consolas,monospace;color:#4a6076;overflow-wrap:anywhere}.carte small{color:#4a6076}.carte button{margin-top:auto;align-self:flex-start}
+.puce{align-self:flex-start;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700;background:#e6eef6;color:var(--nuit)}.puce.ici{background:var(--site);color:#fff}
+#etat{border-left:5px solid #a34900;background:#fff4e6;padding:10px 14px;border-radius:8px}#etat.ok{border-color:#1e7a45;background:#e8f6ee}
+#cadre{flex:1;width:100%;border:0;background:#fff;min-height:60vh}body.essai{height:100vh;height:100dvh;overflow:hidden}
+</style></head>
+<body>
+<div id="barre" role="region" aria-label="Mode test professeur"><button id="retour" type="button" hidden>← Revenir au catalogue</button><span class="site" id="b-site"></span><span class="quoi" id="b-quoi">Mode test professeur <small>· rien n’est enregistré</small></span><button id="recharger" type="button" hidden>Recommencer</button><button id="fermer" type="button">Fermer le mode test</button></div>
+<main id="catalogue"><h1>Tester la plateforme</h1>
+<p>Choisis une entreprise, puis une activité. Tu la fais comme un élève, à toute heure. <b>Aucune copie, aucune note et aucune donnée d’élève n’est créée ou modifiée.</b></p>
+<div class="sites" role="group" aria-label="Entreprise"><button type="button" data-s="chateau"><b>Château d’Épluches</b><span>Fournisseur : prépare et expédie</span></button><button type="button" data-s="noroit"><b>Noroît Distribution</b><span>Client : réceptionne et stocke</span></button></div>
+<p id="etat" role="status">Vérification de ta session professeur…</p>
+<div class="outils"><label>Chercher par titre ou par code<input id="q" type="search" placeholder="Exemple : inventaire, CEL-LOG-65, E22" autocomplete="off"></label><label>Famille<select id="famille"></select></label><label>Portée<select id="portee"><option value="">Toutes les activités</option><option value="site">Avec cette entreprise</option><option value="commun">Énoncés communs</option></select></label></div>
+<p id="compte" class="doux" aria-live="polite"></p><div id="liste"></div></main>
+<iframe id="cadre" title="Activité en test" allow="fullscreen; autoplay; gamepad" hidden></iframe>
+<script src="pedagogie/scenario.js"></script><script src="modules-entrepot/situations-donnees.js"></script><script src="pedagogie/tester.js"></script>
+</body></html>
