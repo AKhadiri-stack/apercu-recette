@@ -60,6 +60,8 @@ html[data-g=portail-prof] #g-side .g-outils .g-section{margin-top:0}
     // « Présenter une séance » se range avec les exercices, juste après le catalogue.
     const pres = tabs.querySelector(':scope>button[data-pane=gatlPresentation]'), cat = tabs.querySelector(':scope>button[data-pane=catalogueComplet]'); if (pres && cat && cat.nextElementSibling !== pres) cat.after(pres);
     const test = tabs.querySelector(':scope>button[data-pane=gatlTester]'); if (test && pres && pres.nextElementSibling !== test) pres.after(test);
+    // « Carnet de stage 3D » se range avec l'évaluation, juste après « Bilan des notes ».
+    const cor = tabs.querySelector(':scope>button[data-pane=bilanNotes]'), car = tabs.querySelector(':scope>button[data-pane=gatlCarnet]'); if (cor && car && cor.nextElementSibling !== car) cor.after(car);
     let actif = null;
     for (const b of tabs.querySelectorAll(':scope>button[data-pane]')) { habiller(b, b.dataset.pane); if (b.getAttribute('aria-pressed') === 'true') actif = b.dataset.pane; }
     const h1 = document.querySelector('.teacher-hero h1'); if (h1 && actif) habiller(h1, actif);
