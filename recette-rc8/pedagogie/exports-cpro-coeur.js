@@ -24,13 +24,14 @@
   /* Résultats : une décision du professeur donne un niveau ; sinon proposition ou « Non évalué ». Jamais de niveau inventé. */
   function resultats(preuves, eleves, { codes = null, debut = '', fin = '', refs = null } = {}) {
     const jour = d => String(d || '').slice(0, 10), out = [];
-    const P = (preuves || []).filter(x => (!debut || jour(x.d) >= debut) && (!fin || jour(x.d) <= fin) && (!refs || refs.includes(x.r)));
+    const P = (preuves || []).filter(x => x.s !== 'brouillon' && (!debut || jour(x.d) >= debut) && (!fin || jour(x.d) <= fin) && (!refs || refs.includes(x.r)));
     const tous = codes?.length ? codes : [...new Set(P.map(x => x.c))].sort();
     for (const e of eleves) for (const c of tous) {
       const L = P.filter(x => x.e === e.id && x.c === c), prof = L.filter(x => x.s === 'evaluation:prof').sort((a, b) => String(b.d).localeCompare(String(a.d)))[0];
       const pts = L.filter(x => x.m > 0 && x.p != null);
-      if (prof) out.push({ e: e.id, eleve: e.nom, code: c, niveau: Number(prof.n), statut: 'Validé par le professeur', date: jour(prof.d), preuves: L.length });
-      else if (pts.length) out.push({ e: e.id, eleve: e.nom, code: c, niveau: null, statut: 'Preuves disponibles, à valider', date: jour(pts.at(-1).d), preuves: pts.length });
+      if (prof) out.push({ e: e.id, eleve: e.nom, code: c, niveau: Number(prof.n), statut: 'Officiel · validé par le professeur', date: jour(prof.d), preuves: L.length });
+      else if (pts.length) out.push({ e: e.id, eleve: e.nom, code: c, niveau: null, statut: 'Proposition · à valider, niveau non transmis', date: jour(pts.at(-1).d), preuves: pts.length });
+      else if (L.some(x => x.s === 'a_evaluer' || x.n)) out.push({ e: e.id, eleve: e.nom, code: c, niveau: null, statut: L.some(x => x.n) ? 'Proposition · à valider, niveau non transmis' : 'À corriger par le professeur', date: jour(L.at(-1).d), preuves: L.length });
       else out.push({ e: e.id, eleve: e.nom, code: c, niveau: null, statut: 'Non évalué', date: '', preuves: 0 });
     }
     return out;

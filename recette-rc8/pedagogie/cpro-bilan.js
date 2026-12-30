@@ -14,7 +14,7 @@
   const lib = c => C().REF?.[c] || '';
   const ordre = (a, b) => { const A = a.slice(1).split('.').map(Number), B = b.slice(1).split('.').map(Number); for (let i = 0; i < 3; i++) if ((A[i] ?? -1) !== (B[i] ?? -1)) return (A[i] ?? -1) - (B[i] ?? -1); return 0; };
   const BLOCS = { C1: 'Bloc 1 · Opérations logistiques en sécurité', C2: 'Bloc 2 · Satisfaire le client', C3: 'Bloc 3 · Efficacité et responsabilité', C4: 'Bloc 4 · Conduite des chariots (CACES)' };
-  const SOURCES = { module: 'Module d’entraînement', exercice: 'Exercice', '3d': 'Entrepôt 3D', quiz: 'Quiz', plateau: 'Plateau 3D (import)', brouillon: 'Brouillon évalué (non remis)', 'evaluation:auto': 'Évaluation automatique', 'evaluation:prof': 'Évaluation du professeur', a_evaluer: 'Rendu, à corriger' };
+  const SOURCES = { module: 'Module d’entraînement', exercice: 'Exercice', '3d': 'Entrepôt 3D', quiz: 'Quiz', plateau: 'Plateau 3D (import)', brouillon_valide: 'Brouillon, note validée par le professeur', 'evaluation:auto': 'Évaluation automatique', 'evaluation:prof': 'Évaluation du professeur', a_evaluer: 'Rendu, à corriger' };
   const fr = v => String(Math.round(v * 10) / 10).replace('.', ',');
   const dfr = d => new Date(d).toLocaleDateString('fr-FR');
   const badge = (n, titre) => { const b = el('span', n ? String(n) : 'NE', 'cpb n' + n); b.title = titre || NOMS[n]; return b; };
@@ -53,7 +53,7 @@
     const fichier = el('input'); fichier.type = 'file'; fichier.accept = '.json,application/json'; fichier.hidden = true;
     const barre = el('div', null, 'cpbarre'); barre.append(el('label', 'Classe'), sel, el('label', 'Depuis le'), depuis, vue, eleve, scen, maj, csv, imp, print, fichier);
     const info = el('p', '', 'subtle'), zone = el('div'), detail = el('div'), historique = el('div'), corr = el('details', null, 'cpcorr');
-    const regle = el('p', 'Niveau proposé : moyenne des trois dernières preuves notées de la compétence (moins de 35 % → 1 · 35 à moins de 60 % → 2 · 60 à moins de 85 % → 3 · 85 % et plus → 4). Une évaluation saisie par le professeur remplace la proposition. Une copie rendue mais pas encore corrigée apparaît comme « à corriger » sans compter dans le niveau.', 'subtle');
+    const regle = el('p', 'Niveau proposé : moyenne des trois dernières preuves notées de la compétence (moins de 35 % → 1 · 35 à moins de 60 % → 2 · 60 à moins de 85 % → 3 · 85 % et plus → 4). Une évaluation saisie par le professeur remplace la proposition. Un brouillon ne compte jamais tant que tu n’as pas validé sa note. Une copie rendue mais pas encore corrigée apparaît comme « à corriger » sans compter dans le niveau.', 'subtle');
     s.replaceChildren(el('h2', '🎯 Bilan CPro · toutes les plateformes'), barre, info, zone, detail, regle, historique, corr);
     let D = null, B = {}, H = [], resumeH = {}, AP = null, APerr = '', PF = new Map(), PFcache = new Map();
 
@@ -227,7 +227,7 @@
       const DEF = [['T1', '2026-09-01', '2026-12-19'], ['T2', '2027-01-04', '2027-03-20'], ['T3', '2027-03-22', '2027-07-04']];
       const ANNEE = '2026';
       const APPR = ['Pas encore de preuve exploitable.', 'Maîtrise insuffisante : à retravailler avec un accompagnement.', 'Maîtrise fragile : les bases sont posées, à consolider.', 'Maîtrise satisfaisante : compétence mobilisée de façon autonome.', 'Très bonne maîtrise : compétence sûre et transférable.'];
-      const NAT = { module: 'Module d’entraînement', exercice: 'Exercice', 'jeu-3d': 'Entrepôt 3D', '3d': 'Entrepôt 3D', quiz: 'Quiz', plateau: 'Magasin 3D', brouillon: 'Brouillon évalué (non remis)', evaluation: 'Évaluation', 'evaluation:prof': 'Évaluation du professeur', 'evaluation:auto': 'Évaluation automatique', 'simulation-commande': 'Simulation achat-vente', 'simulation-profil': 'Simulation achat-vente', a_evaluer: 'Copie à corriger' };
+      const NAT = { module: 'Module d’entraînement', exercice: 'Exercice', 'jeu-3d': 'Entrepôt 3D', '3d': 'Entrepôt 3D', quiz: 'Quiz', plateau: 'Magasin 3D', brouillon_valide: 'Brouillon, note validée par le professeur', evaluation: 'Évaluation', 'evaluation:prof': 'Évaluation du professeur', 'evaluation:auto': 'Évaluation automatique', 'simulation-commande': 'Simulation achat-vente', 'simulation-profil': 'Simulation achat-vente', a_evaluer: 'Copie à corriger' };
       let periode = 'T1', ouverts = new Set();
       const trims = () => { try { const x = JSON.parse(localStorage.getItem(CLE)); if (Array.isArray(x) && x.length === 3 && x.every(t => /^\d{4}-\d\d-\d\d$/.test(t[1]) && /^\d{4}-\d\d-\d\d$/.test(t[2]))) return x; } catch {} return DEF.map(t => [...t]); };
       const bornes = p => { const T = trims(); if (p === 'ANNEE') return [T[0][1], T[2][2]]; const t = T.find(x => x[0] === p) || T[0]; return [t[1], t[2]]; };
@@ -423,7 +423,7 @@
 
     csv.onclick = () => {
       if (!D) return; const codes = codesVus(), L = [['Eleve', 'Identifiant', ...codes, 'Estimation historique %', 'Activites notees', 'Copies sans note', 'Brouillons'].join(';')];
-      for (const e of D.eleves) { const h = resumeH[e.id] || {}; L.push([e.nom, e.identifiant, ...codes.map(c => { const x = B[e.id]?.[c]; return x?.preuves.length ? (x.niveau + (x.valide ? ' valide' : '')) : x?.attente ? 'a corriger' : ''; }), h.moyenne ?? '', h.activites ?? 0, h.sansNote ?? 0, h.brouillons ?? 0].join(';')); }
+      for (const e of D.eleves) { const h = resumeH[e.id] || {}; L.push([e.nom, e.identifiant, ...codes.map(c => { const x = B[e.id]?.[c]; return x?.preuves.length ? (x.niveau + (x.valide ? ' valide' : ' propose')) : x?.attente ? 'a corriger' : 'non evalue'; }), h.moyenne ?? '', h.activites ?? 0, h.sansNote ?? 0, h.brouillons ?? 0].join(';')); }
       L.push(['Libellé', '', ...codes.map(c => lib(c).replace(/;/g, ',')), '', '', '', ''].join(';'));
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + L.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
       a.download = 'bilan-cpro-' + (sel.selectedOptions[0]?.text.split(' · ')[0] || 'classe') + '-' + new Date().toISOString().slice(0, 10) + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);

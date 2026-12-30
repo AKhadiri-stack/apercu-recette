@@ -11,7 +11,7 @@
 .video{width:100%;aspect-ratio:16/9;border:0;border-radius:8px;margin:9px 0}.capsule+button{margin-bottom:8px}.side{background:#1d3557;color:#fff}.side .hint,.side .route small{color:#d7e4f6}.side .route li{border-left-color:#8fb4dd}.side .route li:last-child{border-left-color:transparent}.side .route .here{color:#ffdc94}.side .departure time{color:var(--ink)}.badge,.primary{background:#ffbb53}.paper{display:none}@page{size:A4;margin:13mm}@media print{body{background:white;color:#111;font:11pt/1.35 Arial,sans-serif}.mast,main>section:not(.paper){display:none!important}.shell,.main{width:auto;margin:0;padding:0}.paper{display:block}.paper h2{color:#1d3557}.paper section,.paper li{break-inside:avoid}.paper .choices-print{margin-bottom:7px}}.table-wrap{overflow:auto;margin:15px 0}.timing{width:100%;border-collapse:collapse}.timing th,.timing td{text-align:left;vertical-align:top;padding:9px 10px;border:1px solid var(--line)}.timing thead{background:#e8f0fa}.timing td:first-child{white-space:nowrap}.timing tbody th{min-width:135px}.writing{margin:15px 0;padding:14px;background:#eef4fc;border:1px solid #b1c6df;border-radius:10px}.writing label{display:block;font-weight:850;font-size:1.04rem}.writing textarea{display:block;width:100%;margin:7px 0 0;padding:9px;border:1px solid #788aa3;border-radius:7px;font:inherit;resize:vertical}.writing [role=status]{min-height:1.4em;font-size:.83rem}.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.photo-grid figure{margin:0;min-width:0}.photo-grid img{display:block;width:100%;height:145px;object-fit:contain;background:#e8eff7;border-radius:8px}.photo-grid figcaption{font-size:.77rem;line-height:1.35;margin-top:4px}.situation{margin:0 0 15px;padding:12px;background:#eef5fc;border:1px solid var(--line);border-radius:11px}.situation figcaption{font-weight:850;margin-bottom:8px}.situation ol{padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;gap:8px}.situation li{display:grid;align-content:start;background:white;border-left:3px solid #3376ac;border-radius:5px;padding:6px 7px;font-size:.84rem}.situation strong{color:#204f81}.situation p{margin-bottom:0}@media(max-width:530px){.situation ol{grid-template-columns:1fr}}</style>
 <script src="pedagogie/fenetres-docs.js" defer></script></head>
 <body>
-<header class="mast"><div class="shell"><div class="brand"><span class="badge">27</span><strong>Réseau Vallée</strong><span>Relation clientèle · CAP</span></div><div class="row"><span id="points" class="points" hidden>0 / 20 pts</span><button id="leave" class="secondary" hidden>Quitter</button></div></div></header>
+<header class="mast"><div class="shell"><div class="brand"><span class="badge">27</span><strong>Réseau Vallée</strong><span>Relation clientèle · CAP</span></div><div class="row"><span id="points" class="points" hidden>0 / 20 décisions</span><button id="leave" class="secondary" hidden>Quitter</button></div></div></header>
 <main class="shell main">
 <section id="welcome">
 <div class="hero"><div><span class="badge">Mission conducteur</span><h1>Ligne 27<br>À toi de jouer</h1><p>Prends ton service, accueille les voyageurs et gère les imprévus. Chaque décision juste rapporte un point.</p></div><div class="street" aria-hidden="true"><div class="bus"><i></i><i></i><i></i><i></i><b>27</b></div></div></div>
@@ -71,6 +71,9 @@ function button(label, fn, cls) {
   return control;
 }
 function count() { return questions.filter(q => state.answers[q[0]] != null).length; }
+// Le serveur ne renvoie points et explications qu'après la remise et l'autorisation du professeur.
+function autorise() { return Object.keys(state.results).length>0; }
+function showCount() { $('points').textContent=autorise()?score()+' / 20 pts':count()+' / 20 décisions'; }
 function score() { return Object.values(state.results).reduce((sum,item)=>sum+item.points,0); }
 function progressStage() { return Math.min(stages.length,Math.floor(count()/4)+1); }
 function sync(label, retry = false) { $('sync').textContent = label; $('retry').hidden = !retry; }
@@ -94,14 +97,14 @@ async function connect(profile,pair=false,partnerCode='') {
     if (!profile.team?.id) throw new Error('PARTENAIRE_INVALIDE');
   }
   const copy = await rpc('cel_load_attempt',{p_token:profile.token,p_mission:mission,p_team:profile.team?.id || null});
-  const results = copy?.id ? await rpc('cap_bus_progress',{p_token:profile.token,p_attempt:copy.id}) : {};
+  const results = copy?.status === 'submitted' ? await rpc('cap_bus_progress',{p_token:profile.token,p_attempt:copy.id}) : {};
   user=profile;
   sessionStorage.setItem(sessionKey,profile.token);
   if (profile.team) sessionStorage.setItem(pairKey,'1');
   else sessionStorage.removeItem(pairKey);
-  start(copy,results);
+  start(copy,results,access.attempts?.find(a => a.id === copy?.id)?.grade || null);
 }
-function start(copy,results = {}) {
+function start(copy,results = {},grade = null) {
   const storage = 'cap-bus-27:'+(user.student?.id || user.token || 'demo')+':'+(user.team?.id || 'solo');
   signals=[]; awayAt=0;
   let pending;
@@ -111,7 +114,7 @@ function start(copy,results = {}) {
   const rev = copy?.rev || 0;
   const restored = pending && pending.rev >= rev;
   if (Array.isArray(pending?.events)) signals=pending.events.slice(0,50);
-  state={storage,rev,results,id:copy?.id,closed:copy?.status === 'submitted',answers:{...copy?.answers,...(restored ? pending.answers : {})},dirty:Boolean(restored || !copy)};
+  state={storage,rev,results:results || {},grade,id:copy?.id,closed:copy?.status === 'submitted',answers:{...copy?.answers,...(restored ? pending.answers : {})},dirty:Boolean(restored || !copy)};
   selected=null;
   reviewing=null;
   $('welcome').hidden=true;
@@ -140,11 +143,10 @@ function save() {
       active.rev=result.rev;
       if (result.merged && result.answers) active.answers={...result.answers,...active.answers};
       const eventsSent=await sendSignals();
-      let pointsReady = true;
-      try { await refreshPoints(); } catch { pointsReady = false; }
+      showCount();
       if (active.dirty || signals.length) draft();
       else clearDraft();
-      sync(active.dirty?'Enregistrement en cours…':pointsReady?'Réponses enregistrées.':'Réponses enregistrées. Les points sont en attente.',!pointsReady || !eventsSent);
+      sync(active.dirty?'Enregistrement en cours…':'Réponses enregistrées.',!eventsSent);
       return true;
     } catch (error) {
       active.dirty=true;
@@ -155,19 +157,6 @@ function save() {
   };
   saving=saving.then(run,run);
   return saving;
-}
-async function refreshPoints() {
-  if (!state?.id || user.demo) return;
-  const active=state;
-  active.results=await rpc('cap_bus_progress',{p_token:user.token,p_attempt:state.id});
-  $('points').textContent=score()+' / 20 pts';
-  const feedback=$('feedback');
-  if (feedback && active.results[feedback.dataset.question]) {
-    const item=active.results[feedback.dataset.question];
-    feedback.firstChild.textContent=item.points?'Bien joué · +1 point':'À retenir · 0 point';
-    feedback.lastChild.textContent=item.feedback;
-  }
-  if ($('work').classList.contains('finish')) render();
 }
 function clearDraft() {
   if (state?.dirty || signals.length) return;
@@ -386,7 +375,7 @@ function render(focus = false) {
   const finished=index<0 || state.closed;
   const stageIndex=finished?4:Math.floor(index/4);
   const stage=stages[stageIndex];
-  $('points').textContent=user.demo?count()+' / 20 décisions':score()+' / 20 pts';
+  showCount();
   renderTrack(stageIndex);
   renderSide(stageIndex);
   work.replaceChildren();
@@ -461,17 +450,16 @@ function render(focus = false) {
       work.append(validate);
       refresh();
     } else {
-      const item=state.results[id];
       const feedback=el('div',null,'feedback');
       feedback.id='feedback'; feedback.dataset.question=id; feedback.tabIndex=-1;
       feedback.setAttribute('aria-live','polite');
-      feedback.append(el('strong',user.demo?'Choix enregistré dans la démo':item?(item.points?'Bien joué · +1 point':'À retenir · 0 point'):'Décision enregistrée sur ce Chromebook'),el('span',user.demo?'Les points et les explications s’affichent avec un code élève.':item?.feedback || 'Calcul des points dès la synchronisation.'));
+      feedback.append(el('strong',user.demo?'Choix enregistré dans la démo':'Décision enregistrée'),el('span','Les points et les explications s’afficheront quand ton professeur les autorisera.'));
       work.append(feedback);
       if (questionNumber%4===3) {
         const pause=el('div',null,'pause');
         pause.append(el('strong','Défi à deux · Avant de repartir'),el('p',stage.lab)); work.append(pause);
       }
-      const next=button(questionNumber===19?'Voir mon bilan':questionNumber%4===3?'Rejoindre le prochain arrêt':'Continuer',()=>{
+      const next=button(questionNumber===19?'Terminer le service':questionNumber%4===3?'Rejoindre le prochain arrêt':'Continuer',()=>{
         clearTimeout(writingTimer);
         save();
         reviewing=null; selected=null; render(true);
@@ -489,7 +477,8 @@ function render(focus = false) {
 }
 function renderFinish(work) {
   const title=el('h1',state.closed?'Copie remise':'Fin de service'); title.tabIndex=-1;
-  work.append(title,el('p',user.demo?count()+' / 20 décisions':score()+' / 20','score'));
+  work.append(title,el('p',autorise()?score()+' / 20':count()+' / 20 décisions','score'));
+  if (state.grade) work.append(el('p','Note publiée · '+String(state.grade.score).replace('.',',')+' / '+String(state.grade.max).replace('.',',')));
   const detail=el('div',null,'scoreparts');
   for(const skill of ['Accueillir','Informer','Gérer un aléa']) {
     const set=questions.filter(q=>q[1]===skill);
@@ -497,11 +486,18 @@ function renderFinish(work) {
   }
   const pause=el('div',null,'pause');
   pause.append(el('strong','Débrief avec le groupe · 10 min'),el('p','À tour de rôle, donnez un exemple de phrase qui aide un voyageur. Ensemble, reformulez « Ça va prendre du temps, je ne sais pas » en une phrase utile. Dernier défi : un arrêt est rouvert pour le prochain bus seulement. Comment distinguez-vous l’annonce de votre bus et celle du suivant ?'));
-  if (!user.demo) work.append(detail);
+  if (autorise()) {
+    const explications=el('details');
+    explications.append(el('summary','Mes décisions et les explications'));
+    const liste=el('ol');
+    for(const q of questions) { const item=state.results[q[0]]; if(item) liste.append(el('li',q[2]+' — '+(item.points?'Bien joué · +1 point. ':'À retenir · 0 point. ')+(item.feedback || ''))); }
+    explications.append(liste);
+    work.append(detail,explications);
+  }
   work.append(pause);
   if (user.demo) work.append(el('p','Aperçu professeur · aucune réponse transmise.','hint'),button('Rejouer',()=>start(null),'secondary'));
   else if (!state.closed) work.append(button('Remettre ma copie',submit,'primary'));
-  else work.append(el('p','Tes réponses et ton score sont disponibles pour ton professeur.','hint'));
+  else work.append(el('p',autorise()?'Ton professeur a autorisé la correction.':'Ta copie est bien reçue. Ton professeur choisira quand publier ta note et la correction.','hint'));
 }
 async function submit(event) {
   if (count()!==20 || responses.some(item=>!responseReady(state.answers,item.id))) return;
@@ -513,7 +509,6 @@ async function submit(event) {
     const receipt=await rpc('cel_submit_attempt',{p_token:user.token,p_attempt:state.id});
     if (receipt.status!=='submitted') throw new Error('REMISE');
     state.closed=true;
-    await refreshPoints().catch(()=>{});
     sync('Copie reçue à '+new Date(receipt.submitted_at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'.');
     render(true);
   } catch {
@@ -553,10 +548,7 @@ $('leave').onclick=async()=>{
   $('welcome').hidden=false; $('code').focus();
 };
 async function retry() {
-  if (await save() && state?.id) {
-    try { await refreshPoints(); sync('Réponses enregistrées.'); }
-    catch { sync('Réponses enregistrées. Les points sont en attente.',true); }
-  }
+  if (await save() && state?.id) sync('Réponses enregistrées.');
 }
 $('retry').onclick=retry;
 window.addEventListener('online',retry);
