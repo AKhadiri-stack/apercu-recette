@@ -73,7 +73,7 @@
     } catch {}
   }
   // Modules d'entrepôt : hors horaires élèves, le professeur connecté garde l'accès (session vérifiée par le serveur).
-  for (const type of ['click', 'auxclick']) document.addEventListener(type, e => { if (e.target.closest?.('a[href*="modules-entrepot/"]')) autoriserApercu(); }, true);
+  for (const type of ['click', 'auxclick']) document.addEventListener(type, e => { if (e.target.closest?.('a[href*="modules-entrepot/"],a[href$="?prof=1#professeur"]')) autoriserApercu(); }, true);
   // La session du tableau de bord se renouvelle : l'autorisation déjà donnée suit, pour ne pas bloquer une page rechargée.
   setInterval(() => { try { if (localStorage.getItem('gatl-mode-test-prof')) autoriserApercu(); } catch {} }, 60000);
   async function cartesCapr(host, cls) {

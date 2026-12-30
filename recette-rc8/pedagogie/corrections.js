@@ -38,7 +38,8 @@
       <p class="gc-note">Par défaut, <b>aucune correction n’est visible</b>. Pour chaque mission, choisis quand tes élèves verront le corrigé, leurs points par question et les explications.
       Dans tous les cas, seul un élève dont la copie est <b>définitivement remise</b> peut la voir.
       Les résultats des exercices <b>CAP R</b> et <b>3D</b> se règlent aussi ici, en bas de la liste.</p>
-      <label>Classe <select id="gc-classe"><option>Chargement…</option></select></label><div id="gc-liste"></div></div>`;
+      <label>Classe <select id="gc-classe"><option>Chargement…</option></select></label><div id="gc-liste"></div>
+      <h3>Copies des TP rendus avec le compte élève</h3><p>Lecture seule, dans un nouvel onglet : <a href="tp-quai-2.html?prof=1#professeur" target="_blank" rel="noopener">Réception au quai 2</a> · <a href="tp-stock-disponible.html?prof=1#professeur" target="_blank" rel="noopener">Stock disponible</a></p></div>`;
     const sel = section.querySelector('#gc-classe'), liste = section.querySelector('#gc-liste');
     let classes = [];
     try { classes = (await rpc('cel_t_classes') || []).filter(c => !c.archived); }

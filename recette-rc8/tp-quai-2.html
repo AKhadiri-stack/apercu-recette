@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr">
-<head><script src="pedagogie/mode-test.js"></script><script src="horaires-eleves.js"></script>
+<head><script src="pedagogie/mode-test.js"></script><script src="horaires-eleves.js"></script><script src="pedagogie/remise-compte.js"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Réception au quai 2 · TP GATL</title>
 <style>
@@ -27,20 +27,14 @@
 <div class="scroll"><table><thead><tr><th>Référence</th><th>Marchandise</th><th>Quantité annoncée</th></tr></thead><tbody><tr><td>A105</td><td>Lampes d’atelier</td><td>12 cartons</td></tr><tr><td>B240</td><td>Gants de manutention</td><td>6 cartons</td></tr></tbody></table></div></details><details><summary>Document 2 · Relevé du quai</summary><p>Relevé à 9 h 10 par l’agent de réception.</p><div class="scroll"><table><thead><tr><th>Référence</th><th>Quantité comptée</th><th>État apparent</th></tr></thead><tbody><tr><td>B240</td><td>6 cartons</td><td>Emballages intacts</td></tr><tr><td>A105</td><td>11 cartons</td><td>1 carton écrasé parmi les 11</td></tr></tbody></table></div></details></div>
 <form id="exercise" class="card">
 <p class="steps" id="stepLabel"></p><h2 id="stepTitle" tabindex="-1"></h2>
-<div id="identity" class="grid"><div><label for="studentCode">Identifiant donné par le professeur</label><input id="studentCode" maxlength="24" pattern="[A-Za-z0-9\-]{2,24}" placeholder="Ex. G1-07" autocomplete="off" required></div>
-<div><label for="group">Groupe</label><select id="group" required><option value="">Choisir</option><option>G1</option><option>G2</option></select></div></div>
+<p id="compte" class="hint"></p>
 <label for="answer" id="question"></label><textarea id="answer" maxlength="1200" required></textarea>
-<label for="classCode" id="classLabel" hidden>Code de séance pour remettre la copie</label><input id="classCode" type="password" autocomplete="off" maxlength="18" hidden>
 <div class="actions"><button id="back" type="button">Étape précédente</button><button id="save" class="primary">Enregistrer et continuer</button><button id="download" type="button">Télécharger ma copie</button></div>
-<p id="studentStatus" class="status" role="status"></p><p class="hint">Le brouillon est enregistré sur ce Chromebook à la fin de chaque étape. La copie est transmise lors de la remise finale.</p></form>
+<p id="studentStatus" class="status" role="status"></p><p class="hint">Le brouillon est enregistré sur ce Chromebook à la fin de chaque étape, séparément pour chaque compte. La copie est transmise à ton nom lors de la remise finale.</p></form>
 </section>
 <section id="teacher" hidden>
-<div class="card"><h2>Copies remises</h2><details><summary>Compétences travaillées</summary><p>C1.4.1 · Contrôle quantitatif et qualitatif, identification des manquants et avaries, émission de réserves.</p><p>C1.4.2 · Identification du litige, collecte d’éléments de preuve et transmission au responsable.</p><p><a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000051142988/2026-04-24">Référentiel du bac pro Métiers de la logistique</a></p></details><p class="hint">Les réponses sont à corriger. Trie les copies par groupe ou exporte-les en CSV pour les ouvrir dans Excel.</p>
-<form id="teacherForm"><label for="teacherCode">Code professeur</label><input id="teacherCode" type="password" autocomplete="off" maxlength="36" required>
-<div class="actions"><button class="primary">Actualiser les copies</button><button type="button" id="csv" disabled>Exporter le CSV</button><button type="button" id="logout">Fermer l’accès</button></div></form>
-<label for="filter">Groupe affiché</label><select id="filter"><option value="">Tous les groupes</option><option>G1</option><option>G2</option></select>
-<p id="teacherStatus" class="status" role="status"></p>
-<div class="scroll"><table id="results" hidden><thead><tr><th>Identifiant</th><th>Groupe</th><th>Contrôle</th><th>Réserves</th><th>Décision</th><th>Remise</th></tr></thead><tbody></tbody></table></div></div>
+<div class="card"><h2>Copies remises</h2><details><summary>Compétences travaillées</summary><p>C1.4.1 · Contrôle quantitatif et qualitatif, identification des manquants et avaries, émission de réserves.</p><p>C1.4.2 · Identification du litige, collecte d’éléments de preuve et transmission au responsable.</p><p><a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000051142988/2026-04-24">Référentiel du bac pro Métiers de la logistique</a></p></details><p class="hint">Les réponses sont à corriger. Trie les copies par classe ou exporte-les en CSV pour les ouvrir dans Excel.</p>
+<div id="copies"></div></div>
 </section>
 </main>
 <script>
@@ -82,33 +76,28 @@ const steps=[
  ["Rédiger les réserves","Rédige les réserves à inscrire sur le BL-001. Cite la référence, les écarts de quantité et l’anomalie d’état observée."],
  ["Décider et justifier","Le conducteur attend. Que fais-tu du carton écrasé et qui préviens-tu ? Justifie ta décision et indique comment tu gardes une trace."]
 ];
-const storageKey="gatl-tp-quai2-2026-11";
-function newDraft(){return {step:0,eleve:"",groupe:"",reponses:["","",""],id:crypto.randomUUID?.()??"",sent:false};}
-let draft=newDraft(), rows=[], pending=false, teacherGeneration=0;
-try{ const old=JSON.parse(localStorage.getItem(storageKey)); if(old?.reponses?.length===steps.length) draft=old; }catch{}
+let storageKey="gatl-tp-quai2-2026-11", session=null;
+function newDraft(){return {step:0,reponses:["","",""],id:crypto.randomUUID?.()??"",sent:false};}
+let draft=newDraft(), pending=true;   // verrouillé jusqu’à la vérification du compte
 function persist(){ try{localStorage.setItem(storageKey,JSON.stringify(draft));return true;}catch{return false;} }
 function setTab(teacher){
   $("student").hidden=teacher; $("teacher").hidden=!teacher;
   $("studentTab").setAttribute("aria-pressed",String(!teacher)); $("teacherTab").setAttribute("aria-pressed",String(teacher));
-  if(teacher){pause();$("stop").click();}
+  if(teacher){pause();$("stop").click();copies.ouvrir();}else copies.fermer();
 }
+const copies=GATLRemise.professeur({hote:$("copies"),source:"TP-QUAI-2",entetes:["Contrôle","Réserves","Décision"],fichier:"TP-quai-2-copies.csv"});
 $("studentTab").onclick=()=>setTab(false); $("teacherTab").onclick=()=>setTab(true);
 function render(){
   const final=draft.step===steps.length-1, locked=pending||draft.sent;
   $("stepLabel").textContent="Étape "+(draft.step+1)+" sur "+steps.length;
   $("stepTitle").textContent=steps[draft.step][0]; $("question").textContent=steps[draft.step][1];
-  $("studentCode").value=draft.eleve; $("group").value=draft.groupe;
-  $("studentCode").disabled=draft.step>0||locked; $("group").disabled=draft.step>0||locked;
   $("answer").value=draft.reponses[draft.step]; $("answer").readOnly=locked;
   $("back").hidden=draft.step===0; $("back").disabled=pending;
-  $("classLabel").hidden=$("classCode").hidden=!final||draft.sent;
-  $("classCode").required=final&&!draft.sent; $("classCode").disabled=locked;
   $("save").hidden=draft.sent; $("save").disabled=pending;
   $("save").textContent=final?"Remettre ma copie":"Enregistrer et continuer";
 }
 function capture(){
-  if(draft.sent)return;
-  draft.eleve=$("studentCode").value.trim(); draft.groupe=$("group").value;
+  if(draft.sent||pending)return;
   draft.reponses[draft.step]=$("answer").value.trim();
 }
 function exportFile(name, content, type){
@@ -116,14 +105,10 @@ function exportFile(name, content, type){
 }
 $("download").onclick=()=>{
   if(pending)return;
-  capture(); exportFile("TP-quai-2-"+(draft.eleve||"brouillon")+".txt",
-  ["TP Quai 2",draft.eleve+" · "+draft.groupe,draft.sent?"Copie remise · "+draft.id:"Copie locale",...steps.map((s,i)=>s[0]+"\n"+draft.reponses[i])].join("\n\n"),"text/plain;charset=utf-8");
+  capture(); exportFile("TP-quai-2-"+(session?.identifiant||"brouillon")+".txt",
+  ["TP Quai 2",session?.nom?session.nom+" · "+session.classe:"Sans compte",draft.sent?"Copie remise · "+draft.id:"Copie locale",...steps.map((s,i)=>s[0]+"\n"+draft.reponses[i])].join("\n\n"),"text/plain;charset=utf-8");
 };
 $("back").onclick=()=>{capture(); draft.step--; persist(); render(); $("stepTitle").focus();};
-const endpoint="https://bknuhbaitmtmtvkfeyxf.supabase.co/rest/v1/tp_reception_copies";
-function api(code, options={}, query=""){
-  return fetch(endpoint+query,{...options,cache:"no-store",headers:{apikey:"sb_publishable_vu4hGF4zOuoVznb37djYMQ_IVRzmro0","x-client-info":code,...options.headers}});
-}
 $("exercise").onsubmit=async event=>{
   event.preventDefault(); if(pending||draft.sent)return;
   capture(); if(!draft.reponses[draft.step]){$("studentStatus").textContent="Saisis une réponse avant de continuer.";return;}
@@ -132,56 +117,20 @@ $("exercise").onsubmit=async event=>{
     $("studentStatus").textContent=saved?"Étape enregistrée.":"Stockage local indisponible. Télécharge une copie avant de fermer.";
     return;
   }
-  const code=$("classCode").value.trim().toLowerCase();
-  if(!/^[a-f0-9]{18}$/.test(code)){ $("studentStatus").textContent="Vérifie le code de séance.";return;}
   if(!draft.id){$("studentStatus").textContent="Ouvre le TP depuis son lien HTTPS ou télécharge ta copie.";return;}
+  if(session?.etat!=="ok"){persist();$("studentStatus").textContent=GATLRemise.expliquer(Error("COMPTE"),session);return;}
   pending=true;persist();render();$("studentStatus").textContent="Envoi en cours…";
   try{
-    const {id,eleve,groupe,reponses}=draft;
-    const result=await api(code,{method:"POST",headers:{"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({id,eleve,groupe,reponses})});
-    const exists=result.status===409&&(await result.json().catch(()=>null))?.code==="23505";
-    if(!result.ok&&!exists)throw new Error(result.status===401||result.status===403?"Code de séance refusé.":"La remise n’a pas été confirmée.");
-    draft.sent=true; persist(); $("classCode").value=""; $("studentStatus").textContent="Copie reçue. Référence : "+draft.id;
-  }catch(error){$("studentStatus").textContent=(error instanceof TypeError?"Connexion indisponible.":error.message)+" Réessaie ou télécharge ta copie.";}
+    const recu=await GATLRemise.envoyer({compte:session,source:"TP-QUAI-2",ref:draft.id,titre:"TP Réception au quai 2",reponses:draft.reponses});
+    draft.sent=true;persist();$("studentStatus").textContent=(recu.deja?"Cette copie avait déjà été reçue":"Copie reçue")+" au nom de "+session.nom+". Référence : "+draft.id;
+  }catch(error){$("studentStatus").textContent=GATLRemise.expliquer(error,session);}
   finally{pending=false;render();}
 };
-function displayedRows(){return rows.filter(row=>!$("filter").value||row.groupe===$("filter").value);}
-function date(value){return new Date(value).toLocaleString("fr-FR",{timeZone:"Europe/Paris"});}
-function showRows(){
-  const filtered=displayedRows(), body=$("results").tBodies[0];body.replaceChildren();
-  for(const row of filtered){
-    const tr=body.insertRow();
-    for(const value of [row.eleve,row.groupe,...row.reponses,date(row.remise)])tr.insertCell().textContent=value;
-  }
-  $("results").hidden=!filtered.length; $("csv").disabled=!filtered.length;
-}
-$("filter").onchange=showRows;
-$("logout").onclick=()=>{teacherGeneration++; $("teacherCode").value="";rows=[];showRows();$("teacherStatus").textContent="Accès fermé.";};
-$("teacherForm").onsubmit=async event=>{
-  event.preventDefault(); const request=++teacherGeneration;
-  const code=$("teacherCode").value.trim().toLowerCase();
-  rows=[];showRows();
-  if(!/^[a-f0-9]{36}$/.test(code)){$("teacherStatus").textContent="Vérifie le code professeur.";return;}
-  $("teacherStatus").textContent="Chargement des copies…";
-  try{
-    const collected=[]; let offset=0;
-    for(;;){
-      const result=await api(code,{},"?select=eleve,groupe,reponses,remise&order=remise.desc,id.desc&limit=200&offset="+offset);
-      if(request!==teacherGeneration)return;
-      if(!result.ok)throw new Error("Lecture indisponible.");
-      const batch=await result.json();
-      if(request!==teacherGeneration)return;
-      collected.push(...batch);
-      if(batch.length<200)break;
-      offset+=batch.length;
-    }
-    rows=collected;showRows();$("teacherStatus").textContent=rows.length?rows.length+" copie(s) reçue(s).":"Aucune copie accessible. Vérifie le code professeur si des élèves ont remis leur travail.";
-  }catch{if(request===teacherGeneration)$("teacherStatus").textContent="Lecture indisponible. Réessaie dans un instant.";}
-};
-$("csv").onclick=()=>{
-  const quote=value=>{const text=String(value);return '"'+(/^[\s]*[=+@-]/.test(text)?"'":"")+text.replaceAll('"','""')+'"';};
-  const lines=[["Identifiant","Groupe","Contrôle","Réserves","Décision","Remise"],...displayedRows().map(row=>[row.eleve,row.groupe,...row.reponses,date(row.remise)])];
-  exportFile("TP-quai-2-copies.csv","\ufeff"+lines.map(line=>line.map(quote).join(";")).join("\r\n"),"text/csv;charset=utf-8");
-};
-render();if(draft.sent)$("studentStatus").textContent="Copie reçue. Référence : "+draft.id;
+render();
+GATLRemise.installer({hote:$("compte"),base:storageKey,valide:d=>d?.reponses?.length===steps.length,rempli:d=>d.reponses.some(Boolean),
+  pret({cle,compte,brouillon,repris}){
+    storageKey=cle;session=compte;draft=brouillon?{...newDraft(),...brouillon}:newDraft();pending=false;if(repris)persist();render();
+    $("studentStatus").textContent=draft.sent?"Copie reçue. Référence : "+draft.id:"";
+  }});
+if(location.hash==="#professeur")setTab(true);
 </script></body></html>

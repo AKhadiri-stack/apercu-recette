@@ -59,7 +59,7 @@ window.GATLTutorielProf = (() => {
       ['rc8Inspection', 'Un déroulé de séance et des portfolios fictifs, à présenter ou à imprimer.', 'Ouvre la fiche en plein écran ou imprime-la.', L, 'inspection visite'],
       ['rc8Cpro', 'Le bilan CPro complet, à partir des preuves enregistrées.', 'Le niveau proposé vient des trois dernières preuves. Ton évaluation remplace la proposition.', P, 'bilan cpro preuve trimestre'],
       ['rc9Papier', 'La correction assistée d’une copie papier.', 'Choisis la photo ou le PDF, valide chaque question, puis enregistre la note.', P, 'papier scan photo'],
-      ['rc9Corrections', 'Le moment où les élèves voient leur correction.', 'Seul un élève dont la copie est remise peut la voir.', B, 'corrige visible resultats montrer cacher'],
+      ['rc9Corrections', 'Le moment où les élèves voient leur correction.', 'Seul un élève dont la copie est remise peut la voir. En bas, ouvre aussi les copies des TP « Réception au quai 2 » et « Stock disponible ».', B, 'corrige visible resultats montrer cacher'],
       ['gatlExports', 'Tes scénarios, séances et bilans en Word, Excel, CSV ou PDF.', 'Choisis, vérifie, puis exporte. Rien n’est envoyé vers CPRO : tu recopies ou tu importes toi-même.', L, 'export cpro word excel scenario'],
       ['rc8Classement', 'Le classement en direct.', 'À projeter si tu veux animer la séance.', L, 'classement projeter'],
       ['rc8CaprNotes', 'Les résultats des modules de CAP.', 'Ils ne se mélangent pas avec les autres copies.', L, 'cap resultats'],
