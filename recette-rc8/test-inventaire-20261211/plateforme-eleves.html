@@ -352,7 +352,7 @@ async function catalog({background = false} = {}) {
           if (wms) {
             button.textContent = game?.unlocked===false ? 'Prérequis à valider' : 'Ouvrir en 3D';
             button.disabled = game?.unlocked===false;
-            grade.textContent = game?.best ? 'Meilleur résultat · '+game.best.score+'/'+game.best.max : '';
+            grade.textContent = game?.best && game.best.score == null ? 'Remis · résultat en attente' : game?.best ? 'Meilleur résultat · '+game.best.score+'/'+game.best.max : '';
             return;
           }
           const work = attempts.find(a => a.mission_id === item.id && a.mission_version === item.version && (a.team_id || '') === team.value);

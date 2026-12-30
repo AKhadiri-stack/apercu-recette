@@ -104,7 +104,7 @@ const GATLPortfolio=(()=>{
   function preuve(m){
     if(!m?.source||!ctx)return m?.resultat||null;
     if(/^H:/.test(m.source))return {nature:'Trace enregistrée sur la plateforme',detail:m.trace||''};
-    if(/^PORT-WMS-/.test(m.source)){const g=ctx.jeux?.get(m.source);return g?.best?{nature:'Entraînement 3D (non noté)',detail:'Meilleur résultat d’entraînement : '+Number(g.best.score).toLocaleString('fr-FR')+'/'+Number(g.best.max).toLocaleString('fr-FR')}:null;}
+    if(/^PORT-WMS-/.test(m.source)){const g=ctx.jeux?.get(m.source);return g?.best?{nature:'Entraînement 3D (non noté)',detail:g.best.score==null?'Travail remis · résultat en attente':'Meilleur résultat d’entraînement : '+Number(g.best.score).toLocaleString('fr-FR')+'/'+Number(g.best.max).toLocaleString('fr-FR')}:null;}
     const a=derniere(m.source);
     if(!a)return m.resultat||null;
     if(a.grade)return {nature:'Évaluation notée par le professeur',detail:'Note : '+new Intl.NumberFormat('fr-FR').format(Number(a.grade.score))+'/'+new Intl.NumberFormat('fr-FR').format(Number(a.grade.max))+(a.grade.comment?' · « '+a.grade.comment+' »':''),

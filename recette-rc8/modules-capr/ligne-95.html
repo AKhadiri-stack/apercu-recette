@@ -87,6 +87,8 @@ const GATLSerie = (MOD, SALT) => {
 (async () => {
 'use strict';
 await (window.GATLCapR?.pret || 0);   // 16/12 : brouillon et notes repris depuis le serveur
+const V = !!window.GATLCapR?.visible, NEUTRE = '<p class="info">✓ Réponse enregistrée. Ton professeur ouvrira le résultat.</p>', FINI = (t, reste) => `<p class="info">${t} terminée. Ton professeur ouvrira le résultat.</p>${reste || ''}`;
+const BILAN = (fini, SR) => `<p class="info"><b>${fini ? '✓ Travail remis.' : 'Toutes les manches ne sont pas finies.'}</b> ${fini ? 'Ton professeur ouvrira le résultat et les corrections.' : 'Termine-les : ton travail partira alors à ton professeur.'}</p><div class="actions">${SR.imposee ? '' : `<button class="btn or" onclick="document.querySelector('.serie button')?.click()">🔀 Nouvelle série</button>`}</div>`;
 const $ = id => document.getElementById(id), SR = GATLSerie('ligne95', 61); SR.badge(document.querySelector('header .right'));
 // Personnages (SVG simples) : couleur de peau, vêtement, accessoire
 const perso = (x, peau, haut, acc = '', taille = 1) => `<g transform="translate(${x} ${168 - 60 * taille}) scale(${taille})"><circle cx="0" cy="-36" r="13" fill="${peau}"/><rect x="-14" y="-22" width="28" height="40" rx="9" fill="${haut}"/><rect x="-11" y="18" width="9" height="34" fill="#34495e"/><rect x="2" y="18" width="9" height="34" fill="#34495e"/>${acc}</g>`;
@@ -115,7 +117,7 @@ let st = { i: 0, sat: 60, sec: 60, pon: 60, rep: [] };
 try { const sauve = JSON.parse(localStorage.getItem(SR.key('etat')) || 'null'); if (sauve && Array.isArray(sauve.rep) && sauve.i <= JOUR.length) st = sauve; } catch {}
 const garder = () => { try { localStorage.setItem(SR.key('etat'), JSON.stringify(st)); } catch {} };
 const clamp = v => Math.max(0, Math.min(100, v));
-function gauges() { for (const [id, v] of [['gS', st.sat], ['gT', st.sec], ['gP', st.pon]]) { const e = $(id); e.style.width = v + '%'; e.style.background = v >= 60 ? '#1f8a52' : v >= 35 ? '#f4ad37' : '#c0392b'; } }
+function gauges() { if (!V) { const g = $('gS').closest('.gauges'); if (g) g.hidden = true, g.style.display = 'none'; return; } for (const [id, v] of [['gS', st.sat], ['gT', st.sec], ['gP', st.pon]]) { const e = $(id); e.style.width = v + '%'; e.style.background = v >= 60 ? '#1f8a52' : v >= 35 ? '#f4ad37' : '#c0392b'; } }
 function line() { $('line').innerHTML = ARRETS.map((a, k) => `${k ? '<span class="seg"></span>' : ''}<span class="stop ${k < st.i ? 'done' : k === st.i ? 'cur' : ''}"><i></i>${a}</span>`).join(''); }
 function bus(x) { return `<g transform="translate(${x} 92)"><rect x="0" y="0" width="190" height="86" rx="14" fill="#0d628d"/><rect x="10" y="10" width="34" height="34" rx="4" fill="#cfe6f7"/>${[0, 1, 2].map(i => `<rect x="${54 + i * 42}" y="10" width="36" height="34" rx="4" fill="#cfe6f7"/>`).join('')}<rect x="10" y="50" width="30" height="34" rx="3" fill="#0a4f73"/><text x="160" y="68" font-size="20" font-weight="800" fill="#f4ad37">95</text><circle cx="40" cy="90" r="13" fill="#1b2633"/><circle cx="150" cy="90" r="13" fill="#1b2633"/></g>`; }
 function scene(s) { $('scene').innerHTML = `<svg viewBox="0 0 700 200" preserveAspectRatio="xMidYMax meet"><rect x="0" y="178" width="700" height="22" fill="#9aa7b4"/><rect x="0" y="168" width="700" height="10" fill="#bdc6cf"/>${bus(430)}<rect x="350" y="70" width="8" height="98" fill="#53677b"/><rect x="330" y="48" width="48" height="26" rx="4" fill="#f07628"/><text x="354" y="66" font-size="13" font-weight="800" text-anchor="middle" fill="#fff">BUS</text><text x="40" y="34" font-size="16" font-weight="800" fill="#102b48">Arrêt « ${ARRETS[st.i]} »</text>${s.p}</svg>`; }
@@ -128,9 +130,9 @@ function show() {
   document.querySelectorAll('.choice').forEach(b => b.onclick = () => {
     const o = s.o[+b.dataset.k], best = Math.max(...s.o.map(x => x[1] + x[2] + x[3])), score = o[1] + o[2] + o[3], qual = score === best ? 'best' : score > 0 ? 'mid' : 'bad';
     st.sat = clamp(st.sat + o[1] * 4); st.sec = clamp(st.sec + o[2] * 4); st.pon = clamp(st.pon + o[3] * 4); st.rep.push({ id: s.id, q: qual }); gauges();
-    document.querySelectorAll('.choice').forEach(x => { x.disabled = true; const oo = s.o[+x.dataset.k], sc = oo[1] + oo[2] + oo[3]; if (sc === best) x.classList.add('best'); else if (x === b) x.classList.add(qual); });
+    document.querySelectorAll('.choice').forEach(x => { x.disabled = true; const oo = s.o[+x.dataset.k], sc = oo[1] + oo[2] + oo[3]; if (!V) { if (x === b) x.style.outline = '3px solid #0d628d'; } else if (sc === best) x.classList.add('best'); else if (x === b) x.classList.add(qual); });
     const dd = (v, e) => v ? `<span class="delta" style="color:${v > 0 ? '#1f8a52' : '#c0392b'}">${e} ${v > 0 ? '+' : ''}${v * 4}</span>` : '';
-    $('fb').innerHTML = `<p class="${qual === 'best' ? 'good' : qual === 'mid' ? 'note' : 'bad'}">${qual === 'best' ? '✓ Excellent réflexe !' : qual === 'mid' ? '≈ Pas mal, mais il y avait mieux.' : '✗ Mauvaise idée.'} ${dd(o[1], '😊')}${dd(o[2], '🛡️')}${dd(o[3], '⏱️')}<br>${s.k}</p><div class="actions"><button class="btn" id="next">${st.i + 1 < JOUR.length ? 'Arrêt suivant 🚌 →' : 'Fin de service'}</button></div>`;
+    $('fb').innerHTML = !V ? NEUTRE + `<div class="actions"><button class="btn" id="next">${st.i + 1 < JOUR.length ? 'Arrêt suivant 🚌 →' : 'Fin de service'}</button></div>` : `<p class="${qual === 'best' ? 'good' : qual === 'mid' ? 'note' : 'bad'}">${qual === 'best' ? '✓ Excellent réflexe !' : qual === 'mid' ? '≈ Pas mal, mais il y avait mieux.' : '✗ Mauvaise idée.'} ${dd(o[1], '😊')}${dd(o[2], '🛡️')}${dd(o[3], '⏱️')}<br>${s.k}</p><div class="actions"><button class="btn" id="next">${st.i + 1 < JOUR.length ? 'Arrêt suivant 🚌 →' : 'Fin de service'}</button></div>`;
     $('next').onclick = () => { st.i++; show(); }; $('next').focus();
   });
 }
@@ -138,7 +140,7 @@ function fin() {
   const best = st.rep.filter(r => r.q === 'best').length, mid = st.rep.filter(r => r.q === 'mid').length, note = Math.round((best + mid * 0.4) / JOUR.length * 20 * 2) / 2;
   const titre = note >= 17 ? '🏆 Conducteur 5 étoiles' : note >= 13 ? '⭐ Très bon conducteur' : note >= 9 ? '👍 Conducteur en progrès' : '📚 À retravailler';
   $('scene').innerHTML = `<svg viewBox="0 0 700 120"><rect width="700" height="120" fill="#eaf4fb"/>${bus(255)}<text x="350" y="40" font-size="24" font-weight="800" text-anchor="middle" fill="#102b48">Fin de service · Terminus</text></svg>`;
-  $('dial').innerHTML = `<h2 style="margin:0">${titre}</h2><p><span class="score">${String(note).replace('.', ',')} / 20</span> · ${best} réflexe${best > 1 ? 's' : ''} parfait${best > 1 ? 's' : ''}, ${mid} correct${mid > 1 ? 's' : ''} sur ${JOUR.length} situations</p>
+  $('dial').innerHTML = !V ? BILAN(true, SR) : `<h2 style="margin:0">${titre}</h2><p><span class="score">${String(note).replace('.', ',')} / 20</span> · ${best} réflexe${best > 1 ? 's' : ''} parfait${best > 1 ? 's' : ''}, ${mid} correct${mid > 1 ? 's' : ''} sur ${JOUR.length} situations</p>
    <p>Satisfaction ${st.sat} % · Sécurité ${st.sec} % · Ponctualité ${st.pon} %</p>
    <h3>Ma fiche réflexe du conducteur</h3><ul>${JOUR.map(s => `<li><b>${s.t}</b> : ${s.k}</li>`).join('')}</ul>
    <p class="info">À retenir : <b>sécurité d'abord</b>, puis <b>le client</b> (accueil, information, solution), et seulement ensuite <b>l'horaire</b>.</p>

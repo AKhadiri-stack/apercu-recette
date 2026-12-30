@@ -12,6 +12,11 @@
   const token = () => { try { return sessionStorage.getItem('gatl-plateforme-eleve'); } catch { return null; } };
   const set = localStorage.setItem.bind(localStorage), get = localStorage.getItem.bind(localStorage);
   let bandeau = null;
+  // Magasin 3D : résultat visible seulement si le professeur l'a ouvert (onglet « Corrections ») ; mode test professeur : toujours.
+  const LS_OUV = 'gatl-resultats-ouverts', estProf = () => document.documentElement.dataset.gatlTestProf === '1';
+  let ouverts = new Set();
+  const voit = id => estProf() || ouverts.has(id);
+  async function lireOuverts() { const t = token(); try { const L = t ? await rpc('gatl_s_resultats_ouverts', { p_token: t }) : []; ouverts = new Set(Array.isArray(L) ? L : []); set(LS_OUV, JSON.stringify([...ouverts])); } catch {} dispatchEvent(new Event('gatl-resultats-ouverts')); }
   function signal(t, ok = true) {
     if (!document.body) return addEventListener('DOMContentLoaded', () => signal(t, ok), { once: true });
     bandeau ||= Object.assign(document.createElement('div'), { role: 'status' });
@@ -49,7 +54,7 @@
           const d = await envoyerUn(item, jeton);
           if (d?.doublon) { item.apres = Date.now() + 25000; ecrireFile(L); setTimeout(() => vider(true), 26000); continue; } // serveur sans migration 11 : refus « trop rapproché », on réessaie
           L = L.filter(x => x.id !== item.id); ecrireFile(L);
-          if (!silencieux || !d?.deja) signal('✓ Résultat reçu par le serveur : ' + String(d.note ?? item.note).replace('.', ',') + ' / 20' + (d.tentative ? ' (tentative ' + d.tentative + ')' : '') + (L.length ? ' · ' + L.length + ' envoi(s) encore en attente' : ''));
+          if (!silencieux || !d?.deja) signal(d.visible === false ? '✓ Travail reçu par le serveur' + (d.tentative ? ' (tentative ' + d.tentative + ')' : '') + '. Ton professeur ouvrira le résultat.' : '✓ Résultat reçu par le serveur : ' + String(d.note ?? item.note).replace('.', ',') + ' / 20' + (d.tentative ? ' (tentative ' + d.tentative + ')' : '') + (L.length ? ' · ' + L.length + ' envoi(s) encore en attente' : ''));
         } catch (e) {
           const m = String(e.message || '');
           // Base pas encore mise à jour (base-de-donnees/PROPOSITION-situations-et-quai-lateral.sql) : la note attend ici, nouvel essai toutes les heures.
@@ -87,5 +92,6 @@
     } catch {}
     return r;
   };
-  window.GATLModules = { envoyer, vider, get enAttente() { return lireFile().length; }, get connecte() { return !!token(); } };
+  const regle = lireOuverts(); setInterval(() => { if (!document.hidden) lireOuverts(); }, 120000);
+  window.GATLModules = { voit, regle, envoyer, vider, get enAttente() { return lireFile().length; }, get connecte() { return !!token(); } };
 })();

@@ -14,7 +14,10 @@
   const LETTRES = { 4: 'V', 3: 'P', 2: 'E', 1: 'X' };
   const plat = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const lignes = v => Array.isArray(v) ? v.filter(x => x != null && x !== '').map(x => Array.isArray(x) ? x.filter(Boolean).join(' : ') : String(x)).join('\n') : String(v ?? '');
-  const manquants = d => CHAMPS.filter(([k]) => !String(d.champs[k] || '').trim()).map(c => c[1]);
+  // Rubrique sans information dans la plateforme : marquée dans tous les formats, jamais remplie par une supposition.
+  const ABSENT = 'À compléter par l’enseignant';
+  const valeur = (d, k) => String(d.champs[k] || '').trim() || ABSENT, incomplet = v => String(v ?? '').includes(ABSENT);
+  const manquants = d => CHAMPS.filter(([k]) => incomplet(valeur(d, k))).map(c => c[1]);
 
   /* Compétences : seuls les codes présents dans le référentiel de la plateforme (annexe III, arrêté du 8 janvier 2025) sont « reconnus ». */
   function correspondance(codes, ref) {
@@ -40,16 +43,17 @@
   /* Anonymisation : noms remplacés dans les résultats et dans tous les textes saisis. */
   function anonymiser(paquet, eleves) {
     const alias = new Map(eleves.map((e, i) => [e.id, 'Élève ' + String(i + 1).padStart(2, '0')]));
-    const motifs = eleves.flatMap(e => { const n = String(e.nom || '').replace(/^\s*\[[^\]]*\]\s*/, '').trim(); return [n, n.split(/\s+/).reverse().join(' '), e.identifiant, ...n.split(/\s+/).filter(x => x.length > 2)].filter(Boolean).map(x => [x, alias.get(e.id)]); }).sort((a, b) => b[0].length - a[0].length);
+    const motifs = eleves.flatMap(e => { const n = String(e.nom || '').replace(/^\s*\[[^\]]*\]\s*/, '').trim(); return [n, n.split(/\s+/).reverse().join(' '), e.identifiant, ...n.split(/\s+/).filter(x => x.length > 2 && !/^(élève|eleve|élèves|test)$/i.test(x))].filter(Boolean).map(x => [x, alias.get(e.id)]); }).sort((a, b) => b[0].length - a[0].length);
     const ech = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const net = t => motifs.reduce((s, [n, a]) => s.replace(new RegExp('(?<![\\p{L}\\p{N}])' + ech(n) + '(?![\\p{L}\\p{N}])', 'giu'), a), String(t ?? ''));
+    const parNom = new Map(motifs.slice().reverse().map(([n, a]) => [n.toLowerCase(), a])), tous = motifs.length ? new RegExp('(?<![\\p{L}\\p{N}])(?:' + motifs.map(m => ech(m[0])).join('|') + ')(?![\\p{L}\\p{N}])', 'giu') : null; // un seul passage : un alias n'est jamais remplacé à son tour
+    const net = t => tous ? String(t ?? '').replace(tous, m => parNom.get(m.toLowerCase()) || 'Élève') : String(t ?? '');
     return { ...paquet, anonyme: true, dossiers: paquet.dossiers.map(d => ({ ...d, champs: Object.fromEntries(Object.entries(d.champs).map(([k, v]) => [k, net(v)])) })), resultats: paquet.resultats.map(r => ({ ...r, e: undefined, eleve: alias.get(r.e) || 'Élève' })) };
   }
 
   // ---------- CSV
   const sur = v => { const s = String(v ?? ''); return /^[\s]*[=+\-@\t\r]/.test(s) && !/^-?\d+([.,]\d+)?$/.test(s) ? "'" + s : s; };
   const csv = L => '\ufeff' + L.map(l => l.map(v => '"' + sur(v).replace(/"/g, '""') + '"').join(';')).join('\r\n');
-  const tableActivites = (p, cles) => [['Identifiant', ...cles.map(k => CHAMPS.find(c => c[0] === k)[1])], ...p.dossiers.map(d => [d.id, ...cles.map(k => d.champs[k] || '')])];
+  const tableActivites = (p, cles) => [['Identifiant', ...cles.map(k => CHAMPS.find(c => c[0] === k)[1])], ...p.dossiers.map(d => [d.id, ...cles.map(k => valeur(d, k))])];
   const tableResultats = p => [['Élève', 'Compétence', 'Libellé', 'Niveau (1 à 4)', 'Statut', 'Date', 'Preuves'], ...p.resultats.map(r => [r.eleve, r.code, p.ref?.[r.code] || '', r.niveau ?? '', r.statut, r.date, r.preuves])];
   const tableCompetences = p => [['Code interne', 'Code officiel', 'Libellé', 'État'], ...p.competences.map(c => [c.interne, c.officiel, c.libelle, c.etat])];
 
@@ -76,22 +80,22 @@
     const M = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
     const F = feuilles.map(([, L]) => { const n = Math.max(1, ...L.map(l => l.length));
       return TETE + `<worksheet xmlns="${M}"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>` + Array.from({ length: n }, (_, i) => `<col min="${i + 1}" max="${i + 1}" width="${Math.min(60, Math.max(12, ...L.slice(0, 80).map(l => Math.max(...String(l[i] ?? '').split('\n').map(t => t.length)) + 2)))}" customWidth="1"/>`).join('') + '</cols><sheetData>'
-        + L.map((l, r) => `<row r="${r + 1}">` + l.map((v, c) => typeof v === 'number' ? `<c r="${col(c)}${r + 1}" s="0"><v>${v}</v></c>` : `<c r="${col(c)}${r + 1}" t="inlineStr" s="${r ? 2 : 1}"><is><t xml:space="preserve">${x(String(v ?? '').slice(0, 32000))}</t></is></c>`).join('') + '</row>').join('') + '</sheetData></worksheet>'; });
+        + L.map((l, r) => `<row r="${r + 1}">` + l.map((v, c) => typeof v === 'number' ? `<c r="${col(c)}${r + 1}" s="0"><v>${v}</v></c>` : `<c r="${col(c)}${r + 1}" t="inlineStr" s="${!r ? 1 : incomplet(v) ? 3 : 2}"><is><t xml:space="preserve">${x(String(v ?? '').slice(0, 32000))}</t></is></c>`).join('') + '</row>').join('') + '</sheetData></worksheet>'; });
     return zip([['[Content_Types].xml', TETE + `<Types xmlns="${PKG}content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${F.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
       ['_rels/.rels', TETE + `<Relationships xmlns="${PKG}relationships"><Relationship Id="rId1" Type="${REL}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
       ['xl/workbook.xml', TETE + `<workbook xmlns="${M}" xmlns:r="${REL}"><sheets>${feuilles.map(([n], i) => `<sheet name="${x(n.replace(/[\\/?*[\]:]/g, ' ').slice(0, 31))}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>`],
       ['xl/_rels/workbook.xml.rels', TETE + `<Relationships xmlns="${PKG}relationships">${F.map((_, i) => `<Relationship Id="rId${i + 1}" Type="${REL}/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${F.length + 1}" Type="${REL}/styles" Target="styles.xml"/></Relationships>`],
-      ['xl/styles.xml', TETE + `<styleSheet xmlns="${M}"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDCE9F5"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="3"><xf xfId="0"/><xf xfId="0" fontId="1" fillId="2" applyFont="1" applyFill="1"/><xf xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs></styleSheet>`],
+      ['xl/styles.xml', TETE + `<styleSheet xmlns="${M}"><fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><i/><sz val="11"/><color rgb="FF8A4B00"/><name val="Calibri"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDCE9F5"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFF1D6"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="4"><xf xfId="0"/><xf xfId="0" fontId="1" fillId="2" applyFont="1" applyFill="1"/><xf xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf xfId="0" fontId="2" fillId="3" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs></styleSheet>`],
       ...F.map((f, i) => [`xl/worksheets/sheet${i + 1}.xml`, f])]);
   }
 
   function docx(p, cles) {
     const W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
-    const par = (t, st) => `<w:p>${st ? `<w:pPr><w:pStyle w:val="${st}"/></w:pPr>` : ''}<w:r><w:t xml:space="preserve">${x(t)}</w:t></w:r></w:p>`;
+    const par = (t, st) => `<w:p>${st ? `<w:pPr><w:pStyle w:val="${st}"/></w:pPr>` : ''}<w:r>${t === ABSENT || String(t).endsWith(' : ' + ABSENT) ? '<w:rPr><w:i/><w:color w:val="8A4B00"/><w:highlight w:val="yellow"/></w:rPr>' : ''}<w:t xml:space="preserve">${x(t)}</w:t></w:r></w:p>`;
     const table = L => { const n = L[0].length, w = Math.floor(9600 / n); return `<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders>${['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(b => `<w:${b} w:val="single" w:sz="4" w:space="0" w:color="9FB3C8"/>`).join('')}</w:tblBorders></w:tblPr><w:tblGrid>${`<w:gridCol w:w="${w}"/>`.repeat(n)}</w:tblGrid>${L.map((l, i) => `<w:tr>${i ? '' : '<w:trPr><w:tblHeader/></w:trPr>'}${l.map(v => `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${i ? '' : '<w:shd w:val="clear" w:color="auto" w:fill="DCE9F5"/>'}</w:tcPr>${par(v)}</w:tc>`).join('')}</w:tr>`).join('')}</w:tbl>${par('')}`; };
     const corps = [par(p.titre, 'Title'), par(p.mention)];
     p.dossiers.forEach((d, i) => { corps.push((i ? '<w:p><w:r><w:br w:type="page"/></w:r></w:p>' : '') + par(d.champs.titre || d.id, 'Heading1'));
-      for (const k of cles) { if (k === 'titre') continue; corps.push(par(CHAMPS.find(c => c[0] === k)[1], 'Heading2')); for (const l of (String(d.champs[k] || '').trim() || 'À compléter').split('\n')) corps.push(par(l)); } });
+      for (const k of cles) { if (k === 'titre') continue; corps.push(par(CHAMPS.find(c => c[0] === k)[1], 'Heading2')); for (const l of valeur(d, k).split('\n')) corps.push(par(l)); } });
     if (p.competences.length) corps.push(par('Correspondance des compétences', 'Heading1'), table(tableCompetences(p)));
     if (p.resultats.length) corps.push(par('Résultats et preuves d’acquisition', 'Heading1'), table(tableResultats(p)));
     const style = (id, nom, taille, plus = '') => `<w:style w:type="paragraph" w:styleId="${id}"><w:name w:val="${nom}"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="200" w:after="80"/>${plus}</w:pPr><w:rPr><w:b/><w:color w:val="14324F"/><w:sz w:val="${taille}"/></w:rPr></w:style>`;
@@ -104,13 +108,13 @@
 
   function html(p, cles) {
     const t = L => `<table><thead><tr>${L[0].map(c => `<th>${x(c)}</th>`).join('')}</tr></thead><tbody>${L.slice(1).map(l => `<tr>${l.map(c => `<td>${x(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-    return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>${x(p.titre)}</title><style>@page{size:A4;margin:16mm}body{font:11pt/1.45 Calibri,Arial,sans-serif;color:#14263c;margin:0}h1{font-size:18pt;margin:0 0 4px}h2{font-size:15pt;color:#14324f;margin:18px 0 6px}h3{font-size:11.5pt;margin:10px 0 2px;color:#14324f;break-after:avoid}p{margin:0 0 6px;white-space:pre-line}.vide{color:#8a4b00;font-style:italic}section+section{break-before:page}table{width:100%;border-collapse:collapse;font-size:9.5pt}th,td{border:1px solid #9fb3c8;padding:4px 6px;text-align:left;vertical-align:top}th{background:#dce9f5}tr{break-inside:avoid}</style></head><body><h1>${x(p.titre)}</h1><p>${x(p.mention)}</p>`
-      + p.dossiers.map(d => `<section><h2>${x(d.champs.titre || d.id)}</h2>${cles.filter(k => k !== 'titre').map(k => `<h3>${x(CHAMPS.find(c => c[0] === k)[1])}</h3>` + (String(d.champs[k] || '').trim() ? `<p>${x(d.champs[k])}</p>` : '<p class="vide">À compléter</p>')).join('')}</section>`).join('')
+    return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>${x(p.titre)}</title><style>@page{size:A4;margin:16mm}body{font:11pt/1.45 Calibri,Arial,sans-serif;color:#14263c;margin:0}h1{font-size:18pt;margin:0 0 4px}h2{font-size:15pt;color:#14324f;margin:18px 0 6px}h3{font-size:11.5pt;margin:10px 0 2px;color:#14324f;break-after:avoid}p{margin:0 0 6px;white-space:pre-line}.vide{color:#8a4b00;font-style:italic;background:#fff1d6}section+section{break-before:page}table{width:100%;border-collapse:collapse;font-size:9.5pt}th,td{border:1px solid #9fb3c8;padding:4px 6px;text-align:left;vertical-align:top}th{background:#dce9f5}tr{break-inside:avoid}</style></head><body><h1>${x(p.titre)}</h1><p>${x(p.mention)}</p>`
+      + p.dossiers.map(d => `<section><h2>${x(d.champs.titre || d.id)}</h2>${cles.filter(k => k !== 'titre').map(k => `<h3>${x(CHAMPS.find(c => c[0] === k)[1])}</h3>` + `<p${valeur(d, k) === ABSENT ? ' class="vide"' : ''}>${x(valeur(d, k)).split(ABSENT).join(`<span class="vide">${ABSENT}</span>`)}</p>`).join('')}</section>`).join('')
       + (p.competences.length ? `<section><h2>Correspondance des compétences</h2>${t(tableCompetences(p))}</section>` : '') + (p.resultats.length ? `<section><h2>Résultats et preuves d’acquisition</h2>${t(tableResultats(p))}</section>` : '') + '</body></html>';
   }
-  const json = p => JSON.stringify({ format: 'gatl-export-pedagogique', version: 1, note: 'Sauvegarde interne GATL. Ce fichier n’est pas un fichier SCPRO.', ...p, ref: undefined }, null, 2);
+  const json = p => JSON.stringify({ format: 'gatl-export-pedagogique', version: 1, note: 'Sauvegarde interne GATL. Ce fichier n’est pas un fichier SCPRO.', ...p, dossiers: p.dossiers.map(d => ({ ...d, champs: Object.fromEntries(CHAMPS.map(([k]) => [k, valeur(d, k)])), a_completer: manquants(d) })), ref: undefined }, null, 2);
   function relireJson(t) { const p = JSON.parse(t); if (p?.format !== 'gatl-export-pedagogique' || p.version !== 1 || !Array.isArray(p.dossiers)) throw Error('Ce fichier n’est pas une sauvegarde de cet écran.');
-    return p.dossiers.slice(0, 200).map(d => ({ id: String(d.id || ''), type: String(d.type || ''), refs: Array.isArray(d.refs) ? d.refs.map(String) : [], codes: Array.isArray(d.codes) ? d.codes.map(String) : [], champs: Object.fromEntries(CHAMPS.map(([k]) => [k, String(d.champs?.[k] ?? '')])) })); }
+    return p.dossiers.slice(0, 200).map(d => ({ id: String(d.id || ''), type: String(d.type || ''), refs: Array.isArray(d.refs) ? d.refs.map(String) : [], codes: Array.isArray(d.codes) ? d.codes.map(String) : [], champs: Object.fromEntries(CHAMPS.map(([k]) => [k, String(d.champs?.[k] ?? '').trim() === ABSENT ? '' : String(d.champs?.[k] ?? '')])) })); }
 
   // ---------- CSV exporté par CPRO : on ne change QUE les cases de résultats (documentation : « le reste du fichier CSV ne doit pas être modifié »)
   function lireCsvCpro(texte) {
@@ -133,5 +137,5 @@
   }
   const trouverEleve = (nom, eleves) => { const m = plat(nom).split(' ').sort().join(' '), r = eleves.filter(e => plat(String(e.nom).replace(/^\s*\[[^\]]*\]\s*/, '')).split(' ').sort().join(' ') === m); return r.length === 1 ? r[0].id : ''; };
 
-  root.GATLExportCoeur = { CHAMPS, LETTRES, plat, lignes, manquants, correspondance, resultats, anonymiser, csv, tableActivites, tableResultats, tableCompetences, zip, xlsx, docx, html, json, relireJson, lireCsvCpro, remplirCsvCpro, trouverEleve };
+  root.GATLExportCoeur = { CHAMPS, ABSENT, incomplet, LETTRES, plat, lignes, manquants, correspondance, resultats, anonymiser, csv, tableActivites, tableResultats, tableCompetences, zip, xlsx, docx, html, json, relireJson, lireCsvCpro, remplirCsvCpro, trouverEleve };
 })(typeof window === 'undefined' ? globalThis : window);

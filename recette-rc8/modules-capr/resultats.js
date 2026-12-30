@@ -17,7 +17,7 @@
   const MODULE = PAGES[page] || null;
   const token = () => { try { return sessionStorage.getItem('gatl-plateforme-eleve'); } catch { return null; } };
   const brut = { get: localStorage.getItem.bind(localStorage), set: localStorage.setItem.bind(localStorage), del: localStorage.removeItem.bind(localStorage) };
-  let eleve = null, run = null, etatServeur = null, enLigne = false, erreur = null;
+  let ouverts = new Set(), eleve = null, run = null, etatServeur = null, enLigne = false, erreur = null;
 
   async function rpc(nom, args) {
     const r = await fetch(API + '/rest/v1/rpc/' + nom, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(args), cache: 'no-store' });
@@ -50,8 +50,8 @@
         const d = await rpc('capr_submit', { p_token: token(), p_run: run, p_score: note.note, p_max: 20, p_detail: det, p_serie: note.serie ?? null });
         run = null;                 // la tentative suivante repartira sur un nouveau numéro
         if (typeof d?.note === 'number' && d.note !== note.note) brut.set(prefixe(cle), JSON.stringify({ ...note, note: d.note, brut: note.note }));
-        signal('✓ Note envoyée à ton professeur : ' + String(d.note).replace('.', ',') + ' / 20 (tentative ' + d.tentative + ')');
-      } catch (e) { signal('⚠ Note gardée sur cet ordinateur : ' + e.message, true); } })();
+        signal(typeof d?.note === 'number' ? '✓ Note envoyée à ton professeur : ' + String(d.note).replace('.', ',') + ' / 20 (tentative ' + d.tentative + ')' : '✓ Travail remis (tentative ' + d.tentative + '). Ton professeur ouvrira le résultat.');
+      } catch (e) { signal('⚠ Travail gardé sur cet ordinateur : ' + e.message, true); } })();
       return;
     }
     clearTimeout(minuteur);         // brouillon : au plus un envoi toutes les 3 s
@@ -90,10 +90,11 @@
     const t = token(); if (!t) return { mode: 'local' };
     try {
       const mine = await rpc('capr_mine', { p_token: t });
-      eleve = mine?.eleve?.id || null; enLigne = !!eleve;
+      eleve = mine?.eleve?.id || null; enLigne = !!eleve; ouverts = new Set(mine?.ouverts || []);
       if (!eleve) return { mode: 'local' };
       try { brut.set('gatl-capr:nom', mine.eleve.nom || mine.eleve.identifiant || ''); brut.set('gatl-capr:classe', mine.classe || ''); brut.set('gatl-capr:eleve', eleve); } catch {}
       for (const [mod, info] of Object.entries(mine.modules || {})) {
+        if (typeof info?.note !== 'number' && info?.tentatives > 0 && !brut.get('gatl-modules:e' + eleve + ':' + mod)) brut.set('gatl-modules:e' + eleve + ':' + mod, JSON.stringify({ note: null, serie: info.serie ?? 0, date: Date.parse(info.derniere) || Date.now(), tentatives: info.tentatives }));
         if (typeof info?.note === 'number') brut.set('gatl-modules:e' + eleve + ':' + mod, JSON.stringify({ note: info.note, serie: info.serie ?? 0, date: Date.parse(info.derniere) || Date.now(), tentatives: info.tentatives }));
       }
       if (MODULE) {
@@ -107,5 +108,8 @@
     } catch (e) { erreur = e.message; return { mode: 'local', erreur: e.message }; }
   })();
 
-  window.GATLCapR = { pret, get mode() { return enLigne ? 'serveur' : 'local'; }, get eleve() { return eleve; }, get erreur() { return erreur; }, rpc, signal, ramasserEtat };
+  // Résultat visible : aperçu professeur (aucune session élève), ou module ouvert par le professeur (onglet « Corrections »).
+  // Au moindre doute (réseau coupé, serveur muet), un élève ne voit ni score ni corrigé.
+  const voit = mod => !token() || ouverts.has(String(mod || '').toUpperCase());
+  window.GATLCapR = { pret, voit, get visible() { return voit(MODULE); }, get mode() { return enLigne ? 'serveur' : 'local'; }, get eleve() { return eleve; }, get erreur() { return erreur; }, rpc, signal, ramasserEtat };
 })();

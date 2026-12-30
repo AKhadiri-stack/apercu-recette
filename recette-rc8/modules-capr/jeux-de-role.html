@@ -64,6 +64,7 @@ main{max-width:1100px}
 (async () => { 'use strict';
 await (window.GATLCapR?.pret || 0);
 const $ = id => document.getElementById(id), el = (t, x, c) => { const e = document.createElement(t); if (x != null) e.textContent = x; if (c) e.className = c; return e; };
+const V = !!window.GATLCapR?.visible;
 const f = x => String(Math.round(x * 10) / 10).replace('.', ',');
 /* Situations professionnelles du conducteur de car et de bus (référentiel CAP : accueillir, informer, gérer une situation conflictuelle, assurer la sécurité). */
 const S = [
@@ -107,7 +108,7 @@ let E = {}; try { E = JSON.parse(localStorage.getItem(CLE) || '{}') || {}; } cat
 const sauver = () => { try { localStorage.setItem(CLE, JSON.stringify(E)); } catch {} };
 const ong = n => { document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === n)); for (const p of ['choix', 'jeu', 'bilan']) $('p-' + p).hidden = p !== n; if (n === 'bilan') bilan(); if (n === 'choix') liste(); };
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => ong(b.dataset.tab));
-function liste() { const g = $('sits'); g.replaceChildren(); for (const s of S) { const b = el('button', null, 'sit' + (E[s.id]?.note != null ? ' faite' : '')); b.type = 'button'; b.append(el('b', s.ico + ' ' + s.t), el('small', E[s.id]?.note != null ? '✓ jouée · ' + f(E[s.id].note) + ' / 20' : s.ctx.slice(0, 90) + '…')); b.onclick = () => { jouer(s); ong('jeu'); }; g.append(b); } }
+function liste() { const g = $('sits'); g.replaceChildren(); for (const s of S) { const b = el('button', null, 'sit' + (E[s.id]?.note != null ? ' faite' : '')); b.type = 'button'; b.append(el('b', s.ico + ' ' + s.t), el('small', E[s.id]?.note != null ? V ? '✓ jouée · ' + f(E[s.id].note) + ' / 20' : '✓ jouée' : s.ctx.slice(0, 90) + '…')); b.onclick = () => { jouer(s); ong('jeu'); }; g.append(b); } }
 let minuterie = 0;
 function jouer(s) {
   clearInterval(minuterie); const h = $('jeu'); h.replaceChildren();
@@ -127,16 +128,16 @@ function jouer(s) {
   const ret = el('textarea'); ret.rows = 2; ret.maxLength = 300; ret.placeholder = 'Conducteur : une chose que tu referais, une chose que tu changerais.'; ret.value = E[s.id]?.retour || '';
   for (const ev of ['paste', 'drop']) ret.addEventListener(ev, e => { e.preventDefault(); }); ret.addEventListener('contextmenu', e => e.preventDefault());
   const ok = el('button', '✓ Enregistrer cette situation', 'btn or'); ok.type = 'button';
-  ok.onclick = () => { const note = Object.values(vals).reduce((a, b) => a + b, 0); E[s.id] = { note, grille: vals, observateur: nom.value.trim(), retour: ret.value.trim(), date: Date.now() }; sauver(); ok.textContent = '✓ Enregistré : ' + note + ' / 20'; setTimeout(() => ong('choix'), 700); };
+  ok.onclick = () => { const note = Object.values(vals).reduce((a, b) => a + b, 0); E[s.id] = { note, grille: vals, observateur: nom.value.trim(), retour: ret.value.trim(), date: Date.now() }; sauver(); ok.textContent = V ? '✓ Enregistré : ' + note + ' / 20' : '✓ Enregistré'; setTimeout(() => ong('choix'), 700); };
   h.append(el('label', 'Observateur '), nom, el('h3', 'Retour du conducteur'), ret, el('p', null), ok);
 }
 function bilan() {
   const h = $('bilan'); h.replaceChildren(); const J = S.filter(s => E[s.id]?.note != null);
   if (!J.length) { h.append(el('p', 'Aucune situation jouée pour l’instant.')); return; }
   const t = el('table', null, 'grille'); t.innerHTML = '<thead><tr><th>Situation</th><th>Note</th><th>Observateur</th><th>Retour du conducteur</th></tr></thead>'; const tb = el('tbody');
-  for (const s of J) { const tr = el('tr'); for (const v of [s.ico + ' ' + s.t, E[s.id].note + ' / 20', E[s.id].observateur || '—', E[s.id].retour || '—']) tr.append(el('td', v)); tb.append(tr); }
+  for (const s of J) { const tr = el('tr'); for (const v of [s.ico + ' ' + s.t, V ? E[s.id].note + ' / 20' : 'En attente', E[s.id].observateur || '—', E[s.id].retour || '—']) tr.append(el('td', v)); tb.append(tr); }
   t.append(tb); const moy = J.reduce((a, s) => a + E[s.id].note, 0) / J.length;
-  h.append(el('h2', 'Bilan · ' + J.length + ' situation(s) jouée(s)'), t, el('p', 'Moyenne : ' + f(moy) + ' / 20' + (J.length < 2 ? ' · joue au moins deux situations avant de remettre.' : '')));
+  h.append(el('h2', 'Bilan · ' + J.length + ' situation(s) jouée(s)'), t, el('p', (V ? 'Moyenne : ' + f(moy) + ' / 20' : 'Ton professeur ouvrira le résultat') + (J.length < 2 ? ' · joue au moins deux situations avant de remettre.' : '')));
   const fin = el('button', '📤 Remettre mon bilan au professeur', 'btn or'); fin.type = 'button'; fin.disabled = J.length < 2;
   fin.onclick = () => { try { localStorage.setItem('gatl-modules:capr-roles', JSON.stringify({ note: Math.round(moy * 4) / 4, serie: null, date: Date.now(), situations: J.map(s => s.id) })); } catch {} fin.textContent = '✓ Bilan remis'; fin.disabled = true; };
   const imp = el('button', '🖨 Imprimer les cartes et le bilan', 'btn sec'); imp.type = 'button'; imp.onclick = () => print();

@@ -20,7 +20,7 @@
   .gc-table{width:100%;border-collapse:collapse;margin-top:.6em} .gc-table th,.gc-table td{border-bottom:1px solid #d9e2ec;padding:.45em .4em;text-align:left;vertical-align:top}
   .gc-table th{background:#16324f;color:#fff;font-weight:600} .gc-badge{display:inline-block;padding:.1em .5em;border-radius:99px;font-size:12px;font-weight:700}
   .gc-ferme{background:#e3e8ef;color:#334e68} .gc-ouvert{background:#d9f2e3;color:#14532d} .gc-date{background:#e0ecff;color:#1e3a8a} .gc-apres_remise{background:#fff1d6;color:#7a4b00}
-  .gc-dst{background:#16324f;color:#fff;margin-left:.4em} .gc-wrap select,.gc-wrap input,.gc-wrap button{font:inherit;padding:.35em .5em;border-radius:6px;border:1px solid #9fb3c8}
+  .gc-dst{background:#16324f;color:#fff;margin-left:.4em} .gc-groupe td{background:#eef4fb} .gc-wrap select,.gc-wrap input,.gc-wrap button{font:inherit;padding:.35em .5em;border-radius:6px;border:1px solid #9fb3c8}
   .gc-wrap button{background:#b65200;color:#fff;border:0;font-weight:700;cursor:pointer;min-height:36px} .gc-wrap button[disabled]{opacity:.5;cursor:default}
   .gc-q{border:1px solid #d9e2ec;border-radius:10px;padding:.7em .9em;margin:.6em 0;background:#fff} .gc-q h4{margin:0 0 .3em;font-size:15px}
   .gc-row{display:grid;grid-template-columns:160px 1fr;gap:.2em .8em;font-size:14px} .gc-row b{color:#486581;font-weight:600}
@@ -36,7 +36,8 @@
   async function ouvrir(section, rpc) {
     style(); section.innerHTML = `<div class="gc-wrap"><h2>✅ Corrections après remise</h2>
       <p class="gc-note">Par défaut, <b>aucune correction n’est visible</b>. Pour chaque mission, choisis quand tes élèves verront le corrigé, leurs points par question et les explications.
-      Dans tous les cas, seul un élève dont la copie est <b>définitivement remise</b> peut la voir.</p>
+      Dans tous les cas, seul un élève dont la copie est <b>définitivement remise</b> peut la voir.
+      Les résultats des exercices <b>CAP R</b> et <b>3D</b> se règlent aussi ici, en bas de la liste.</p>
       <label>Classe <select id="gc-classe"><option>Chargement…</option></select></label><div id="gc-liste"></div></div>`;
     const sel = section.querySelector('#gc-classe'), liste = section.querySelector('#gc-liste');
     let classes = [];
@@ -51,7 +52,8 @@
       catch (e) { if (courant !== generation) return; liste.innerHTML = `<p class="gc-warn">Liste indisponible : ${esc(e.message || '')}. La migration 15 est-elle appliquée sur cette base ?</p>`; return; }
       if (courant !== generation || sel.value !== classe) return;
       if (!L?.length) { liste.innerHTML = '<p>Aucune mission pour cette classe.</p>'; return; }
-      liste.innerHTML = `<table class="gc-table"><thead><tr><th>Mission</th><th>Copies</th><th>Correction</th><th>Changer</th></tr></thead><tbody>${L.map((m, i) => `
+      const TITRES = { 'CAP-R': 'Résultats des exercices CAP R', '3D': 'Résultats de l’entrepôt et du magasin 3D' };
+      liste.innerHTML = `<table class="gc-table"><thead><tr><th>Mission</th><th>Copies</th><th>Correction</th><th>Changer</th></tr></thead><tbody>${L.map((m, i) => `${m.groupe && m.groupe !== L[i - 1]?.groupe ? `<tr class="gc-groupe"><td colspan="4"><b>${esc(TITRES[m.groupe] || m.groupe)}</b><br><small>Fermé : l’élève voit seulement « Travail remis ». Ouvert : il voit sa note, le détail et les corrections.</small></td></tr>` : ''}
         <tr><td><b>${esc(m.mission)}</b>${m.dst ? '<span class="gc-badge gc-dst">Devoir sur table</span>' : ''}<br>${esc(m.titre)}</td>
         <td>${m.remises} remise(s)${m.en_cours ? `<br><span class="gc-mi">${m.en_cours} en cours</span>` : ''}</td>
         <td><span class="gc-badge gc-${esc(m.mode)}">${esc(libMode(m.mode))}</span>${m.mode === 'date' && m.ouvre_le ? `<br>le ${esc(new Date(m.ouvre_le).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }))}` : ''}</td>
@@ -60,13 +62,13 @@
       liste.querySelectorAll('select[data-i]').forEach(s => s.onchange = () => {
         const i = s.dataset.i, m = L[i], w = liste.querySelector(`[data-w="${i}"]`);
         liste.querySelector(`[data-d="${i}"]`).hidden = s.value !== 'date';
-        w.innerHTML = (m.dst && s.value === 'apres_remise') ? `<p class="gc-warn">${esc(MODES[3][2])}</p>` : (m.en_cours && s.value === 'ouvert') ? `<p class="gc-warn">${m.en_cours} copie(s) encore en cours : ces élèves ne verront rien tant qu’ils n’ont pas remis, mais ceux qui ont remis pourront leur montrer.</p>` : '';
+        w.innerHTML = (m.dst && s.value === 'apres_remise') ? `<p class="gc-warn">${esc(MODES[3][2])}</p>` : (!m.groupe && m.en_cours && s.value === 'ouvert') ? `<p class="gc-warn">${m.en_cours} copie(s) encore en cours : ces élèves ne verront rien tant qu’ils n’ont pas remis, mais ceux qui ont remis pourront leur montrer.</p>` : '';
       });
       liste.querySelectorAll('button[data-ok]').forEach(b => b.onclick = async () => {
         if (courant !== generation || sel.value !== classe) return;
         const i = b.dataset.ok, m = L[i], mode = liste.querySelector(`select[data-i="${i}"]`).value, d = liste.querySelector(`[data-d="${i}"]`).value;
         if (mode === 'date' && !d) { alert('Choisis la date d’ouverture.'); return; }
-        if (mode !== 'ferme' && !confirm(`${m.mission} : « ${libMode(mode)} ».\n${(MODES.find(x => x[0] === mode) || [])[2] || ''}\n\nConfirmer ?`)) return;
+        if (mode !== 'ferme' && !confirm(`${m.groupe ? m.titre : m.mission} : « ${libMode(mode)} ».\n${m.groupe ? 'Les élèves de la classe verront leurs notes et les corrections de cet exercice.' : (MODES.find(x => x[0] === mode) || [])[2] || ''}\n\nConfirmer ?`)) return;
         b.disabled = true;
         try { await rpc('cel_t_corrige_access_set', { p_class: classe, p_mission: m.mission, p_mode: mode, p_opens_at: mode === 'date' ? new Date(d).toISOString() : null }); if (courant === generation && sel.value === classe) await charger(); }
         catch (e) { b.disabled = false; alert('Réglage refusé : ' + (e.message || 'réessaie')); }

@@ -40,7 +40,7 @@
     const list = el('ol', null, 'cl-list');
     if (!d.top?.length) list.append(el('li', 'Personne n’a encore rendu d’exercice sur cette période. Lance-toi : la première place est libre !'));
     for (const x of [...(d.top || [])].sort((a, b) => (Number(a.rang) || Infinity) - (Number(b.rang) || Infinity))) {
-      const li = el('li', null, x.moi ? 'moi' : ''); li.append(el('span', ['🥇', '🥈', '🥉'][x.rang - 1] || String(x.rang), 'r'), el('span', x.nom + (x.moi ? ' (toi)' : '')), el('span', `🪙 ${x.jetons}`, 'j'), el('span', `moy. ${fr(x.moyenne)}/20 · ${x.rendus} rendu${x.rendus > 1 ? 's' : ''}`, 'm'));
+      const li = el('li', null, x.moi ? 'moi' : ''); li.append(el('span', ['🥇', '🥈', '🥉'][x.rang - 1] || String(x.rang), 'r'), el('span', x.nom + (x.moi ? ' (toi)' : '')), el('span', `🪙 ${x.jetons}`, 'j'), el('span', `${x.moi && x.moyenne != null ? `moy. ${fr(x.moyenne)}/20 · ` : ''}${x.rendus} rendu${x.rendus > 1 ? 's' : ''}`, 'm'));
       list.append(li);
     }
     const moi = el('div', null, 'cl-moi');
@@ -49,7 +49,7 @@
     const tot = d.jetons_total || 0, total = el('span', null); total.innerHTML = `Tous tes jetons : <b>🪙 ${tot}</b>`; moi.append(total);
     if (dernierTotal != null && tot > dernierTotal) moi.classList.add('cl-pop');
     dernierTotal = tot;
-    const regle = el('p', `Jetons : pour chaque exercice, 1er = 3 jetons, 2e = 2, 3e = 1, et +1 jeton pour une note d’au moins 14/20 (meilleure note de chacun). Mise à jour automatique toutes les 20 secondes · ${new Date(d.mis_a_jour).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}.`, 'cl-regle');
+    const regle = el('p', `Jetons : pour chaque exercice, 1er = 3 jetons, 2e = 2, 3e = 1, et +1 jeton pour une note d’au moins 14/20 (meilleure note de chacun). La moyenne de chacun reste privée : tu ne vois que la tienne. Mise à jour automatique toutes les 20 secondes · ${new Date(d.mis_a_jour).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}.`, 'cl-regle');
     wrap.append(head, list, moi, regle); h.replaceChildren(wrap);
   }
   function ouvrir() {

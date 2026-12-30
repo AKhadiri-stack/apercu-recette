@@ -423,7 +423,7 @@ async function catalog({background = false} = {}) {
           if (wms) {
             button.textContent = game?.unlocked===false ? 'Prérequis à valider' : 'Ouvrir en 3D';
             button.disabled = game?.unlocked===false;
-            grade.textContent = game?.best ? 'Meilleur résultat · '+nombreFr(game.best.score)+'/'+nombreFr(game.best.max) : '';
+            grade.textContent = game?.best && game.best.score == null ? 'Remis · résultat en attente' : game?.best ? 'Meilleur résultat · '+nombreFr(game.best.score)+'/'+nombreFr(game.best.max) : '';
             return;
           }
           if (item.id === 'PORTFOLIO') { button.disabled = false; button.textContent = 'Ouvrir mon portfolio'; return; }
