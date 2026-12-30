@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Essai · Sécurité des piétons dans l’entrepôt 3D</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f5;color:#1d242b;font:17px/1.45 "Segoe UI",Arial,sans-serif}main{max-width:760px;margin:0 auto;padding:20px 16px 40px}h1{font-size:1.5rem;margin:0 0 6px}h2{font-size:1.15rem;margin:0 0 8px}
+section{background:#fff;border:1px solid #cfd8e0;border-radius:12px;padding:16px;margin:14px 0}.sites{display:flex;flex-wrap:wrap;gap:10px}.b{display:inline-block;min-height:44px;padding:10px 16px;border-radius:8px;border:2px solid #0f2a44;background:#0f2a44;color:#fff;font:600 1rem/1.3 inherit;font-family:inherit;text-decoration:none;cursor:pointer}.b.n{background:#fff;color:#0f2a44}
+label.l{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid #e6ebef}label.l input[type=number]{width:90px;min-height:40px;font:inherit;padding:4px 8px}
+table{width:100%;border-collapse:collapse}th,td{border:1px solid #cfd8e0;padding:6px 8px;text-align:left}.t{overflow-x:auto}.m{color:#4a5866}:focus-visible{outline:3px solid #ee7d1f;outline-offset:2px}#charge{padding:40px 16px;text-align:center}[hidden]{display:none!important}
+</style></head><body>
+<div id="charge" hidden role="status">Préparation de l’entrepôt…</div>
+<main id="accueil" hidden>
+<h1>Sécurité des piétons dans l’entrepôt 3D</h1><p>Version d’essai, à part de la RC9. La pénalité est une proposition : la note enregistrée ne change pas.</p>
+<section><h2>Entrer dans l’entrepôt</h2><div class="sites"><a class="b" data-site="CEL" href="#">Château d’Épluches</a><a class="b" data-site="NOR" href="#">Noroît Distribution</a></div><p class="m">Les flèches déplacent ton personnage. Touche J : missions.</p></section>
+<section><h2>Barème (professeur)</h2><form id="reglage"></form><p><button class="b n" id="copier" type="button">Copier le lien élève</button> <button class="b n" id="defaut" type="button">Valeurs de départ</button></p><p id="etat" class="m" role="status">Le barème voyage dans le lien : les élèves qui l’ouvrent ont ces réglages.</p></section>
+<section><h2>Derniers bilans sur cet ordinateur</h2><div class="t" id="bilans"></div></section>
+</main>
+<script>
+(async () => {
+  const $ = s => document.querySelector(s), hash = location.hash;
+  // Le module est chargé tel quel ; seules quelques lignes de l'application sont reliées à lui, dans la mémoire du navigateur.
+  const BRANCHEMENTS = {
+    '@cel/js/navigation3d.js': [
+      ["export function createNavigation(obstacles) {", "import { coutPieton, expositionSegment } from '@cel/js/pietons3d.js';\nexport function createNavigation(obstacles) {"],
+      ["  const blocked = new Uint8Array(COLS * ROWS);", "  const blocked = new Uint8Array(COLS * ROWS), poids = new Uint8Array(COLS * ROWS).fill(1);\n  for (let i = 0; i < poids.length; i++) { const q = point(i); poids[i] = coutPieton(q.x, q.z); }"],
+      ["if (clearSegment(start, end, obstacles)) return [end];", "if (clearSegment(start, end, obstacles) && expositionSegment(start, end) < 0.3) return [end];"],
+      ["          const route = [];", "          const expo = [0]; for (let j = 1; j < raw.length; j++) expo.push(expo[j - 1] + expositionSegment(raw[j - 1], raw[j]));\n          const route = [];"],
+      ["clearSegment(from, raw[next + 1], obstacles)) next++;", "clearSegment(from, raw[next + 1], obstacles) && expositionSegment(from, raw[next + 1]) <= expo[next + 1] - expo[Math.max(0, j - 1)] + 0.05) next++;"],
+      ["const next = g + (dx && dz ? Math.SQRT2 * CELL : CELL);", "const next = g + (dx && dz ? Math.SQRT2 * CELL : CELL) * poids[j];"],
+    ],
+    '@cel/js/vie3d.js': [
+      ["walkers.push({ h, nor, route: [], wait: rnd(1, 8) });", "walkers.push({ h, nor, rang: i, route: [], wait: rnd(1, 8) });"],
+      ["const t = navigation.freeNear({ x: pick(poiDe(w))[0] + rnd(-2, 2), z: pick(poiDe(w))[1] + rnd(-2, 2) });", "const t = globalThis.celPietons?.butMarcheur(w, poiDe(w));"],
+      ["const t2 = navigation.freeNear({ x: pick(poiDe(w))[0] + rnd(-2, 2), z: pick(poiDe(w))[1] + rnd(-2, 2) });", "const t2 = globalThis.celPietons?.butMarcheur(w, poiDe(w));"],
+      ["const near = crowd || truckDistance({", "const near = crowd || globalThis.celPietons?.attendre(p, dx / d, dz / d, w) || truckDistance({"],
+    ],
+    '@cel/js/monde3d.js': [
+      ["import { installGame } from '@cel/js/jeu3d.js';", "import { installGame } from '@cel/js/jeu3d.js';\nimport { installPietons } from '@cel/js/pietons3d.js';"],
+      ["setPaused: v => { paused = v; } });", "setPaused: v => { paused = v; } });\nconst pietons = globalThis.celPietons = installPietons({ THREE, scene, player, params, game, S, navigation, npcs, forklifts, norForks: NOROIT.NF, setPaused: v => { paused = v; }, competences: loadObjectives('competences-mlog') });"],
+      ["    game.tick(dt);", "    game.tick(dt); pietons.tick(dt);"],
+      ["norPacking(t,dt); norForkTick(dt);", "norPacking(t,dt); if (!paused) norForkTick(dt);"],
+      ["put = { art, cls, code: tgt.code,", "dispatchEvent(new CustomEvent('cel:mission-pied', { detail: { id: 'NOR-RANGEMENT', titre: 'Rangement Noroît', max: 20 } })); put = { art, cls, code: tgt.code,"],
+    ],
+    '@cel/js/jeu3d.js': [
+      // Missions à pied : les chariots du Château continuent de rouler (ils ne servent que les niveaux 1 et 2, jamais le sol).
+      ["    setAITraffic(false); clearRoute(); clearProps();", "    setAITraffic(!dockMode && ['pied', 'defi'].includes(act.family) || ['BONUS-RECEPTION', 'BONUS-CHARGEMENT'].includes(id)); clearRoute(); clearProps();"],
+      ["G.m.integrity = G.integ;", "G.m.integrity = G.integ; G.m.pietons = globalThis.celPietons?.pourRemise(); if (!G.m.pietons) delete G.m.pietons;"],
+      ["    const state = { step: G.step, done:", "    { const b = globalThis.celPietons?.pourRemise(); if (b) G.m.pietons = b; }\n    const state = { step: G.step, done:"],
+      ["    start, openMenu, tick, onKey,", "    mesuresPieton: () => G?.m?.pietons || null,\n    sortiesPieton: () => (G ? Object.values(G.haz || {}).map(o => { const q = o.getWorldPosition(new THREE.Vector3()); return { x: q.x, z: q.z, r: 2.5 }; }) : []),\n    start, openMenu, tick, onKey,"],
+      ["      ${res.regle ? `<p class=\"banner-ok\"><b>À retenir :</b>", "      ${globalThis.celPietons?.html(res) || ''}${res.regle ? `<p class=\"banner-ok\"><b>À retenir :</b>"],
+      ["      <div class=\"bloc\"><h2>Ce que j’ai bien réussi</h2>", "      ${globalThis.celPietons?.html(res, true) || ''}\n      <div class=\"bloc\"><h2>Ce que j’ai bien réussi</h2>"],
+    ],
+  };
+  async function lancer() {
+    $('#charge').hidden = false;
+    try {
+      const [page, module] = await Promise.all(['entrepot-v34-portail.html', 'pietons3d.js'].map(async f => { const r = await fetch(f, { cache: 'no-cache' }); if (!r.ok) throw Error('Fichier absent : ' + f); return r.text(); }));
+      const debut = page.indexOf('>', page.indexOf('id="cel-package"')) + 1, fin = page.indexOf('</' + 'script>', debut), lot = JSON.parse(page.slice(debut, fin));
+      for (const [nom, L] of Object.entries(BRANCHEMENTS)) for (const [avant, apres] of L) {
+        if (lot.modules[nom].split(avant).length !== 2) throw Error('L’entrepôt a changé depuis cet essai (' + nom + ')');
+        lot.modules[nom] = lot.modules[nom].replace(avant, () => apres);
+      }
+      lot.modules['@cel/js/pietons3d.js'] = module;
+      const html = page.slice(0, debut) + JSON.stringify(lot).replace(/</g, '\\u003c') + page.slice(fin);
+      document.open(); document.write(html); document.close();
+    } catch (e) { $('#charge').textContent = 'L’essai ne peut pas démarrer. ' + e.message + '. La RC9 fonctionne toujours à part.'; }
+  }
+  if (hash.startsWith('#!')) return lancer();
+  addEventListener('hashchange', () => { if (location.hash.startsWith('#!')) location.reload(); });
+  $('#accueil').hidden = false;
+  // Barème : mêmes champs et mêmes limites que le module.
+  const src = await (await fetch('pietons3d.js', { cache: 'no-cache' })).text(), url = URL.createObjectURL(new Blob([src.replace(/^import .*$/m, 'const ACT = {};')], { type: 'text/javascript' })), P = await import(url);
+  const CLE = 'cel:3d:pietons-reglage'; let R; try { R = P.lireReglage(localStorage.getItem(CLE)); } catch { R = P.reglageDefaut(); }
+  const f = $('#reglage'); f.onsubmit = e => e.preventDefault();
+  const adresse = site => new URL('#!monde3d.html?site=' + site + '&pietons=' + P.ecrireReglage(R), location.href.split('#')[0]).href;
+  const liens = () => document.querySelectorAll('[data-site]').forEach(a => { a.href = adresse(a.dataset.site); });
+  function champs() { f.innerHTML = P.REGLAGE.map(r => `<label class="l"><span>${r.nom}</span><input type="number" name="${r.k}" min="${r.min}" max="${r.max}" step="${r.pas}" value="${R[r.k]}"></label>`).join(''); }
+  f.oninput = () => { const v = P.REGLAGE.map(r => f.elements[r.k].value); R = P.lireReglage(v.join(',')); try { localStorage.setItem(CLE, P.ecrireReglage(R)); } catch {} liens(); $('#etat').textContent = f.checkValidity() ? 'Barème prêt.' : 'Une valeur est hors limites : la valeur de départ est utilisée.'; };
+  $('#defaut').onclick = () => { R = P.reglageDefaut(); try { localStorage.removeItem(CLE); } catch {} champs(); liens(); $('#etat').textContent = 'Valeurs de départ remises.'; };
+  $('#copier').onclick = async () => { const u = location.href.split('#')[0] + '#!monde3d.html?pietons=' + P.ecrireReglage(R); try { await navigator.clipboard.writeText(u); $('#etat').textContent = 'Lien copié.'; } catch { $('#etat').textContent = u; } };
+  champs(); liens();
+  let L = []; try { L = JSON.parse(localStorage.getItem('cel:3d:pietons-bilans') || '[]'); } catch {}
+  const e = s => String(s ?? '').replace(/[&<>"]/g, q => '&#' + q.charCodeAt(0) + ';');
+  $('#bilans').innerHTML = L.length ? '<table><thead><tr><th>Mission</th><th>Site</th><th>Respect</th><th>Avert.</th><th>Infractions</th><th>Dangers</th><th>Pénalité proposée</th></tr></thead><tbody>' + L.slice(-10).reverse().map(b => `<tr><td>${e(b.titre)}<br><span class="m">${e(new Date(b.le).toLocaleString('fr-FR'))}</span></td><td>${b.site === 'NOR' ? 'Noroît' : 'Château'}</td><td>${b.respect_pct === null ? '—' : e(b.respect_pct) + ' %'}</td><td>${e(b.avertissements)}</td><td>${e(b.infractions)}</td><td>${e(b.situations_dangereuses)}</td><td>${e(String(b.penalite_proposee).replace('.', ','))} pt</td></tr>`).join('') + '</tbody></table>' : '<p class="m">Aucun bilan pour l’instant.</p>';
+})();
+</script></body></html>
