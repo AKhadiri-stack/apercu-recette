@@ -11,7 +11,7 @@ window.GATLTutorielProf = (() => {
   const ETAPES = [
     ['gatlTester', 'Essaie l’activité', 'Choisis Château d’Épluches ou Noroît Distribution, puis « Tester l’activité ». Tu la vois comme un élève. Rien n’est enregistré.'],
     ['gatlPresentation', 'Prépare ta mise en situation', 'Choisis l’activité. L’écran à projeter est prêt : situation, mission, documents, déroulé. Aucun corrigé ni nom d’élève n’y apparaît.'],
-    ['catalog', 'Ouvre l’exercice à ta classe', 'Vérifie d’abord la classe sélectionnée en haut. Ouvre la fiche de l’exercice, choisis les destinataires et, si tu veux, les heures d’ouverture et de fermeture.'],
+    ['gatlSeances', 'Ouvre les exercices de la séance', 'Les exercices de « Ma semaine » sont déjà affichés. Ajoute, retire ou change l’ordre si besoin, puis clique sur « Ouvrir les activités de la séance ». Rien ne s’ouvre sans ta confirmation.'],
     ['tracking', 'Suis la classe pendant la séance', 'Tu vois qui est actif, les brouillons et les copies remises. L’onglet « Alertes » signale les collages et les sorties de page.'],
     ['copies', 'Lis et corrige les copies', 'Filtre sur « Remises », puis clique sur « Corriger ». La note calculée est une proposition : elle devient officielle quand tu l’enregistres.'],
     ['rc9Corrections', 'Décide quand montrer la correction', 'Elle est fermée par défaut. Tu choisis pour chaque mission : fermée, ouverte maintenant, ouverte à une date, ou dès la remise de chaque copie.'],
@@ -23,6 +23,7 @@ window.GATLTutorielProf = (() => {
   const FICHES = [
     ['Piloter', [
       ['synthesePilotage', 'La vue d’ensemble de la classe : moyenne, compétences, progression et dernières alertes.', 'Choisis une activité dans la liste pour voir la note de chaque élève.', L, 'moyenne resultats classe vue ensemble'],
+      ['gatlSeances', 'Les exercices de chaque séance du jour, à partir de « Ma semaine ».', 'Modifie la séance si besoin, puis « Ouvrir les activités de la séance ». Tu peux l’imprimer, l’exporter en PDF ou la projeter.', 'Tes modifications sont gardées, l’onglet indique où', 'jour aujourd hui ouvrir automatique imprimer pdf projeter seance'],
       ['progression', 'Ta progression annuelle et tes séances.', 'Choisis la classe, puis « Renseigner mes séances ». Tes saisies ne suivent pas sur un autre ordinateur.', N, 'planning semaine sequence calendrier annee'],
       ['tracking', 'Ce que fait la classe en ce moment.', 'Filtre par élève, par exercice ou par période.', L, 'direct connecte presence qui travaille brouillon'],
       ['alertsPane', 'Les collages, sorties de page et textes ajoutés d’un coup.', 'Lis l’alerte avec l’élève avant de conclure. Le retrait de points est un réglage à part, que tu enregistres toi-même.', N, 'triche ia copier coller fraude points retires']]],

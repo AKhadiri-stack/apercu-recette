@@ -65,7 +65,9 @@ html[data-g=portail-prof] #g-side .g-outils .g-section{margin-top:0}
     // « Carnet de stage 3D » se range avec l'évaluation, juste après « Bilan des notes ».
     const cor = tabs.querySelector(':scope>button[data-pane=bilanNotes]'), car = tabs.querySelector(':scope>button[data-pane=gatlCarnet]'); if (cor && car && cor.nextElementSibling !== car) cor.after(car);
     // « Tutoriel » se range tout en haut, juste après le tableau de bord.
-    const tdb = tabs.querySelector(':scope>button[data-pane=synthesePilotage]'), tuto = tabs.querySelector(':scope>button[data-pane=gatlTutoriel]'); if (tdb && tuto && tdb.nextElementSibling !== tuto) tdb.after(tuto);
+    const tdb = tabs.querySelector(':scope>button[data-pane=synthesePilotage]'), tuto = tabs.querySelector(':scope>button[data-pane=gatlTutoriel]'); const avantTuto = tabs.querySelector(':scope>button[data-pane=gatlSeances]') || tdb; if (avantTuto && tuto && avantTuto.nextElementSibling !== tuto) avantTuto.after(tuto);
+    // « Séances du jour » passe devant le tutoriel.
+    const sj = tabs.querySelector(':scope>button[data-pane=gatlSeances]'); if (tdb && sj && tdb.nextElementSibling !== sj) tdb.after(sj);
     let actif = null;
     for (const b of tabs.querySelectorAll(':scope>button[data-pane]')) { habiller(b, b.dataset.pane); if (b.getAttribute('aria-pressed') === 'true') actif = b.dataset.pane; }
     const h1 = document.querySelector('.teacher-hero h1'); if (h1 && actif) habiller(h1, actif);
