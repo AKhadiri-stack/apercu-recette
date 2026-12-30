@@ -9,7 +9,8 @@
 | Site | https://akhadiri-stack.github.io/apercu-recette/ |
 | Commit au début de l’audit | `d3fb8fc` (223 fichiers publiés sur 223 identiques au commit) |
 | Commit corrigé et publié | `3a28816` (223 sur 223 identiques, contrôle refait après publication) |
-| Base | `gatl-dev`, migrations jusqu’à `rc9_32` |
+| Suite de l’audit | `0dcb41d`, étiquette `rc9-resultats-sur-autorisation-2026-12-30` (293 fichiers du dépôt sur 293 identiques après publication) |
+| Base | `gatl-dev`, migrations jusqu’à `rc9_35` |
 | Production `gatl-pilote` et dépôt `Test-WMS` | jamais touchés |
 
 Trois niveaux de preuve :
@@ -57,6 +58,7 @@ Tests de cette suite :
 | Export CPRO S01 : textes repris mot à mot, 5 formats, relecture du JSON, 23 séances | Simulé, Chrome et Brave | 17/17 et 17/17 |
 | Mêmes fichiers dans Word (3 pages, 9 marques) et Excel (XLSX et CSV, 23 colonnes) | Réel | ouverts sans réparation |
 | Nouvelles fonctions sans compte | Réel | refusées (401 ou 403) |
+| Site publié, rejoué après publication : CAP-R fermé, 3D fermée, classement, export S01 | Pages réelles, serveur imité | 31/31, 21/21, 10/10, 17/17 |
 | Reprise des tests existants : professeur, élève, remises, suivi, navigation, bus 27, statuts, exports | Simulé | 57/57 ×2, 10/10, 33/33 ×2, 6/6, 5/5 ×2, 11/11, 10/10, 19/19, 12/12 |
 | Reprise de la 3D : tous les exercices, vues, collisions, piétons, sur les deux sites | Simulé, vraie 3D | tout passe (*), 18/18 par site pour les piétons |
 
@@ -125,7 +127,7 @@ Pendant la reprise 3D, le disque de l’ordinateur s’est rempli : profils temp
 | Tables / lignes | 58 / 1 548 | 58 / 1 548 |
 | Empreinte globale | `6406d3079306670630aa7e2a4a8cce1f` | `6406d3079306670630aa7e2a4a8cce1f` |
 
-Suite de l’audit, 16 h 28 à 17 h 50 UTC environ, avec une autre formule d’empreinte : 58 tables, 1 548 lignes, `87edbbea4aefe2be2f6d015fb9d5f12d` avant et après.
+Suite de l’audit, 16 h 28 à 17 h 09 UTC, avec une autre formule d’empreinte : 58 tables, 1 548 lignes, `87edbbea4aefe2be2f6d015fb9d5f12d` avant et après.
 
 Aucune donnée élève n’a été ajoutée, modifiée ou supprimée.
 
