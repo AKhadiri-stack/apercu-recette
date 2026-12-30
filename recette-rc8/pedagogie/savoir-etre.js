@@ -1,7 +1,7 @@
 'use strict';
 /* Onglet « Suivi du comportement et des attitudes professionnelles ».
    Base : le suivi et la fiche « Règles de conduite 2027 » du professeur. Barème, réprimandes, exclusions et seuils d'alerte repris tels quels.
-   - Les faits restent sur cet ordinateur (clé gatl-savoir-etre-v1) : aucune écriture en base, rien n'est montré aux élèves.
+   - Les faits sont enregistrés dans la base de recette (table gatl_teacher_behaviour, lisible par son seul auteur), avec une copie sur cet ordinateur. Rien n'est montré aux élèves.
    - Strictement séparé des notes, moyennes, classements, compétences et du CPRO : ce module n'écrit nulle part ailleurs et aucun autre module ne lit ses données.
    - Aucune transmission à Pronote : le professeur recopie à la main s'il le souhaite. */
 window.GATLSavoirEtre = (() => {
@@ -33,8 +33,48 @@ window.GATLSavoirEtre = (() => {
   }
   let S = neuf(), illisible = false;
   /* Une mémoire par compte professeur : un collègue connecté sur le même ordinateur ne voit pas ces faits. */
-  function charger() { const u = typeof teacherSession === 'object' && teacherSession?.user?.id; CLE = 'gatl-savoir-etre-v1' + (u ? '|' + u : ''); S = neuf(); illisible = false; try { const t = localStorage.getItem(CLE); if (t) S = sain(JSON.parse(t)); } catch { illisible = true; } }
-  function garder(x) { if (illisible) throw Error('Les données déjà présentes sur cet ordinateur sont illisibles. Elles n’ont pas été remplacées : importe d’abord une sauvegarde.'); try { localStorage.setItem(CLE, JSON.stringify(x)); } catch { throw Error('Enregistrement impossible sur cet ordinateur : la mémoire du navigateur est pleine ou bloquée.'); } S = x; }
+  const moi = () => (typeof teacherSession === 'object' && teacherSession?.user?.id) || '';
+  let compte = '', base = { rev: 0, sale: false, vu: false }, envoi = null, info = ['', false];
+  const cleBase = () => 'gatl-comportement-base-v1|' + compte;
+  const retenir = () => { try { localStorage.setItem(cleBase(), JSON.stringify(base)); } catch { /* refait à la prochaine ouverture */ } };
+  function charger() {
+    compte = moi(); CLE = 'gatl-savoir-etre-v1' + (compte ? '|' + compte : ''); S = neuf(); illisible = false; base = { rev: 0, sale: false, vu: false }; info = ['', false];
+    try { const t = localStorage.getItem(CLE); if (t) S = sain(JSON.parse(t)); } catch { illisible = true; }
+    try { const b = JSON.parse(localStorage.getItem(cleBase())); if (b && Number.isInteger(b.rev)) base = { rev: b.rev, sale: !!b.sale, vu: !!b.vu }; } catch { /* première ouverture */ }
+  }
+  function ecrire(x) { if (illisible) throw Error('Les données déjà présentes sur cet ordinateur sont illisibles. Elles n’ont pas été remplacées : importe d’abord une sauvegarde.'); try { localStorage.setItem(CLE, JSON.stringify(x)); } catch { throw Error('Enregistrement impossible sur cet ordinateur : la mémoire du navigateur est pleine ou bloquée.'); } S = x; }
+  function garder(x) { if (compte !== moi()) throw Error('Le compte connecté a changé. Rouvre cet onglet avant d’enregistrer.'); ecrire(x); base.sale = true; retenir(); envoyer(); }
+
+  // ---------- base de recette : l'ordinateur garde une copie, rien n'est écrasé si un autre appareil a écrit ----------
+  function annoncer(t, ko = false) { info = [t, ko]; const e = hote?.querySelector('.se-base'); if (e) { e.textContent = t; e.classList.toggle('ko', ko); } }
+  const delai = p => Promise.race([p, new Promise((_, r) => setTimeout(() => r(Error('délai dépassé')), 12000))]);
+  const reunir = (a, b) => { const m = new Map([...b.faits, ...a.faits].map(f => [f.id, f])); return { version: 1, faits: [...m.values()], suites: { ...b.suites, ...a.suites } }; };
+  const lireBase = async () => { const r = await delai(rpc('gatl_t_comportement')); if (!r || !Number.isInteger(r.revision)) throw Error('réponse inattendue'); return { rev: r.revision, doc: r.document ? sain(r.document) : null }; };
+  const enAttente = () => annoncer('La base est injoignable : tes observations sont gardées sur cet ordinateur. Elles seront envoyées à la prochaine ouverture de l’onglet.', true);
+  const aJour = () => annoncer('Enregistré dans la plateforme (base de recette), visible par toi seul·e.');
+  function envoyer() { return envoi ??= (async () => {
+    const qui = compte; annoncer('Enregistrement dans la plateforme…');
+    try {
+      for (let n = 0; base.sale && n < 6; n++) {
+        const x = S, r = await delai(rpc('gatl_t_comportement_set', { p_document: x, p_revision: base.rev })); if (qui !== compte || qui !== moi()) return;
+        if (r?.ok) { base.rev = r.revision; base.vu = true; if (S === x) base.sale = false; }
+        else { const d = await lireBase(); if (qui !== compte || qui !== moi()) return; if (d.doc) ecrire(reunir(S, d.doc)); base.rev = d.rev; }
+        retenir();
+      }
+      base.sale ? enAttente() : aJour();
+    } catch { if (qui === compte) enAttente(); }
+  })().finally(() => { envoi = null; }); }
+  async function synchroniser() {
+    if (!compte) return; const qui = compte; if (envoi) await envoi;
+    try {
+      const d = await lireBase(); if (qui !== compte || qui !== moi()) return;
+      if (illisible) { if (!d.doc) return; const t = localStorage.getItem(CLE); if (t) localStorage.setItem('gatl-comportement-illisible-v1|' + compte, t); illisible = false; ecrire(d.doc); base = { rev: d.rev, sale: false, vu: true }; retenir(); return aJour(); }
+      if (base.vu && !base.sale) { if (d.doc) { ecrire(d.doc); base.rev = d.rev; } else if (S.faits.length) { base.rev = 0; base.sale = true; } }
+      else if (base.vu && d.rev === base.rev) { /* même révision : la copie locale est la plus récente */ }
+      else { const u = d.doc ? reunir(S, d.doc) : S; base.sale = u.faits.length > 0 && JSON.stringify(u) !== JSON.stringify(d.doc); base.rev = d.rev; if (d.doc) ecrire(u); }
+      base.vu = true; retenir(); if (base.sale) await envoyer(); else aJour();
+    } catch { if (qui === compte) enAttente(); }
+  }
 
   // ---------- calculs : mêmes règles que le suivi d'origine ----------
   let T = [['T1', '2026-09-01', '2026-11-30'], ['T2', '2026-12-01', '2027-03-15'], ['T3', '2027-03-16', '2027-07-04']];
@@ -145,23 +185,24 @@ window.GATLSavoirEtre = (() => {
   function importer(x) { const y = lire(x), ici = new Set(S.faits.map(f => f.id)), N = y.faits.filter(f => !ici.has(f.id)), fin = () => { illisible = false; garder({ version: 1, faits: [...S.faits, ...N], suites: { ...y.suites, ...S.suites } }); dire(`${pl(N.length, 'fait importé', 'faits importés')}.`); dessiner(); };
     demander('Importer cette sauvegarde ?', `${pl(N.length, 'fait à ajouter', 'faits à ajouter')}, ${pl(y.faits.length - N.length, 'déjà présent', 'déjà présents')}. Rien n’est effacé.` + (y.sans.length ? ` Élèves non retrouvés dans tes classes, leurs faits ne seront pas importés : ${y.sans.join(', ')}.` : ''), ['Oui, importer', fin]); }
   function sauvegarde() { const i = el('input'); i.type = 'file'; i.accept = '.json,application/json'; i.setAttribute('aria-label', 'Fichier de sauvegarde à importer'); i.onchange = async () => { try { importer(JSON.parse(await i.files[0].text())); } catch (e) { dire(e instanceof SyntaxError ? 'Ce fichier n’est pas une sauvegarde lisible.' : e.message, true); } i.value = ''; };
-    return [carte('Sauvegarde', el('p', 'Les faits restent sur cet ordinateur et dans ce navigateur. Pour changer d’ordinateur, télécharge la sauvegarde ici, puis importe-la là-bas.'), ligne(btn('Télécharger la sauvegarde', () => { fichier(`suivi-comportement-sauvegarde-${auj()}.json`, JSON.stringify({ format: 'gatl-savoir-etre', donnees: S }), 'application/json'); dire('Sauvegarde téléchargée. Elle contient des données d’élèves : garde-la sur un espace autorisé.'); }, '')), el('h4', 'Importer'), el('p', 'Tu peux aussi importer la sauvegarde de ton fichier « suivi-comportement-classe.html » (bouton « Télécharger la sauvegarde » de ce fichier).', 'subtle'), i)]; }
+    return [carte('Sauvegarde', el('p', 'Les faits sont enregistrés dans la plateforme, sur ton compte : tu les retrouves sur un autre ordinateur en te connectant. Tu peux aussi garder une sauvegarde dans un fichier. La durée de conservation est à confirmer avec ta direction.'), ligne(btn('Télécharger la sauvegarde', () => { fichier(`suivi-comportement-sauvegarde-${auj()}.json`, JSON.stringify({ format: 'gatl-savoir-etre', donnees: S }), 'application/json'); dire('Sauvegarde téléchargée. Elle contient des données d’élèves : garde-la sur un espace autorisé.'); }, '')), el('h4', 'Importer'), el('p', 'Tu peux aussi importer la sauvegarde de ton fichier « suivi-comportement-classe.html » (bouton « Télécharger la sauvegarde » de ce fichier).', 'subtle'), i)]; }
 
   function redessiner(focus) { const y = scrollY; dessiner(); scrollTo(0, y); hote.querySelector(focus.replace(/^#(.*)$/, (_, i) => '#' + CSS_(i)))?.focus({ preventScroll: true }); }
   const CSS_ = i => window.CSS.escape(i);
   function dessiner() {
     if (!hote) return; const c = selectedClass(), v = el('div', null, 'se-vues'), etat = el('p', msg[0], 'se-etat' + (msg[1] ? ' ko' : '')); etat.setAttribute('role', 'status'); per ??= String(trimestre(auj()));
     for (const [k, t] of [['saisir', 'Saisir un fait'], ['classe', 'Bilan de la classe'], ['eleve', 'Fiche d’un élève'], ['regles', 'Règles à distribuer'], ['sauvegarde', 'Sauvegarde']]) { const b = btn(t, () => { if (modif) libre(); vue = k; dire(''); dessiner(); }); b.setAttribute('aria-pressed', vue === k); v.append(b); }
-    hote.replaceChildren(el('h2', NOM), el('p', MENTION, 'se-mention'), el('p', (c ? c.label + ' · ' : '') + 'Réservé au professeur, évite de projeter cet onglet. Les faits sont gardés sur cet ordinateur, rien n’est transmis.', 'subtle'), v);
+    hote.replaceChildren(el('h2', NOM), el('p', MENTION, 'se-mention'), el('p', (c ? c.label + ' · ' : '') + 'Réservé au professeur, évite de projeter cet onglet. Rien n’est transmis aux élèves, à leur famille ni à Pronote.', 'subtle'), v);
     if (vue === 'classe' || vue === 'eleve') hote.append(ligne(champ('Période', liste(periodes(), per, x => { per = x; dessiner(); }))));
-    hote.append(etat); if (illisible) dire('Les données de cet onglet sont illisibles sur cet ordinateur. Elles n’ont pas été effacées : importe une sauvegarde.', true);
+    const eb = el('p', info[0], 'se-base subtle' + (info[1] ? ' ko' : '')); eb.setAttribute('role', 'status'); hote.append(eb, etat); if (illisible) dire('Les données de cet onglet sont illisibles sur cet ordinateur. Elles n’ont pas été effacées : importe une sauvegarde.', true);
     if (!eleves().length && !['regles', 'sauvegarde'].includes(vue)) return hote.append(el('p', 'Choisis une classe qui contient des élèves.')); hote.append(...({ saisir, classe, eleve, regles, sauvegarde })[vue]());
   }
   let branche = false;
   async function ouvrir() {
     hote = document.getElementById('gatlSavoirEtre'); if (!hote) return; if (!document.getElementById('se-style')) { const s = el('style', CSS); s.id = 'se-style'; document.head.append(s); }
+    if (compte !== moi()) { libre(); dernier = null; qui = ''; msg = ['', false]; charger(); }
     if (!branche) { branche = true; charger(); document.getElementById('classes')?.addEventListener('change', () => { libre(); dernier = null; qui = ''; msg = ['', false]; if (!hote.hidden) dessiner(); }); try { const x = await rpc('gatl_t_trimestres'); if (Array.isArray(x) && x.length === 3 && x.every(t => estDate(t[1]) && estDate(t[2]))) T = x; } catch { /* dates de l'année par défaut */ } }
-    dessiner();
+    const c = compte; hote.replaceChildren(el('h2', NOM), el('p', 'Chargement de tes observations…')); await synchroniser(); if (c === compte) dessiner();
   }
-  return { ouvrir, MOTIFS, _calcul: { historique, total, trimestre }, _lire: lire };
+  return { ouvrir, MOTIFS, _calcul: { historique, total, trimestre }, _lire: lire, _base: () => ({ ...base }) };
 })();
