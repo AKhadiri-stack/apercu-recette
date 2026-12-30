@@ -44,3 +44,19 @@ window.GATL_SITUATIONS_3D = {
  "ECO-CONTRAT-INSTITUTIONS": ["Le magasin Vélo Ligne achète des casques à la société Nord Équipement pour une opération commerciale qui démarre lundi matin. Le responsable te demande de vérifier ce qui a été convenu et ce qui a été exécuté."],
  "CARISTE-ANCIEN": ["8 étapes : prise de poste, BL, déchargement, réserves, rangement, libération, expédition, fin de poste."]
 };
+/* Textes rédigés pour les activités sans situation d'origine, relus et validés par l'enseignant (version 3, 30/12/2026). */
+Object.assign(window.GATL_SITUATIONS_3D, {
+ "WMS-NOR-RANGEMENT": ["Chez Noroît Distribution, une palette vient d’être reçue. Elle attend d’être rangée. Le WMS t’indique son adresse et sa classe de rotation. Retrouve le bon emplacement grâce aux étiquettes d’allée et dépose la palette sans te tromper."],
+ "WMS-NOR-ACHATS": ["Tu es au poste achats de Noroît Distribution. Un article baisse en stock et le fournisseur, Château d’Épluches, a besoin de quelques jours pour livrer. Calcule le point de commande, décide s’il faut commander et, si oui, en quelle quantité."],
+ "WMS-NOR-INVENTAIRE": ["Pendant l’inventaire tournant chez Noroît, tu contrôles un emplacement. Tu compares le nombre de cartons annoncé par le WMS avec ceux que tu comptes vraiment. À toi de choisir la bonne suite à donner."],
+ "WMS-NOR-RECEPTION": ["Le camion d’une commande entre entreprises est au quai 4 de Noroît. Rejoins le poste « Contrôle réception ». Compare les colis relevés avec la quantité commandée, observe leur état, puis choisis la décision à enregistrer."],
+ "WMS-DEFI-SECU": ["Tu as 60 secondes pour répondre à 8 questions sur la conduite, les piétons et les équipements de protection."],
+ "WMS-DEFI-SURFACE": ["L’entreprise doit prévoir un entrepôt pour stocker ses palettes en racks. Il faut connaître la surface nécessaire. Calcule les emplacements au sol, la surface de stockage avec les allées, puis la surface totale."],
+ "WMS-DEFI-RETOURS": ["Chaque mois, des clients renvoient des colis. L’entreprise peut traiter elle-même ces retours ou les confier à un prestataire. Calcule le coût mensuel des deux solutions et indique la moins chère."],
+ "WMS-PREPA": ["Une commande est à préparer. Prends le terminal RF au poste WMS et suis les lignes dans l’ordre : rejoins l’emplacement, scanne l’étiquette, saisis la quantité prélevée. Termine en déposant le colis en zone expédition."],
+ "WMS-ST-ENTRETIEN": ["Pendant ton stage chez Château d’Épluches Log, Hélène Marchand, directrice générale, te reçoit en entretien. Tu reviens avec elle sur ton comportement professionnel. Réponds à ses questions, puis dis ce que tu feras la prochaine fois.","Prépare ton carnet de stage avant l’entretien."],
+ "WMS-ST-QUIZ": ["Pendant la pause à la cafétéria, réponds à 5 questions sur le métier, tirées au hasard. Adresses, sécurité, stock, vocabulaire : montre ce que tu as retenu de ton stage."],
+ "WMS-ST-TRI": ["Des déchets sont à trier aux bennes. Quatre bennes t’attendent : cartons et papier, film plastique, bois et palettes, déchets ordinaires. Place chacun des 6 déchets dans la bonne benne."],
+ "WMS-ST-CALCUL": ["Au planning transport, Karim Haddad prépare une tournée. Il a besoin de quatre résultats : le taux de remplissage, l’heure d’arrivée, le coût de la tournée et la masse que le camion peut encore charger."],
+ "NOROIT-CACES-THEORIE": ["Avant la pratique, tu vérifies tes connaissances à l’atelier CACES de Noroît. Réponds à 10 questions tirées au hasard : réglementation, technologie, stabilité, sécurité, vérifications et manutention. Il s’agit d’un entraînement pédagogique et non de la délivrance du CACES® officiel."]
+});
