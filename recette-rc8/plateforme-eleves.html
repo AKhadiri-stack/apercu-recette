@@ -192,6 +192,7 @@ body.claude-layout{margin:0;min-height:100vh;background:linear-gradient(180deg,#
 </section>
 </main>
 <script src="integrite-reponses-direct.js"></script>
+<script src="pedagogie/pictos-prof.js"></script>
 <script src="pedagogie/reperes-donnees.js"></script>
 <script src="pedagogie/reperes.js"></script>
 <script src="pedagogie/documents.js"></script>
@@ -1416,7 +1417,14 @@ function render(mission) {
       .docsEtapeTitre{margin:0 0 8px;font-weight:700;color:#14324f;font-size:.95rem}
       .docsRappel{display:inline-block;margin:2px 6px 2px 0;padding:6px 10px;border:1px solid #c6d0dc;border-radius:999px;background:#fff;color:#14324f;font:inherit;font-size:.9rem;cursor:pointer}
       .docsRappel:hover{background:#eef4fb;border-color:#1a5a96}
-      @media print{.docsRappel{display:none}}`;
+      .classeur{margin:18px 0;padding:18px 20px;border:1px solid #cfe0f0;border-radius:16px;background:#fff;box-shadow:0 4px 16px #14324f14}
+      .classeur h2{margin:0 0 2px}.classeur .classeurAide{margin:0 0 12px;color:#4a6076}
+      .classeurRayon{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+      .portal .classeur button.classeurDoc,.classeur button.classeurDoc{display:flex;align-items:center;gap:12px;width:100%;min-height:84px;margin:0;padding:12px 14px;text-align:left;border:1px solid #c6d8e9;border-radius:13px;background:#f6fafe!important;color:#14324f!important;font:inherit;cursor:pointer;box-shadow:none;transition:border-color .15s,box-shadow .15s,transform .15s}
+      .classeur button.classeurDoc:hover{border-color:#1a73c4;box-shadow:0 5px 16px #1a73c42b;transform:translateY(-1px)}.classeur button.classeurDoc:focus-visible{outline:3px solid #f28c28;outline-offset:2px}
+      .classeurPicto{width:46px;height:46px;flex:none}.classeurTexte{display:grid;gap:2px;min-width:0}.classeurTexte small{font-size:.78rem;font-weight:700;color:#9a4a00}.classeurTexte strong{font-size:1rem;line-height:1.25}.classeurTexte span{font-size:.85rem;font-weight:400;color:#4a6076}
+      @media(prefers-reduced-motion:reduce){.classeur button.classeurDoc{transition:none;transform:none!important}}
+      @media print{.docsRappel,.classeur{display:none!important}}`;
     document.head.append(st);
   }
   function documentsParEtape(mission) {
@@ -1450,7 +1458,7 @@ function render(mission) {
     b.type = 'button';
     b.addEventListener('click', () => {
       noeud.open = true;
-      if (window.GATLDocsFlottants && window.GATLDocsFlottants.ouvrir) window.GATLDocsFlottants.ouvrir(noeud);
+      if (window.GATLDocsFlottants && window.GATLDocsFlottants.lire) window.GATLDocsFlottants.lire(noeud);
       else noeud.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
     return b;
@@ -1515,6 +1523,23 @@ function render(mission) {
   for (const [doc, noeud] of noeudsDoc) if (!premiereEtape.has(doc)) docs.append(noeud);
   // RC9 lot 4 : quand des documents sont déjà rattachés aux étapes, les documents restants sont secondaires
   // (situation complémentaire, aléa d'entraînement) : ils passent après les étapes pour ne pas ouvrir la mission.
+  // Classeur : tous les documents de l'exercice, visibles dès l'ouverture, avec la partie où chacun sert.
+  if (noeudsDoc.size) {
+    const classeur = el('section', null, 'classeur screen-only'); classeur.id = 'classeur'; classeur.setAttribute('aria-label', 'Documents de l’exercice');
+    classeur.append(el('h2', noeudsDoc.size > 1 ? 'Tes ' + noeudsDoc.size + ' documents' : 'Ton document'), el('p', 'Clique sur un document : il s’ouvre à côté de tes réponses.', 'classeurAide'));
+    const rayon = el('div', null, 'classeurRayon');
+    for (const [doc, noeud] of noeudsDoc) {
+      const [picto, nature] = doc.kind === 'mail' ? ['docMail', 'Courriel'] : doc.map || /\bplan\b/i.test(doc.title || '') ? ['docPlan', 'Plan'] : doc.illustration ? ['docImage', 'Schéma'] : /^Preuve visuelle/.test(doc.title || '') ? ['docPreuve', 'Relevé sur place'] : doc.kind === 'table' ? ['docTableau', 'Tableau'] : /proc[ée]dure|r[èe]gle|consigne/i.test(doc.title || '') ? ['docRegle', 'Règle à suivre'] : ['docFiche', 'Fiche'];
+      const parties = plansEtapes.map((l, i) => l.includes(doc) ? (mission.bank ? 'AC' : 'partie ') + (i + 1) : '').filter(Boolean);
+      const carte = el('button', null, 'classeurDoc'); carte.type = 'button';
+      const texte = el('span', null, 'classeurTexte'); texte.append(el('small', nature), el('strong', doc.title || 'Document'), el('span', parties.length ? 'Utile pour ' + parties.join(', ') : 'Utile pour toute la mission'));
+      if (window.GATLPictosProf) carte.append(window.GATLPictosProf.svg(picto, 'classeurPicto')); carte.append(texte);
+      carte.addEventListener('click', () => { noeud.open = true; if (window.GATLDocsFlottants?.lire) window.GATLDocsFlottants.lire(noeud); else noeud.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+      rayon.append(carte);
+    }
+    classeur.append(rayon);
+    const repere = sheet.querySelector(':scope > .missionDiagram') || sheet.querySelector(':scope > .scn'); repere ? repere.before(classeur) : sheet.append(classeur);
+  }
   const docsApres = docs.childElementCount && premiereEtape.size ? el('h2', 'Autres documents de la mission') : null;
   if (docs.childElementCount && !docsApres) sheet.append(el('h2', 'Documents de travail'), docs);
   if (mission.bank) {

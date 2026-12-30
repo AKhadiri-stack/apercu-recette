@@ -29,6 +29,12 @@
   .gdf-head button{border:0;border-radius:7px;background:#ffffff22;color:#fff;min-width:30px;height:28px;cursor:pointer;font:700 14px system-ui,sans-serif}
   .gdf-head button:hover{background:#b65200}
   .gdf-body{overflow:auto;padding:10px 12px;flex:1}
+  .gdf-outils{display:flex;align-items:center;gap:6px;padding:6px 8px;background:#eaf2fa;border-bottom:1px solid #c9d9e8}.gdf-onglets{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding:1px}
+  .gdf-outils button{flex:none;min-height:36px;padding:5px 11px;margin:0;border:1px solid #b7c9db;border-radius:9px;background:#fff!important;color:#14324f!important;font:600 13.5px/1.2 system-ui,"Segoe UI",sans-serif;cursor:pointer;box-shadow:none!important;white-space:nowrap;width:auto}
+  .gdf-outils button:hover{border-color:#1a5a96;background:#f3f8fd!important}.gdf-outils button[aria-selected=true]{background:#14324f!important;color:#fff!important;border-color:#14324f}.gdf-outils button:disabled{opacity:.45;cursor:default}.gdf-outils button:focus-visible{outline:3px solid #ffc928;outline-offset:1px}
+  .gdf-win .gdf-body{font-size:16px;line-height:1.55}.gdf-win .gdf-body table{font-size:inherit}.gdf-min .gdf-outils{display:none}
+  @media(max-width:700px){.gdf-multi .gdf-head [data-a=prec],.gdf-multi .gdf-head [data-a=suiv]{display:none}.gdf-outils button{min-height:44px}}
+  .gdf-onglets{position:relative}
   .gdf-win.gdf-cote{top:0!important;right:0!important;left:auto!important;bottom:0!important;width:min(44vw,620px)!important;height:100vh!important;max-height:100vh;border-radius:0;resize:none}
   @media (min-width:701px){html.gdf-avec-cote body{margin-right:min(44vw,620px)!important}html.gdf-avec-cote .gdf-dock{right:min(44vw,620px)}html.gdf-avec-cote .gdf-dock .gdf-txt{display:none}}
   .gdf-win.gdf-min .gdf-body{display:none}.gdf-win.gdf-min{height:auto!important;min-height:0;resize:none}
@@ -49,7 +55,7 @@
   const HEAD = 'h2,h3,h4,legend,figcaption,caption,summary';
   const wins = new Map(); let zTop = 2147482000, cascade = 0;
   const headOf = d => d.matches('details') ? d.querySelector(':scope > summary') : (d.querySelector(':scope > .gdf-barre-doc') || d.querySelector(HEAD));
-  const titleOf = d => ((headOf(d)?.innerText) || d.getAttribute('aria-label') || 'Document').replace(/\s*🪟.*$/, '').replace(/\s+/g, ' ').trim().slice(0, 90);
+  const titleOf = d => ((headOf(d)?.innerText) || d.getAttribute('aria-label') || 'Document').replace(/\s+/g, ' ').replace(/\s*Ouvrir à côté.*$/, '').replace(/\s+/g, ' ').trim().slice(0, 90);
   const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
   const fsToggle = el => { try { if (fsEl()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else (el.requestFullscreen || el.webkitRequestFullscreen).call(el); } catch {} };
 
@@ -63,11 +69,24 @@
     const rang = d => wins.has(d) ? wins.get(d).place : d;
     return [...new Set([...docs(), ...wins.keys()])].filter(d => rang(d).isConnected).sort((a, b) => rang(a).compareDocumentPosition(rang(b)) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
   }
-  function voisin(d, pas) { // remplace le document affiché, dans la même fenêtre et au même endroit
-    const L = ordre(), n = L[(L.indexOf(d) + pas + L.length) % L.length]; if (!n || n === d) return;
+  function voisin(d, pas) { const L = ordre(); remplacer(d, L[(L.indexOf(d) + pas + L.length) % L.length], pas); }
+  function remplacer(d, n, pas = 0) { // remplace le document affiché, dans la même fenêtre et au même endroit
+    if (!n || n === d) return; if (wins.has(n)) wins.get(n).close();
     const e = wins.get(d).el, cote = e.classList.contains('gdf-cote'), { left, top, width, height } = e.style; wins.get(d).close();
-    const w = openWin(n); if (cote) w.cote(true); Object.assign(w.el.style, { left, top, width, height }); w.el.querySelector(`[data-a=${pas > 0 ? 'suiv' : 'prec'}]`).focus();
+    const w = openWin(n); if (cote) w.cote(true); Object.assign(w.el.style, { left, top, width, height }); (pas ? w.el.querySelector(`[data-a=${pas > 0 ? 'suiv' : 'prec'}]`) : w.el.querySelector('.gdf-onglets [aria-selected=true]'))?.focus({ preventScroll: true }); return w;
   }
+  /* Lire un document : sur grand écran, panneau fixe à droite des questions ; un autre document prend la place du premier
+     (onglets en haut du panneau). Pour comparer deux documents, le bouton ◨ détache le premier en fenêtre libre. */
+  function lire(d) {
+    const fixe = [...wins.values()].find(w => w.el.classList.contains('gdf-cote') && w.el.isConnected);
+    if (wins.has(d)) return openWin(d);
+    if (fixe) { fixe.el.classList.remove('gdf-min'); return remplacer(fixe.d, d); }
+    const w = openWin(d); if (innerWidth >= 1000) w.cote(true); return w;
+  }
+  // Taille du texte des documents, gardée sur l'appareil.
+  const TAILLES = [1, 1.15, 1.3, 1.5]; let taille = 0; try { taille = Math.max(0, Math.min(3, Number(localStorage.getItem('gatl-docs-taille')) || 0)); } catch {}
+  const grossir = pas => { taille = Math.max(0, Math.min(3, taille + pas)); try { localStorage.setItem('gatl-docs-taille', taille); } catch {} for (const w of wins.values()) w.zoom(); };
+  const court = t => { const m = t.match(/^(DR\s?\d+)\s*[·:–-]\s*(.+)$/i); return m ? m[1] + ' · ' + (m[2].length > 22 ? m[2].slice(0, 20).trim() + '…' : m[2]) : t.length > 28 ? t.slice(0, 26).trim() + '…' : t; };
   function openWin(d) {
     if (wins.has(d)) { const w = wins.get(d); w.el.classList.remove('gdf-min'); w.el.style.zIndex = ++zTop; return w; }
     const win = document.createElement('section'); win.className = 'gdf-win'; win.dataset.gfIgnore = ''; win.setAttribute('role', 'dialog'); win.setAttribute('aria-label', titleOf(d));
@@ -78,6 +97,8 @@
     head.querySelector('span').textContent = '📄 ' + titleOf(d);
     // Les champs déplacés gardent leurs écouteurs (collage bloqué) et leurs réponses restent
     // enregistrées : atelier.js conserve les réponses en mémoire, pas en relisant la page.
+    const outils = document.createElement('div'); outils.className = 'gdf-outils'; outils.innerHTML = '<div class="gdf-onglets" role="tablist" aria-label="Documents de l’exercice"></div><button type="button" data-z="-1" aria-label="Réduire le texte">A−</button><button type="button" data-z="1" aria-label="Agrandir le texte">A+</button>';
+    outils.onclick = e => { const z = e.target.closest('[data-z]'); if (z) grossir(Number(z.dataset.z)); };
     const champs = d.querySelectorAll('input:not([type=hidden]),textarea,select');
     const body = document.createElement('div'); body.className = 'gdf-body';
     // on déplace (sans copier) le contenu : les champs, cases et plans restent les mêmes
@@ -88,14 +109,19 @@
     if (isDetails) { for (const n of moved) body.append(n); d.append(place); d.open = true; }
     else { d.replaceWith(place); body.append(d); }
     if (champs.length) { const n = document.createElement('p'); n.className = 'gdf-note-champs'; n.textContent = '✍️ Tu peux répondre ici : tes réponses sont enregistrées comme dans la page, et le collage y reste bloqué.'; body.prepend(n); }
-    win.append(head, body); document.body.append(win);
+    win.append(head, outils, body); document.body.append(win);
     const titre = titleOf(d); body.tabIndex = 0; body.scrollTop = lecture[titre] || 0;
     body.addEventListener('scroll', () => { if (!win.isConnected) return; lecture[titre] = Math.round(body.scrollTop); clearTimeout(body.gdfT); body.gdfT = setTimeout(garderLecture, 200); }, { passive: true });
     const cote = on => { win.classList.toggle('gdf-cote', on); head.querySelector('[data-a=cote]').setAttribute('aria-pressed', String(on)); if (on) for (const [o, x] of wins) if (o !== d && x.el.classList.contains('gdf-cote')) x.cote(false); majCote(); };
     if (ordre().length + (wins.has(d) ? 0 : 1) < 2) head.querySelectorAll('[data-a=prec],[data-a=suiv]').forEach(b => { b.hidden = true; });
-    const w = { el: win, d, moved, place, cote };
+    const zoom = () => { body.style.zoom = TAILLES[taille]; outils.querySelector('[data-z="-1"]').disabled = !taille; outils.querySelector('[data-z="1"]').disabled = taille === 3; }; zoom();
+    const w = { el: win, d, moved, place, cote, zoom };
     const close = () => { if (fsEl() === win) fsToggle(win); if (isDetails) { for (const n of moved) d.insertBefore(n, place); place.remove(); } else place.replaceWith(d); win.remove(); wins.delete(d); garderLecture(); majCote(); };
     w.close = close; wins.set(d, w);
+    const L = ordre(), T = outils.querySelector('.gdf-onglets');
+    if (L.length > 1) for (const x of L) { const b = document.createElement('button'), t = titleOf(x); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(x === d)); b.textContent = court(t); b.title = t; b.onclick = () => remplacer(d, x); T.append(b); }
+    const montrerOnglet = () => { const b = T.querySelector('[aria-selected=true]'); if (b) T.scrollLeft = b.offsetLeft - T.offsetLeft - (T.clientWidth - b.offsetWidth) / 2; }; montrerOnglet(); requestAnimationFrame(montrerOnglet);
+    win.classList.toggle('gdf-multi', L.length > 1);
     place.querySelector('button').onclick = close;
     head.onclick = e => { const a = e.target.closest('button')?.dataset.a; if (a === 'x') close(); else if (a === 'min') { win.classList.toggle('gdf-min'); majCote(); } else if (a === 'cote') cote(!win.classList.contains('gdf-cote')); else if (a === 'prec' || a === 'suiv') voisin(d, a === 'suiv' ? 1 : -1); else if (a === 'fs') fsToggle(win); };
     win.addEventListener('pointerdown', () => { win.style.zIndex = ++zTop; });
@@ -153,7 +179,7 @@
   function renderList() {
     list.replaceChildren(); const all = docs();
     const h = document.createElement('div'); h.style.cssText = 'padding:6px 10px;font:700 12.5px system-ui;color:#53677b'; h.textContent = 'Ouvrir un document à côté des questions'; list.append(h);
-    for (const d of all) { const b = document.createElement('button'); b.type = 'button'; b.textContent = '📄 ' + titleOf(d); b.onclick = () => { lister(false); openWin(d); }; list.append(b); }
+    for (const d of all) { const b = document.createElement('button'); b.type = 'button'; b.textContent = '📄 ' + titleOf(d); b.onclick = () => { lister(false); lire(d); }; list.append(b); }
   }
   // « Utilise DR1 et DR2 » : chaque document cité dans une consigne ou une question s'ouvre d'un clic, juste à côté du texte.
   function lier() {
@@ -163,7 +189,7 @@
       if (e.closest('.gdf-win, .gdf-dock, .scn, .docs') || e.querySelector('p, li, label, .gdf-liens') || [...parNumero.values()].some(d => d.contains(e))) continue;
       const nums = [...new Set([...e.textContent.matchAll(/\bDR\s?(\d+)\b/gi)].map(m => m[1]))].filter(n => parNumero.has(n)); if (!nums.length) continue;
       const s = document.createElement('span'); s.className = 'gdf-liens';
-      for (const n of nums) { const b = document.createElement('button'); b.type = 'button'; b.className = 'gdf-open'; b.textContent = '📄 DR' + n; b.setAttribute('aria-label', 'Ouvrir le document DR' + n + ' à côté'); b.onclick = ev => { ev.preventDefault(); ev.stopPropagation(); const d = ordre().find(x => new RegExp('^\\W*DR\\s?' + n + '\\b', 'i').test(titleOf(x))); if (d) openWin(d); }; s.append(b); }
+      for (const n of nums) { const b = document.createElement('button'); b.type = 'button'; b.className = 'gdf-open'; b.textContent = '📄 DR' + n; b.setAttribute('aria-label', 'Ouvrir le document DR' + n + ' à côté'); b.onclick = ev => { ev.preventDefault(); ev.stopPropagation(); const d = ordre().find(x => new RegExp('^\\W*DR\\s?' + n + '\\b', 'i').test(titleOf(x))); if (d) lire(d); }; s.append(b); }
       e.append(s);
     }
   }
@@ -174,8 +200,8 @@
     for (const d of all) {
       const s = headOf(d) || (() => { const x = document.createElement('div'); x.className = 'gdf-barre-doc'; d.prepend(x); return x; })();
       if (s && !s.querySelector('.gdf-open')) {
-        const b = document.createElement('button'); b.type = 'button'; b.className = 'gdf-open'; b.textContent = '🪟 Ouvrir à côté'; b.title = 'Lire ce document dans une fenêtre flottante, à côté des questions';
-        b.onclick = e => { e.preventDefault(); e.stopPropagation(); openWin(d); };
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'gdf-open'; b.textContent = 'Ouvrir à côté'; b.title = 'Lire ce document à côté des questions';
+        b.onclick = e => { e.preventDefault(); e.stopPropagation(); lire(d); };
         s.append(b);
       }
     }
@@ -196,7 +222,7 @@
   addEventListener('afterprint', rouvrir);
   if (window.matchMedia) { const mq = matchMedia('print'); mq.addEventListener?.('change', e => { if (e.matches) redocker(); else rouvrir(); }); }
 
-  window.GATLDocsFlottants = { ouvrir: openWin, scan, redocker, rouvrir,
+  window.GATLDocsFlottants = { ouvrir: openWin, lire, scan, redocker, rouvrir,
     fermerTout: () => { aRouvrir = []; for (const w of [...wins.values()]) w.close(); },
     get ouvertes() { return wins.size; } };
 })();
