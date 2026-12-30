@@ -55,7 +55,7 @@ function setTab(prof){
   if(prof){window.speechSynthesis?.cancel();copies.ouvrir();}
   else copies.fermer();
 }
-const copies=GATLRemise.professeur({hote:$("copies"),source:"TP-STOCK-DISPONIBLE",entetes:["Relevé","C212 et inventaire","Contrôle WMS","C214"],fichier:"TP-stock-disponible-copies.csv"});
+const copies=GATLRemise.professeur({hote:$("copies"),source:"TP-STOCK-DISPONIBLE",binome:true,entetes:["Relevé","C212 et inventaire","Contrôle WMS","C214"],fichier:"TP-stock-disponible-copies.csv"});
 $("studentTab").onclick=()=>setTab(false);$("teacherTab").onclick=()=>setTab(true);
 function render(){
   const final=draft.step===pages.length-1;

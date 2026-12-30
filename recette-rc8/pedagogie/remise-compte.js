@@ -75,23 +75,26 @@ window.GATLRemise = (() => {
   };
   const date = v => new Date(v).toLocaleString('fr-FR', { timeZone: 'Europe/Paris' });
   const plat = t => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  function professeur({ hote, source, entetes, fichier }) {
+  function professeur({ hote, source, entetes, fichier, binome = false }) {
+    const COLONNES = ['Élève', 'Classe', ...(binome ? ['Binôme'] : []), ...entetes, 'Remise'];
     let copies = [], minuterie, tour = 0;
     const etat = el('p', '', 'status'); etat.setAttribute('role', 'status');
     const filtre = el('select'), cherche = el('input'), table = el('table'), corps = el('tbody'), cadre = el('div', null, 'scroll'), actions = el('div', null, 'actions');
     cherche.type = 'search'; filtre.add(new Option('Toutes les classes', ''));
     const champ = (t, x) => { const l = el('label', t + ' '); l.append(x); return l; };
-    const ligne = el('tr'); for (const t of ['Élève', 'Classe', 'Binôme', ...entetes, 'Remise']) { const th = el('th', t); th.scope = 'col'; ligne.append(th); }
+    const ligne = el('tr'); for (const t of COLONNES) { const th = el('th', t); th.scope = 'col'; th.style.overflowWrap = 'normal'; th.style.wordBreak = 'normal'; ligne.append(th); }
     const tete = el('thead'); tete.append(ligne); table.append(tete, corps); table.hidden = true; cadre.append(table);
+    // Fenêtre étroite : le tableau défile dans son cadre, les mots ne sont pas coupés.
+    cadre.style.overflowX = 'auto'; table.style.cssText = `min-width:${COLONNES.length * 125}px;word-break:normal;overflow-wrap:normal`;
     const voir = bouton('Afficher les copies', () => charger(true)); voir.className = 'primary';
     const csv = bouton('Exporter le CSV', exporter); csv.disabled = true;
     actions.append(voir, csv);
     hote.replaceChildren(actions, champ('Classe affichée', filtre), champ('Rechercher un élève', cherche), etat, cadre);
-    const cellules = c => [c.nom, c.classe, c.partenaire, ...entetes.map((_, i) => c.reponses[i] ?? ''), date(c.remise)];
+    const cellules = c => [c.nom, c.classe, ...(binome ? [c.partenaire] : []), ...entetes.map((_, i) => c.reponses[i] ?? ''), date(c.remise)];
     const visibles = () => { const q = plat(cherche.value.trim()); return copies.filter(c => (!filtre.value || c.classe === filtre.value) && (!q || plat(c.nom + ' ' + c.identifiant + ' ' + c.partenaire).includes(q))); };
     function dessiner() {
       const v = visibles(); corps.replaceChildren();
-      for (const c of v) { const tr = corps.insertRow(); for (const x of cellules(c)) { const td = tr.insertCell();
+      for (const c of v) { const tr = corps.insertRow(); for (const x of cellules(c)) { const td = tr.insertCell(); td.style.overflowWrap = 'normal'; td.style.wordBreak = 'normal';
         if (x.length > 140) { const d = el('details'), p = el('p', x); p.style.whiteSpace = 'pre-wrap'; d.append(el('summary', 'Lire la réponse'), p); td.append(d); } else { td.textContent = x; td.style.whiteSpace = 'pre-wrap'; } } }
       table.hidden = !v.length; csv.disabled = !v.length;
     }
@@ -121,7 +124,7 @@ window.GATLRemise = (() => {
     }
     function exporter() {
       const q = v => { const t = String(v); return '"' + (/^\s*[=+@-]/.test(t) ? "'" : '') + t.replaceAll('"', '""') + '"'; };
-      const l = [['Élève', 'Classe', 'Binôme', ...entetes, 'Remise'], ...visibles().map(cellules)];
+      const l = [COLONNES, ...visibles().map(cellules)];
       const a = el('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + l.map(x => x.map(q).join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' })); a.download = fichier; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000);
     }
     return { ouvrir: () => charger(true), fermer: () => { tour++; clearTimeout(minuterie); copies = []; dessiner(); etat.textContent = ''; } };
