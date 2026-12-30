@@ -45,6 +45,7 @@ Vérification après correction :
 | Cohérence des notes en base : doublons, hors barème, note sur brouillon, non rendu noté | Réel | 0 anomalie |
 | Portail professeur : tous les onglets, notes, propositions, filtres | Simulé, Chrome et Brave | 57/57 et 57/57 |
 | Libération des corrigés, recherche, publication jamais cochée d’avance, consultation sans écriture | Simulé | 10/10 |
+| Comportement et planning : ajout, conservation après rechargement | Simulé | 6/6 |
 | Exports CSV, Excel, Word, JSON, PDF | Simulé | 12/12, 19/19 et 10/10 |
 | Accès sans compte : tables et fonctions | Réel | tout est refusé, sauf horaires et catalogue, publics par conception |
 | Secrets dans le code publié | Réel | aucun ; seule la clé publique de `gatl-dev` |
@@ -75,10 +76,11 @@ Vérification après correction :
 5. **23 copies de décembre** gardent leur ancienne note automatique, calculée avant le barème adouci. Non recalculées volontairement.
 6. **Classement élève** : les cinq premiers sont affichés avec prénom, initiale et moyenne publiée.
 7. **Anciens TP** (stock, réception, expédition) : lisibles par tout compte professeur, pas seulement celui de la classe. À fermer avant d’ajouter un collègue.
-8. **Suivi du comportement** : aucun onglet dédié ; seuls les outils de Suivi de classe et les alertes ont été parcourus.
+8. **Comportement, planning et bulletins** (Suivi de classe) : gardés seulement dans le navigateur du professeur. Exporter la sauvegarde avant de changer d’ordinateur ou de vider le navigateur.
 9. **Page ancienne** `entrepot-v34-manutention.html` : erreur JavaScript, non reliée au portail.
 10. **Production** : la page de la ligne 27 y garde l’ancien affichage des points. Non touchée.
 11. **Supabase** : protection contre les mots de passe compromis désactivée ; 4 anciennes fonctions sans chemin de recherche fixé.
+12. **Console** : un avertissement sans blocage (« Couche mobile ») a été relevé au chargement du portail professeur.
 
 ## Données avant et après
 
