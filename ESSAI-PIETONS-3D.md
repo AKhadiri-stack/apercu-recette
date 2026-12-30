@@ -51,7 +51,7 @@ Essais automatiques, avec Chrome sur un ordinateur, en mode test professeur. Auc
 | Personnages en marche relevés sur une voie d'engins | Château : 155 sur 1 519 avant, 17 sur 2 068 après. Noroît : 365 sur 1 959 avant, 0 sur 1 361 après |
 | Trajet au clic par les passages | 4 trajets sur 4 dans chaque site |
 | Six missions à pied du Château, chariots en marche | 6/6 démarrent sans reproche |
-| Exercices de conduite existants (13 lancements sur les deux sites) | 11 sans écart. Tente et transporteur : un contrôle automatique échoue, de la même façon sur la RC9 ; à vérifier à la main |
+| Exercices de conduite existants (16 lancements sur les deux sites) | 14 sans écart. Tente et transporteur : un contrôle automatique échoue, de la même façon sur la RC9 ; à vérifier à la main |
 | Fluidité | Château 60 images/s (RC9 : 60). Noroît 58 (RC9 : 60) |
 
 Une sortie autorisée a été simulée par le test. Dans les missions, elle s'applique autour des dangers à constater de la « Chasse aux risques ».
