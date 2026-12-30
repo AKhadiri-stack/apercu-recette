@@ -34,6 +34,8 @@ html[data-g=portail-prof] #g-side .g-outils .g-section{margin-top:0}
   html[data-g=portail-prof] .claude-layout #g-side #tabs button.g-ferme:not([aria-pressed=true]),html[data-g=portail-prof] #g-side .g-outils a.g-ferme{display:none}
 }
 @media(max-width:900px){html[data-g=portail-prof] #g-side #tabs .g-section{display:none}}
+/* tableaux larges : ils défilent dans leur cadre, la page ne déborde plus en fenêtre étroite */
+@media(max-width:900px){html[data-g=portail-prof] :is(#synthesePilotage,#rc8Cpro,#rc8CaprNotes,#rc8Atelier){overflow-x:auto}}
 @media(prefers-reduced-motion:reduce){html[data-g=portail-prof] #g-side .g-chevron{transition:none!important}}`;
 
   function entete(nom) {
@@ -62,6 +64,8 @@ html[data-g=portail-prof] #g-side .g-outils .g-section{margin-top:0}
     const test = tabs.querySelector(':scope>button[data-pane=gatlTester]'); if (test && pres && pres.nextElementSibling !== test) pres.after(test);
     // « Carnet de stage 3D » se range avec l'évaluation, juste après « Bilan des notes ».
     const cor = tabs.querySelector(':scope>button[data-pane=bilanNotes]'), car = tabs.querySelector(':scope>button[data-pane=gatlCarnet]'); if (cor && car && cor.nextElementSibling !== car) cor.after(car);
+    // « Tutoriel » se range tout en haut, juste après le tableau de bord.
+    const tdb = tabs.querySelector(':scope>button[data-pane=synthesePilotage]'), tuto = tabs.querySelector(':scope>button[data-pane=gatlTutoriel]'); if (tdb && tuto && tdb.nextElementSibling !== tuto) tdb.after(tuto);
     let actif = null;
     for (const b of tabs.querySelectorAll(':scope>button[data-pane]')) { habiller(b, b.dataset.pane); if (b.getAttribute('aria-pressed') === 'true') actif = b.dataset.pane; }
     const h1 = document.querySelector('.teacher-hero h1'); if (h1 && actif) habiller(h1, actif);
