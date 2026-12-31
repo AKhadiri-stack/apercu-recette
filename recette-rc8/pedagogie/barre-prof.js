@@ -67,13 +67,12 @@ html[data-g=portail-prof] #g-side .g-outils a[aria-current=page]{background:var(
     // « Carnet de stage 3D » se range avec l'évaluation, juste après « Bilan des notes ».
     const cor = tabs.querySelector(':scope>button[data-pane=bilanNotes]'), car = tabs.querySelector(':scope>button[data-pane=gatlCarnet]'); if (cor && car && cor.nextElementSibling !== car) cor.after(car);
     // « Tutoriel » s'ouvre depuis « Outils » (plus bas) : son onglet reste dans la page, masqué, pour que tous les liens vers lui marchent.
-    const tdb = tabs.querySelector(':scope>button[data-pane=synthesePilotage]'), tuto = tabs.querySelector(':scope>button[data-pane=gatlTutoriel]'); const avantTuto = tabs.querySelector(':scope>button[data-pane=gatlSeances]') || tdb; if (avantTuto && tuto && avantTuto.nextElementSibling !== tuto) avantTuto.after(tuto);
-    // « Séances du jour » suit le tableau de bord.
-    const sj = tabs.querySelector(':scope>button[data-pane=gatlSeances]'); if (tdb && sj && tdb.nextElementSibling !== sj) tdb.after(sj);
+    const tuto = tabs.querySelector(':scope>button[data-pane=gatlTutoriel]');
+    // Rubrique « Piloter », dans l'ordre choisi par Alix : tableau de bord, semaine, séance, documents, suivi, alertes.
+    let avant = tabs.querySelector(':scope>button[data-pane=synthesePilotage]');
+    if (avant) for (const id of ['progression', 'gatlSeances', 'gatlImpressions', 'tracking', 'alertsPane', 'gatlTutoriel']) { const b = tabs.querySelector(`:scope>button[data-pane=${id}]`); if (!b) continue; if (avant.nextElementSibling !== b) avant.after(b); avant = b; }
     // « Suivi du comportement » ferme la rubrique « Exercices ».
     const doc = tabs.querySelector(':scope>button[data-pane=documentsPane]'), sav = tabs.querySelector(':scope>button[data-pane=gatlSavoirEtre]'); if (doc && sav && doc.nextElementSibling !== sav) doc.after(sav);
-    // « Imprimer mes documents » suit les séances du jour.
-    const imp = tabs.querySelector(':scope>button[data-pane=gatlImpressions]'); if (tuto && imp && tuto.nextElementSibling !== imp) tuto.after(imp);
     let actif = null;
     for (const b of tabs.querySelectorAll(':scope>button[data-pane]')) { habiller(b, b.dataset.pane); if (b.getAttribute('aria-pressed') === 'true') actif = b.dataset.pane; }
     const h1 = document.querySelector('.teacher-hero h1'); if (h1 && actif) habiller(h1, actif);

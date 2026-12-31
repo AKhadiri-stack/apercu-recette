@@ -23,9 +23,9 @@ window.GATLTutorielProf = (() => {
   const FICHES = [
     ['Piloter', [
       ['synthesePilotage', 'La vue d’ensemble de la classe : moyenne, compétences, progression et dernières alertes.', 'Choisis une activité dans la liste pour voir la note de chaque élève.', L, 'moyenne resultats classe vue ensemble'],
+      ['progression', 'Ta progression annuelle et tes séances.', 'Choisis la classe, puis « Renseigner mes séances ». Tes saisies ne suivent pas sur un autre ordinateur.', N, 'planning semaine sequence calendrier annee'],
       ['gatlSeances', 'Les exercices de chaque séance du jour, à partir de « Ma semaine ».', 'Modifie la séance si besoin, puis « Ouvrir les activités de la séance ». Tu peux l’imprimer, l’exporter en PDF ou la projeter.', 'Tes modifications sont gardées, l’onglet indique où', 'jour aujourd hui ouvrir automatique imprimer pdf projeter seance'],
       ['gatlImpressions', 'Tes documents prêts à imprimer : planning, progression, séances, évaluations, portfolios.', 'Choisis le document, puis « Imprimer » ou « Enregistrer en PDF ». Sur les autres onglets, utilise la barre « Imprimer cet onglet ».', L, 'imprimer pdf papier planning progression portfolio evaluations document exporter'],
-      ['progression', 'Ta progression annuelle et tes séances.', 'Choisis la classe, puis « Renseigner mes séances ». Tes saisies ne suivent pas sur un autre ordinateur.', N, 'planning semaine sequence calendrier annee'],
       ['tracking', 'Ce que fait la classe en ce moment.', 'Filtre par élève, par exercice ou par période.', L, 'direct connecte presence qui travaille brouillon'],
       ['alertsPane', 'Les collages, sorties de page et textes ajoutés d’un coup.', 'Lis l’alerte avec l’élève avant de conclure. Le retrait de points est un réglage à part, que tu enregistres toi-même.', N, 'triche ia copier coller fraude points retires']]],
     ['Exercices', [

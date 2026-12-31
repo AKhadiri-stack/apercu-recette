@@ -1,5 +1,5 @@
 'use strict';
-/* Onglet « Séances du jour » du portail professeur.
+/* Onglet « Séance du jour » du portail professeur.
    Point de départ : « Ma semaine » (emploi du temps et progression du professeur). Le professeur modifie, ouvre, ferme, imprime et projette.
    - Toute ouverture ou fermeture passe par une confirmation. Un réglage déjà en place n'est remplacé que s'il est coché un par un.
    - L'ouverture automatique est arrêtée au départ ; elle se confirme une fois par classe et ne touche jamais un réglage existant.
@@ -285,16 +285,16 @@ window.GATLSeances = (() => {
     if (!V.length) corps.append(el('p', E.A.length ? 'Aucune séance ce jour-là dans « Ma semaine ».' + (ap ? ' Prochain jour de cours : ' + enClair(ap).toLowerCase() + '.' : '') : 'Aucun planning trouvé pour ton compte.', 'sj-vide'));
     const auto = el('details'), cl = [...new Map(E.A.map(s => classeDe(s)).filter(Boolean).map(c => [c.id, c])).values()]; auto.append(el('summary', 'Ouverture automatique' + (cl.some(c => reglages().auto?.[c.id]) ? ' : activée' : ' : arrêtée'))); auto.open = E.ouvertes.has('auto'); auto.ontoggle = () => E.ouvertes[auto.open ? 'add' : 'delete']('auto');
     for (const c of cl) { const l = el('label', null, 'sj-coche'), k = el('input'); k.type = 'checkbox'; k.dataset.auto = c.id; k.checked = !!reglages().auto?.[c.id]; k.onchange = () => reglerAuto(c, k.checked); l.append(k, el('span', c.label)); auto.append(l); }
-    hote.replaceChildren(el('h2', 'Séances du jour'), el('p', enClair(E.jour) + (E.jour === j ? ' (aujourd’hui)' : ''), 'sj-heure'), nav, E.etat, corps, auto, el('p', E.base ? 'Tes modifications sont enregistrées dans la base, pour ton compte seulement.' : 'Tes modifications restent sur cet ordinateur : l’enregistrement dans la base n’est pas encore installé.', 'subtle'));
+    hote.replaceChildren(el('h2', 'Séance du jour'), el('p', enClair(E.jour) + (E.jour === j ? ' (aujourd’hui)' : ''), 'sj-heure'), nav, E.etat, corps, auto, el('p', E.base ? 'Tes modifications sont enregistrées dans la base, pour ton compte seulement.' : 'Tes modifications restent sur cet ordinateur : l’enregistrement dans la base n’est pas encore installé.', 'subtle'));
   }
   async function rafraichir() { try { await Promise.all([...new Set(duJour(E.jour).map(x => classeDe(x.s)).filter(Boolean))].map(c => lireRegles(c))); } catch (e) { dire('Réglages d’accès non lus : ' + e.message, true); } dessiner(); }
   let demarrage;
   const demarrer = () => demarrage ||= charger().then(() => automatique()).catch(e => { demarrage = null; throw e; });
   async function ouvrir() {
     hote = document.getElementById('gatlSeances'); if (!hote) return; if (!document.getElementById('sj-style')) { const s = el('style', CSS); s.id = 'sj-style'; document.head.append(s); }
-    if (!E.pret) hote.replaceChildren(el('h2', 'Séances du jour'), el('p', 'Chargement de tes séances…', 'subtle'));
+    if (!E.pret) hote.replaceChildren(el('h2', 'Séance du jour'), el('p', 'Chargement de tes séances…', 'subtle'));
     try { await demarrer(); E.regles = {}; for (const c of E.classes) if (duJour(E.jour).some(x => classeDe(x.s) === c)) await lireRegles(c, true); dessiner(); }
-    catch (e) { hote.replaceChildren(el('h2', 'Séances du jour'), el('p', 'Tes séances n’ont pas pu être chargées : ' + e.message, 'sj-etat ko'), btn('Réessayer', ouvrir)); }
+    catch (e) { hote.replaceChildren(el('h2', 'Séance du jour'), el('p', 'Tes séances n’ont pas pu être chargées : ' + e.message, 'sj-etat ko'), btn('Réessayer', ouvrir)); }
   }
   // À l'ouverture du tableau de bord : prépare les ouvertures automatiques, seulement si une classe les a activées.
   const veille = setInterval(() => { if (!document.querySelector('#tabs [data-pane=gatlSeances]') || typeof rpc !== 'function') return; clearInterval(veille); demarrer().catch(() => { /* réessayé à l'ouverture de l'onglet */ }); }, 1500);
