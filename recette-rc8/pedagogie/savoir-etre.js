@@ -5,7 +5,7 @@
    - Strictement séparé des notes, moyennes, classements, compétences et du CPRO : ce module n'écrit nulle part ailleurs et aucun autre module ne lit ses données.
    - Aucune transmission à Pronote : le professeur recopie à la main s'il le souhaite. */
 window.GATLSavoirEtre = (() => {
-  const NOM = 'Suivi du comportement et des attitudes professionnelles', MENTION = 'Ce suivi est indépendant des notes, des compétences et du CPRO. Il constitue un outil d’observation pédagogique et peut être reporté manuellement dans Pronote par l’enseignant.';
+  const NOM = 'Suivi du comportement / Attitudes professionnelles', MENTION = 'Ce suivi est indépendant des notes, des compétences et du CPRO. Il constitue un outil d’observation pédagogique et peut être reporté manuellement dans Pronote par l’enseignant.';
   let CLE = 'gatl-savoir-etre-v1'; const SUIVI = 'gatl-suivi-prof-v1';
   const el = (t, x, c) => { const e = document.createElement(t); if (x != null) e.textContent = x; if (c) e.className = c; return e; };
   const btn = (t, f, c = 'secondary') => { const b = el('button', t, c); b.type = 'button'; b.onclick = f; return b; };

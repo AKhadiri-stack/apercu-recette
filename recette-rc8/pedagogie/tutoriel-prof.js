@@ -29,18 +29,17 @@ window.GATLTutorielProf = (() => {
       ['tracking', 'Ce que fait la classe en ce moment.', 'Filtre par élève, par exercice ou par période.', L, 'direct connecte presence qui travaille brouillon'],
       ['alertsPane', 'Les collages, sorties de page et textes ajoutés d’un coup.', 'Lis l’alerte avec l’élève avant de conclure. Le retrait de points est un réglage à part, que tu enregistres toi-même.', N, 'triche ia copier coller fraude points retires']]],
     ['Exercices', [
-      ['catalogueComplet', 'Tous les exercices, classés par module.', 'Cherche par mot, par module ou par compétence. Tu peux exporter la liste.', L, 'chercher trouver exercice liste'],
       ['gatlPresentation', 'La mise en situation à projeter avant l’exercice.', 'Choisis l’activité, adapte les étapes avec « Modifier », puis projette. Tu peux ajouter ton briefing en vidéo.', N, 'projeter diaporama video briefing scenario'],
-      ['gatlTester', 'Tous les exercices des deux entreprises, comme un élève, à toute heure.', 'Le catalogue s’ouvre dans un nouvel onglet. Garde ton tableau de bord ouvert.', 'Aucune trace : ni copie, ni note', 'essayer voir comme eleve demonstration'],
+      ['catalogueComplet', 'Tous les exercices, classés par module.', 'Cherche par mot, par module ou par compétence. Tu peux exporter la liste.', L, 'chercher trouver exercice liste'],
+      ['catalog', 'L’accès des élèves à chaque exercice.', 'Ouvre une fiche pour un réglage précis, ou coche plusieurs exercices pour les ouvrir ou les fermer ensemble.', B, 'ouvrir fermer acces autoriser programmer date heure groupe'],
       ['libraryPane', 'Les exercices et leurs corrigés, réservés au professeur.', 'Clique sur « Charger les corrigés des séances » et choisis ton fichier professeur.', L, 'corrige solution reponse'],
-      ['rc8Capr', 'Les exercices de relation clientèle pour les classes de CAP.', 'Choisis la classe, puis ouvre ou ferme chaque exercice.', B, 'cap bus relation clientele'],
       ['rc8Entrepot', 'L’entrepôt en 3D et ses exercices, dans l’ordre de la progression.', 'Ouvre-le en mode test pour l’essayer sans compte élève.', L, '3d chariot simulateur conduite'],
       ['rc8Magasin', 'Le plateau technique en 3D et ses 20 missions.', 'L’élève exporte son bilan, puis tu l’importes dans « Bilan CPro ».', L, '3d magasin plateau'],
-      ['catalog', 'L’accès des élèves à chaque exercice.', 'Ouvre une fiche pour un réglage précis, ou coche plusieurs exercices pour les ouvrir ou les fermer ensemble.', B, 'ouvrir fermer acces autoriser programmer date heure groupe'],
-      ['gatlSavoirEtre', 'Le comportement et les attitudes, avec ton barème 2027. Séparé des notes, des compétences et du CPRO.', 'Choisis les élèves concernés et le fait observé, puis note le contexte et tes actions. Tu obtiens le bilan de la classe, la fiche de chaque élève et les règles à distribuer, en PDF. Tes observations sont enregistrées sur ton compte, visibles par toi seul·e.', N, 'comportement discipline retard telephone reprimande exclusion parents regles conduite savoir etre'],
       ['dstPane', 'Tes devoirs sur table, du sujet à la correction.', 'Prépare le barème, importe les copies, puis valide les résultats avant de les enregistrer.', P, 'dst devoir sujet pdf controle imprimer photo'],
+      ['rc8Capr', 'Les exercices de relation clientèle pour les classes de CAP.', 'Choisis la classe, puis ouvre ou ferme chaque exercice.', B, 'cap bus relation clientele'],
       ['memosPane', 'Les mémos de cours que les élèves peuvent lire et imprimer.', 'Modifie un mémo, puis « Publier aux élèves » pour leur envoyer tes changements.', B, 'cours memo fiche imprimer publier'],
-      ['documentsPane', 'Tes propres documents : PDF, photo, Word, PowerPoint ou Excel.', 'Importe un fichier de 4 Mo au maximum, relis-le, puis rattache-le à un module.', B, 'importer fichier word powerpoint']]],
+      ['documentsPane', 'Tes propres documents : PDF, photo, Word, PowerPoint ou Excel.', 'Importe un fichier de 4 Mo au maximum, relis-le, puis rattache-le à un module.', B, 'importer fichier word powerpoint'],
+      ['gatlSavoirEtre', 'Le comportement et les attitudes, avec ton barème 2027. Séparé des notes, des compétences et du CPRO.', 'Choisis les élèves concernés et le fait observé, puis note le contexte et tes actions. Tu obtiens le bilan de la classe, la fiche de chaque élève et les règles à distribuer, en PDF. Tes observations sont enregistrées sur ton compte, visibles par toi seul·e.', N, 'comportement discipline retard telephone reprimande exclusion parents regles conduite savoir etre']]],
     ['Évaluer', [
       ['copies', 'Les copies de la classe, brouillons et remises.', 'Clique sur « Corriger », vérifie la proposition, puis « Enregistrer la note officielle ».', B, 'corriger noter copie note officielle'],
       ['cpro', 'Le niveau de chaque élève, compétence par compétence.', 'Clique sur une case, choisis le niveau, puis « Enregistrer le niveau ». Tu décides aussi si la classe voit ses positionnements.', B, 'competence niveau positionnement cpro valider'],
@@ -64,7 +63,9 @@ window.GATLTutorielProf = (() => {
       ['rc8Classement', 'Le classement en direct.', 'À projeter si tu veux animer la séance.', L, 'classement projeter'],
       ['rc8CaprNotes', 'Les résultats des modules de CAP.', 'Ils ne se mélangent pas avec les autres copies.', L, 'cap resultats'],
       ['rc8Atelier', 'La création et la modification de tes exercices.', 'Un exercice déjà publié se corrige par une nouvelle version : les copies rendues sont gardées.', B, 'creer modifier exercice publier archiver'],
-      ['rc8Bareme', 'Les barèmes et les règles des propositions automatiques.', 'Une compétence trop peu évaluée reste « à évaluer par le professeur ».', L, 'bareme points regle']]]
+      ['rc8Bareme', 'Les barèmes et les règles des propositions automatiques.', 'Une compétence trop peu évaluée reste « à évaluer par le professeur ».', L, 'bareme points regle']]],
+    ['Outils', [
+      ['gatlTester', 'Tous les exercices des deux entreprises, comme un élève, à toute heure.', 'Le catalogue s’ouvre dans un nouvel onglet. Garde ton tableau de bord ouvert.', 'Aucune trace : ni copie, ni note', 'essayer voir comme eleve demonstration']]]
   ];
 
   const VIGILANCE = [

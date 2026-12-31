@@ -4,7 +4,10 @@
 (() => {
   'use strict';
   const CLE = 'gatl-barre-prof-fermees';
-  const LIENS = { 'professeur.html': 'atelierHistorique', '3d': 'prof3d', 'securite-compte.html': 'securite', '#gatlTutoriel': 'gatlTutoriel' };
+  const LIENS = { 'professeur.html': 'atelierHistorique', '3d': 'prof3d', 'securite-compte.html': 'securite', '#gatlTutoriel': 'gatlTutoriel', '#gatlTester': 'gatlTester' };
+  const PILOTER = ['progression', 'gatlSeances', 'gatlImpressions', 'tracking', 'alertsPane'];
+  const EXERCICES = ['gatlPresentation', 'catalogueComplet', 'catalog', 'libraryPane', 'rc8Entrepot', 'rc8Magasin', 'dstPane', 'rc8Capr', 'memosPane', 'documentsPane', 'gatlSavoirEtre'];
+  const DANS_OUTILS = { gatlTutoriel: 'Tutoriel', gatlTester: 'Tester la plateforme' };
   const picto = nom => window.GATLPictosProf.svg(LIENS[nom] || nom);
   // « 🧭 Suivi de classe » : le dessin remplace l'émoji, le nom de la rubrique ne change pas.
   const sansEmoji = b => { const n = [...b.childNodes].find(x => x.nodeType === 3 && x.data.trim()); if (n) { const v = n.data.replace(/^[\s\p{Extended_Pictographic}\uFE0F\u200D]+/u, ''); if (v !== n.data) n.data = v; } };
@@ -28,7 +31,7 @@ html[data-g=portail-prof] #g-side .g-section>.g-badge{margin-left:auto;letter-sp
 html[data-g=portail-prof] #g-side .g-section>.g-badge+.g-chevron{margin-left:4px}
 html[data-g=portail-prof] #g-side .g-outils a{display:flex;align-items:center;gap:10px}
 html[data-g=portail-prof] #g-side .g-outils .g-section{margin-top:0}
-html[data-g=portail-prof] .claude-layout #g-side #tabs button[data-pane=gatlTutoriel]{display:none}
+html[data-g=portail-prof] .claude-layout #g-side #tabs button:is([data-pane=gatlTutoriel],[data-pane=gatlTester]){display:none}
 html[data-g=portail-prof] #g-side .g-outils a[aria-current=page]{background:var(--g-bleu,#12304a);color:#fff}
 @media(min-width:901px){
   html[data-g=portail-prof] #g-side #tabs button[data-groupe]{margin-top:0}
@@ -61,18 +64,12 @@ html[data-g=portail-prof] #g-side .g-outils a[aria-current=page]{background:var(
   function completer() {
     const tabs = document.querySelector('#g-side #tabs'); if (!tabs) return;
     if (!style.isConnected) document.head.append(style);
-    // « Présenter une séance » se range avec les exercices, juste après le catalogue.
-    const pres = tabs.querySelector(':scope>button[data-pane=gatlPresentation]'), cat = tabs.querySelector(':scope>button[data-pane=catalogueComplet]'); if (pres && cat && cat.nextElementSibling !== pres) cat.after(pres);
-    const test = tabs.querySelector(':scope>button[data-pane=gatlTester]'); if (test && pres && pres.nextElementSibling !== test) pres.after(test);
     // « Carnet de stage 3D » se range avec l'évaluation, juste après « Bilan des notes ».
     const cor = tabs.querySelector(':scope>button[data-pane=bilanNotes]'), car = tabs.querySelector(':scope>button[data-pane=gatlCarnet]'); if (cor && car && cor.nextElementSibling !== car) cor.after(car);
-    // « Tutoriel » s'ouvre depuis « Outils » (plus bas) : son onglet reste dans la page, masqué, pour que tous les liens vers lui marchent.
-    const tuto = tabs.querySelector(':scope>button[data-pane=gatlTutoriel]');
-    // Rubrique « Piloter », dans l'ordre choisi par Alix : tableau de bord, semaine, séance, documents, suivi, alertes.
-    let avant = tabs.querySelector(':scope>button[data-pane=synthesePilotage]');
-    if (avant) for (const id of ['progression', 'gatlSeances', 'gatlImpressions', 'tracking', 'alertsPane', 'gatlTutoriel']) { const b = tabs.querySelector(`:scope>button[data-pane=${id}]`); if (!b) continue; if (avant.nextElementSibling !== b) avant.after(b); avant = b; }
-    // « Suivi du comportement » ferme la rubrique « Exercices ».
-    const doc = tabs.querySelector(':scope>button[data-pane=documentsPane]'), sav = tabs.querySelector(':scope>button[data-pane=gatlSavoirEtre]'); if (doc && sav && doc.nextElementSibling !== sav) doc.after(sav);
+    // Ordre choisi par Alix pour « Piloter » puis « Exercices ». Les onglets de DANS_OUTILS restent dans la page, masqués : tous les liens vers eux marchent.
+    let avant = tabs.querySelector(':scope>button[data-pane=synthesePilotage]'); const suivant = b => { let n = b.nextElementSibling; while (n?.classList.contains('g-section')) n = n.nextElementSibling; return n; };
+    if (avant) for (const id of [...PILOTER, ...Object.keys(DANS_OUTILS), ...EXERCICES]) { const b = tabs.querySelector(`:scope>button[data-pane=${id}]`); if (!b) continue; if (suivant(avant) !== b) avant.after(b); avant = b; }
+    const exos = EXERCICES.map(id => tabs.querySelector(`:scope>button[data-pane=${id}]`)).filter(Boolean); exos.forEach((b, k) => { if (k) { if (b.dataset.groupe) delete b.dataset.groupe; } else if (b.dataset.groupe !== 'Exercices') b.dataset.groupe = 'Exercices'; });
     let actif = null;
     for (const b of tabs.querySelectorAll(':scope>button[data-pane]')) { habiller(b, b.dataset.pane); if (b.getAttribute('aria-pressed') === 'true') actif = b.dataset.pane; }
     const h1 = document.querySelector('.teacher-hero h1'); if (h1 && actif) habiller(h1, actif);
@@ -91,9 +88,13 @@ html[data-g=portail-prof] #g-side .g-outils a[aria-current=page]{background:var(
     if (outils) {
       let t = outils.querySelector('.g-section'); if (!t) { t = entete('Outils'); const b = outils.querySelector(':scope>b'); b ? b.replaceWith(t) : outils.prepend(t); }
       if (!outils.querySelector('a[href="securite-compte.html"]')) { const a = document.createElement('a'); a.href = 'securite-compte.html'; a.textContent = 'Sécurité du compte'; outils.append(a); }
-      let lt = outils.querySelector('a[href="#gatlTutoriel"]');
-      if (tuto && !lt) { lt = document.createElement('a'); lt.href = '#gatlTutoriel'; lt.textContent = 'Tutoriel'; lt.addEventListener('click', ev => { ev.preventDefault(); document.querySelector('#g-side #tabs>button[data-pane=gatlTutoriel]')?.click(); }); t.after(lt); }
-      if (lt && (lt.getAttribute('aria-current') === 'page') !== (actif === 'gatlTutoriel')) actif === 'gatlTutoriel' ? lt.setAttribute('aria-current', 'page') : lt.removeAttribute('aria-current');
+      let place = t;
+      for (const [id, nom] of Object.entries(DANS_OUTILS)) {
+        const onglet = () => document.querySelector(`#g-side #tabs>button[data-pane=${id}]`); let l = outils.querySelector(`a[href="#${id}"]`); if (!l && !onglet()) continue;
+        if (!l) { l = document.createElement('a'); l.href = '#' + id; l.textContent = nom; l.addEventListener('click', ev => { ev.preventDefault(); onglet()?.click(); }); place.after(l); }
+        if ((l.getAttribute('aria-current') === 'page') !== (actif === id)) actif === id ? l.setAttribute('aria-current', 'page') : l.removeAttribute('aria-current');
+        place = l;
+      }
       const liens = [...outils.querySelectorAll('a')];
       for (const a of liens) habiller(a, LIENS[/3d/i.test(a.getAttribute('href')) ? '3d' : a.getAttribute('href')] || 'autre');
       regler(t, liens);
