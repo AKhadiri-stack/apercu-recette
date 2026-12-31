@@ -1,7 +1,18 @@
 # RC9 · Checklist des essais manuels
 
-RC9 figée le 30 décembre 2026. À faire par Alix, avec des **comptes fictifs seulement**.
+Recette finale figée le 31 décembre 2026 (`rc9-recette-finale-2026-12-31`). À faire par Alix, avec des **comptes fictifs seulement**.
 Note chaque essai : ✅ conforme, ❌ non conforme (écran, heure, capture), ⏭ non fait.
+
+## Déjà vérifié en réel le 31 décembre
+
+- ✅ Connexion professeur renforcée.
+- ✅ « Séances du jour » : affichage, modification, ouverture et fermeture sur la classe fictive, fichiers PDF.
+- ✅ « Tester la plateforme » : catalogues Château et Noroît, un exercice ouvert sur chaque site, remise bloquée.
+- ✅ Onglets Copies, Carnet 3D, Corrections, Notes, Portfolios, Classements et Exports : ouverts sans erreur.
+- ✅ Remise des TP « Réception au quai 2 » et « Stock disponible » avec TEST-ALPHA.
+- ✅ Élèves, copies et notes : identiques avant et après.
+
+Les essais numérotés ci-dessous restent à faire à la main.
 
 ## Liens
 
@@ -77,8 +88,20 @@ Note chaque essai : ✅ conforme, ❌ non conforme (écran, heure, capture), ⏭
 | 25 | Depuis le portail professeur, ouvrir l'entrepôt 3D du Château d'Épluches : marcher, puis faire un chargement jusqu'au bilan | Fluide, pas de mouvement involontaire, bilan affiché | ☐ |
 | 26 | Même essai à Noroît | Même résultat | ☐ |
 
+## H. Derniers modules et matériel
+
+| N° | À faire | Résultat attendu | ✓ |
+|---|---|---|---|
+| 27 | Avec TEST-ALPHA, terminer et rendre « Prélever sans mélanger deux commandes » (`CEL-LOG-25`), encore en brouillon | « Copie reçue », sans note ni corrigé | ☐ |
+| 28 | Ouvrir le suivi du comportement dans le navigateur qui contient tes observations | « Enregistré dans la plateforme », observations présentes | ☐ |
+| 29 | Imprimer sur papier une séance et ses énoncés | Rien de coupé, texte lisible | ☐ |
+| 30 | Projeter une séance sur le vidéoprojecteur | Lisible du fond de la salle, aucun nom d'élève | ☐ |
+| 31 | Plus tard, sans bloquer : compléter la sécurité du compte dans « Outils » > « Sécurité du compte » | Étape enregistrée | ☐ |
+
 ## Décision
 
 - **Essais 5, 8, 10, 12, 14, 15 et 22 : bloquants** si non conformes.
 - Pour signaler un problème : numéro de l'essai, compte fictif utilisé, heure, ce que tu as vu. Pas de nom d'élève.
 - Tout conforme : la RC9 est prête pour ta décision de mise en production, qui reste séparée.
+
+**État au 31 décembre 2026 : GO AVEC RÉSERVES.** Détail dans `RAPPORT-FINAL-RC9-2026-12-31.md`.
