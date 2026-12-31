@@ -101,9 +101,9 @@ window.GATLRemise = (() => {
     filtre.onchange = dessiner; cherche.oninput = dessiner;
     async function charger(debut) {
       clearTimeout(minuterie); const n = ++tour;
-      if (enTest()) { etat.textContent = 'Les copies ne s’affichent pas pendant un essai. Ouvre-les depuis ton tableau de bord, onglet « Corrections ».'; return; }
+      if (enTest()) { etat.textContent = 'Les copies ne s’affichent pas pendant un essai. Ouvre-les depuis ton tableau de bord, onglet « Ouvrir les corrections aux élèves ».'; return; }
       const jeton = jetonProf();
-      if (!jeton) { copies = []; dessiner(); etat.textContent = 'Espace réservé au professeur. Ouvre ce TP depuis ton tableau de bord, onglet « Corrections ».'; return; }
+      if (!jeton) { copies = []; dessiner(); etat.textContent = 'Espace réservé au professeur. Ouvre ce TP depuis ton tableau de bord, onglet « Ouvrir les corrections aux élèves ».'; return; }
       if (debut) etat.textContent = 'Chargement des copies…';
       try {
         const classes = (await rpc('cel_t_classes', {}, jeton) || []).filter(c => !c.archived);

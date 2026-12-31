@@ -1,5 +1,5 @@
 /* RC9 lot 4 · Diffusion des corrections après remise définitive.
-   Professeur : onglet « ✅ Corrections » (choisir, par classe et par mission, quand corrigé et explications deviennent visibles).
+   Professeur : onglet « ✅ Ouvrir les corrections aux élèves » (choisir, par classe et par mission, quand corrigé et explications deviennent visibles).
    Élève : « Ma correction » sous une copie remise, seulement si le professeur l'a ouverte.
    Par défaut rien n'est visible. Les corrigés ne sont jamais dans ce fichier : le serveur les envoie
    (gatl_s_correction) uniquement à un élève dont la copie est remise et dont la classe a reçu l'ouverture. */
@@ -34,7 +34,7 @@
 
   // ------------------------------------------------------------------ professeur
   async function ouvrir(section, rpc) {
-    style(); section.innerHTML = `<div class="gc-wrap"><h2>✅ Corrections après remise</h2>
+    style(); section.innerHTML = `<div class="gc-wrap"><h2>✅ Ouvrir les corrections aux élèves</h2>
       <p class="gc-note">Par défaut, <b>aucune correction n’est visible</b>. Pour chaque mission, choisis quand tes élèves verront le corrigé, leurs points par question et les explications.
       Dans tous les cas, seul un élève dont la copie est <b>définitivement remise</b> peut la voir.
       Les résultats des exercices <b>CAP R</b> et <b>3D</b> se règlent aussi ici, en bas de la liste.</p>

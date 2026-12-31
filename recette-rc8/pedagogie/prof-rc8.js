@@ -367,7 +367,7 @@
     // RC9 lot 4 · Diffusion des corrections après remise (pedagogie/corrections.js)
     corrections() {
       const s = document.getElementById('rc9Corrections'); if (!s) return;
-      if (!window.GATLCorrections) { s.replaceChildren(el('h2', '✅ Corrections'), el('p', 'Module non chargé : actualise la page.')); return; }
+      if (!window.GATLCorrections) { s.replaceChildren(el('h2', '✅ Ouvrir les corrections aux élèves'), el('p', 'Module non chargé : actualise la page.')); return; }
       return window.GATLCorrections.ouvrir(s, rpc);
     },
     // 16/12 (P4) · Atelier du professeur : création et correction des exercices (pedagogie/atelier-prof.js)
