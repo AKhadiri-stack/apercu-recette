@@ -58,7 +58,7 @@
     let classes; try { classes = (await rpc('cel_t_classes') || []).filter(c => !c.archived); } catch (e) { s.lastChild.textContent = 'Classes indisponibles : ' + (e?.message || 'réessaie.'); return; }
     if (!classes.length) { s.lastChild.textContent = 'Aucune classe active.'; return; }
     const sel = el('select'), lab = el('label', 'Classe '), maj = el('button', 'Actualiser'), exp = el('button', 'Exporter en CSV'), etat = el('span', '', 'cs-etat'), cor = el('button', 'Régler l’ouverture'), info = el('p', '', 'subtle'), zone = el('div'), det = el('div'), barre = el('div', null, 'cs-barre'); info.setAttribute('role', 'status');
-    for (const c of classes) sel.append(new Option(c.code + ' · ' + c.label, c.id)); lab.append(sel); for (const b of [maj, exp, cor]) b.type = 'button'; exp.disabled = true; cor.title = 'Ouvre l’onglet « Corrections », ligne « Carnet de stage »'; cor.onclick = () => document.querySelector('[data-pane=rc9Corrections]')?.click();
+    for (const c of classes) sel.append(new Option(c.code + ' · ' + c.label, c.id)); const deja = document.getElementById('classes')?.value; if (classes.some(c => c.id === deja)) sel.value = deja; lab.append(sel); for (const b of [maj, exp, cor]) b.type = 'button'; exp.disabled = true; cor.title = 'Ouvre l’onglet « Corrections », ligne « Carnet de stage »'; cor.onclick = () => document.querySelector('[data-pane=rc9Corrections]')?.click();
     barre.append(lab, maj, exp, etat, cor);
     s.replaceChildren(titre(), el('p', 'Vrais résultats des entraînements de l’entrepôt 3D : tri, calculs, préparation RF, prise de poste, défis et aléas. Lecture seule : rien n’est noté ni modifié.', 'subtle'), barre, info, zone, det);
     let tour = 0, vue = null, tourDet = 0;
