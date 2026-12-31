@@ -57,13 +57,13 @@ window.GATLTutorielProf = (() => {
       ['codes', 'Les codes de connexion des élèves.', 'Vérifie leur validité ou remplace un code perdu. Le nouveau code s’affiche une seule fois : note-le tout de suite.', B, 'code perdu connexion mot de passe oublie'],
       ['horaires', 'Les heures d’accès des élèves : du lundi au vendredi, de 8 h 30 à 18 h, hors vacances et jours fériés.', 'Ajoute une dérogation pour ouvrir ou fermer exceptionnellement, pour un élève, la classe ou tous.', B, 'heure vacances derogation soir week-end ferme'],
       ['assist3d', 'L’aide donnée dans chaque mission 3D notée.', 'Choisis : assistance libre, pénalité progressive ou évaluation autonome. L’entraînement reste toujours libre.', B, 'aide penalite 3d assistance'],
-      ['anciensTp', 'Les travaux des anciens TP transmis par les élèves.', 'Consulte-les ici.', L, 'ancien tp'],
-      ['rc9Suivi', 'Le suivi par élève : preuves, compétences et bulletins.', 'Exporte ce que tu prépares si tu changes d’ordinateur.', N, 'bulletin appreciation suivi'],
-      ['rc8Inspection', 'Un déroulé de séance et des portfolios fictifs, à présenter ou à imprimer.', 'Ouvre la fiche en plein écran ou imprime-la.', L, 'inspection visite'],
-      ['gatlExports', 'Tes scénarios, séances et bilans en Word, Excel, CSV ou PDF.', 'Choisis, vérifie, puis exporte. Rien n’est envoyé vers CPRO : tu recopies ou tu importes toi-même.', L, 'export cpro word excel scenario'],
-      ['rc8Classement', 'Le classement en direct.', 'À projeter si tu veux animer la séance.', L, 'classement projeter'],
+      ['rc8Bareme', 'Les barèmes et les règles des propositions automatiques.', 'Une compétence trop peu évaluée reste « à évaluer par le professeur ».', L, 'bareme points regle'],
       ['rc8Atelier', 'La création et la modification de tes exercices.', 'Un exercice déjà publié se corrige par une nouvelle version : les copies rendues sont gardées.', B, 'creer modifier exercice publier archiver'],
-      ['rc8Bareme', 'Les barèmes et les règles des propositions automatiques.', 'Une compétence trop peu évaluée reste « à évaluer par le professeur ».', L, 'bareme points regle']]],
+      ['rc8Inspection', 'Un déroulé de séance et des portfolios fictifs, à présenter ou à imprimer.', 'Ouvre la fiche en plein écran ou imprime-la.', L, 'inspection visite'],
+      ['rc9Suivi', 'Le suivi par élève : preuves, compétences et bulletins.', 'Exporte ce que tu prépares si tu changes d’ordinateur.', N, 'bulletin appreciation suivi'],
+      ['rc8Classement', 'Le classement en direct.', 'À projeter si tu veux animer la séance.', L, 'classement projeter'],
+      ['gatlExports', 'Tes scénarios, séances et bilans en Word, Excel, CSV ou PDF.', 'Choisis, vérifie, puis exporte. Rien n’est envoyé vers CPRO : tu recopies ou tu importes toi-même.', L, 'export cpro word excel scenario'],
+      ['anciensTp', 'Les travaux des anciens TP transmis par les élèves.', 'Consulte-les ici.', L, 'ancien tp']]],
     ['Outils', [
       ['gatlTester', 'Tous les exercices des deux entreprises, comme un élève, à toute heure.', 'Le catalogue s’ouvre dans un nouvel onglet. Garde ton tableau de bord ouvert.', 'Aucune trace : ni copie, ni note', 'essayer voir comme eleve demonstration']]]
   ];

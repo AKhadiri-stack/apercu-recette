@@ -8,6 +8,7 @@
   const PILOTER = ['progression', 'gatlSeances', 'gatlImpressions', 'tracking', 'alertsPane'];
   const EXERCICES = ['gatlPresentation', 'catalogueComplet', 'catalog', 'libraryPane', 'rc8Entrepot', 'rc8Magasin', 'dstPane', 'rc8Capr', 'memosPane', 'documentsPane', 'gatlSavoirEtre'];
   const EVALUER = ['copies', 'rc9Papier', 'rc9Corrections', 'cpro', 'bilanNotes', 'bilanEleve', 'rc8Cpro', 'rc8CaprNotes', 'gatlCarnet', 'portfolioPane', 'syntheses', 'ranking'];
+  const REGLER = ['codes', 'horaires', 'assist3d', 'rc8Bareme', 'rc8Atelier', 'rc8Inspection', 'rc9Suivi', 'rc8Classement', 'gatlExports', 'anciensTp'];
   const DANS_OUTILS = { gatlTutoriel: 'Tutoriel', gatlTester: 'Tester la plateforme' };
   const picto = nom => window.GATLPictosProf.svg(LIENS[nom] || nom);
   // « 🧭 Suivi de classe » : le dessin remplace l'émoji, le nom de la rubrique ne change pas.
@@ -65,11 +66,11 @@ html[data-g=portail-prof] #g-side .g-outils a[aria-current=page]{background:var(
   function completer() {
     const tabs = document.querySelector('#g-side #tabs'); if (!tabs) return;
     if (!style.isConnected) document.head.append(style);
-    // Ordre choisi par Alix pour « Piloter », « Exercices » et « Évaluer ». Les onglets de DANS_OUTILS restent dans la page, masqués : tous les liens vers eux marchent.
+    // Ordre choisi par Alix pour « Piloter », « Exercices », « Évaluer » et « Régler ». Les onglets de DANS_OUTILS restent dans la page, masqués : tous les liens vers eux marchent.
     let avant = tabs.querySelector(':scope>button[data-pane=synthesePilotage]'); const suivant = b => { let n = b.nextElementSibling; while (n?.classList.contains('g-section')) n = n.nextElementSibling; return n; };
-    if (avant) for (const id of [...PILOTER, ...Object.keys(DANS_OUTILS), ...EXERCICES, ...EVALUER]) { const b = tabs.querySelector(`:scope>button[data-pane=${id}]`); if (!b) continue; if (suivant(avant) !== b) avant.after(b); avant = b; }
+    if (avant) for (const id of [...PILOTER, ...Object.keys(DANS_OUTILS), ...EXERCICES, ...EVALUER, ...REGLER]) { const b = tabs.querySelector(`:scope>button[data-pane=${id}]`); if (!b) continue; if (suivant(avant) !== b) avant.after(b); avant = b; }
     // Le premier onglet présent porte le titre de la rubrique.
-    for (const [nom, ids] of [['Exercices', EXERCICES], ['Évaluer', EVALUER]]) ids.map(id => tabs.querySelector(`:scope>button[data-pane=${id}]`)).filter(Boolean).forEach((b, k) => { if (k) { if (b.dataset.groupe) delete b.dataset.groupe; } else if (b.dataset.groupe !== nom) b.dataset.groupe = nom; });
+    for (const [nom, ids] of [['Exercices', EXERCICES], ['Évaluer', EVALUER], ['Régler', REGLER]]) ids.map(id => tabs.querySelector(`:scope>button[data-pane=${id}]`)).filter(Boolean).forEach((b, k) => { if (k) { if (b.dataset.groupe) delete b.dataset.groupe; } else if (b.dataset.groupe !== nom) b.dataset.groupe = nom; });
     let actif = null;
     for (const b of tabs.querySelectorAll(':scope>button[data-pane]')) { habiller(b, b.dataset.pane); if (b.getAttribute('aria-pressed') === 'true') actif = b.dataset.pane; }
     const h1 = document.querySelector('.teacher-hero h1'); if (h1 && actif) habiller(h1, actif);
