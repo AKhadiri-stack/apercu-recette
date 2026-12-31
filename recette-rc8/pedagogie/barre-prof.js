@@ -64,7 +64,7 @@ html[data-g=portail-prof] #g-side .g-outils a[aria-current=page]{background:var(
   function completer() {
     const tabs = document.querySelector('#g-side #tabs'); if (!tabs) return;
     if (!style.isConnected) document.head.append(style);
-    // « Carnet de stage 3D » se range avec l'évaluation, juste après « Bilan des notes ».
+    // « Carnet de stage » se range avec l'évaluation, juste après « Bilan des notes ».
     const cor = tabs.querySelector(':scope>button[data-pane=bilanNotes]'), car = tabs.querySelector(':scope>button[data-pane=gatlCarnet]'); if (cor && car && cor.nextElementSibling !== car) cor.after(car);
     // Ordre choisi par Alix pour « Piloter » puis « Exercices ». Les onglets de DANS_OUTILS restent dans la page, masqués : tous les liens vers eux marchent.
     let avant = tabs.querySelector(':scope>button[data-pane=synthesePilotage]'); const suivant = b => { let n = b.nextElementSibling; while (n?.classList.contains('g-section')) n = n.nextElementSibling; return n; };

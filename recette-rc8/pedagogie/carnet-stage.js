@@ -1,4 +1,4 @@
-/* Carnet de stage 3D, côté professeur : lecture seule (gatl_t_carnet_classe, gatl_t_carnet_eleve).
+/* Carnet de stage, côté professeur : lecture seule (gatl_t_carnet_classe, gatl_t_carnet_eleve).
    Montre le vrai résultat des entraînements, même quand il est encore fermé pour les élèves. N'enregistre rien. */
 (() => {
   'use strict';
@@ -53,7 +53,7 @@
     return z;
   }
   async function ouvrir(s, rpc) {
-    if (!s) return; const titre = () => el('h2', 'Carnet de stage 3D'); s.replaceChildren(titre(), el('p', 'Chargement des classes…'));
+    if (!s) return; const titre = () => el('h2', 'Carnet de stage'); s.replaceChildren(titre(), el('p', 'Chargement des classes…'));
     if (!document.getElementById('cs-style')) { const y = el('style', style); y.id = 'cs-style'; document.head.append(y); }
     let classes; try { classes = (await rpc('cel_t_classes') || []).filter(c => !c.archived); } catch (e) { s.lastChild.textContent = 'Classes indisponibles : ' + (e?.message || 'réessaie.'); return; }
     if (!classes.length) { s.lastChild.textContent = 'Aucune classe active.'; return; }

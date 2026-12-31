@@ -276,7 +276,7 @@
         select.onchange = render; await render();
       } catch (error) { s.lastChild.textContent = 'Chargement impossible : ' + (error?.message || 'réessaie.'); }
     },
-    // Carnet de stage 3D par élève, lecture seule (pedagogie/carnet-stage.js).
+    // Carnet de stage par élève, lecture seule (pedagogie/carnet-stage.js).
     carnet() { return window.GATLCarnetStage?.ouvrir(document.getElementById('gatlCarnet'), rpc); },
     // Mode test professeur : catalogue complet de chaque entreprise, essais isolés (voir tester-plateforme.html et mode-test.js).
     tester() {
